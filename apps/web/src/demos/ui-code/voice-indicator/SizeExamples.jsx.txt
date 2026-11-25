@@ -1,0 +1,14 @@
+import "./voice-indicator-examples.css";
+
+
+
+
+
+import { VoiceIndicator } from "@/components/ui/voice-indicator";
+var sample = { input: 0.38, output: 0.62 };
+function SizeExamples() {
+  return <div data-preview-wide className="voice-example"><div className="voice-example__sizes">{[["sm", 48], ["base", 96], ["lg", 160], ["xl", 240]].map(([size, px]) => <div className="voice-example__size" key={size}><VoiceIndicator state="listening" inputLevel={sample.input} size={size} /><span>{size} · {px}px</span></div>)}</div></div>;
+}
+export {
+  SizeExamples as default
+};

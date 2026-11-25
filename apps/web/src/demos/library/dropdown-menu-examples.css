@@ -1,0 +1,8 @@
+.dropdown-demo__rows { display: flex; flex-direction: column; gap: var(--space-2); width: min(100%, 352px); }
+.dropdown-demo__row { display: flex; align-items: center; gap: var(--space-2); width: 100%; }
+.dropdown-demo__subject { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dropdown-demo__row > button { flex-shrink: 0; }
+.dropdown-demo__stack { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.dropdown-demo__feedback { font-size: var(--font-size-sm); color: var(--muted-foreground); }
+.dropdown-demo__form { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-3); }
+.dropdown-demo__members { padding-inline-start: var(--space-5); }

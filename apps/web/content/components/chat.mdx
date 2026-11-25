@@ -1,0 +1,140 @@
+---
+title: "Chat"
+lede: "Present a conversation transcript with an optional composer."
+crumb: "Chat"
+description: "Present a conversation transcript with an optional composer."
+---
+
+import ChatDemo, { AssistantStreamChatDemo, ClarificationChatDemo, ReadOnlyChatDemo, RichResponseChatDemo, SupportChatDemo } from "@web/demos/library/chat";
+import chatSource from "@web/demos/library/chat.tsx?raw";
+import { AiSdkChatDemo, TanStackChatDemo } from "@web/demos/library/chat-sdk";
+import chatSdkSource from "@web/demos/library/chat-sdk.tsx?raw";
+import chatCss from "@/components/ui/chat.css?raw";
+import { VoiceComposerDemo } from "@web/demos/library/voice-composer";
+import { QuestionnaireAdvisoryChatDemo, QuestionnaireRequiredDockDemo } from "@web/demos/library/questionnaire-chat";
+import voiceSource from "@web/demos/library/voice-composer.tsx?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/chat.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="chat-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="chat-preview-1.css"><ChatDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Keep normalized messages and application state outside the Chat frame. The Vercel AI SDK or TanStack AI hook owns messages, transport, and run lifecycle; Ghost UI renders the normalized thread and binds only commands the active runtime supports. TanStack Start is a web application host. It is separate from the TanStack AI runtime used in the second SDK example.
+
+## Installation [#installation]
+
+Install Chat and message-parts, then choose the adapter that matches your runtime. The adapters are optional pure TypeScript utilities. They do not add an SDK runtime dependency to Ghost UI.
+
+<RegistryInstall item="chat" />
+
+<RegistryInstall item="message-parts" />
+
+<RegistryInstall item="chat-adapter-ai-sdk" />
+
+<RegistryInstall item="chat-adapter-tanstack" />
+
+The local previews use both SDK hooks and small local transports that emit their native stream protocols. Install the SDK packages in your application when you copy these examples:
+
+<CodeBlock code={'npm install ai@7.0.138 @ai-sdk/react@4.0.141'} language="bash" />
+
+The TanStack AI examples were checked with `@tanstack/ai@1.4.0`, `@tanstack/ai-client@1.1.0` and `@tanstack/ai-react@1.0.2`. Install compatible versions when copying them. The local TanStack connection uses the installed AG-UI event contract. The web preview is hosted by TanStack Start; that host does not provide or replace the AI runtime.
+
+The adapters do not bundle a server, provider, API key, upload flow, or SDK runtime into Ghost UI. `Composer` file attachments need caller-owned conversion to the provider's media format. Upload files first when the provider needs a URL, then pass supported media parts to the SDK hook.
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Chat, ChatContent } from \"@/components/ui/chat\";\n\nexport function ChatExample() {\n  return (\n    <Chat label=\"Support chat\">\n      <ChatContent>Receipt found.</ChatContent>\n    </Chat>\n  );\n}"} language="tsx" />
+
+Use `ChatContent` for the caller-owned transcript. Add `ChatHeader`, `ChatFooter`, or `ChatStatus` only when that task needs them. Add a `Composer` in the footer when the conversation accepts input.
+
+Chat defaults to a 42rem height, capped by the viewport or the host's `--available-height`. The transcript fills the space left by the header and input dock. For a full-height application panel, give the parent a definite height and set `style={{ blockSize: "100%", maxBlockSize: "100%" }}` on Chat. Use an explicit `blockSize` for a compact embedded chat.
+
+## Structures [#anatomy]
+
+<Structure items={[{"id":"chat","label":"Chat","code":true,"children":[{"id":"chat-header","label":"ChatHeader (optional)","code":true},{"id":"chat-content","label":"ChatContent","code":true},{"id":"chat-footer","label":"ChatFooter (optional)","code":true},{"id":"chat-status","label":"ChatStatus (optional)","code":true}]}]} label="Chat public parts" />
+
+## Examples [#examples]
+
+Compare human, assistant, and read-only modes, then review rich responses and questionnaire workflows.
+
+### Human support chat [#human-support-chat]
+
+Keep the transcript and composer in one complete support task.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="chat-human-support-chat-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="chat-human-support-chat-2.css"><SupportChatDemo /></Preview>
+
+### Assistant stream and stop [#assistant-stream-and-stop]
+
+Grow a deterministic local answer and stop it while it is streaming without losing the transcript.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="chat-assistant-stream-and-stop-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="chat-assistant-stream-and-stop-3.css"><AssistantStreamChatDemo /></Preview>
+
+### Read-only transcript [#read-only-transcript]
+
+Show a completed transcript without a composer or dead input action.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="chat-read-only-transcript-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="chat-read-only-transcript-4.css"><ReadOnlyChatDemo /></Preview>
+
+<span id="questionnaire-handoff"></span>
+
+### Rich response [#rich-response]
+
+Compose one helpful answer with a citation, a useful file, and a caller-owned artifact.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="chat-rich-response-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="chat-rich-response-5.css"><RichResponseChatDemo /></Preview>
+
+### Advisory questionnaire [#advisory-questionnaire]
+
+Keep the questionnaire in its own conversation card while the message composer stays available. Send a message and confirm it does not answer or clear the questionnaire.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="chat-advisory-questionnaire-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="chat-advisory-questionnaire-6.css"><QuestionnaireAdvisoryChatDemo /></Preview>
+
+### Required questionnaire dock [#required-questionnaire-dock]
+
+The pending questionnaire occupies the input dock. Try sending a message before answering; the request blocks it. Complete the answers and submit to restore the composer and add one response record. The Close icon inside the questionnaire dismisses this caller-permitted request and restores the saved message draft.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="chat-required-questionnaire-dock-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="chat-required-questionnaire-dock-7.css"><QuestionnaireRequiredDockDemo /></Preview>
+
+<span id="voice-note"></span>
+For recorded audio input, see the [voice-note composition](/components/composer#voice-note).
+
+## Integrations [#integrations]
+
+<span id="sdk-integration"></span>
+
+Vercel and TanStack AI own messages, transport, streaming and cancellation. Ghost UI owns normalized rendering and draft interaction. These offline previews use the real hooks; replace the local transport with your API connection in an application. The [shadcn AI SDK](https://ui.shadcn.com/docs/helpers/ai-sdk.md) and [TanStack](https://ui.shadcn.com/docs/helpers/tanstack-ai.md) helpers demonstrate the same boundary. These examples use the native transports supported by the versions listed above.
+
+### Vercel AI SDK
+
+The Vercel AI SDK hook owns messages, status, and the local streaming transport. This prepared follow-up uses the real `useChat` lifecycle and can be stopped while it streams.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="chat-vercel-ai-sdk-8.css" code={DOC_EXAMPLES["preview-8"].code} filename="chat-vercel-ai-sdk-8.jsx"><AiSdkChatDemo /></Preview>
+
+These SDK examples do not enable edit-and-regenerate: the native edit commands may replace a history prefix. A host can add MessageEdit only when it supplies a targeted transaction that preserves unrelated messages and replaces the explicitly linked reply. Native retry remains a separate SDK operation. Attachments remain caller-converted.
+
+For approval and clarification actions, bind the SDK command with the exact tool or request identity from the normalized part. `bindApproval` needs the provider approval ID. `bindClarification` needs the request ID and revision plus its tool name and tool-call ID. A fulfilled command does not resolve a request by itself; the application must acknowledge it in its message state.
+
+### TanStack AI
+
+TanStack AI uses its own `useChat` hook and connection adapter. The same prepared weekly update streams through the TanStack connection and the hook's native `stop` command. Its legacy native edit path replaces the selected user message with the `setMessages` history prefix, then sends the replacement text; it is not a history-preserving edit-and-regenerate transaction. The current hook's `reload` retries only the latest assistant response; it does not expose arbitrary message retry.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="chat-tanstack-ai-9.css" code={DOC_EXAMPLES["preview-9"].code} filename="chat-tanstack-ai-9.jsx"><TanStackChatDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Chat properties" rows={[{"name":"label","type":"string","default":"\"Chat\"","description":"Names the conversation region."},{"name":"inputPolicy","type":"\"allow\" | \"block\"","default":"\"allow\"","description":"Provides caller context for whether a pending request blocks input."},{"name":"pendingInput","type":"boolean","default":"false","description":"Marks an application-owned request as pending without interpreting composer text."},{"name":"inputMessage","type":"string","default":"\"Answer the questions above to continue.\"","description":"Context text exposed to composed input controls when the policy blocks input."}]} />
+
+<ApiTable caption="ChatStatus properties" rows={[{"name":"kind","type":"\"error\" | \"connection\" | \"info\"","default":"\"info\"","description":"Names the caller-owned status kind."},{"name":"message","type":"ReactNode","description":"Provides the real error, connection, or informational status."},{"name":"onRetry","type":"() => void","description":"Adds a caller-owned retry action when recovery is available."}]} />
+
+`Chat`, `ChatHeader`, `ChatContent`, `ChatFooter`, and `ChatStatus` forward native attributes to their section, header, div, footer, and div elements. Their refs are typed `HTMLElement`, `HTMLElement`, `HTMLDivElement`, `HTMLElement`, and `HTMLDivElement`, respectively. The frame parts accept `children`. `ChatStatus.retryLabel` defaults to `"Retry"`; its `children` take precedence over `message`. It renders nothing when both content and `onRetry` are absent. ChatStatus sets alert/assertive semantics for `kind="error"` and status/polite semantics otherwise.
+
+`ChatMessage.actor` remains the runtime role (`user`, `assistant`, or `system`). Optional `author` carries caller-mapped participant identity; optional `delivery` carries caller-supplied receipt state. `ChatController.editAndResubmit({ messageId, text })` exposes the adapter's native edit semantics and can replace later history; it does not promise to preserve unrelated messages. For that guarantee, the host must provide a separate targeted transaction before enabling MessageEdit. TanStack AI retry targets only the latest assistant response; Vercel AI SDK also accepts a targeted message ID.
+
+`Chat` is a named section. `ChatContent` is a flexible region that keeps focus with its caller-owned controls. `ChatStatus` uses a polite status announcement, or an alert for an error. The frame does not invent a live region for streaming tokens and does not move focus.

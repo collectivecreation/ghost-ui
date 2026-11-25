@@ -1,0 +1,192 @@
+---
+title: "Link"
+lede: "Navigate to a page or destination with a native anchor."
+crumb: "Link"
+description: "Navigate to a page or destination with a native anchor."
+---
+
+import Demo, { IconPlacementLinkDemo, Thumbnail, InternalLinkDemo, HeadingLinkDemo, ExternalLinkDemo, NewTabLinkDemo, EmailLinkDemo, SmsLinkDemo, PhoneLinkDemo, MentionLinkDemo, TopicLinkDemo, SkillLinkDemo, CompactReferenceLinkDemo, TextReferenceLinkDemo, DropdownLeadingLinkDemo, DropdownTrailingLinkDemo, ContextLeadingLinkDemo, ContextTrailingLinkDemo, KindOverrideLinkDemo, CustomIconLinkDemo, AlwaysLinkDemo, HoverLinkDemo, PlainLinkDemo, UnavailableLinkDemo, LongLinkDemo, RenderLinkDemo, HoverStateLinkDemo, FocusStateLinkDemo } from "@web/demos/ui/link";
+import source from "@web/demos/ui/link.tsx?raw";
+import examplesCss from "@web/demos/navigation-feedback-examples.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/link.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="link-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="link-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#guidance]
+
+Use Link for navigation and Button for an action. Use `iconVisibility="always"` for a persistent trailing cue that reserves space. Link inherits the surrounding font and wraps inside prose. Its small destination cue appears on hover or keyboard focus in a matching tinted container. It floats outside the text flow, so it adds no gap and moves no text. The default right placement aligns with the text; use iconPlacement="top" in tight prose to keep the cue above the link.
+
+Choose reference tones explicitly: Indigo for mentions, Violet for topics, and Sky for terminal skills. Prefixes remain ordinary text. Compact chips use a lighter shade from the same colorway and never add a hover underline. Text references can underline on hover and focus.
+
+For inline links in muted or colored copy, retain a persistent cue such as an always-visible underline. Theme colors must remain legible against the host surface. Use plain appearance inside controls that supply their own navigation affordance. Menu LinkItem parts already select this contextual appearance.
+
+## Installation [#installation]
+
+<RegistryInstall item="link" />
+
+Menu examples also use Dropdown menu, Context menu, and Button.
+
+
+## Basic usage [#usage]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="link-basic-usage-2.css" code={DOC_EXAMPLES["preview-2"].code} filename="link-basic-usage-2.jsx"><InternalLinkDemo /></Preview>
+
+## Structures [#structure]
+
+`Link` is a native anchor. Its destination is semantic; the optional icon and tone are decorative cues.
+
+The root remains one anchor. The render prop composes a router-specific anchor while forwarding props, children and ref. The component leaves routing, scrolling, and new-tab behavior to the caller.
+
+## Examples [#examples]
+
+### Destinations [#destinations]
+
+#### Internal page [#internal]
+
+Relative paths use ArrowRight. A path with a fragment still leads to another page.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="link-internal-page-3.css" code={DOC_EXAMPLES["preview-3"].code} filename="link-internal-page-3.jsx"><InternalLinkDemo /></Preview>
+
+#### Heading destination [#heading]
+
+A fragment-only destination uses Hash and keeps native anchor navigation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="link-heading-destination-4.css" code={DOC_EXAMPLES["preview-4"].code} filename="link-heading-destination-4.jsx"><HeadingLinkDemo /></Preview>
+
+#### External destination [#external]
+
+Web URLs use ArrowUpRight and keep the current browsing context unless a target is supplied.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="link-external-destination-5.css" code={DOC_EXAMPLES["preview-5"].code} filename="link-external-destination-5.jsx"><ExternalLinkDemo /></Preview>
+
+#### New tab [#new-tab]
+
+Supply target and a text announcement when opening a new tab.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="link-new-tab-6.css" code={DOC_EXAMPLES["preview-6"].code} filename="link-new-tab-6.jsx"><NewTabLinkDemo /></Preview>
+
+#### Email [#email]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="link-email-7.css" code={DOC_EXAMPLES["preview-7"].code} filename="link-email-7.jsx"><EmailLinkDemo /></Preview>
+
+#### SMS [#sms]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="link-sms-8.css" code={DOC_EXAMPLES["preview-8"].code} filename="link-sms-8.jsx"><SmsLinkDemo /></Preview>
+
+#### Phone [#phone]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="link-phone-9.css" code={DOC_EXAMPLES["preview-9"].code} filename="link-phone-9.jsx"><PhoneLinkDemo /></Preview>
+
+#### Explicit destination kind [#kind]
+
+Use kind to override destination inference, for example internal for an absolute URL owned by your app. The href stays unchanged.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="link-explicit-destination-kind-10.css" code={DOC_EXAMPLES["preview-10"].code} filename="link-explicit-destination-kind-10.jsx"><KindOverrideLinkDemo /></Preview>
+
+### Reference content [#reference-content]
+
+#### Mentions [#mention-links]
+
+Use the Indigo mention tone for a person reference. The application chooses the destination.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="link-mentions-11.css" code={DOC_EXAMPLES["preview-11"].code} filename="link-mentions-11.jsx"><MentionLinkDemo /></Preview>
+
+#### Topics [#topic-links]
+
+Use the Violet topic tone for a topic or channel reference.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="link-topics-12.css" code={DOC_EXAMPLES["preview-12"].code} filename="link-topics-12.jsx"><TopicLinkDemo /></Preview>
+
+#### Skills [#skill-links]
+
+Use the Sky skill tone for terminal skill references. The component does not execute a skill.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="link-skills-13.css" code={DOC_EXAMPLES["preview-13"].code} filename="link-skills-13.jsx"><SkillLinkDemo /></Preview>
+
+#### Compact references [#compact-references]
+
+The subtle variant uses a light background in each colorway. Hover and keyboard focus slightly darken the background while keeping the text color fixed. Chips never gain an underline.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="link-compact-references-14.css" code={DOC_EXAMPLES["preview-14"].code} filename="link-compact-references-14.jsx"><CompactReferenceLinkDemo /></Preview>
+
+#### Text references [#text-references]
+
+Remove the container and icon while keeping distinct tones and a hover/focus underline.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="link-text-references-15.css" code={DOC_EXAMPLES["preview-15"].code} filename="link-text-references-15.jsx"><TextReferenceLinkDemo /></Preview>
+
+### Appearance [#appearance]
+
+#### Always underlined [#always]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="link-always-underlined-16.css" code={DOC_EXAMPLES["preview-16"].code} filename="link-always-underlined-16.jsx"><AlwaysLinkDemo /></Preview>
+
+#### Underline on hover [#hover]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="link-underline-on-hover-17.css" code={DOC_EXAMPLES["preview-17"].code} filename="link-underline-on-hover-17.jsx"><HoverLinkDemo /></Preview>
+
+#### No underline [#none]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="link-no-underline-18.css" code={DOC_EXAMPLES["preview-18"].code} filename="link-no-underline-18.jsx"><PlainLinkDemo /></Preview>
+
+#### Floating icon placement [#icon-placement]
+
+Use right for a cue aligned with the text, or top for dense prose. The small tinted container keeps the glyph visible if it overlaps nearby content. Both placements add no space to the sentence.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="link-floating-icon-placement-19.css" code={DOC_EXAMPLES["preview-19"].code} filename="link-floating-icon-placement-19.jsx"><IconPlacementLinkDemo /></Preview>
+
+#### Custom icon [#custom-icon]
+
+Supply a decorative icon for another destination cue. Use icon={false} to remove the cue.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="link-custom-icon-20.css" code={DOC_EXAMPLES["preview-20"].code} filename="link-custom-icon-20.jsx"><CustomIconLinkDemo /></Preview>
+
+### Custom rendering [#rendering]
+
+#### Custom renderer [#renderer]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="link-custom-renderer-21.css" code={DOC_EXAMPLES["preview-21"].code} filename="link-custom-renderer-21.jsx"><RenderLinkDemo /></Preview>
+
+### Link states and long content [#state-content]
+
+#### Unavailable [#unavailable]
+
+An unavailable link has no destination and is removed from keyboard order.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-22"].sourcePath} assetsHref={DOC_EXAMPLES["preview-22"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-22"].css} cssFilename="link-unavailable-22.css" code={DOC_EXAMPLES["preview-22"].code} filename="link-unavailable-22.jsx"><UnavailableLinkDemo /></Preview>
+
+#### Long text [#long-text]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-23"].sourcePath} assetsHref={DOC_EXAMPLES["preview-23"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-23"].css} cssFilename="link-long-text-23.css" code={DOC_EXAMPLES["preview-23"].code} filename="link-long-text-23.jsx"><LongLinkDemo /></Preview>
+
+#### Hover and focus [#states]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-24"].sourcePath} assetsHref={DOC_EXAMPLES["preview-24"].assetsHref} exampleLabel="Hover state" language="jsx" cssCode={DOC_EXAMPLES["preview-24"].css} cssFilename="link-hover-and-focus-24.css" code={DOC_EXAMPLES["preview-24"].code} filename="link-hover-and-focus-24.jsx"><HoverStateLinkDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-25"].sourcePath} assetsHref={DOC_EXAMPLES["preview-25"].assetsHref} exampleLabel="Keyboard focus" language="jsx" cssCode={DOC_EXAMPLES["preview-25"].css} cssFilename="link-hover-and-focus-25.css" code={DOC_EXAMPLES["preview-25"].code} filename="link-hover-and-focus-25.jsx"><FocusStateLinkDemo /></Preview>
+
+### Related menu composition [#menu-composition]
+
+See [Dropdown menu links](/components/dropdown-menu#navigation-links) and [Context menu links](/components/context-menu#navigation-links) for link placement inside menus.
+
+<span id="dropdown-leading"></span>
+
+<span id="dropdown-trailing"></span>
+
+<span id="context-leading"></span>
+
+<span id="context-trailing"></span>
+
+<span id="thumbnail"></span>
+
+## API reference [#api]
+
+<ApiTable caption="Link properties" rows={[{"name":"href","type":"string","description":"Native destination. Missing, empty, and whitespace-only hrefs are unavailable."},{"name":"variant","default":"default","type":"'default' | 'subtle' | 'plain'","description":"Colored inline text, compact tinted chip, or contextual inherited styling. Chips never underline."},{"name":"tone","default":"default","type":"'default' | 'mention' | 'topic' | 'skill'","description":"Blue, Indigo, Violet, or Sky. Explicit and independent from href and label text."},{"name":"kind","default":"auto","type":"'auto' | 'external' | 'internal' | 'anchor' | 'email' | 'sms' | 'phone'","description":"Selects the icon; unknown schemes have no inferred cue. Navigation is unchanged."},{"name":"icon","type":"ReactNode | false","description":"Undefined infers an icon for default links. False removes the cue. An element overrides the icon."},{"name":"iconVisibility","default":"hover","type":"'hover' | 'always'","description":"Reveal the floating cue on hover/focus, or keep a trailing cue in the text flow."},{"name":"iconPlacement","default":"right","type":"'right' | 'top'","description":"Floating cue placement. Right aligns with text; top avoids covering adjacent prose. Neither reserves space."},{"name":"underline","default":"auto","type":"'auto' | 'always' | 'hover' | 'none'","description":"Text-link underline behavior; hover includes focus. Subtle chips never gain an underline."},{"name":"disabled","default":"false","type":"boolean","description":"Removes destination and tab focus and cancels activation, while preserving caller callbacks."},{"name":"render","type":"ReactElement | ComponentRenderFn","description":"Composes an anchor with forwarded native props, children, state, and ref."},{"name":"ref","type":"Ref<HTMLAnchorElement>","description":"Forwards to the actual anchor."}]} />
+
+Theme roles are `--link`, `--link-hover`, and `--link-background`, plus `--link-mention`, `--link-topic`, and `--link-skill` with matching `-hover` and `-background` roles. Pills keep their foreground color fixed and slightly darken the existing background on hover or focus. Set `--link-background-hover`, `--link-mention-background-hover`, `--link-topic-background-hover`, or `--link-skill-background-hover` to override that tint independently. Override these roles in the host theme to customize each colorway independently.

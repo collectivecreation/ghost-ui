@@ -1,0 +1,180 @@
+---
+title: "Badge"
+lede: "Label status, counts, or metadata compactly."
+crumb: "Badge"
+description: "Label status, counts, or metadata compactly."
+---
+
+import Demo, { BasicExample, LeadingExample, TrailingExample, BothExample, SubtleExample, GhostExample, GroupExample, WidthAwareGroupExample, WrappingOverflowExample, StackedOverflowExample, LayerExample, SourceFooterExample, ObjectExample, CounterExample, AnnotationExample } from "@web/demos/library/badge";
+import TonesDemo from "@web/demos/library/badge-tones";
+import OutlineDemo from "@web/demos/library/badge-outline";
+import SizeDemo from "@web/demos/library/badge-neutral";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import badgeCss from "@/components/ui/badge.css?raw";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/badge.json";
+
+## Preview [#preview]
+
+Label content, show its status, or disclose that AI generated it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="badge-preview-1.css" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="badge-preview-1.jsx"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Badge for metadata and [Tag group](/components/tag-group) for selectable labels. Compose an interactive badge with [Button](/components/button) through `render`; use [Link](/components/link) for navigation. Keep status meaning in text. The 10px default stays below nearby controls; use 12px for longer labels. Reserve the experimental 8px size for nonessential dense metadata and check it at zoom.
+
+## Installation [#installation]
+
+<RegistryInstall item="badge" />
+
+The source footer also requires [Citation](/components/citation), which owns source disclosure.
+
+## Basic usage [#usage]
+
+<span id="accessibility"></span>
+
+<CodeBlock code={"import { Badge } from \"@/components/ui/badge\";\n\nexport function BadgeExample() {\n  return <Badge tone=\"success\">Ready</Badge>;\n}"} language="tsx" />
+
+## Structures [#structure]
+
+<Structure items={[{id:"badge",label:"Badge",code:true},{id:"badge-group",label:"BadgeGroup",code:true}]} label="Public parts" />
+
+`Badge` wraps its main children with optional `leading` and `trailing` content. Layer badges use the existing `layered` prop when those slots contain smaller badges or a BadgeGroup. A layer badge defaults to large, and its children use the next smaller size. `BadgeGroup` takes direct informational Badge children in caller order.
+
+## Examples [#examples]
+
+### Single badge [#single-badge]
+
+#### Badge label [#basic]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="badge-badge-label-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="badge-badge-label-2.jsx"><BasicExample /></Preview>
+
+#### Single object [#single-objects]
+
+Use the same circular badge for an initial, favicon or source-type icon. Supply its accessible name with `label`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="badge-single-object-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="badge-single-object-3.jsx"><ObjectExample /></Preview>
+
+#### Counter only [#counters]
+
+Counts widen with their content. Your app chooses whether to show zero and when to cap a count; name what is being counted.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="badge-counter-only-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="badge-counter-only-4.jsx"><CounterExample /></Preview>
+
+#### Annotation marker [#annotation]
+
+Annotation markers connect a detail to its explanation. Annotation markers are small circles without a border. They use blue 400 with white text, changing to blue 200 with blue 600 text on hover, focus or selection. Compose Button for an interactive marker; the caller owns selection and the associated explanation.
+
+<Preview code={DOC_EXAMPLES["preview-5"].code} filename="badge-annotation-marker-5.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="badge-annotation-marker-5.css" sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref}><AnnotationExample /></Preview>
+
+#### With leading element [#leading-element]
+
+<span id="decorative-dot"></span><span id="decorative-icon"></span>
+
+Keep a readable label alongside a decorative icon or dot.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="badge-with-leading-element-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="badge-with-leading-element-6.jsx"><LeadingExample /></Preview>
+
+#### With trailing element [#trailing-element]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="badge-with-trailing-element-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="badge-with-trailing-element-7.jsx"><TrailingExample /></Preview>
+
+#### With both [#both-elements]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="badge-with-both-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="badge-with-both-8.jsx"><BothExample /></Preview>
+
+### Appearance [#appearance]
+
+#### Subtle [#subtle]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="badge-subtle-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="badge-subtle-9.jsx"><SubtleExample /></Preview>
+
+#### Status tones [#status-tones]
+
+Use success, warning, error or info with text that carries the meaning.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="badge-status-tones-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="badge-status-tones-10.jsx"><TonesDemo /></Preview>
+
+#### Outline [#outline]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="badge-outline-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="badge-outline-11.jsx"><OutlineDemo /></Preview>
+
+#### Ghost [#ghost]
+
+The resting surface is clear. Interactive ghost badges use Button's filled ghost hover treatment.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="badge-ghost-12.css" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="badge-ghost-12.jsx"><GhostExample /></Preview>
+
+#### Badge sizes [#sizes]
+
+Large uses 12px text in a 20px badge, default uses 10px in 16px, and small uses 8px in 12px. Small is experimental and intended for nonessential metadata.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="badge-badge-sizes-13.css" language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="badge-badge-sizes-13.jsx"><SizeDemo /></Preview>
+
+### Multiple badges [#multiple-badges]
+
+#### Badge group [#badge-group]
+
+Keep related labels together in caller order.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="badge-badge-group-14.css" language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="badge-badge-group-14.jsx"><GroupExample /></Preview>
+
+#### Width-aware badge group [#width-aware-group]
+
+Set `overflow` to keep whole badges that fit and collect the rest behind an exact `+N` count. Open the counter to inspect omitted labels. Give the group room for that counter; if even it cannot fit, supply an external disclosure. Before measurement, labels clip without claiming an omitted count.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="badge-width-aware-badge-group-15.css" language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="badge-width-aware-badge-group-15.jsx"><WidthAwareGroupExample /></Preview>
+
+#### Wrapping overflow [#wrapping-overflow]
+
+The popover hugs its content up to 320px and fits the available screen space. Set `maxRows` to limit visible rows; scroll to reach the remaining badges. The default is five rows.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="badge-wrapping-overflow-16.css" language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="badge-wrapping-overflow-16.jsx"><WrappingOverflowExample /></Preview>
+
+#### Vertical overflow [#vertical-overflow]
+
+Set `overflowLayout="stack"` for one badge per row. Here three rows are visible before scrolling; the popover hugs the longest label within the same screen and width limits.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="badge-vertical-overflow-17.css" language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="badge-vertical-overflow-17.jsx"><StackedOverflowExample /></Preview>
+
+#### Layer badges [#layer-badges]
+
+<span id="layered"></span>
+
+Subtle inner badges sit one shade deeper than their container; hover darkens both. Ghost uses a clear outer surface at rest. Outline applies to both levels. Narrow text wraps while child badges and the trailing icon stay aligned to its first line.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="badge-layer-badges-18.css" language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="badge-layer-badges-18.jsx"><LayerExample /></Preview>
+
+#### Source footer [#source-footer]
+
+[Citation](/components/citation) owns the source popover, View all and response Drawer. Its trigger places the label before one overlapping BadgeGroup of informational source marks, with the total count as the last mark; use CitationList in product examples instead of copying the trigger markup.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="badge-source-footer-19.css" language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="badge-source-footer-19.jsx"><SourceFooterExample /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Badge properties" rows={[
+  {name:"children",type:"React.ReactNode",description:"Main label, number, initial, icon or image. Empty content renders nothing; numeric zero remains visible."},
+  {name:"variant",type:'"subtle" | "outline" | "ghost" | "solid"',default:'"subtle"',description:"Surface appearance. Layered inner badges inherit outline from an outline parent; subtle children sit one level deeper, while ghost uses subtle children."},
+  {name:"tone",type:'"neutral" | "success" | "warning" | "error" | "info"',default:'"neutral"',description:"Semantic color family; annotation markers use the shared blue link roles."},
+  {name:"size",type:'"sm" | "md" | "lg"',default:'"md"; layered: "lg"',description:"8, 10 or 12px text. A nested badge defaults to the next smaller size."},
+  {name:"kind",type:'"label" | "object" | "counter" | "annotation"',default:'"label"',description:"Text label, circular single object, growing round counter, or a circular annotation marker."},
+  {name:"shape",type:'"base" | "rounded"',default:'"base"',description:"Rounds label badges. Object and counter kinds stay round; annotation stays circular."},
+  {name:"leading / trailing",type:"React.ReactNode",description:"Content on either side of the label, such as an icon or a nested Badge. Keep these informational when the outer badge is interactive."},
+  {name:"layered",type:"boolean",default:"false",description:"Layer composition: inset child slots, centered main label and first-line alignment when text wraps. Defaults to large. The existing prop name is retained for compatibility."},
+  {name:"icon / dot",type:"React.ReactNode / boolean",default:"dot: false",description:"Decorative leading icon or dot; icon takes precedence."},
+  {name:"label",type:"string",description:"Accessible name. Passive named badges use an image role; render composition retains the rendered owner's role."},
+  {name:"render / ref",type:"Base UI render prop / React.Ref<HTMLSpanElement>",description:"Replace the default span or compose Button/Link while merging props, handlers and ref. Native span attributes are forwarded."}
+]} />
+
+<ApiTable caption="BadgeGroup properties" rows={[
+  {name:"children",type:"React.ReactNode",description:"Direct informational Badge children in their display order."},
+  {name:"overflow",type:"boolean",default:"false",description:"Measure the available width and collapse whole badges into a Button and Popover disclosure."},
+  {name:"overlap",type:"boolean",default:"false",description:"Overlap adjacent informational badges by 2px. Width-aware overflow fitting accounts for the overlap."},
+  {name:"overflowLabel",type:"string",default:'"More badges"',description:"Accessible trigger and popover name; the trigger adds the exact omitted count. No visible heading."},
+  {name:"overflowLayout",type:'"wrap" | "stack"',default:'"wrap"',description:"Wrap omitted badges into rows, or stack one badge per row."},
+  {name:"maxRows",type:"number",default:"5",description:"Maximum visible overflow rows before vertical scrolling. Positive fractions round down; values below one clamp to one; non-finite values use five."},
+  {name:"ref / native attributes",type:"React.ComponentPropsWithRef<\"span\">",description:"Forwarded to the group container. Use style or className to constrain its available width."}
+]} />

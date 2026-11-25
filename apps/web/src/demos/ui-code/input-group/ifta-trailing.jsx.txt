@@ -1,0 +1,11 @@
+// apps/web/src/demos/library/input-group-ifta.tsx
+import { Mail } from "lucide-react";
+import { Field } from "@/components/ui/field";
+import { InputGroup } from "@/components/ui/input-group";
+import { DateInput } from "@/components/ui/date-input";
+function InputGroupIftaTrailingDemo() {
+  return <DateInput label="Review date" fieldPlacement="ifta" defaultValue="2026-10-21" />;
+}
+export {
+  InputGroupIftaTrailingDemo as default
+};

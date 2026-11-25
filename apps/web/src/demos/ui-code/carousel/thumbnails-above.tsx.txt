@@ -1,0 +1,106 @@
+import * as React from "react";
+import { Carousel, useCarousel, type CarouselRootProps } from "@/components/ui/carousel";
+import { IconButton } from "@/components/ui/button";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Info, X } from "lucide-react";
+import "./carousel-example.css";
+type Artwork = {
+    title: string;
+    image: string;
+    year: string;
+    source: string;
+};
+const artworks: Artwork[] = [
+    { title: "Water Lilies (Agapanthus)", image: "https://openaccess-cdn.clevelandart.org/1960.81/1960.81_web.jpg", year: "c. 1915–26", source: "https://www.clevelandart.org/art/1960.81" },
+    { title: "Gardener’s House at Antibes", image: "https://openaccess-cdn.clevelandart.org/1916.1044/1916.1044_web.jpg", year: "1888", source: "https://www.clevelandart.org/art/1916.1044" },
+    { title: "Low Tide at Pourville", image: "https://openaccess-cdn.clevelandart.org/1947.196/1947.196_web.jpg", year: "1882", source: "https://www.clevelandart.org/art/1947.196" },
+    { title: "Spring Flowers", image: "https://openaccess-cdn.clevelandart.org/1953.155/1953.155_web.jpg", year: "1864", source: "https://www.clevelandart.org/art/1953.155" },
+];
+const secondPainting = { startIndex: 1 };
+type Appearance = "default" | "bare" | "glass";
+type Placement = "start" | "center" | "end";
+type Rail = "above" | "below" | "inside" | "left" | "right";
+type GalleryProps = {
+    items?: Artwork[];
+    dots?: "inside" | "outside" | "none";
+    arrows?: "inside" | "outside" | "none";
+    appearance?: Appearance;
+    indicatorAppearance?: Appearance;
+    align?: Placement;
+    thumbnails?: Rail;
+    orientation?: "horizontal" | "vertical";
+    fit?: "contain" | "cover";
+    aspect?: number;
+    mediaWidth?: React.CSSProperties["width"];
+    basis?: string;
+    gap?: number;
+    opts?: CarouselRootProps["opts"];
+    caption?: boolean;
+    showCount?: boolean;
+    maxVisible?: number;
+    thumbnailMaxHeight?: React.CSSProperties["maxHeight"];
+    overflow?: "hidden" | "visible";
+    captionInitiallyHidden?: boolean;
+};
+function ArtworkImage({ item, fit }: {
+    item: Artwork;
+    fit: "contain" | "cover";
+}) {
+    const [failed, setFailed] = React.useState(false);
+    return <div className="four-gallery__artwork">{failed
+            ? <span className="four-gallery__image-state" role="img" aria-label={item.title + " could not be loaded"}>Image unavailable</span>
+            : <img src={item.image} alt={item.title + " — Claude Monet, " + item.year} style={{ objectFit: fit }} onError={() => setFailed(true)}/>}</div>;
+}
+function ArtworkSlides({ items, fit, basis, overflow = "hidden" }: Pick<GalleryProps, "basis" | "overflow"> & {
+    items: Artwork[];
+    fit: "contain" | "cover";
+}) {
+    return <Carousel.Content overflow={overflow} className="four-gallery__track" viewportProps={{ className: "four-gallery__viewport", "aria-label": "Paintings" }}>
+    {items.map(item => <Carousel.Item key={item.source} className="four-gallery__slide" style={{ flexBasis: basis ?? "100%" }}><ArtworkImage item={item} fit={fit}/></Carousel.Item>)}
+  </Carousel.Content>;
+}
+function ArtworkThumbnails({ items, placement, maxHeight }: {
+    items: Artwork[];
+    placement: Rail;
+    maxHeight?: React.CSSProperties["maxHeight"];
+}) {
+    const vertical = placement === "left" || placement === "right";
+    const rail = <Carousel.Thumbnails className={"four-gallery__thumbnails four-gallery__thumbnails--" + placement} orientation={vertical ? "vertical" : "horizontal"} appearance={placement === "inside" ? "bare" : "default"} maxHeight={maxHeight} aria-label="Choose a painting">
+    {items.map((item, index) => <Carousel.Thumbnail key={item.source} index={index} aria-label={"Show " + item.title}><img src={item.image} alt=""/></Carousel.Thumbnail>)}
+  </Carousel.Thumbnails>;
+    return vertical ? <div className={"four-gallery__rail four-gallery__rail--" + placement}>{rail}</div> : rail;
+}
+function ArtworkCaption({ items, initiallyHidden = false }: {
+    items: Artwork[];
+    initiallyHidden?: boolean;
+}) {
+    const { selected } = useCarousel();
+    const [hidden, setHidden] = React.useState(initiallyHidden);
+    const item = items[selected];
+    if (!item)
+        return null;
+    if (hidden)
+        return <IconButton className="four-gallery__details" size="icon-xs" variant="ghost" aria-label={"Show caption for " + item.title} title="Show caption" icon={<Info size={14}/>} onClick={() => setHidden(false)}/>;
+    return <div className="four-gallery__caption"><div><span>{item.title}</span><small className="ui-hint">Claude Monet · {item.year}</small></div><IconButton size="icon-xs" variant="ghost" aria-label="Hide caption" icon={<X size={12}/>} onClick={() => setHidden(true)}/></div>;
+}
+function Gallery({ items = artworks, dots = "inside", arrows = "none", appearance = "glass", indicatorAppearance = "bare", align = "center", thumbnails, orientation = "horizontal", fit = "cover", aspect = 16 / 9, mediaWidth, basis, gap = 12, opts = secondPainting, caption = false, captionInitiallyHidden = false, showCount = false, maxVisible, thumbnailMaxHeight, overflow = "hidden" }: GalleryProps) {
+    return <Carousel.Root aria-label="Claude Monet paintings" appearance={appearance} orientation={orientation} opts={orientation === "vertical" ? { align: "start", ...opts } : opts} gap={gap} className="four-gallery" data-axis={orientation} data-overflow={overflow} style={{ "--four-gallery-media-width": typeof mediaWidth === "number" ? mediaWidth + "px" : mediaWidth ?? "100%" } as React.CSSProperties}>
+    {thumbnails === "above" && <ArtworkThumbnails items={items} placement="above"/>}
+    <div className="four-gallery__layout" data-rail={thumbnails}>
+      {thumbnails === "left" && <ArtworkThumbnails items={items} placement="left" maxHeight={thumbnailMaxHeight}/>}
+      <AspectRatio ratio={aspect} fit={fit} className="four-gallery__media" style={orientation === "vertical" ? { height: 400, aspectRatio: "auto" } : undefined}>
+        <ArtworkSlides items={items} fit={fit} basis={basis} overflow={overflow}/>
+        {arrows === "inside" && <><Carousel.Previous className="four-gallery__previous"/><Carousel.Next className="four-gallery__next"/></>}
+        {dots === "inside" && !caption && <Carousel.Indicators maxVisible={maxVisible} appearance={indicatorAppearance} className={"four-gallery__dots four-gallery__dots--" + align}/>}
+        {thumbnails === "inside" && <ArtworkThumbnails items={items} placement="inside"/>}
+        {caption && <ArtworkCaption items={items} initiallyHidden={captionInitiallyHidden}/>}
+      </AspectRatio>
+      {thumbnails === "right" && <ArtworkThumbnails items={items} placement="right" maxHeight={thumbnailMaxHeight}/>}
+    </div>
+    {thumbnails === "below" && <ArtworkThumbnails items={items} placement="below"/>}
+    {(dots === "outside" || !!caption) && <div className={"four-gallery__outside-dots four-gallery__outside-dots--" + align}><Carousel.Indicators maxVisible={maxVisible} appearance="default"/></div>}
+    {(arrows === "outside" || showCount) && <div className="four-gallery__footer">{arrows === "outside" && <Carousel.Previous appearance="default"/>}{showCount && <Carousel.Count />}{arrows === "outside" && <Carousel.Next appearance="default"/>}</div>}
+  </Carousel.Root>;
+}
+function ThumbnailsAbove() { return <Gallery thumbnails="above" dots="none"/>; }
+export default function Example() { return <ThumbnailsAbove />; }

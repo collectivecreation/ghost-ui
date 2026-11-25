@@ -1,0 +1,37 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/ranking-field.mdx#L19",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Field } from \"@/components/ui/field\";\nimport { RankingField } from \"@/components/ui/ranking-field\";\n\nexport default function Example() {\n  const [value, setValue] = useState(initialOptions.map((option) => option.id));\n  return (\n    <Field.Root fullWidth>\n      <Field.Label>Rank your assistant’s priorities</Field.Label>\n      <RankingField\n        options={initialOptions}\n        value={value}\n        onValueChange={(next) => setValue([...next])}\n        aria-label=\"Assistant priorities\"\n      />\n    </Field.Root>\n  );\n}\n\nvar initialOptions = [\n  {\n    id: \"sources\",\n    label: \"Cite sources\",\n  },\n  {\n    id: \"workspace\",\n    label: \"Use workspace context\",\n  },\n  {\n    id: \"approval\",\n    label: \"Ask before taking action\",\n  },\n];\n",
+    "css": "",
+    "filename": "ranking-field-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/ranking-field.mdx#L46",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Field } from \"@/components/ui/field\";\nimport { RankingField } from \"@/components/ui/ranking-field\";\n\nexport default function Example() {\n  const [value, setValue] = useState(initialOptions.map((option) => option.id));\n  return (\n    <Field.Root fullWidth>\n      <Field.Label>Rank your assistant’s priorities</Field.Label>\n      <RankingField\n        options={initialOptions}\n        value={value}\n        onValueChange={(next) => setValue([...next])}\n        aria-label=\"Assistant priorities\"\n      />\n    </Field.Root>\n  );\n}\n\nvar initialOptions = [\n  {\n    id: \"sources\",\n    label: \"Cite sources\",\n  },\n  {\n    id: \"workspace\",\n    label: \"Use workspace context\",\n  },\n  {\n    id: \"approval\",\n    label: \"Ask before taking action\",\n  },\n];\n",
+    "css": "",
+    "filename": "ranking-field-sortable-list-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/ranking-field.mdx#L52",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Field } from \"@/components/ui/field\";\nimport { RankingField } from \"@/components/ui/ranking-field\";\n\nexport default function Example() {\n  const [value, setValue] = useState([\"approval\", \"sources\", \"workspace\"]);\n  return (\n    <Field.Root fullWidth>\n      <Field.Label>Assistant priorities</Field.Label>\n      <RankingField\n        options={initialOptions}\n        value={value}\n        onValueChange={setValue}\n        aria-label=\"Controlled assistant priorities\"\n      />\n    </Field.Root>\n  );\n}\n\nvar initialOptions = [\n  {\n    id: \"sources\",\n    label: \"Cite sources\",\n  },\n  {\n    id: \"workspace\",\n    label: \"Use workspace context\",\n  },\n  {\n    id: \"approval\",\n    label: \"Ask before taking action\",\n  },\n];\n",
+    "css": "",
+    "filename": "ranking-field-controlled-order-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/ranking-field.mdx#L58",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Field } from \"@/components/ui/field\";\nimport { RankingField } from \"@/components/ui/ranking-field\";\n\nexport default function Example() {\n  const [options, setOptions] = useState(initialOptions);\n  const [value, setValue] = useState(initialOptions.map((option) => option.id));\n  return (\n    <Field.Root fullWidth>\n      <Field.Label>Rank your assistant’s priorities</Field.Label>\n      <RankingField\n        allowCustomOptions\n        options={options}\n        value={value}\n        onOptionsChange={(next) => setOptions([...next])}\n        onValueChange={(next) => setValue([...next])}\n        aria-label=\"Assistant priorities with custom options\"\n      />\n    </Field.Root>\n  );\n}\n\nvar initialOptions = [\n  {\n    id: \"sources\",\n    label: \"Cite sources\",\n  },\n  {\n    id: \"workspace\",\n    label: \"Use workspace context\",\n  },\n  {\n    id: \"approval\",\n    label: \"Ask before taking action\",\n  },\n];\n",
+    "css": "",
+    "filename": "ranking-field-add-and-remove-custom-options-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/ranking-field.mdx#L64",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { RankingField } from \"@/components/ui/ranking-field\";\n\nexport default function Example() {\n  return (\n    <form\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-4)\",\n      }}\n    >\n      <Field.Root fullWidth>\n        <Field.Label>Editable order</Field.Label>\n        <RankingField\n          options={initialOptions}\n          defaultValue={[\"workspace\", \"sources\", \"approval\"]}\n          name=\"priorities\"\n          aria-label=\"Editable assistant priorities\"\n        />\n      </Field.Root>\n      <Field.Root fullWidth>\n        <Field.Label>Saved order</Field.Label>\n        <RankingField\n          options={initialOptions}\n          defaultValue={[\"workspace\", \"sources\", \"approval\"]}\n          name=\"savedPriorities\"\n          disabled\n          aria-label=\"Saved assistant priorities\"\n        />\n      </Field.Root>\n    </form>\n  );\n}\n\nvar initialOptions = [\n  {\n    id: \"sources\",\n    label: \"Cite sources\",\n  },\n  {\n    id: \"workspace\",\n    label: \"Use workspace context\",\n  },\n  {\n    id: \"approval\",\n    label: \"Ask before taking action\",\n  },\n];\n",
+    "css": "",
+    "filename": "ranking-field-disabled-form-value-5.jsx"
+  }
+}

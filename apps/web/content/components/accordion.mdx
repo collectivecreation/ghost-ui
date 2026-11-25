@@ -1,0 +1,109 @@
+---
+title: "Accordion"
+lede: "Expand related sections and compare their details."
+crumb: "Accordion"
+description: "Expand related sections and compare their details."
+---
+
+import Demo, { ControlledDemo } from "@web/demos/library/accordion";
+import accordionSource from "@web/demos/library/accordion.tsx?raw";
+
+import accordionCss from "@/components/ui/foundation.css?raw";
+
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { Table } from "@/components/ui/table";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/accordion.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="accordion-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="accordion-preview-1.css">
+  <Demo variant="single" />
+</Preview>
+
+## Design guidance [#design-guidance]
+
+<p>Use Accordion when several related sections can open in place. Use Collapsible for one optional region owned by a surrounding surface.</p>
+
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Disclosure group.
+
+A disclosure group presents related expandable sections. Use [Collapsible](/components/collapsible) for one independent region.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="accordion" />
+
+
+## Basic usage [#usage]
+
+<span id="accessibility"></span>
+
+<CodeBlock code={"import { Accordion } from \"@/components/ui/accordion\";\n\nexport function AccordionExample() {\n  return (\n    <Accordion.Root defaultValue={[\"overview\"]}>\n      <Accordion.Item value=\"overview\">\n        <Accordion.Header>\n          <Accordion.Trigger>Overview</Accordion.Trigger>\n        </Accordion.Header>\n        <Accordion.Panel>Details</Accordion.Panel>\n      </Accordion.Item>\n    </Accordion.Root>\n  );\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+<Structure items={[{"id":"accordion-root","label":"Accordion.Root","code":true,"children":[{"id":"accordion-item","label":"Accordion.Item","code":true,"children":[{"id":"accordion-header","label":"Accordion.Header","code":true,"children":[{"id":"accordion-trigger","label":"Accordion.Trigger","code":true,"children":[{"id":"accordion-indicator","label":"Accordion.Indicator (optional)","code":true}]}]},{"id":"accordion-panel","label":"Accordion.Panel","code":true}]}]}]} label="Public parts" />
+
+`Accordion.Root` contains one or more items. Each item pairs a header and trigger with its panel; the trigger includes an indicator by default. The root owns expansion state, and the caller supplies each item's stable value and content.
+
+## Examples [#examples]
+
+<span id="variants"></span>
+
+### Indicator placement [#indicator-placement]
+
+The default indicator follows the label. Use the inline variant to keep it beside the label; hover and open feedback stay on the indicator.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="accordion-indicator-placement-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="accordion-indicator-placement-2.css"><Demo variant="inline" /></Preview>
+
+### Expansion [#expansion]
+
+Keep one section open by default, allow several to stay open for comparison, or control the expanded value from application state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="accordion-expansion-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="accordion-expansion-3.css"><Demo variant="multiple" /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="accordion-expansion-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="accordion-expansion-4.css"><ControlledDemo /></Preview>
+
+### Long titles [#long-title]
+
+Long labels wrap while the indicator stays aligned with the first line; the inline form places it after the label.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} exampleLabel="Wrapped trigger" filename="accordion-long-titles-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="accordion-long-titles-5.css"><Demo variant="long-title" /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="accordion-long-titles-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="accordion-long-titles-6.css"><Demo variant="inline-long-title" /></Preview>
+
+<span id="inline"></span>
+<span id="multiple"></span>
+<span id="controlled"></span>
+
+### Disabled item [#disabled]
+
+Keep unavailable information visible while preventing interaction with that item.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="accordion-disabled-item-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="accordion-disabled-item-7.css">
+  <Demo variant="disabled" />
+</Preview>
+
+### No hover background [#no-hover-background]
+
+Set `hoverBackground={false}` to remove pointer-hover backgrounds. Keyboard focus and open-state feedback remain.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="accordion-no-hover-background-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="accordion-no-hover-background-8.css"><Demo hoverBackground={false} /></Preview>
+
+## API reference [#api]
+
+`Accordion.Root` defaults to `variant="default"`, with row hover feedback and indicators at the far end. Use `variant="inline"` to put each indicator beside its label. The expanded item stays transparent in both variants; only the open indicator keeps a selected background. Arrows point down when closed and up when open. Panel text uses the secondary text color; titles keep the normal foreground color. `multiple` remains an independent behavior setting.
+
+`Accordion.Trigger` adds its indicator automatically. Pass `indicator={null}` to omit it, or provide an `Accordion.Indicator` with a custom decorative icon. The trigger remains one button.
+
+For inherited behavior and additional part properties, see the Base UI [Accordion API](https://base-ui.com/react/components/accordion#api-reference).
+
+<ApiTable caption="Accordion.Root properties" rows={[{"name":"hoverBackground","type":"boolean","default":"true","description":"Shows pointer-hover backgrounds. Set false to keep only keyboard focus and open-state feedback.","required":false},{"name":"variant","type":"'default' | 'inline'","default":"'default'","description":"Controls hover feedback and indicator placement. Open content keeps a transparent surface.","required":false},{"name":"value","type":"AccordionValue<Value>","description":"The controlled value of the item(s) that should be expanded.\n\nTo render an uncontrolled accordion, use the `defaultValue` prop instead.","required":false},{"name":"defaultValue","type":"AccordionValue<Value>","description":"The uncontrolled value of the item(s) that should be initially expanded.\n\nTo render a controlled accordion, use the `value` prop instead.","required":false},{"name":"disabled","default":"false","type":"boolean","description":"Whether the component should ignore user interaction.","required":false},{"name":"hiddenUntilFound","default":"false","type":"boolean","description":"Allows the browser's built-in page search to find and expand the panel contents.\n\nOverrides the `keepMounted` prop and uses `hidden=\"until-found\"`\nto hide the element without removing it from the DOM.","required":false},{"name":"keepMounted","default":"false","type":"boolean","description":"Whether to keep the element in the DOM while the panel is closed.\nThis prop is ignored when `hiddenUntilFound` is used.","required":false},{"name":"loopFocus","type":"boolean","description":"Deprecated following the [APG guidance update](https://github.com/w3c/aria-practices/pull/3434)\nto remove roving focus.\n\nThis prop no longer affects keyboard focus behavior.","required":false},{"name":"onValueChange","type":"((value: AccordionValue<Value>, eventDetails: AccordionRootChangeEventDetails) => void)","description":"Event handler called when an accordion item is expanded or collapsed.\nProvides the new value as an argument.","required":false},{"name":"multiple","default":"false","type":"boolean","description":"Whether multiple items can be open at the same time.","required":false},{"name":"orientation","default":"'vertical'","type":"Orientation","description":"Deprecated following the [APG guidance update](https://github.com/w3c/aria-practices/pull/3434)\nto remove roving focus.\n\nThis prop no longer affects keyboard focus behavior.","required":false},{"name":"className","type":"string | ((state: Accordion.Root.State<Value>) => string)","description":"CSS class applied to the element, or a function that\nreturns a class based on the component's state.","required":false},{"name":"render","type":"React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, Accordion.Root.State<Value>>","description":"Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.","required":false},{"name":"style","type":"React.CSSProperties | ((state: Accordion.Root.State<Value>) => React.CSSProperties)","description":"Style applied to the element, or a function that\nreturns a style object based on the component's state.","required":false}]} />

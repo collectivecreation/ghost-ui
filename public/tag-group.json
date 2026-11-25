@@ -1,0 +1,27 @@
+{
+  "name": "tag-group",
+  "type": "registry:ui",
+  "title": "Tag group",
+  "description": "Tag group canonical source.",
+  "dependencies": [],
+  "registryDependencies": [
+    "ghost-tokens",
+    "selection-group-internal",
+    "tag-item"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/tag-group.tsx",
+      "type": "registry:component",
+      "target": "@ui/tag-group.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { SelectionGroup, type SelectionGroupProps } from \"./internal/selection-group\";\nimport { TagItem, type TagItemProps, type TagItemSelectableProps, type TagItemInputProps } from \"./tag-item\";\nimport \"./tag-group.css\";\n\ntype MultipleProps = Extract<SelectionGroupProps, { type: \"multiple\" }>;\ntype SingleProps = Extract<SelectionGroupProps, { type?: \"single\" }>;\nexport type TagGroupProps = ({ type?: \"multiple\" } & Omit<MultipleProps, \"type\"> | { type: \"single\" } & Omit<SingleProps, \"type\">) & { layout?: \"wrap\" | \"scroll\"; variant?: TagItemProps[\"variant\"] };\nexport type TagGroupItemProps = Omit<TagItemSelectableProps, \"value\" | \"checked\" | \"defaultChecked\" | \"onCheckedChange\" | \"name\" | \"form\" | \"required\" | \"readOnly\"> & { value: string };\nconst VariantContext = React.createContext<TagItemProps[\"variant\"]>(\"outline\");\nconst Root = React.forwardRef<HTMLDivElement, TagGroupProps>(function TagGroupRoot({ layout = \"wrap\", variant = \"outline\", ...props }, ref) {\n  const className = [\"ui-tag-group\", props.className].filter(Boolean).join(\" \");\n  return <VariantContext.Provider value={variant}>{props.type === \"single\" ? <SelectionGroup {...props} ref={ref} data-layout={layout} className={className} /> : <SelectionGroup {...props} type=\"multiple\" ref={ref} data-layout={layout} className={className} />}</VariantContext.Provider>;\n});\nconst Item = React.forwardRef<HTMLSpanElement, TagGroupItemProps>(function TagGroupItem({ size = \"base\", variant, indicator = \"check\", removeVisibility = \"hover\", ...props }, ref) {\n  const groupVariant = React.useContext(VariantContext);\n  return <TagItem.Selectable {...props} ref={ref} size={size} variant={variant ?? groupVariant} indicator={indicator} removeVisibility={removeVisibility} />;\n});\nItem.displayName = \"TagGroup.Item\";\nexport type TagGroupInputProps = TagItemInputProps;\nexport const TagGroup = Object.assign(Root, { Root, Item, Input: TagItem.Input });\nexport { TagItem };\nexport type { TagItemProps } from \"./tag-item\";\n"
+    },
+    {
+      "path": "src/components/ui/tag-group.css",
+      "type": "registry:file",
+      "target": "@ui/tag-group.css",
+      "content": ".ui-tag-group.ui-stack { display: flex; flex-direction: row; min-width: 0; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: var(--space-2); }\n.ui-tag-group.ui-stack[data-layout=\"scroll\"] { flex-wrap: nowrap; width: 100%; overflow-x: auto; padding-block: calc(var(--space-1) / 2); }\n.ui-tag-group[data-layout=\"scroll\"] > * { flex-shrink: 0; max-width: none; white-space: nowrap; }\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

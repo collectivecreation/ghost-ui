@@ -1,0 +1,28 @@
+// apps/web/src/demos/ui/date-picker-variants.tsx
+import * as React from "react";
+import { DatePicker as DatePicker2 } from "@/components/ui/date-picker";
+import { TimeInput } from "@/components/ui/time-input";
+
+// apps/web/src/demos/ui/date-picker-presets.tsx
+import { DatePicker } from "@/components/ui/date-picker";
+var dateRangePresets = [
+  { id: "last-7", label: "Last 7 days", value: { start: "2026-10-15", end: "2026-10-21" } },
+  { id: "this-week", label: "This week", value: { start: "2026-10-19", end: "2026-10-25" } },
+  { id: "last-30", label: "Last 30 days", value: { start: "2026-09-22", end: "2026-10-21" } },
+  { id: "last-month", label: "Last month", value: { start: "2026-09-01", end: "2026-09-30" } },
+  { id: "this-month", label: "This month", value: { start: "2026-10-01", end: "2026-10-31" } },
+  { id: "last-12-months", label: "Last 12 months", value: { start: "2025-10-22", end: "2026-10-21" } },
+  { id: "last-year", label: "Last year", value: { start: "2025-01-01", end: "2025-12-31" } },
+  { id: "this-year", label: "This year", value: { start: "2026-01-01", end: "2026-12-31" } }
+];
+function DatePickerPresetsDemo() {
+  return <DatePicker mode="range" name="preset-period" presets={dateRangePresets} defaultValue={dateRangePresets[0].value} />;
+}
+
+// apps/web/src/demos/ui/date-picker-variants.tsx
+function DatePickerPreviewDemo() {
+  return <DatePickerPresetsDemo />;
+}
+export {
+  DatePickerPreviewDemo as default
+};

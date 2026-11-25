@@ -1,0 +1,10 @@
+export { default } from "./fill-in-the-blank/basic";
+export { default as TypedBlanksDemo } from "./fill-in-the-blank/basic";
+export { default as ChoiceBlanksDemo } from "./fill-in-the-blank/choice";
+export { default as MultipleChoiceBlanksDemo } from "./fill-in-the-blank/multiple";
+export { default as ChoiceSelectDemo } from "./fill-in-the-blank/select";
+export { CheckedBlanksDemo, CorrectBlanksDemo, IncorrectBlanksDemo, HintBlanksDemo } from "./fill-in-the-blank/checking";
+export { UnderlineTypedDemo, UnderlineChoiceDemo } from "./fill-in-the-blank/underline";
+export { WrapChoicesDemo, VerticalChoicesDemo, ScrollChoicesDemo } from "./fill-in-the-blank/layouts";
+export { RequiredBlanksDemo, DisabledBlanksDemo } from "./fill-in-the-blank/states";
+export { default as SharedDragDemo } from "./fill-in-the-blank/shared-drag";

@@ -1,0 +1,151 @@
+@import "./tokens.css";
+
+.ui-tag-input {
+  width: 100%; min-width: 0;
+  font: var(--font-weight-regular) var(--font-size-base)/var(--space-5) var(--font-sans);
+  /* Every value chip already represents a selected value. */
+  --tag-item-background: var(--outline-selected-background);
+  --tag-item-border: var(--outline-selected-border);
+  --tag-item-foreground: var(--outline-selected-foreground);
+  --tag-item-hover-background: var(--outline-selected-hover-background);
+}
+.ui-tag-input[data-variant="subtle"] {
+  --tag-item-background: var(--background);
+  --tag-item-border: transparent;
+  --tag-item-hover-background: var(--outline-hover);
+  --tag-item-remove-hover-background: color-mix(in oklab, var(--foreground) 12%, var(--background));
+}
+
+.ui-tag-input > .ui-tag-input-control,
+.ui-tag-input .ui-combobox-input-group {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: var(--space-8);
+  gap: var(--space-1);
+  padding: calc(var(--space-1) / 2);
+  border: 1px solid var(--input);
+  border-radius: var(--radius-control-base);
+  background: var(--background);
+  cursor: text;
+}
+
+.ui-tag-input > .ui-tag-input-control:hover,
+.ui-tag-input .ui-combobox-input-group:hover { border-color: var(--input); }
+.ui-tag-input > .ui-tag-input-control:focus-within,
+.ui-tag-input .ui-combobox-input-group:focus-within {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: none;
+}
+.ui-tag-input-control--error,
+.ui-tag-input-control--error:hover { border-color: var(--destructive) !important; }
+.ui-tag-input-control--error:focus-within { border-color: var(--destructive) !important; }
+.ui-tag-input-control--disabled { opacity: .5; cursor: not-allowed !important; }
+.ui-tag-input-control--readonly { cursor: default !important; }
+.ui-tag-input--error .ui-combobox-input-group,
+.ui-tag-input--error .ui-combobox-input-group:hover,
+.ui-tag-input--error .ui-combobox-input-group:focus-within { border-color: var(--destructive); }
+.ui-tag-input--disabled .ui-combobox-input-group { opacity: .5; cursor: not-allowed; }
+.ui-tag-input--readonly .ui-combobox-input-group { cursor: default; }
+
+.ui-tag-input .ui-tag-input-native,
+.ui-tag-input .ui-tag-input-chips > input {
+  box-sizing: border-box;
+  flex: 1 1 4rem;
+  min-width: 4ch;
+  height: calc(var(--space-8) - var(--space-1) - 2px);
+  min-height: calc(var(--space-8) - var(--space-1) - 2px);
+  padding: 0 var(--space-1);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+}
+.ui-tag-input-native::placeholder,
+.ui-tag-input .ui-tag-input-chips > input::placeholder { color: color-mix(in oklab, var(--muted-foreground) 80%, var(--background)); opacity: 1; }
+.ui-tag-input-native:focus-visible,
+.ui-tag-input .ui-tag-input-chips > input:focus-visible { outline: 0; }
+.ui-tag-input-feedback { margin: var(--space-1) 0 0; color: var(--muted-foreground); font-size: var(--font-size-caption); }
+.ui-tag-input-feedback--error { color: var(--destructive); }
+.ui-tag-input-popup svg { width: var(--icon-size); height: var(--icon-size); stroke-width: var(--icon-stroke); color: var(--muted-foreground); }
+
+@media (pointer: coarse) {
+  .ui-tag-input .ui-tag-input-native,
+  .ui-tag-input .ui-tag-input-chips > input { font-size: max(16px, 1em); }
+}
+
+@media (forced-colors: active) {
+  .ui-tag-input-control,
+  .ui-tag-input .ui-combobox-input-group,
+  .ui-tag-input .ui-tag-item { border-color: CanvasText; }
+}
+
+.ui-tag-input-chips { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1); width: 100%; min-width: 0; }
+.ui-tag-input[data-variant="subtle"] .ui-tag-input-control,
+.ui-tag-input[data-variant="subtle"] .ui-combobox-input-group { --ui-input-subtle-fill:var(--secondary);--ui-input-subtle-edge:color-mix(in oklab,var(--secondary) 50%,var(--input));background:var(--ui-input-subtle-fill);border-color:transparent; }
+@supports (color: light-dark(white, black)) {
+  .ui-tag-input[data-variant="subtle"] .ui-tag-input-control,
+  .ui-tag-input[data-variant="subtle"] .ui-combobox-input-group { --ui-input-subtle-edge:light-dark(color-mix(in oklab,var(--palette-100) 50%,var(--palette-200)),color-mix(in oklab,var(--palette-800) 50%,var(--palette-700))); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ui-tag-input[data-variant="subtle"] .ui-tag-input-control:hover:where(:not(:focus-within):not(.ui-tag-input-control--disabled):not(.ui-tag-input--readonly):not(.ui-tag-input-control--error)),
+  .ui-tag-input[data-variant="subtle"] .ui-combobox-input-group:hover:where(:not(:focus-within):not(:has(:disabled, [readonly], [aria-invalid="true"]))) { background:var(--ui-input-subtle-edge);border-color:transparent; }
+}
+.ui-tag-input[data-variant="subtle"] .ui-tag-input-control:focus-within,
+.ui-tag-input[data-variant="subtle"] .ui-combobox-input-group:focus-within { background:var(--ui-input-subtle-fill);border-color:var(--ui-input-subtle-edge); }
+.ui-tag-input[data-variant="underline"] .ui-tag-input-control,
+.ui-tag-input[data-variant="underline"] .ui-combobox-input-group {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ui-tag-input[data-variant="underline"] .ui-tag-input-control:hover:where(:not(:focus-within):not(.ui-tag-input-control--disabled):not(.ui-tag-input--readonly):not(.ui-tag-input-control--error)),
+  .ui-tag-input[data-variant="underline"] .ui-combobox-input-group:hover:where(:not(:focus-within):not(:has(:disabled, [readonly], [aria-invalid="true"]))) { border-bottom-color: var(--muted-foreground); }
+}
+.ui-tag-input[data-variant="underline"] .ui-tag-input-control:focus-within,
+.ui-tag-input[data-variant="underline"] .ui-combobox-input-group:focus-within { border-bottom-color: var(--input-focus-border-color); }
+.ui-tag-input[data-layout="vertical"] .ui-tag-input-control,
+.ui-tag-input[data-layout="vertical"] .ui-combobox-input-group { align-items:stretch;flex-direction:column;flex-wrap:nowrap;gap:var(--space-1);padding:var(--space-1); }
+.ui-tag-input[data-layout="vertical"] .ui-tag-input-chips { align-items:stretch;flex-direction:column;flex-wrap:nowrap;gap:var(--space-1); }
+.ui-tag-input-row { display:flex;align-items:center;gap:var(--space-1);width:100%;min-width:0; }
+.ui-tag-input-row-content { display:flex;align-items:center;gap:var(--space-1);width:100%;min-width:0; }
+.ui-tag-input-row-tag { flex:1 1 auto;justify-content:flex-start;min-width:0; }
+.ui-tag-input-row-tag .ui-tag-item__label { flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.ui-tag-input-row-tag .ui-tag-item-remove,
+.ui-tag-input-row>[data-slot="toggle"] { flex:0 0 auto; }
+.ui-tag-input-row-input { width:100%;min-width:0; }
+.ui-tag-input[data-layout="vertical"] .ui-tag-input-native,
+.ui-tag-input[data-layout="vertical"] .ui-tag-input-chips>input { flex:1 1 auto;width:100%;min-width:4ch; }
+.ui-tag-input--error .ui-combobox-input-group,
+.ui-tag-input--error .ui-combobox-input-group:hover,
+.ui-tag-input--error .ui-combobox-input-group:focus-within { border-color:var(--destructive); }
+.ui-tag-input[data-variant] .ui-tag-input--error .ui-combobox-input-group,
+.ui-tag-input[data-variant] .ui-tag-input--error .ui-combobox-input-group:is(:hover, :focus-within) { border-color: var(--destructive); }
+
+/* Vertical values are list rows inside the input, without nested chip surfaces. */
+.ui-tag-input[data-layout="vertical"] {
+  --tag-item-background:transparent;--tag-item-border:transparent;
+  --tag-item-hover-background:transparent;--tag-item-foreground:var(--foreground);
+  --tag-item-remove-hover-background: color-mix(in oklab, var(--foreground) 10%, var(--background));
+}
+.ui-tag-input[data-layout="vertical"][data-variant="subtle"] {
+  --tag-item-remove-hover-background: color-mix(in oklab, var(--foreground) 10%, var(--secondary));
+}
+.ui-tag-input[data-layout="vertical"] .ui-tag-input-row {
+  border:0;background:transparent;box-shadow:none;border-radius:0;padding:0;
+}
+
+.ui-tag-input-row-tag[data-size] { font-size:var(--font-size-base); }
+@media (any-pointer:coarse) { .ui-tag-input-row-tag[data-size] { font-size:max(16px,1em); } }
+
+/* The insertion row shares the tag row's outer inset, including its border. */
+.ui-tag-input[data-layout="vertical"] .ui-tag-input-row-input { padding-inline:calc(var(--space-2) + 1px);box-sizing:border-box; }
+.ui-tag-input[data-layout="vertical"] .ui-tag-input-row-input > input { padding-inline:0; }

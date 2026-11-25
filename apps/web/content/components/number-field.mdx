@@ -1,0 +1,130 @@
+---
+title: "Number field"
+lede: "Enter or adjust a numeric value."
+crumb: "Number field"
+description: "Enter or adjust a numeric value."
+---
+
+import Demo from "@web/demos/library/number-field";
+import numberfieldSource from "@web/demos/library/number-field.tsx?raw";
+
+import numberfieldCss from "@/components/ui/foundation.css?raw";
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/number-field.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="number-field-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="number-field-preview-1.css">
+  <Demo />
+</Preview>
+
+## Design guidance [#design-guidance]
+
+Use Number field for a numeric quantity with a meaningful range or step. Use [Input](/components/input) for phone numbers, account codes and other identifiers whose formatting matters more than arithmetic. Explain units in the label or nearby description; the number alone should remain unambiguous.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Number input, Numeric input, Stepper input.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="number-field" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { NumberField } from \"@/components/ui/number-field\";\n\nexport function NumberFieldExample() {\n  return (\n    <NumberField.Root defaultValue={1} min={0} max={10}>\n      <NumberField.Group>\n        <NumberField.Decrement />\n        <NumberField.Input aria-label=\"Quantity\" />\n        <NumberField.Increment />\n      </NumberField.Group>\n    </NumberField.Root>\n  );\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+<Structure items={[{"id":"part-29","label":"NumberField.Root","code":true,"children":[{"id":"part-24","label":"NumberField.ScrubArea (optional)","code":true,"children":[{"id":"part-23","label":"NumberField.ScrubAreaCursor (optional)","code":true}]},{"id":"part-28","label":"NumberField.Group","code":true,"children":[{"id":"part-25","label":"NumberField.Decrement (optional)","code":true},{"id":"part-26","label":"NumberField.Input","code":true},{"id":"part-27","label":"NumberField.Increment (optional)","code":true}]}]}]} label="number-field public parts" />
+
+`Root` owns the numeric value. `Group` arranges the input and optional increment/decrement controls; `ScrubArea` is a separate optional drag target. Set `name` on Root: its hidden numeric input submits the value once, while Input displays the formatted text.
+
+## Examples [#examples]
+
+### Appearance and control placement [#variants]
+
+#### Ghost [#ghost]
+
+Remove the outer border when the surrounding surface already groups the control. The accent border marks the focused field.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="number-field-ghost-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="number-field-ghost-2.css">
+  <Demo variant="ghost" />
+</Preview>
+
+#### Controls at the end [#end]
+
+Put the value first and both step buttons after it. The value aligns to the start.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="number-field-controls-at-the-end-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="number-field-controls-at-the-end-3.css">
+  <Demo variant="end" />
+</Preview>
+
+#### Stacked steppers [#stacked]
+
+Use `placement="stacked"` for native-style arrows at the trailing edge. Put the input first, then Increase and Decrease. Both buttons use the same limits and keyboard behavior as the other placements.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} code={DOC_EXAMPLES["preview-4"].code} filename="number-field-stacked-steppers-4.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="number-field-stacked-steppers-4.css"><Demo variant="stacked" /></Preview>
+
+### Step and range [#stepped]
+
+Use a step of two and keep both controls bounded at zero and ten.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="number-field-step-and-range-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="number-field-step-and-range-5.css"><Demo variant="stepped" /></Preview>
+
+### Optional value [#empty]
+
+Start empty when the quantity is optional. The first increase selects the minimum.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="number-field-optional-value-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="number-field-optional-value-6.css">
+  <Demo variant="empty" />
+</Preview>
+
+### Invalid range [#invalid]
+
+Keep the typed value visible and show the allowed range so it can be corrected.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="number-field-invalid-range-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="number-field-invalid-range-7.css">
+  <Demo variant="invalid" />
+</Preview>
+
+### Disabled [#disabled]
+
+Show a value that cannot be changed in this step.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="number-field-disabled-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="number-field-disabled-8.css">
+  <Demo variant="disabled" />
+</Preview>
+
+### Read-only [#readonly]
+
+Expose a value for review while keeping direct entry and step actions unavailable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="number-field-read-only-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="number-field-read-only-9.css">
+  <Demo variant="readonly" />
+</Preview>
+
+### Display formatting [#formatting]
+
+Use the existing `format` option when the number has a currency or other formatted display. The value and step remain numeric.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="number-field-display-formatting-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="number-field-display-formatting-10.css"><Demo variant="currency" /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Number field value and behavior" rows={[{"name":"value","type":"number | null","description":"Controlled numeric value. Use null for an empty field."},{"name":"defaultValue","type":"number","description":"Initial value when the caller does not control the field."},{"name":"onValueChange","type":"(value: number | null, eventDetails) => void","description":"Reports each value change or clear. eventDetails.reason identifies the cause."},{"name":"onValueCommitted","type":"(value: number | null, eventDetails) => void","description":"Reports a completed edit or step interaction. eventDetails is not a DOM change event."},{"name":"min / max","type":"number","description":"Optional lower and upper bounds."},{"name":"step","type":"number | \"any\"","default":"1","description":"Numeric step. The value any skips step validation and keeps a control step of 1."},{"name":"format","type":"Intl.NumberFormatOptions","description":"Display formatting, including currency. The underlying value remains numeric."},{"name":"locale","type":"Intl.LocalesArgument","description":"Formatting locale. Defaults to the user’s runtime locale."},{"name":"name / form / id","type":"string","description":"Submitted field name, external form ID, or visible input ID."},{"name":"required / disabled / readOnly","type":"boolean","default":"false","description":"Require a value, disable the field, or prevent edits while retaining its value."},{"name":"allowOutOfRange","type":"boolean","default":"false","description":"Allow typed values outside the bounds for native range validation. Stepping still clamps."},{"name":"smallStep / largeStep","type":"number","default":"0.1 / 10","description":"Step amounts while Alt or Shift is held."},{"name":"snapOnStep / allowWheelScrub","type":"boolean","default":"false","description":"Snap to step multiples, or permit wheel stepping while focused and hovered."},{"name":"inputRef","type":"Ref<HTMLInputElement>","description":"Ref to the hidden form input. Use the Input part’s ref for the visible input."}]} />
+
+<ApiTable caption="NumberField.Group properties" rows={[{"name":"variant","type":"\"outline\" | \"ghost\"","default":"outline","description":"Bordered control or a quiet control without the outer border."},{"name":"placement","type":"\"split\" | \"end\" | \"stacked\"","default":"split","description":"Controls around the value, together after it, or stacked at the trailing edge. Write children in the same visual order."}]} />
+
+`Root`, `Group`, `Input`, `Increment`, `Decrement`, and `ScrubArea` forward their corresponding Base UI props and refs. The root ref points to its div; the Input ref points to the visible input. Increment and Decrement compose the canonical `IconButton` by default.
+
+See the [Base UI Number Field API](https://base-ui.com/react/components/number-field#api-reference) for inherited native, state, render, and scrubbing contracts.

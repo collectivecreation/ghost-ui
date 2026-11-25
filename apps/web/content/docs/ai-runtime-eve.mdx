@@ -1,0 +1,28 @@
+---
+title: Eve
+crumb: Eve
+lede: "Project Eve\u2019s durable session view while preserving delivery and interaction semantics."
+description: "Project Eve\u2019s durable session view while preserving delivery and interaction semantics."
+---
+
+import { CodeBlock } from "@web/docs/CodeBlock";
+
+## Bind the native session hook [#start]
+
+Install `eve@1.0.0-rc.0` and configure its [server/framework integration](https://github.com/vercel/eve). The recipe targets Eve's current release candidate, not older 0.x event shapes. Follow [view setup](/docs/ai#installation). Mount a new keyed owner when replacing session configuration.
+
+<CodeBlock language="tsx" filename="eve-conversation.tsx" code={"import { useState } from \"react\";\nimport { Button } from \"@ghost-ui/core/components/button\";\nimport { useEveAgent, type UseEveAgentOptions } from \"eve/react\";\nimport { activeTurn } from \"eve/events\";\nimport { createEveAdapter } from \"@ghost-ui/core/chat-adapter-eve\";\nimport { useChatAdapter } from \"@ghost-ui/core/chat-runtime-react\";\nimport { Message, MessageBody } from \"@ghost-ui/core/components/message\";\nimport { MessageParts } from \"@ghost-ui/core/components/message-parts\";\nconst adapter = createEveAdapter();\nexport function EveConversation({ options, threadId, revision }: {\n  options: UseEveAgentOptions; threadId: string; revision: number;\n}) {\n  const eve = useEveAgent(options);\n  const runtime = useChatAdapter(adapter, { ...eve, canCancel: !!activeTurn(eve.view) }, {\n    identity: { threadId, revision },\n  });\n  const [error, setError] = useState<unknown>();\n  return <>\n    {runtime.messages.map(message => <Message key={message.id} actor={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}\n    <Button disabled={runtime.capabilities.send.support !== \"supported\" || !runtime.capabilities.send.available}\n      onClick={() => { setError(undefined); void Promise.resolve().then(() => runtime.controller.send({ text: \"Review the brief\", attachments: [] })).catch(setError); }}>Review brief</Button>\n    {runtime.capabilities.stop.support === \"supported\" && runtime.capabilities.stop.available &&\n      <Button onClick={() => { void Promise.resolve().then(() => runtime.controller.stop?.()).catch(setError); }}>Stop</Button>}\n    {(error || runtime.controller.error) ? <p role=\"alert\">The request could not complete.</p> : null}\n  </>;\n}\n"} />
+
+Pass `{ agent: "support" }` for a named same-origin agent, or `{ baseUrl: "/api" }` for your proxy; do not combine them. The identity must name the application/native session context, not a display label. Keep native session lifecycle in the owner that supplies these options.
+
+## Acceptance, completion and human input [#native]
+
+`send()` resolves when delivery is accepted, not when every turn has finished. Eve owns its authoritative event log and projected `messages`; use its native follow/resume APIs for durable progress. An active turn paused for human input can report `idle`, so Ghost takes explicit `canCancel` from `activeTurn(eve.view)` rather than inferring cancellation from a busy label.
+
+<CodeBlock language="tsx" filename="eve-interaction.ts" code={"import type { UseEveAgentReturn } from \"eve/react\";\nexport function answerInteraction(eve: UseEveAgentReturn, interactionId: string, optionId: string) {\n  return eve.respond([{ interactionId, optionId }]);\n}\n"} />
+
+Interaction parts remain explicit `eve-interaction` data, separate from tool execution. Render their validated options in your application and send the actual native answer. Approval, clarification and a tool result have different payloads; do not manufacture a boolean approval from an arbitrary interaction.
+
+## Troubleshooting [#troubleshooting]
+
+A successful send with unfinished work may be an accepted delivery; inspect the native view rather than marking execution complete. A disabled stop may mean there is no active turn. A changed `baseUrl` or session option needs a replacement owner, not only new props. See [threads](/docs/ai-threads), [adapters](/docs/ai-adapters) and [stability](/docs/ai-stability) for the shared contracts.

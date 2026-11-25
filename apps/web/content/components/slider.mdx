@@ -1,0 +1,131 @@
+---
+title: "Slider"
+lede: "Set one value or a bounded range."
+crumb: "Slider"
+description: "Set one value or a bounded range."
+---
+
+import Demo, { InsideValueDemo, BelowValueDemo, RangeDemo, ChartRangeDemo, SizesDemo, VerticalDemo, SingleDemo, SliderVariants, BehaviorDemo } from "@web/demos/library/slider";
+import { SteppedSliderDemo } from "@web/demos/ui/inputs-examples";
+import sliderSource from "@web/demos/library/slider.tsx?raw";
+import sliderCss from "@/components/ui/slider.css?raw";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/slider.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="slider-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="slider-preview-1.css"><SliderVariants>{(thumbVariant) => <Demo thumbVariant={thumbVariant} />}</SliderVariants></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Slider when seeing a value within its range helps people adjust it. Use [Number field](/components/number-field) when precise typed entry is the main task. Use one thumb for a single value and two for the start and end of a range.
+
+Give each thumb an accessible name. For a range, distinguish the start and end. Base UI owns pointer, keyboard, focus, form values and collision behavior. Set `thumbCollisionBehavior="none"` when endpoints must not push each other. Use `getAriaValueText` on a thumb for seconds, dates or another formatted coordinate.
+
+## Installation [#installation]
+
+<RegistryInstall item="slider" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Slider } from \"@/components/ui/slider\";\n\nexport function SliderExample() {\n  return (\n    <Slider.Root defaultValue={68} min={0} max={100}>\n      <Slider.Label>Expressiveness</Slider.Label>\n      <Slider.Control>\n        <Slider.Track>\n          <Slider.Indicator />\n          <Slider.Thumb index={0} />\n        </Slider.Track>\n      </Slider.Control>\n    </Slider.Root>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+`Slider.Mark` renders a ruler mark inside `Slider.Ruler`. `Slider.RulerValue` renders its value label; position both from the same value-to-position calculation. Place `Slider.Ruler` directly inside `Slider.Root` for labels outside the track, or inside `Slider.Media` under `Slider.Track` for marks on the rail. Both placements use the same value-to-position calculation.
+
+<Structure items={[{"id":"slider","label":"Slider.Root","code":true,"children":[{"id":"label","label":"Slider.Label (optional)","code":true},{"id":"slider-part-1","label":"Slider.Value (optional)","code":true},{"id":"frame","label":"Slider.Frame (optional)","code":true,"children":[{"id":"leading","label":"Slider.Leading (optional)","code":true},{"id":"control","label":"Slider.Control","code":true,"children":[{"id":"track","label":"Slider.Track","code":true,"children":[{"id":"indicator","label":"Slider.Indicator","code":true,"children":[{"id":"slider-part-2","label":"Slider.Panel (optional)","code":true}]},{"id":"media","label":"Slider.Media (optional rail decoration)","code":true,"children":[{"id":"rail-ruler","label":"Slider.Ruler (optional rail ticks)","code":true,"children":[{"id":"rail-mark","label":"Slider.Mark","code":true}]}]},{"id":"thumb","label":"Slider.Thumb","code":true,"children":[{"id":"slider-part-3","label":"Slider.Value (optional)","code":true}]}]}]},{"id":"trailing","label":"Slider.Trailing (optional)","code":true}]},{"id":"ruler","label":"Slider.Ruler (optional)","code":true,"children":[{"id":"ruler-mark","label":"Slider.Mark (optional)","code":true},{"id":"ruler-label","label":"Slider.RulerValue (optional)","code":true}]}]}]} label="Slider structure" />
+
+`Control` → `Track` → `Thumb` is the required interaction path. `Frame`, `Leading`, `Trailing`, `Panel`, `Media`, and `Ruler` are optional composition parts; a range uses one indexed `Thumb` for each value. Put buttons in the frame areas so they keep their own focus and pointer actions. Audio playback, waveforms and audio interval selection belong to [Audio player](/components/audio-player). The original Control-only layout also works.
+
+## Examples [#examples]
+
+### Slider behavior [#behavior]
+
+Expanding grows the selected area with the value. Fixed keeps each thumb the same width as it moves. The track is the full path; a thumb is the draggable handle. Behavior and value placement can be chosen independently.
+
+<Preview code={DOC_EXAMPLES["preview-2"].code} filename="slider-slider-behavior-2.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="slider-slider-behavior-2.css" sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref}><BehaviorDemo /></Preview>
+
+### Selection [#selection]
+
+#### Range [#range]
+
+Provide an array and one indexed thumb per value. Compare values in the label row, beside the thumbs inside the track, inside the thumbs, and below the rail. Each slider has its own range. Close endpoints join into one visual group with a separator while their values and keyboard inputs remain distinct.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="slider-range-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="slider-range-3.jsx"><SliderVariants>{(thumbVariant) => <RangeDemo thumbVariant={thumbVariant} />}</SliderVariants></Preview>
+
+### Value placement [#value-placement]
+
+#### Value in the label row [#label-value]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="slider-value-in-the-label-row-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="slider-value-in-the-label-row-4.jsx"><SliderVariants>{(thumbVariant) => <SingleDemo thumbVariant={thumbVariant} />}</SliderVariants></Preview>
+
+#### Inside track [#inside-value]
+
+Use `valuePlacement="inside"` with `Slider.Value` nested in `Slider.Thumb`. The value sits beside the moving thumb within the track. Range badges stay outside the selected interval. Close thumbs share a joined group while their badges remain beside it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="slider-inside-track-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="slider-inside-track-5.jsx"><SliderVariants>{(thumbVariant) => <InsideValueDemo thumbVariant={thumbVariant} />}</SliderVariants></Preview>
+
+#### Inside thumb [#thumb-value]
+
+Use `valuePlacement="thumb"` with the same parts. The value stays inside the moving thumb or filled bar, with the grip at the outside edge of each range endpoint. Its badge is inset with concentric corners. A single Fixed thumb contains only the value; a range also keeps its outside grips.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="slider-inside-thumb-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="slider-inside-thumb-6.jsx"><SliderVariants>{(thumbVariant) => <InsideValueDemo thumbVariant={thumbVariant} placement="thumb" />}</SliderVariants></Preview>
+
+#### Value below the rail [#below-value]
+
+Use `valuePlacement="below"` with `Slider.Value` between the endpoint labels in the lower ruler. Its persistent badge follows the value while leaving space for the endpoints.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="slider-value-below-the-rail-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="slider-value-below-the-rail-7.jsx"><SliderVariants>{(thumbVariant) => <BelowValueDemo thumbVariant={thumbVariant} />}</SliderVariants></Preview>
+
+### Size and orientation [#size-orientation]
+
+#### Slider sizes [#sizes]
+
+`sm`, `base` and `lg` match Input's heights. `compact` is 18px and `xl` is 44px. The former `xxs` (16px) and `xs` (20px) sizes are replaced by `compact`. The Fixed thumb is 36px wide and fits the padded inner rail. The 1px–8px rails use an 18px thumb with the theme’s small corners, a filled surface and no grip. Thin rails and `compact` use the fixed thumb automatically. The compact track and thumb are both 18px tall. A single fixed thumb has no progress fill; a range keeps the selected interval at the thumb's height.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="slider-slider-sizes-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="slider-slider-sizes-8.jsx"><SliderVariants>{(thumbVariant) => <SizesDemo thumbVariant={thumbVariant} />}</SliderVariants></Preview>
+
+#### Vertical [#vertical]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="slider-vertical-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="slider-vertical-9.jsx"><SliderVariants>{(thumbVariant) => <VerticalDemo thumbVariant={thumbVariant} />}</SliderVariants></Preview>
+
+### Input constraints [#input-constraints]
+
+#### Steps and disabled input [#steps-disabled]
+
+Set `min`, `max` and `step` together for a discrete scale. `disabled` keeps the saved value visible and removes interaction.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="slider-steps-and-disabled-input-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="slider-steps-and-disabled-input-10.jsx"><SliderVariants>{(thumbVariant) => <SteppedSliderDemo thumbVariant={thumbVariant} />}</SliderVariants></Preview>
+
+### Media and ruler composition [#media-ruler]
+
+#### Chart window [#chart-range]
+
+Drag either end to update the date range and chart.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="slider-chart-window-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="slider-chart-window-11.jsx"><SliderVariants>{(thumbVariant) => <ChartRangeDemo thumbVariant={thumbVariant} />}</SliderVariants></Preview>
+
+For an embedded surface, set `--slider-background`, `--slider-thumb-background` and `--slider-thumb-border` on the root. Audio player uses these shared color hooks to keep the rail distinct from its containing message.
+
+## API reference [#api]
+
+`Slider.Root` preserves [Base UI Slider's value, event, form and composition props](https://base-ui.com/react/components/slider#api-reference), including scalar and array inference. The contained appearance defaults `thumbAlignment` to `"edge"`; it can still be overridden.
+
+<ApiTable rows={[
+  {name:"size",type:"SliderSize",description:'Default is "base" (32px). "hairline", "line", "thin", "track" and "compact" use fixed thumbs at 1, 2, 4, 8 and 18px. "sm", "lg" and "xl" measure 28, 40 and 44px.'},
+  {name:"thumbVariant",type:'"fill" | "fixed"',description:'"fill" selects Expanding behavior and grows the selected interval with the value. "fixed" keeps a 36px width and follows the inner rail height. For 1px–8px rails, the thumb has an 18px minimum and no grip. Only a range shows a selected track. Vertical thumbs rotate this geometry.'},
+  {name:"Frame / Leading / Trailing",type:"Native div props and refs",description:"Optional shell with sibling regions for passive text or controls. Buttons stay outside Control. Inline values can cover passive helpers, while interactive regions stay clear."},
+  {name:"Panel",type:"Native div props and ref",description:"Decorative inset container inside Indicator. Content is caller-owned; domain-specific sampling and positioning belong to that component."},
+  {name:"valuePlacement",type:'"label" | "inside" | "thumb" | "below"',description:'Default: "label". Inside places a Value nested in Thumb beside the moving bar; thumb places it within the moving bar; below styles the Value in the bottom Ruler as a persistent badge. Compose the corresponding parts as shown above.'},
+  {name:"Media.children",type:"ReactNode",description:"Decorative ruler or chart content only. Renders washed-out and selected layers and hides both from assistive technology. Keep IDs and interactive elements outside this part."},
+  {name:"value / defaultValue",type:"number | readonly number[]",description:"Controlled or initial scalar/range value. Use one indexed Thumb per value."},
+  {name:"onValueChange / onValueCommitted",type:"Base UI callbacks",description:"Preserve the inferred scalar or array type, event details and cancellation behavior."},
+  {name:"thumbAlignment",type:'"edge" | "center" | "edge-client-only"',description:'Default: "edge". Keeps grips inside the rail at the endpoints.'},
+  {name:"ThumbValue.children",type:"ReactNode",description:"Caller-formatted coordinate. A marker connects the label to the hovered, focused or dragged thumb. Reserve room below the rail for it."},
+  {name:"Ruler / Mark / RulerValue",type:"Native div / span props",description:"Compose tick marks and scale labels. Use data-emphasis=\"true\" on major marks. Match the slider's domain and step; label content remains caller-owned."}
+]} caption="Slider additions and key contracts" />

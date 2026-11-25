@@ -1,0 +1,7 @@
+.ui-skeleton{box-sizing:border-box;display:block;flex:0 0 auto;min-width:0;background:var(--border);border-radius:var(--radius-sm);animation:ui-skeleton-pulse 1.6s ease-in-out infinite}
+.ui-skeleton[data-variant=text]{height:12px}
+.ui-skeleton[data-variant=circle]{width:28px;height:28px;border-radius:50%}
+.ui-skeleton[data-variant=rectangle]{height:120px;border-radius:var(--radius-lg)}
+.ui-skeleton[data-animation=none]{animation:none}
+@keyframes ui-skeleton-pulse{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.ui-skeleton{animation:none}}

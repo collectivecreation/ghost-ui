@@ -1,0 +1,134 @@
+---
+title: "Postcard"
+lede: "Create a two-sided note that readers can flip through."
+crumb: "Postcard"
+description: "Create a two-sided note that readers can flip through."
+---
+
+import { SIG_DOCS } from "@web/demos/ui-code/sig-docs";
+import PostcardDemo from "@web/demos/ui/postcard";
+import PostcardOnlyDemo, { ControlledPostcardDemo } from "@web/demos/ui/postcard-only";
+import DefaultPostcardDemo, { GhostPostcardDemo } from "@web/demos/ui/postcard-default";
+import ProgressPostcardDemo from "@web/demos/ui/postcard-progress";
+import postcardSource from "@web/demos/ui/postcard.tsx?raw";
+import postcardOnlySource from "@web/demos/ui/postcard-only.tsx?raw";
+import postcardDefaultSource from "@web/demos/ui/postcard-default.tsx?raw";
+import postcardProgressSource from "@web/demos/ui/postcard-progress.tsx?raw";
+
+import postcardCss from "@/components/ui/postcard.css?raw";
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/postcard.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-1"].code} filename="postcard-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="postcard-preview-1.css">
+<PostcardDemo />
+</Preview>
+
+## Design guidance [#design-guidance]
+
+Use Postcard when two sides belong to one meaningful object. Keep essential actions visible. Use [Card](/components/card) for ordinary content or [Layer card](/components/layer-card) for supporting context.
+
+## Installation [#installation]
+
+<RegistryInstall item="postcard" />
+
+
+
+## Basic usage [#usage]
+
+Supply your image URL and alternative text. The Preview includes sample assets.
+
+<CodeBlock code={"import { Postcard } from \"@/components/ui/postcard\";\n\nexport function PostcardExample({\n  imageSrc,\n  imageAlt,\n}: {\n  imageSrc: string;\n  imageAlt: string;\n}) {\n  return (\n    <Postcard.Root>\n      <Postcard.Front front={{ imageSrc, imageAlt }} />\n\n      <Postcard.Back>\n        <p>A short note.</p>\n      </Postcard.Back>\n      <Postcard.Switcher />\n    </Postcard.Root>\n  );\n}"} language="tsx" />
+
+For data-driven content, `<Postcard front={front} back={back} />` composes the same parts.
+
+## Structures [#structure]
+
+<Structure items={[{id:"root",label:"Postcard.Root",code:true,children:[{id:"front",label:"Postcard.Front",code:true},{id:"back",label:"Postcard.Back",code:true,children:[{id:"stamp",label:"Postcard.Stamp (optional)",code:true}]},{id:"switcher",label:"Postcard.Switcher (optional)",code:true}]}]} label="Postcard public parts" />
+
+Place the face parts and Switcher directly under Root; fragments are supported. Root owns the active face and playback. Front and Back accept face data or children, native attributes and refs. Children replace the preset face content. Switcher composes [Tabs](/components/tabs), or a [Button](/components/button) in button mode. Stamp can appear in caller-owned back content. A one-sided card hides flip controls.
+
+## Examples [#examples]
+
+### Appearance [#variants]
+
+#### Subtle (default) [#default-postcard]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-2"].code} filename="postcard-subtle-default-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="postcard-subtle-default-2.css">
+<DefaultPostcardDemo />
+</Preview>
+
+#### Ghost [#ghost]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-3"].code} filename="postcard-ghost-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="postcard-ghost-3.css">
+<GhostPostcardDemo />
+</Preview>
+
+### Flip controls [#flip-controls]
+
+#### Flip button [#postcard-only]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-4"].code} filename="postcard-flip-button-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="postcard-flip-button-4.css">
+<PostcardOnlyDemo />
+</Preview>
+
+#### Segmented control [#segmented-control]
+
+Click either face to flip the card. With focus inside the postcard, Left or Right Arrow flips it with or without a switcher. Front has a trailing F keycap; Back has a trailing B keycap. Press F or B to show that face. Arrow navigation selects the focused tab immediately. Links and editable fields keep their own actions.
+
+#### Automatic playback [#progress-postcard]
+
+One clock advances the face and paints [Progress.Background](/components/progress). Hover pauses temporarily. Keyboard focus pauses playback until Resume or a manual face change. A manual flip resets the timer on the new face; an explicit Pause stays paused. Reduced motion disables automatic flipping.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-5"].code} filename="postcard-automatic-playback-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="postcard-automatic-playback-5.css">
+<ProgressPostcardDemo />
+</Preview>
+
+### Controlled face [#controlled-face]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-6"].code} filename="postcard-controlled-face-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="postcard-controlled-face-6.css">
+<ControlledPostcardDemo />
+</Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Postcard and Root properties" rows={[
+  { name: "variant", type: "'subtle' | 'ghost'", default: "'subtle'", description: "Paper appearance, independent of flipping or playback." },
+  { name: "defaultFace", type: "'front' | 'back'", default: "'front'", description: "Initial uncontrolled face. A one-sided card uses its available face." },
+  { name: "activeFace / onFaceChange", type: "'front' | 'back' / (face) => void", description: "Control the face and receive requested changes." },
+  { name: "interactive", type: "boolean", default: "true", description: "Enables face changes and controls. False makes a static card." },
+  { name: "autoplay", type: "boolean", default: "false", description: "Opt in to automatic flipping when both faces exist and motion is not reduced." },
+  { name: "autoplayInterval", type: "number", default: "8000", description: "Milliseconds per face. Minimum 1000; non-finite values use 8000." },
+  { name: "progress", type: "'tabs' | 'background'", default: "'tabs'", description: "Paint elapsed time on the active tab or face; timing still uses one clock." },
+  { name: "flipKey", type: "string", default: "'f'", description: "Extra toggle key while focus is inside the card, excluding editable fields. F and B select their faces; arrow keys also remain available. Empty disables only the extra toggle key." },
+  { name: "children / native attributes / ref", type: "ReactNode / div attributes / HTMLDivElement", description: "Compose faces and controls on Root; customize either face with children." },
+]} />
+
+<ApiTable caption="Convenience and control properties" rows={[
+  { name: "front / back", type: "PostcardFrontData / PostcardBackData", description: "Postcard convenience data. Omit either for a one-sided card. Face parts accept the matching data prop too." },
+  { name: "showSwitcher", type: "boolean", default: "true", description: "Convenience Postcard only: true shows tabs; false shows a flip button when interactive." },
+  { name: "isExpanded / onExpandedChange", type: "boolean / (expanded) => void", default: "false", description: "Convenience Postcard only: controls a Dialog containing the same face parts." },
+  { name: "Switcher.mode", type: "'tabs' | 'button'", default: "'tabs'", description: "Choose segmented tabs or an explicit flip button. Playback also supplies Pause/Resume." },
+  { name: "Stamp.src / alt", type: "string / string", default: "alt: 'Stamp'", description: "Stamp image and alternative text; also accepts native div attributes and a ref." },
+]} />
+
+The convenience `Postcard` retains `primary` as an alias for `subtle`, and `progress` as subtle appearance with background playback. Root uses the explicit properties above. Preset imports delegate to the same parts. The package’s `components` entry and `components/postcard` subpath export this same contract; replace legacy `image`, `message`, `from` and `to` shorthand with `front`/`back` data when moving from the old aggregate adapter.
+
+<ApiTable caption="Postcard face data" rows={[
+  { name: "front.imageSrc / imageAlt", type: "string / string", description: "Image URL and alternative text. `imageSrc` is required when a front is supplied; `imageAlt` defaults to an empty string." },
+  { name: "front.imageEffect", type: "'none' | 'misty' | 'vintage'", default: "'vintage'", description: "Chooses the image treatment." },
+  { name: "front.quote / caption / captionHref", type: "string / string / string", description: "Optional quote and caption. When `captionHref` is supplied, the caption becomes an external link." },
+  { name: "back.header / message / closing / signature", type: "ReactNode / ReactNode[] / ReactNode / string", description: "Optional letter content. `message` defaults to an empty array and renders each item as a paragraph." },
+  { name: "back.senderLocation / receiverLocation", type: "string", description: "Optional From and To address lines." },
+  { name: "back.senderDate / senderTime", type: "string", description: "Optional static date and time. Each supplied value overrides that part of the live clock." },
+  { name: "back.senderTimeZone / senderGmt / senderLiveTime", type: "string / string / boolean", description: "An IANA timezone enables a live date and time when static values are absent. `senderLiveTime` defaults to true only in that case; `senderGmt` overrides the displayed GMT label." },
+  { name: "back.stampSrc / stampAlt", type: "string / string", description: "Optional stamp image and alternative text. `stampAlt` defaults to `Stamp`." },
+]} />
+
+[Postcard image credits](/images/README.txt) cover the front photograph by Tim Pearce (CC BY 2.0) and the 1872 stamp print by John Ross Key.

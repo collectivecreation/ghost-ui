@@ -1,0 +1,68 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/signature.mdx#L17",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Signature } from \"@/components/ui/signature\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  const [value, setValue] = useState(blank);\n  return (\n    <SignatureExample\n      defaultMode=\"draw\"\n      value={value}\n      onValueChange={setValue}\n      aria-label=\"Draw a signature\"\n    />\n  );\n}\n\nfunction SignatureExample(props) {\n  return (\n    <Field.Root fullWidth data-preview-wide>\n      <Signature header={<Field.Label>Signature</Field.Label>} {...props} />\n    </Field.Root>\n  );\n}\n\nvar blank = {\n  draw: \"\",\n  type: \"\",\n  upload: null,\n};\n",
+    "css": "",
+    "filename": "signature-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/signature.mdx#L46",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Signature } from \"@/components/ui/signature\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  const [value, setValue] = useState(blank);\n  return (\n    <SignatureExample\n      defaultMode=\"draw\"\n      value={value}\n      onValueChange={setValue}\n      aria-label=\"Draw a signature\"\n    />\n  );\n}\n\nfunction SignatureExample(props) {\n  return (\n    <Field.Root fullWidth data-preview-wide>\n      <Signature header={<Field.Label>Signature</Field.Label>} {...props} />\n    </Field.Root>\n  );\n}\n\nvar blank = {\n  draw: \"\",\n  type: \"\",\n  upload: null,\n};\n",
+    "css": "",
+    "filename": "signature-draw-and-clear-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/signature.mdx#L52",
+    "assetsHref": "",
+    "code": "import { Signature } from \"@/components/ui/signature\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  const props = {\n    variant: \"subtle\",\n    \"aria-label\": \"Draw a signature on a subtle pad\",\n  };\n  return (\n    <Field.Root fullWidth data-preview-wide>\n      <Signature header={<Field.Label>Signature</Field.Label>} {...props} />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "signature-subtle-pad-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/signature.mdx#L56",
+    "assetsHref": "",
+    "code": "import { Signature } from \"@/components/ui/signature\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  const props = {\n    defaultMode: \"type\",\n    \"aria-label\": \"Type a signature\",\n  };\n  return (\n    <Field.Root fullWidth data-preview-wide>\n      <Signature header={<Field.Label>Signature</Field.Label>} {...props} />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "signature-type-signature-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/signature.mdx#L60",
+    "assetsHref": "",
+    "code": "import { Signature } from \"@/components/ui/signature\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  const props = {\n    defaultMode: \"upload\",\n    \"aria-label\": \"Upload a signature\",\n  };\n  return (\n    <Field.Root fullWidth data-preview-wide>\n      <Signature header={<Field.Label>Signature</Field.Label>} {...props} />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "signature-upload-a-signature-image-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/signature.mdx#L65",
+    "assetsHref": "",
+    "code": "import { Signature } from \"@/components/ui/signature\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  const props = {\n    defaultMode: \"type\",\n    defaultValue: {\n      type: \"Maya Chen\",\n    },\n    \"aria-label\": \"Saved typed signature\",\n  };\n  return (\n    <Field.Root fullWidth data-preview-wide>\n      <Signature header={<Field.Label>Signature</Field.Label>} {...props} />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "signature-saved-typed-signature-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/signature.mdx#L69",
+    "assetsHref": "/example-source/assets/signature-saved-image-7.zip",
+    "code": "import { Signature } from \"@/components/ui/signature\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  const props = {\n    defaultMode: \"upload\",\n    \"aria-label\": \"Saved signature image\",\n    defaultValue: {\n      upload: {\n        id: \"steve-jobs-signature\",\n        name: \"Steve Jobs signature.png\",\n        url: \"/examples/signature.png\",\n        mediaType: \"image/png\",\n        status: \"ready\",\n      },\n    },\n  };\n  return (\n    <Field.Root fullWidth data-preview-wide>\n      <Signature header={<Field.Label>Signature</Field.Label>} {...props} />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "signature-saved-image-7.jsx",
+    "assets": [
+      "examples/signature.png"
+    ]
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/signature.mdx#L73",
+    "assetsHref": "",
+    "code": "import { Signature } from \"@/components/ui/signature\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <Field.Root fullWidth invalid data-preview-wide>\n      <Signature\n        header={<Field.Label>Signature</Field.Label>}\n        defaultMode=\"type\"\n        aria-invalid=\"true\"\n        aria-label=\"Required signature\"\n      />\n      <Field.Error match>Enter your signature.</Field.Error>\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "signature-required-signature-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/signature.mdx#L77",
+    "assetsHref": "",
+    "code": "import { Signature } from \"@/components/ui/signature\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  const props = {\n    disabled: true,\n    defaultMode: \"type\",\n    defaultValue: {\n      type: \"Maya Chen\",\n    },\n    \"aria-label\": \"Locked signature\",\n  };\n  return (\n    <Field.Root fullWidth data-preview-wide>\n      <Signature header={<Field.Label>Signature</Field.Label>} {...props} />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "signature-disabled-signature-9.jsx"
+  }
+}

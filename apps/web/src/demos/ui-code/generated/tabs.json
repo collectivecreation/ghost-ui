@@ -1,0 +1,107 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L47",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs.Root defaultValue=\"chat\">\n      <Tabs.List aria-label=\"Assistant workspace\">\n        <Tabs.Tab value=\"chat\">Chat</Tabs.Tab>\n        <Tabs.Tab value=\"instructions\">Instructions</Tabs.Tab>\n        <Tabs.Tab value=\"knowledge\">Knowledge</Tabs.Tab>\n      </Tabs.List>\n      <Tabs.Panel\n        value=\"chat\"\n        style={{\n          width: 330,\n          maxWidth: \"100%\",\n        }}\n      >\n        <div>\n          <p\n            style={{\n              margin: 0,\n            }}\n          >\n            Draft a shorter onboarding flow.\n          </p>\n          <p\n            className=\"web-note\"\n            style={{\n              marginBottom: 0,\n            }}\n          >\n            Start with one goal. Ask for workspace details after the first\n            useful result.\n          </p>\n        </div>\n      </Tabs.Panel>\n      <Tabs.Panel\n        value=\"instructions\"\n        style={{\n          width: 330,\n          maxWidth: \"100%\",\n        }}\n      >\n        Keep answers short. Ask before changing product decisions.\n      </Tabs.Panel>\n      <Tabs.Panel\n        value=\"knowledge\"\n        style={{\n          width: 330,\n          maxWidth: \"100%\",\n        }}\n      >\n        Product brief.md · 4 interview notes · Design principles.md\n      </Tabs.Panel>\n    </Tabs.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tabs-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L85",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs.Root\n      variant=\"segmented\"\n      size=\"base\"\n      width=\"content\"\n      defaultValue=\"chat\"\n    >\n      <Tabs.List aria-label=\"Assistant workspace\" itemWidth=\"content\">\n        <Tabs.Tab value=\"chat\">Chat</Tabs.Tab>\n        <Tabs.Tab value=\"instructions\">Instructions</Tabs.Tab>\n        <Tabs.Tab value=\"knowledge\">Knowledge</Tabs.Tab>\n      </Tabs.List>\n    </Tabs.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tabs-segmented-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L93",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs.Root variant=\"line\" size=\"base\" width=\"content\" defaultValue=\"chat\">\n      <Tabs.List aria-label=\"Assistant workspace\" itemWidth=\"content\">\n        <Tabs.Tab value=\"chat\">Chat</Tabs.Tab>\n        <Tabs.Tab value=\"instructions\">Instructions</Tabs.Tab>\n        <Tabs.Tab value=\"knowledge\">Knowledge</Tabs.Tab>\n      </Tabs.List>\n    </Tabs.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tabs-underline-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L101",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs.Root variant=\"ghost\" size=\"base\" width=\"content\" defaultValue=\"chat\">\n      <Tabs.List aria-label=\"Assistant workspace\" itemWidth=\"content\">\n        <Tabs.Tab value=\"chat\">Chat</Tabs.Tab>\n        <Tabs.Tab value=\"instructions\">Instructions</Tabs.Tab>\n        <Tabs.Tab value=\"knowledge\">Knowledge</Tabs.Tab>\n      </Tabs.List>\n    </Tabs.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tabs-ghost-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L111",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs.Root\n      variant=\"segmented\"\n      size=\"base\"\n      width=\"content\"\n      defaultValue=\"chat\"\n    >\n      <Tabs.List aria-label=\"Assistant workspace\" itemWidth=\"content\">\n        <Tabs.Tab value=\"chat\">Chat</Tabs.Tab>\n        <Tabs.Tab value=\"instructions\">Instructions</Tabs.Tab>\n        <Tabs.Tab value=\"knowledge\">Knowledge</Tabs.Tab>\n      </Tabs.List>\n    </Tabs.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tabs-base-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L117",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs.Root\n      variant=\"segmented\"\n      size=\"sm\"\n      width=\"content\"\n      defaultValue=\"chat\"\n    >\n      <Tabs.List aria-label=\"Assistant workspace\" itemWidth=\"content\">\n        <Tabs.Tab value=\"chat\">Chat</Tabs.Tab>\n        <Tabs.Tab value=\"instructions\">Instructions</Tabs.Tab>\n        <Tabs.Tab value=\"knowledge\">Knowledge</Tabs.Tab>\n      </Tabs.List>\n    </Tabs.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tabs-small-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L127",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs.Root\n      variant=\"segmented\"\n      size=\"base\"\n      width=\"content\"\n      defaultValue=\"chat\"\n    >\n      <Tabs.List aria-label=\"Assistant workspace\" itemWidth=\"content\">\n        <Tabs.Tab value=\"chat\">Chat</Tabs.Tab>\n        <Tabs.Tab value=\"instructions\">Instructions</Tabs.Tab>\n        <Tabs.Tab value=\"knowledge\">Knowledge</Tabs.Tab>\n      </Tabs.List>\n    </Tabs.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tabs-content-items-content-group-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L135",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs.Root\n      variant=\"segmented\"\n      size=\"base\"\n      width=\"content\"\n      defaultValue=\"chat\"\n    >\n      <Tabs.List aria-label=\"Assistant workspace\" itemWidth=\"equal\">\n        <Tabs.Tab value=\"chat\">Chat</Tabs.Tab>\n        <Tabs.Tab value=\"instructions\">Instructions</Tabs.Tab>\n        <Tabs.Tab value=\"knowledge\">Knowledge</Tabs.Tab>\n      </Tabs.List>\n    </Tabs.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tabs-equal-items-content-group-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L143",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs.Root variant=\"segmented\" size=\"base\" width=\"full\" defaultValue=\"chat\">\n      <Tabs.List aria-label=\"Assistant workspace\" itemWidth=\"content\">\n        <Tabs.Tab value=\"chat\">Chat</Tabs.Tab>\n        <Tabs.Tab value=\"instructions\">Instructions</Tabs.Tab>\n        <Tabs.Tab value=\"knowledge\">Knowledge</Tabs.Tab>\n      </Tabs.List>\n    </Tabs.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tabs-content-items-full-group-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L151",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs.Root variant=\"segmented\" size=\"base\" width=\"full\" defaultValue=\"chat\">\n      <Tabs.List aria-label=\"Assistant workspace\" itemWidth=\"equal\">\n        <Tabs.Tab value=\"chat\">Chat</Tabs.Tab>\n        <Tabs.Tab value=\"instructions\">Instructions</Tabs.Tab>\n        <Tabs.Tab value=\"knowledge\">Knowledge</Tabs.Tab>\n      </Tabs.List>\n    </Tabs.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tabs-equal-items-full-group-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L161",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: 330,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Tabs.Root defaultValue=\"response\" width=\"full\">\n        <Tabs.List aria-label=\"Assistant response\">\n          {views.map((view) => (\n            <Tabs.Tab key={view.value} value={view.value}>\n              {view.label}\n            </Tabs.Tab>\n          ))}\n        </Tabs.List>\n        {views.map((view) => (\n          <Tabs.Panel key={view.value} value={view.value}>\n            <p\n              style={{\n                margin: 0,\n              }}\n            >\n              {view.detail}\n            </p>\n          </Tabs.Panel>\n        ))}\n      </Tabs.Root>\n    </div>\n  );\n}\n\nvar views = [\n  {\n    value: \"response\",\n    label: \"Response\",\n    detail: \"Move workspace setup after the first useful result.\",\n  },\n  {\n    value: \"sources\",\n    label: \"Sources\",\n    detail: \"4 interviews and the activation funnel support this change.\",\n  },\n  {\n    value: \"activity\",\n    label: \"Activity\",\n    detail: \"Reviewed the interviews and compared the onboarding steps.\",\n  },\n  {\n    value: \"evaluations\",\n    label: \"Evaluations\",\n    detail: \"The shorter flow passes all 12 onboarding checks.\",\n  },\n  {\n    value: \"settings\",\n    label: \"Settings\",\n    detail: \"Use concise answers and cite the product research.\",\n  },\n];\n",
+    "css": "",
+    "filename": "tabs-scrollable-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L171",
+    "assetsHref": "",
+    "code": "import { useId, useState, useSyncExternalStore } from \"react\";\nimport { Check, ChevronDown } from \"lucide-react\";\nimport { Select } from \"@/components/ui/select\";\nimport { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  const compact = useSyncExternalStore(\n    subscribe,\n    getSnapshot,\n    getServerSnapshot,\n  );\n  const [value, setValue] = useState(\"response\");\n  const triggerId = useId();\n  return (\n    <div\n      className=\"tabs-select-example\"\n      style={{\n        width: 330,\n        maxWidth: \"100%\",\n      }}\n    >\n      <style>{`\n        .tabs-select-example .tabs-select-mobile { display: none; }\n        @media (max-width: 639px) {\n          .tabs-select-example .tabs-select-mobile { display: block; }\n          .tabs-select-example .tabs-select-list { display: none; }\n        }\n      `}</style>\n      <Tabs.Root\n        width=\"full\"\n        value={value}\n        onValueChange={(next) => setValue(String(next))}\n      >\n        <div className=\"tabs-select-mobile\">\n          <Select.Root\n            key={String(compact)}\n            items={views}\n            value={value}\n            onValueChange={(next) => {\n              if (next !== null) setValue(next);\n            }}\n          >\n            <Select.Trigger\n              id={triggerId}\n              aria-label=\"Assistant response\"\n              style={{\n                width: \"100%\",\n              }}\n            >\n              <Select.Value />\n              <Select.Icon>\n                <ChevronDown size={14} aria-hidden=\"true\" />\n              </Select.Icon>\n            </Select.Trigger>\n            <Select.Portal>\n              <Select.Positioner>\n                <Select.Popup>\n                  <Select.List>\n                    {views.map((view) => (\n                      <Select.Item key={view.value} value={view.value}>\n                        <Select.ItemText>{view.label}</Select.ItemText>\n                        <Select.ItemIndicator>\n                          <Check size={14} aria-hidden=\"true\" />\n                        </Select.ItemIndicator>\n                      </Select.Item>\n                    ))}\n                  </Select.List>\n                </Select.Popup>\n              </Select.Positioner>\n            </Select.Portal>\n          </Select.Root>\n        </div>\n        <Tabs.List aria-label=\"Assistant response\" className=\"tabs-select-list\">\n          {views.map((view) => (\n            <Tabs.Tab key={view.value} value={view.value}>\n              {view.label}\n            </Tabs.Tab>\n          ))}\n        </Tabs.List>\n        {views.map((view) => (\n          <Tabs.Panel\n            key={view.value}\n            value={view.value}\n            {...(compact\n              ? {\n                  role: \"region\",\n                  \"aria-labelledby\": triggerId,\n                }\n              : {})}\n          >\n            <p\n              style={{\n                margin: 0,\n              }}\n            >\n              {view.detail}\n            </p>\n          </Tabs.Panel>\n        ))}\n      </Tabs.Root>\n    </div>\n  );\n}\n\nvar views = [\n  {\n    value: \"response\",\n    label: \"Response\",\n    detail: \"Move workspace setup after the first useful result.\",\n  },\n  {\n    value: \"sources\",\n    label: \"Sources\",\n    detail: \"4 interviews and the activation funnel support this change.\",\n  },\n  {\n    value: \"activity\",\n    label: \"Activity\",\n    detail: \"Reviewed the interviews and compared the onboarding steps.\",\n  },\n  {\n    value: \"evaluations\",\n    label: \"Evaluations\",\n    detail: \"The shorter flow passes all 12 onboarding checks.\",\n  },\n  {\n    value: \"settings\",\n    label: \"Settings\",\n    detail: \"Use concise answers and cite the product research.\",\n  },\n];\n\nfunction subscribe(onChange) {\n  const media = window.matchMedia(\"(max-width: 639px)\");\n  media.addEventListener(\"change\", onChange);\n  return () => media.removeEventListener(\"change\", onChange);\n}\n\nvar getSnapshot = () => window.matchMedia(\"(max-width: 639px)\").matches;\n\nvar getServerSnapshot = () => false;\n",
+    "css": "",
+    "filename": "tabs-controlled-value-responsive-select-12.jsx"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L181",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs.Root orientation=\"vertical\" variant=\"ghost\" defaultValue=\"chat\">\n      <Tabs.List aria-label=\"Assistant workspace\">\n        <Tabs.Tab value=\"chat\">Chat</Tabs.Tab>\n        <Tabs.Tab value=\"instructions\">Instructions</Tabs.Tab>\n        <Tabs.Tab value=\"knowledge\">Knowledge</Tabs.Tab>\n      </Tabs.List>\n      <Tabs.Panel\n        value=\"chat\"\n        style={{\n          width: 330,\n          maxWidth: \"100%\",\n        }}\n      >\n        <div>\n          <p\n            style={{\n              margin: 0,\n            }}\n          >\n            Draft a shorter onboarding flow.\n          </p>\n          <p\n            className=\"web-note\"\n            style={{\n              marginBottom: 0,\n            }}\n          >\n            Start with one goal. Ask for workspace details after the first\n            useful result.\n          </p>\n        </div>\n      </Tabs.Panel>\n      <Tabs.Panel\n        value=\"instructions\"\n        style={{\n          width: 330,\n          maxWidth: \"100%\",\n        }}\n      >\n        Keep answers short. Ask before changing product decisions.\n      </Tabs.Panel>\n      <Tabs.Panel\n        value=\"knowledge\"\n        style={{\n          width: 330,\n          maxWidth: \"100%\",\n        }}\n      >\n        Product brief.md · 4 interview notes · Design principles.md\n      </Tabs.Panel>\n    </Tabs.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tabs-vertical-13.jsx"
+  },
+  "preview-14": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L193",
+    "assetsHref": "",
+    "code": "import { useEffect, useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { useProgressTimer } from \"@/components/ui/progress\";\nimport { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  const [value, setValue] = useState(views[0].id);\n  const [hovered, setHovered] = useState(false);\n  const [focused, setFocused] = useState(false);\n  const [userPaused, setUserPaused] = useState(false);\n  const [hidden, setHidden] = useState(false);\n  const [reducedMotion, setReducedMotion] = useState(true);\n  const paused = hovered || focused || userPaused || hidden || reducedMotion;\n  useEffect(() => {\n    const media = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    const updateMotion = () => setReducedMotion(media.matches);\n    const updateVisibility = () => setHidden(document.hidden);\n    updateMotion();\n    updateVisibility();\n    media.addEventListener(\"change\", updateMotion);\n    document.addEventListener(\"visibilitychange\", updateVisibility);\n    return () => {\n      media.removeEventListener(\"change\", updateMotion);\n      document.removeEventListener(\"visibilitychange\", updateVisibility);\n    };\n  }, []);\n  const progress = useProgressTimer({\n    duration: 4500,\n    paused,\n    active: !reducedMotion,\n    resetKey: value,\n    onComplete: () => {\n      const index = views.findIndex((view) => view.id === value);\n      setValue(views[(index + 1) % views.length].id);\n    },\n  });\n  return (\n    <div>\n      <Tabs.Root\n        value={value}\n        onValueChange={(next) => {\n          setValue(String(next));\n        }}\n        onMouseEnter={() => setHovered(true)}\n        onMouseLeave={() => setHovered(false)}\n        onFocusCapture={() => setFocused(true)}\n        onBlurCapture={(event) => {\n          if (!event.currentTarget.contains(event.relatedTarget))\n            setFocused(false);\n        }}\n      >\n        <Tabs.List aria-label=\"Onboarding review\">\n          {views.map((view) => (\n            <Tabs.Tab\n              key={view.id}\n              value={view.id}\n              progress={\n                view.id === value && !reducedMotion ? progress : undefined\n              }\n            >\n              {view.label}\n            </Tabs.Tab>\n          ))}\n        </Tabs.List>\n        {views.map((view) => (\n          <Tabs.Panel\n            key={view.id}\n            value={view.id}\n            style={{\n              width: 330,\n              maxWidth: \"100%\",\n            }}\n          >\n            <p>{view.detail}</p>\n          </Tabs.Panel>\n        ))}\n      </Tabs.Root>\n      <div\n        style={{\n          marginTop: 12,\n        }}\n      >\n        <Button\n          size=\"sm\"\n          variant=\"ghost\"\n          aria-pressed={userPaused}\n          onClick={() => setUserPaused((current) => !current)}\n          disabled={reducedMotion}\n        >\n          {userPaused ? \"Resume autoplay\" : \"Pause autoplay\"}\n        </Button>\n      </div>\n      {reducedMotion ? (\n        <p className=\"web-note\">\n          Autoplay is off because reduced motion is enabled.\n        </p>\n      ) : null}\n    </div>\n  );\n}\n\nvar views = [\n  {\n    id: \"summary\",\n    label: \"Summary\",\n    detail: \"Move workspace setup after the first useful result.\",\n  },\n  {\n    id: \"sources\",\n    label: \"Sources\",\n    detail: \"4 interviews and the activation funnel support this change.\",\n  },\n  {\n    id: \"next\",\n    label: \"Next steps\",\n    detail: \"Prototype the shorter flow and review it with the team.\",\n  },\n];\n",
+    "css": "",
+    "filename": "tabs-timed-background-auto-playing-tabs-14.jsx"
+  },
+  "preview-15": {
+    "sourcePath": "apps/web/content/components/tabs.mdx#L201",
+    "assetsHref": "",
+    "code": "import { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs.Root variant=\"line\" defaultValue=\"response\">\n      <Tabs.List aria-label=\"Response details\">\n        <Tabs.Tab value=\"response\">Response</Tabs.Tab>\n        <Tabs.Tab value=\"sources\">Sources</Tabs.Tab>\n        <Tabs.Tab value=\"activity\">Activity</Tabs.Tab>\n      </Tabs.List>\n      <Tabs.Panel\n        value=\"response\"\n        style={{\n          width: 330,\n          maxWidth: \"100%\",\n        }}\n      >\n        <p>Move workspace setup after the first useful result.</p>\n      </Tabs.Panel>\n      <Tabs.Panel\n        value=\"sources\"\n        style={{\n          width: 330,\n          maxWidth: \"100%\",\n        }}\n      >\n        <ul>\n          <li>Onboarding interviews.md</li>\n          <li>Activation funnel.csv</li>\n        </ul>\n      </Tabs.Panel>\n      <Tabs.Panel\n        value=\"activity\"\n        style={{\n          width: 330,\n          maxWidth: \"100%\",\n        }}\n      >\n        <p>Reviewed 4 interviews and compared the current onboarding steps.</p>\n      </Tabs.Panel>\n    </Tabs.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tabs-panel-content-15.jsx"
+  }
+}

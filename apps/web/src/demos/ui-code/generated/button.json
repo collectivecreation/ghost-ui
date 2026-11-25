@@ -1,0 +1,44 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/button.mdx#L22",
+    "assetsHref": "",
+    "code": "import { Fragment } from \"react\";\nimport { PlusIcon } from \"lucide-react\";\nimport { Button, IconButton } from \"@/components/ui/button\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gridTemplateColumns: \"112px 32px\",\n        alignItems: \"center\",\n        gap: 12,\n      }}\n    >\n      {[\"solid\", \"subtle\", \"ghost\", \"outline\"].map((variant) => (\n        <Fragment key={variant}>\n          <Button variant={variant}>\n            {variant[0].toUpperCase() + variant.slice(1)}\n          </Button>\n          <IconButton\n            variant={variant}\n            aria-label={`${variant}: add member`}\n            icon={<PlusIcon />}\n          />\n        </Fragment>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "button-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/button.mdx#L59",
+    "assetsHref": "",
+    "code": "import { Fragment } from \"react\";\nimport { Plus } from \"lucide-react\";\nimport { Button, IconButton } from \"@/components/ui/button\";\n\nexport default function Example() {\n  const appearances = [\n    \"solid\",\n    \"subtle\",\n    \"ghost\",\n    \"outline\",\n    \"text\",\n    \"destructive\",\n  ];\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gridTemplateColumns: \"112px 32px\",\n        alignItems: \"center\",\n        gap: 12,\n      }}\n    >\n      {appearances.map((variant) => (\n        <Fragment key={variant}>\n          <Button variant={variant}>\n            {variant[0].toUpperCase() + variant.slice(1)}\n          </Button>\n          <IconButton\n            variant={variant}\n            aria-label={`${variant}: add member`}\n            icon={<Plus />}\n          />\n        </Fragment>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "button-appearance-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/button.mdx#L65",
+    "assetsHref": "",
+    "code": "import { Button } from \"@/components/ui/button\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexWrap: \"wrap\",\n        alignItems: \"center\",\n        gap: 8,\n      }}\n    >\n      {[\"xs\", \"sm\", \"base\", \"lg\", \"touch\"].map((size) => (\n        <Button key={size} size={size}>\n          {size}\n        </Button>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "button-size-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/button.mdx#L71",
+    "assetsHref": "",
+    "code": "import { Check, Plus } from \"lucide-react\";\nimport { Button, IconButton } from \"@/components/ui/button\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        justifyItems: \"center\",\n        gap: 12,\n      }}\n    >\n      <Button leadingIcon={<Plus />}>Leading</Button>\n      <Button trailingIcon={<Check />}>Trailing</Button>\n      <span\n        style={{\n          display: \"inline-flex\",\n          alignItems: \"center\",\n          gap: 8,\n        }}\n      >\n        <IconButton aria-label=\"Add member\" icon={<Plus />} />\n        <span>Icon-only</span>\n      </span>\n      <Button leadingIcon={<Plus />} trailingIcon={<Check />}>\n        Leading and trailing\n      </Button>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "button-content-and-icons-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/button.mdx#L77",
+    "assetsHref": "",
+    "code": "import { Button } from \"@/components/ui/button\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gridTemplateColumns: \"repeat(2, auto)\",\n        alignItems: \"center\",\n        gap: 12,\n      }}\n    >\n      <Button loading>Saving</Button>\n      <Button disabled>Unavailable</Button>\n      <Button variant=\"destructive\" loading>\n        Deleting\n      </Button>\n      <Button variant=\"destructive\" disabled>\n        Delete\n      </Button>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "button-loading-and-disabled-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/button.mdx#L83",
+    "assetsHref": "",
+    "code": "import { buttonVariants } from \"@/components/ui/button\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        alignItems: \"center\",\n        gap: 8,\n      }}\n    >\n      <a\n        href=\"#variants\"\n        className={buttonVariants({\n          variant: \"subtle\",\n        })}\n      >\n        Open settings\n      </a>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "button-navigation-link-6.jsx"
+  }
+}

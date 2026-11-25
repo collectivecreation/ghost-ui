@@ -1,0 +1,35 @@
+.website-not-found {
+  display: flex;
+  min-height: calc(100dvh - 64px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px 80px;
+  text-align: center;
+}
+
+.website-not-found-code {
+  margin: 0 0 24px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.12em;
+}
+
+.website-not-found-state.ui-empty-state { padding-block: 0; }
+.website-not-found-state .ui-empty-state-media { width: 100%; margin-bottom: 32px; }
+.website-not-found-state .ui-empty-state-title { font-size: 28px; line-height: 36px; }
+.website-not-found-state .ui-empty-state-description { max-width: 340px; margin-top: 8px; font-size: 14px; line-height: 22px; }
+.website-not-found-state .ui-empty-state-actions { margin-top: 24px; }
+
+.website-not-found-friends {
+  display: flex;
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.website-not-found-friends > .brand-mascot { flex-shrink: 1; min-width: 0; }

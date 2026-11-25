@@ -1,0 +1,50 @@
+import * as React from "react";
+import { Carousel } from "@/components/ui/carousel";
+import { Button } from "@/components/ui/button";
+import { Database, FileText, MessagesSquare, Sparkles } from "lucide-react";
+import { Tabs } from "@/components/ui/tabs";
+import { Link } from "@/components/ui/link";
+import { Card } from "@/components/ui/card";
+import { Avatar } from "@/components/ui/avatar";
+import "./carousel-example.css";
+const promptTasks = [
+    { title: "Summarize interviews", description: "Find themes across your research", icon: FileText },
+    { title: "Draft a launch brief", description: "Turn planning notes into a first draft", icon: Sparkles },
+    { title: "Compare feedback", description: "Spot what changed between releases", icon: MessagesSquare },
+    { title: "Explore a dataset", description: "Ask a question of your project data", icon: Database },
+];
+const researchSources = [
+    { title: "Customer interviews · October", description: "12 interviews · Research workspace", domain: "nngroup.com", href: "https://www.nngroup.com/articles/user-interviews/" },
+    { title: "Support themes for Q4", description: "Help center · Updated 2 days ago", domain: "nngroup.com", href: "https://www.nngroup.com/articles/customer-journey-mapping/" },
+    { title: "Activation benchmarks", description: "Product analytics · 8 min read", domain: "nngroup.com", href: "https://www.nngroup.com/articles/product-development/" },
+];
+const articles = [
+    { title: "A clearer view of customer needs", description: "How teams turn interviews into decisions.", meta: "Product research · 6 min read", href: "https://www.nngroup.com/articles/user-interviews/" },
+    { title: "Designing useful AI workflows", description: "Keep evidence close to the next action.", meta: "Applied AI · 8 min read", href: "https://www.nngroup.com/articles/" },
+    { title: "From signals to a shared plan", description: "Bring product and research context together.", meta: "Teams · 5 min read", href: "https://www.nngroup.com/articles/" },
+];
+const testimonials = [
+    { quote: "We can move from a customer signal to a clear next step in one place.", name: "Maya Chen", title: "Maya Chen", role: "Product lead · Fieldnote", description: "Product lead · Fieldnote" },
+    { quote: "The team spends less time rebuilding context and more time making decisions.", name: "Jordan Lee", title: "Jordan Lee", role: "Research director · Northstar", description: "Research director · Northstar" },
+    { quote: "Our launch reviews feel calmer because the evidence travels with the work.", name: "Sam Rivera", title: "Sam Rivera", role: "Design manager · Commonroom", description: "Design manager · Commonroom" },
+];
+function FamilyRail({ family }: {
+    family: "tasks" | "sources" | "articles" | "testimonials";
+}) {
+    const [usedTask, setUsedTask] = React.useState<string | null>(null);
+    const entries = family === "tasks" ? promptTasks : family === "sources" ? researchSources : family === "articles" ? articles : testimonials;
+    return <Carousel.Root className="four-gallery four-gallery__family" aria-label={{ tasks: "Suggested tasks", sources: "Research sources", articles: "Articles", testimonials: "Customer testimonials" }[family]} opts={{ align: "start", containScroll: "trimSnaps" }} gap={12}>
+    <Carousel.Content viewportProps={{ "aria-label": "Carousel items" }}>
+      {entries.map((entry, index) => <Carousel.Item key={entry.title} style={{ flexBasis: "80%" }}><Card.Root render={family === "articles" ? <a href={articles[index].href}/> : undefined} className="four-gallery__family-card">
+        {family === "tasks" && <><Card.Header><span className="four-gallery__family-icon" aria-hidden="true">{React.createElement(promptTasks[index].icon, { size: 14, strokeWidth: 1.5 })}</span><Card.Title>{entry.title}</Card.Title><Card.Description>{entry.description}</Card.Description></Card.Header><Card.Footer><Button size="sm" aria-pressed={usedTask === entry.title} onClick={() => setUsedTask(entry.title)}>{usedTask === entry.title ? "Prompt selected" : "Use prompt"}</Button></Card.Footer></>}
+        {family === "sources" && <><Card.Header><span className="four-gallery__family-meta ui-hint">{researchSources[index].domain}</span><Card.Title>{entry.title}</Card.Title><Card.Description>{entry.description}</Card.Description></Card.Header><Card.Footer><Link href={researchSources[index].href} target="_blank" rel="noreferrer" underline="always">Open source</Link></Card.Footer></>}
+        {family === "articles" && <><Card.Header><span className="four-gallery__family-meta ui-hint">{articles[index].meta}</span><Card.Title>{entry.title}</Card.Title><Card.Description>{entry.description}</Card.Description></Card.Header><Card.Footer>Read article</Card.Footer></>}
+        {family === "testimonials" && <><Card.Content><span className="four-gallery__family-quote">“{testimonials[index].quote}”</span></Card.Content><Card.Footer><span className="four-gallery__family-person"><Avatar name={testimonials[index].name} className="four-gallery__family-avatar"/><span>{testimonials[index].name}<small className="ui-hint">{testimonials[index].role}</small></span></span></Card.Footer></>}
+      </Card.Root></Carousel.Item>)}
+    </Carousel.Content>
+    <div className="four-gallery__outside-dots"><Carousel.Indicators /></div>
+  </Carousel.Root>;
+}
+function contentFamilies() { return <Tabs defaultValue="tasks" size="sm" variant="line" className="four-gallery-options"><Tabs.List aria-label="Carousel content"><Tabs.Tab value="tasks">Suggested tasks</Tabs.Tab><Tabs.Tab value="sources">Sources</Tabs.Tab><Tabs.Tab value="articles">Articles</Tabs.Tab><Tabs.Tab value="testimonials">Testimonials</Tabs.Tab></Tabs.List><Tabs.Panel value="tasks"><FamilyRail family="tasks"/></Tabs.Panel><Tabs.Panel value="sources"><FamilyRail family="sources"/></Tabs.Panel><Tabs.Panel value="articles"><FamilyRail family="articles"/></Tabs.Panel><Tabs.Panel value="testimonials"><FamilyRail family="testimonials"/></Tabs.Panel></Tabs>; }
+function FocusAndControls() { return contentFamilies(); }
+export default function Example() { return <FocusAndControls />; }

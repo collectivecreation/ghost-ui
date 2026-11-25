@@ -1,0 +1,175 @@
+---
+title: "Kanban"
+lede: "See work by stage and move it with a clear result."
+crumb: "Kanban"
+description: "See work by stage and move it with a clear result."
+---
+
+import Demo, { GhostExample, CompactExample, SwimlanesExample, AgentRunsExample, WorkLimitsExample, SortedExample, ColumnOrderExample, EmptyExample, FilteredExample, LoadingExample, ErrorExample, ColumnErrorExample, SaveFailureExample, ConflictExample, ReadOnlyExample, LongContentExample, NarrowExample } from "@web/demos/library/kanban";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/kanban.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-1"].code} cssCode={DOC_EXAMPLES["preview-1"].css} filename="kanban-preview-1.jsx" cssFilename="kanban-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Kanban to compare stages and change the order of work. Use [Table](/components/table) when people must compare many fields. Use [Activity](/components/activity) for a sequence of agent steps.
+
+Subtle columns are the default. Ghost removes the column fill. Keep task data outside Kanban. A move requests a change; the application owns saving, permissions, undo and conflict handling. Moving an agent task does not approve or execute it.
+
+Give each task a stable ID and a short `textValue`. Drag from the card body; buttons, inputs, links and editable text keep their own actions. The drag mark appears on hover or keyboard focus. The whole column accepts a drop, including its header and blank space. Cards move aside to preview the position; the caller's data changes only on drop. Add `data-no-drag` to another custom control when needed.
+
+Keep a move menu available. The menu uses the same guarded move path as dragging. Keyboard drag uses Enter to start, Tab to select a target, Enter to confirm and Escape to cancel. A full stage must explain why it cannot accept work.
+
+## Installation [#installation]
+
+<RegistryInstall item="kanban" />
+
+Package users import the parts from `@ghost-ui/core/components` or `@ghost-ui/core/components/kanban` and load the shared package styles.
+
+## Basic usage [#basic-usage]
+
+Keep an ordered array of columns. Each column has `id` and `itemIds`. Render items from your own data map. Handle `onMove` with `setColumns(current => applyKanbanMove(current, move))`. The helper returns the same array for a stale or invalid move. It does not mutate your objects.
+
+```tsx
+import { Fragment, useState } from "react";
+import { Kanban, KanbanBoard, KanbanColumn, KanbanColumnHeader, KanbanItems, KanbanItem, KanbanItemHandle, KanbanDropIndicator, applyKanbanMove, type KanbanColumnValue } from "@/components/ui/kanban";
+
+const titles: Record<string, string> = { citations: "Add citations", sync: "Fix source sync" };
+export function Backlog() {
+  const [columns, setColumns] = useState<readonly KanbanColumnValue[]>([
+    { id: "ready", itemIds: ["citations", "sync"] },
+    { id: "working", itemIds: [] },
+  ]);
+  return <Kanban value={columns} onMove={move => setColumns(current => applyKanbanMove(current, move))}>
+    <KanbanBoard>{columns.map(column => <KanbanColumn key={column.id} value={column.id}>
+      <KanbanColumnHeader label={column.id === "ready" ? "Ready" : "In progress"} />
+      <KanbanItems>{column.itemIds.map(id => <Fragment key={id}>
+        <KanbanDropIndicator beforeId={id} label={`Move before ${titles[id]}`} />
+        <KanbanItem value={id} textValue={titles[id]}>
+          <KanbanItemHandle />{titles[id]}
+        </KanbanItem>
+      </Fragment>)}<KanbanDropIndicator label={`Move to the end of ${column.id}`} /></KanbanItems>
+    </KanbanColumn>)}</KanbanBoard>
+  </Kanban>;
+}
+```
+
+## Structures [#structures]
+
+<Structure items={[{"id":"kanban-part-13","label":"Kanban","code":true,"children":[{"id":"kanban-part-12","label":"KanbanBoard","code":true,"children":[{"id":"kanban-part-1","label":"KanbanColumnDropIndicator (optional)","code":true},{"id":"kanban-part-11","label":"KanbanColumn","code":true,"children":[{"id":"kanban-part-4","label":"KanbanColumnHeader","code":true,"children":[{"id":"kanban-part-2","label":"KanbanColumnHeaderContent (caller count and menu)","code":false},{"id":"kanban-part-3","label":"KanbanColumnHandle (optional)","code":true}]},{"id":"kanban-part-10","label":"KanbanItems","code":true,"children":[{"id":"kanban-part-5","label":"KanbanDropIndicator","code":true},{"id":"kanban-part-8","label":"KanbanItem","code":true,"children":[{"id":"kanban-part-6","label":"KanbanItemContent (caller content)","code":false},{"id":"kanban-part-7","label":"KanbanItemHandle","code":true}]},{"id":"kanban-part-9","label":"KanbanDropIndicator (append or empty target)","code":true}]}]}]}]}]} label="Kanban structure" />
+
+For a move menu, call `useKanban().moveItem(move)` from Dropdown menu. Check `getMovePermission(move)` to show a disabled destination and its reason. Column menus call `moveColumn(move)`; supply `onColumnMove` to enable them. Each board keeps its own drag state.
+
+## Examples [#examples]
+
+### Ghost [#ghost]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} maxWidth="wide" filename="kanban-ghost-2.jsx" cssFilename="kanban-ghost-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} cssCode={DOC_EXAMPLES["preview-2"].css}><GhostExample /></Preview>
+
+### Compact [#compact]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} maxWidth="wide" filename="kanban-compact-3.jsx" cssFilename="kanban-compact-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} cssCode={DOC_EXAMPLES["preview-3"].css}><CompactExample /></Preview>
+
+### Swimlanes [#swimlanes]
+
+One scroll area keeps stages aligned across groups. Composite column IDs keep each group distinct. The caller decides whether a task can change groups.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} maxWidth="wide" filename="kanban-swimlanes-4.jsx" cssFilename="kanban-swimlanes-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} cssCode={DOC_EXAMPLES["preview-4"].css}><SwimlanesExample /></Preview>
+
+### Agent runs [#agent-runs]
+
+These statuses are read only. Approval and execution require separate application actions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} maxWidth="wide" filename="kanban-agent-runs-5.jsx" cssFilename="kanban-agent-runs-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} cssCode={DOC_EXAMPLES["preview-5"].css}><AgentRunsExample /></Preview>
+
+### Work limits [#work-limits]
+
+The limit uses the full column count. A filter cannot hide capacity. Work already in the column can still change order.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} maxWidth="wide" filename="kanban-work-limits-6.jsx" cssFilename="kanban-work-limits-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} cssCode={DOC_EXAMPLES["preview-6"].css}><WorkLimitsExample /></Preview>
+
+### Sorted work [#sorted-work]
+
+Sorting and search disable manual order. The task menu can still change stages.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} maxWidth="wide" filename="kanban-sorted-work-7.jsx" cssFilename="kanban-sorted-work-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} cssCode={DOC_EXAMPLES["preview-7"].css}><SortedExample /></Preview>
+
+### Column order [#column-order]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} maxWidth="wide" filename="kanban-column-order-8.jsx" cssFilename="kanban-column-order-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} cssCode={DOC_EXAMPLES["preview-8"].css}><ColumnOrderExample /></Preview>
+
+### Empty board [#empty-board]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} maxWidth="wide" filename="kanban-empty-board-9.jsx" cssFilename="kanban-empty-board-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} cssCode={DOC_EXAMPLES["preview-9"].css}><EmptyExample /></Preview>
+
+### No search results [#no-results]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} maxWidth="wide" filename="kanban-no-search-results-10.jsx" cssFilename="kanban-no-search-results-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} cssCode={DOC_EXAMPLES["preview-10"].css}><FilteredExample /></Preview>
+
+### Loading [#loading]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} maxWidth="wide" filename="kanban-loading-11.jsx" cssFilename="kanban-loading-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} cssCode={DOC_EXAMPLES["preview-11"].css}><LoadingExample /></Preview>
+
+### Board error [#load-error]
+
+A board-level notice sits above the columns. Keep saved tasks visible if a refresh fails; show skeletons while Retry reloads them.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} maxWidth="wide" filename="kanban-board-error-12.jsx" cssFilename="kanban-board-error-12.css" language="jsx" code={DOC_EXAMPLES["preview-12"].code} cssCode={DOC_EXAMPLES["preview-12"].css}><ErrorExample /></Preview>
+
+### Column error [#column-error]
+
+Only the affected stage is unavailable. Retry loads that stage while the other columns remain usable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} maxWidth="wide" filename="kanban-column-error-13.jsx" cssFilename="kanban-column-error-13.css" language="jsx" code={DOC_EXAMPLES["preview-13"].code} cssCode={DOC_EXAMPLES["preview-13"].css}><ColumnErrorExample /></Preview>
+
+### Save failure [#save-failure]
+
+The local simulation returns the moved task to its last saved stage. Retry applies the same request. Pending items cannot move again.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} maxWidth="wide" filename="kanban-save-failure-14.jsx" cssFilename="kanban-save-failure-14.css" language="jsx" code={DOC_EXAMPLES["preview-14"].code} cssCode={DOC_EXAMPLES["preview-14"].css}><SaveFailureExample /></Preview>
+
+### Conflict [#conflict]
+
+The local simulation shows another person's saved stage. The component does not overwrite a server revision.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} maxWidth="wide" filename="kanban-conflict-15.jsx" cssFilename="kanban-conflict-15.css" language="jsx" code={DOC_EXAMPLES["preview-15"].code} cssCode={DOC_EXAMPLES["preview-15"].css}><ConflictExample /></Preview>
+
+### Read only [#read-only]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} maxWidth="wide" filename="kanban-read-only-16.jsx" cssFilename="kanban-read-only-16.css" language="jsx" code={DOC_EXAMPLES["preview-16"].code} cssCode={DOC_EXAMPLES["preview-16"].css}><ReadOnlyExample /></Preview>
+
+### Long content [#long-content]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} maxWidth="wide" filename="kanban-long-content-17.jsx" cssFilename="kanban-long-content-17.css" language="jsx" code={DOC_EXAMPLES["preview-17"].code} cssCode={DOC_EXAMPLES["preview-17"].css}><LongContentExample /></Preview>
+
+### Narrow layout [#narrow-layout]
+
+Scroll horizontally to move between stages. On touch screens, columns snap into place as you scroll.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} filename="kanban-narrow-layout-18.jsx" cssFilename="kanban-narrow-layout-18.css" language="jsx" code={DOC_EXAMPLES["preview-18"].code} cssCode={DOC_EXAMPLES["preview-18"].css}><NarrowExample /></Preview>
+
+## API reference [#api-reference]
+
+<ApiTable rows={[
+  { name: 'value', type: 'readonly KanbanColumnValue[]', description: 'Required ordered columns with unique non-empty string IDs and itemIds.' },
+  { name: 'onMove', type: '(move: KanbanMove) => void', description: 'Validated item move request. Omit for read-only items.' },
+  { name: 'onColumnMove', type: '(move: KanbanColumnMove) => void', description: 'Enables column move requests.' },
+  { name: 'getMovePermission', type: '(move) => {allowed:true} | {allowed:false, reason:string}', description: 'Caller policy, checked again on confirmation.' },
+  { name: 'variant', type: 'subtle | ghost', description: 'subtle' },
+  { name: 'size', type: 'base | sm', description: 'base' },
+  { name: 'readOnly', type: 'boolean', description: 'false; blocks item and column moves.' },
+  { name: 'KanbanItem.textValue', type: 'string', description: 'Required accessible task name.' },
+  { name: 'KanbanItem.pending / disabled', type: 'boolean', description: 'Blocks moves for this item.' },
+  { name: 'KanbanItem.draggable', type: "boolean | 'true' | 'false'", description: 'true; false disables dragging while menu commands remain available.' },
+  { name: 'KanbanDropIndicator.beforeId', type: 'string | null', description: 'null appends; also supplies an empty-stage target.' },
+  { name: 'KanbanColumnDropIndicator.beforeColumnId', type: 'string | null', description: 'null appends the column.' },
+]} />
+
+`KanbanMove` is `{itemId, fromColumnId, toColumnId, beforeId}`. `KanbanColumnMove` is `{columnId, beforeColumnId}`. Anchors refer to current stable IDs. No index conversion, task schema, transport or SDK is required.
+
+`KanbanBoard`, `KanbanColumn`, `KanbanColumnHeader`, `KanbanItems` and `KanbanItem` forward native attributes and refs. Header uses `label` for its heading. Handles accept Ghost IconButton props. Set `--ui-kanban-column-width` and `--ui-kanban-column-height` on Root to change lane geometry.

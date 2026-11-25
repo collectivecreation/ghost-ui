@@ -1,0 +1,28 @@
+---
+title: OpenCode
+crumb: OpenCode
+lede: "Use native session snapshots while keeping permissions, questions and branches explicit."
+description: "Use native session snapshots while keeping permissions, questions and branches explicit."
+---
+
+import { CodeBlock } from "@web/docs/CodeBlock";
+
+## Read and render a session [#start]
+
+Install `@opencode-ai/sdk@1.19.5`. Use the `/v2` client entry with your authenticated OpenCode server. Keep its connection, selected directory/workspace and session owner in the application. Follow [view setup](/docs/ai#installation).
+
+<CodeBlock language="tsx" filename="opencode-session.tsx" code={"import { createOpencodeClient, type OpencodeClient } from \"@opencode-ai/sdk/v2\";\nimport { normalizeOpenCodeMessages } from \"@ghost-ui/core/chat-normalizers\";\nimport { Message, MessageBody } from \"@ghost-ui/core/components/message\";\nimport { MessageParts } from \"@ghost-ui/core/components/message-parts\";\nexport const createClient = (baseUrl: string) => createOpencodeClient({ baseUrl });\nexport async function loadSession(client: OpencodeClient, sessionID: string) {\n  const result = await client.session.messages({ sessionID }, { throwOnError: true });\n  if (!result.data) throw new Error(\"Session messages were not returned.\");\n  return result.data;\n}\ntype Records = Awaited<ReturnType<typeof loadSession>>;\nexport function OpenCodeTranscript({ records }: { records: Records }) {\n  const messages = normalizeOpenCodeMessages(records);\n  return <>{messages.map(message => <Message key={message.id} actor={message.actor}><MessageBody>\n    <MessageParts parts={message.parts} />\n  </MessageBody></Message>)}</>;\n}\nexport async function sendPrompt(client: OpencodeClient, sessionID: string, text: string) {\n  await client.session.prompt({ sessionID, parts: [{ type: \"text\", text }] }, { throwOnError: true });\n  return loadSession(client, sessionID);\n}\n"} />
+
+This first integration is request/response: load the session, render it, then replace the records after sending. For streaming, subscribe through native `client.event.subscribe` in the application session owner and update its cache by native session/message/part IDs. Project that cache; do not start a second Ghost event reducer or refetch every child session for each token.
+
+## Native controls [#native]
+
+<CodeBlock language="tsx" filename="opencode-controls.ts" code={"import type { OpencodeClient } from \"@opencode-ai/sdk/v2\";\nexport function cancelSession(client: OpencodeClient, sessionID: string) {\n  return client.session.abort({ sessionID }, { throwOnError: true });\n}\nexport function answerPermission(client: OpencodeClient, requestID: string, reply: \"once\" | \"always\" | \"reject\") {\n  return client.permission.reply({ requestID, reply }, { throwOnError: true });\n}\nexport function forkSession(client: OpencodeClient, sessionID: string, messageID: string) {\n  return client.session.fork({ sessionID, messageID }, { throwOnError: true });\n}\n"} />
+
+Questions use their native question API; a permission decision is not a question answer or tool output. Application policy decides whether “always” is offered. Fork, revert and unrevert retain session semantics; they are not generic local transcript edits.
+
+## Extension and troubleshooting [#troubleshooting]
+
+The projection preserves tool call IDs, errors and native message metadata. Patch, subtask and future parts stay explicit unknown content until you provide a deliberate renderer. Read child sessions only when your product needs them; normalization performs no network reads.
+
+If events from another workspace appear, fix native subscription/cache scope before normalizing. If the UI never streams, confirm you implemented the event owner rather than only the first request/response recipe. See [OpenCode SDK documentation](https://opencode.ai/docs/sdk/) for event types and the [external-store bridge](/docs/ai-runtime#external-store) for connecting an existing cache.

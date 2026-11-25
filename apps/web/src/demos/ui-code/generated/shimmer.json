@@ -1,0 +1,51 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/shimmer.mdx#L17",
+    "assetsHref": "",
+    "code": "import { Shimmer } from \"@/components/ui/shimmer\";\n\nexport default function Example() {\n  return (\n    <p>\n      <Shimmer>Checking the deployment plan</Shimmer>\n    </p>\n  );\n}\n",
+    "css": "",
+    "filename": "shimmer-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/shimmer.mdx#L42",
+    "assetsHref": "",
+    "code": "import { Shimmer } from \"@/components/ui/shimmer\";\n\nexport default function Example() {\n  return (\n    <p>\n      <Shimmer active={false}>The answer is ready</Shimmer>\n    </p>\n  );\n}\n",
+    "css": "",
+    "filename": "shimmer-settled-text-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/shimmer.mdx#L48",
+    "assetsHref": "",
+    "code": "import { Shimmer } from \"@/components/ui/shimmer\";\n\nexport default function Example() {\n  return (\n    <p>\n      <Shimmer>Checking the deployment plan</Shimmer>\n    </p>\n  );\n}\n",
+    "css": "",
+    "filename": "shimmer-motion-preference-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/shimmer.mdx#L56",
+    "assetsHref": "",
+    "code": "import { Shimmer } from \"@/components/ui/shimmer\";\n\nexport default function Example() {\n  return (\n    <p>\n      <Shimmer angle={20}>Backfilling the search index</Shimmer>\n    </p>\n  );\n}\n",
+    "css": "",
+    "filename": "shimmer-band-angle-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/shimmer.mdx#L62",
+    "assetsHref": "",
+    "code": "import { Shimmer } from \"@/components/ui/shimmer\";\n\nexport default function Example() {\n  return (\n    <p>\n      <Shimmer\n        style={{\n          \"--shimmer-highlight\": \"#378ADD\",\n        }}\n      >\n        Reading 4 files\n      </Shimmer>\n    </p>\n  );\n}\n",
+    "css": "",
+    "filename": "shimmer-single-color-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/shimmer.mdx#L68",
+    "assetsHref": "",
+    "code": "import { Shimmer } from \"@/components/ui/shimmer\";\n\nexport default function Example() {\n  return (\n    <p>\n      <Shimmer variant=\"gradient\">Polishing the release notes</Shimmer>\n    </p>\n  );\n}\n",
+    "css": "",
+    "filename": "shimmer-gradient-variant-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/shimmer.mdx#L74",
+    "assetsHref": "",
+    "code": "import { Shimmer } from \"@/components/ui/shimmer\";\nimport { Ellipsis } from \"@/components/ui/loader\";\n\nexport default function Example() {\n  return (\n    <p>\n      <Shimmer>\n        Generating response\n        <Ellipsis />\n      </Shimmer>\n    </p>\n  );\n}\n",
+    "css": "",
+    "filename": "shimmer-pending-label-with-ellipsis-7.jsx"
+  }
+}

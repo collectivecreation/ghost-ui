@@ -1,0 +1,26 @@
+/* Isolated teaching specimens. Deliberate counterexamples never change owners. */
+.craft-pair.not-typeset { font-family: var(--font-sans); }
+.craft-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 20px 32px; font-weight: 400; }
+.craft-case { min-width: 0; }
+.craft-label { margin: 0 0 8px; font-size: 12px; color: var(--muted-foreground); font-weight: 400; }
+.craft-stage { min-height: 156px; padding: 20px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); }
+.craft-copy { width: 100%; }
+.craft-copy h3 { margin: 0 0 4px; color: var(--foreground); font-size: 16px; line-height: 1.4; font-weight: 500; }
+.craft-copy p { margin: 0 0 12px; color: var(--foreground); font-size: 14px; line-height: 1.55; font-weight: 400; }
+.craft-copy span { font-size: 12px; color: var(--muted-foreground); font-weight: 400; }
+.craft-copy--heavy h3, .craft-copy--heavy p, .craft-copy--heavy span { font-weight: 700; color: var(--foreground); }
+.craft-outer { width: 100%; max-width: 240px; padding: 8px; border: 1px solid var(--border); border-radius: 24px; background: var(--background-primary-subtle); }
+.craft-inner { padding: 24px 12px; border: 1px solid var(--border); border-radius: 15px; background: var(--background); font-size: 14px; text-align: center; }
+.craft-inner--same { border-radius: 24px; }
+.craft-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.craft-rows { display: grid; gap: 2px; width: 100%; max-width: 220px; }
+.craft-row.ui-button { justify-content: space-between; width: 100%; padding-inline: 12px; }
+.craft-rows--isolated { gap: 8px; }
+.craft-row--isolated.ui-button { border: 1px solid var(--border); }
+.craft-disclosure { width: 100%; max-width: 280px; }
+.craft-disclosure--abrupt *, .craft-disclosure--abrupt *::before, .craft-disclosure--abrupt *::after { transition: none !important; animation: none !important; }
+.craft-anatomy { width: 100%; font-size: 12px; line-height: 1.6; }
+.craft-anatomy code { display: block; color: var(--foreground); }
+.craft-anatomy div { padding-inline-start: 14px; }
+.craft-anatomy--flat div { padding-inline-start: 0; }
+@media (max-width: 600px) { .craft-pair { grid-template-columns: 1fr; } .craft-stage { min-height: 144px; padding: 16px; } }

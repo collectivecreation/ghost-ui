@@ -1,0 +1,945 @@
+[
+  {
+    "slug": "preview",
+    "family": "relationships",
+    "kind": "scatter",
+    "state": "default",
+    "title": "Quality vs cost",
+    "subtitle": "Support agent · 1,200 evaluation prompts per model",
+    "recipe": "dot + efficient frontier"
+  },
+  {
+    "slug": "thumbnail",
+    "family": "relationships",
+    "kind": "scatter",
+    "state": "default",
+    "title": "Quality vs cost",
+    "subtitle": "Illustrative benchmark data",
+    "recipe": "compact preview"
+  },
+  {
+    "slug": "line",
+    "family": "lines",
+    "kind": "line",
+    "state": "default",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · 12 weekly runs",
+    "recipe": "lineY"
+  },
+  {
+    "slug": "multi-line",
+    "family": "lines",
+    "kind": "multi-line",
+    "state": "default",
+    "title": "Pass rate by model",
+    "subtitle": "Same evaluation set · 1,200 prompts per model",
+    "recipe": "lineY with z"
+  },
+  {
+    "slug": "step",
+    "family": "lines",
+    "kind": "step",
+    "state": "default",
+    "title": "Debt repayment",
+    "subtitle": "Fixed monthly payment · no new borrowing",
+    "recipe": "lineY with step curve"
+  },
+  {
+    "slug": "area",
+    "family": "lines",
+    "kind": "area",
+    "state": "default",
+    "title": "Daily inference spend",
+    "subtitle": "Support workspace · current week",
+    "recipe": "areaY"
+  },
+  {
+    "slug": "range-area",
+    "family": "lines",
+    "kind": "range-area",
+    "state": "default",
+    "title": "Retirement outlook",
+    "subtitle": "Illustration · $100k start, $800/mo, 4–6% annual returns",
+    "recipe": "areaY interval + lineY"
+  },
+  {
+    "slug": "ranked-bars",
+    "family": "bars",
+    "kind": "ranked-bars",
+    "state": "default",
+    "title": "Task success by model",
+    "subtitle": "Support agent · higher is better",
+    "recipe": "barX"
+  },
+  {
+    "slug": "columns",
+    "family": "bars",
+    "kind": "columns",
+    "state": "default",
+    "title": "Daily inference spend",
+    "subtitle": "All models · current week",
+    "recipe": "barY"
+  },
+  {
+    "slug": "grouped-bars",
+    "family": "bars",
+    "kind": "grouped-bars",
+    "state": "default",
+    "title": "Coding and reasoning",
+    "subtitle": "Success rate · same six weekly evaluation runs",
+    "recipe": "barY with grouped bands"
+  },
+  {
+    "slug": "diverging",
+    "family": "bars",
+    "kind": "diverging",
+    "state": "default",
+    "title": "Change after prompt update",
+    "subtitle": "Percentage-point change · compared with the previous prompt",
+    "recipe": "barY with signed zero domain"
+  },
+  {
+    "slug": "lollipop",
+    "family": "bars",
+    "kind": "lollipop",
+    "state": "default",
+    "title": "Task success by model",
+    "subtitle": "Lightweight ranking · higher is better",
+    "recipe": "ruleX + dot"
+  },
+  {
+    "slug": "dumbbell",
+    "family": "bars",
+    "kind": "dumbbell",
+    "state": "default",
+    "title": "Before and after fine-tuning",
+    "subtitle": "Task success · grey: before, sky: after",
+    "recipe": "link + dot"
+  },
+  {
+    "slug": "waterfall",
+    "family": "bars",
+    "kind": "waterfall",
+    "state": "default",
+    "title": "Monthly net worth change",
+    "subtitle": "Income, expenses and market movement · USD",
+    "recipe": "native waterfall endpoints + data-sized numeric domain"
+  },
+  {
+    "slug": "scatter",
+    "family": "relationships",
+    "kind": "scatter",
+    "state": "default",
+    "title": "Quality vs cost",
+    "subtitle": "Support agent · 1,200 evaluation prompts per model",
+    "recipe": "dot + Pareto line"
+  },
+  {
+    "slug": "bubble",
+    "family": "relationships",
+    "kind": "bubble",
+    "state": "default",
+    "title": "Quality, cost and usage",
+    "subtitle": "Bubble area represents request volume",
+    "recipe": "dot with area-preserving radius"
+  },
+  {
+    "slug": "connected-scatter",
+    "family": "relationships",
+    "kind": "connected-scatter",
+    "state": "default",
+    "title": "Model improvement over releases",
+    "subtitle": "R1–R6 · ordered release path",
+    "recipe": "line + dot"
+  },
+  {
+    "slug": "regression",
+    "family": "relationships",
+    "kind": "regression",
+    "state": "default",
+    "title": "Tokens and response time",
+    "subtitle": "30 sampled requests · fitted linear trend",
+    "recipe": "dot + regression line"
+  },
+  {
+    "slug": "histogram",
+    "family": "distributions",
+    "kind": "histogram",
+    "state": "default",
+    "title": "Response-time distribution",
+    "subtitle": "1,200 requests · fixed 200ms bins",
+    "recipe": "binX + rect"
+  },
+  {
+    "slug": "boxplot",
+    "family": "distributions",
+    "kind": "boxplot",
+    "state": "default",
+    "title": "Latency by model",
+    "subtitle": "Median, quartiles, whiskers and outliers",
+    "recipe": "boxX"
+  },
+  {
+    "slug": "violin",
+    "family": "distributions",
+    "kind": "violin",
+    "state": "default",
+    "title": "Response-time density",
+    "subtitle": "Identical density bandwidth across models",
+    "recipe": "violinX with prepared profiles"
+  },
+  {
+    "slug": "ecdf",
+    "family": "distributions",
+    "kind": "ecdf",
+    "state": "default",
+    "title": "Requests within latency target",
+    "subtitle": "Share of observations at or below each response time",
+    "recipe": "step lineY + target rule"
+  },
+  {
+    "slug": "beeswarm",
+    "family": "distributions",
+    "kind": "beeswarm",
+    "state": "default",
+    "title": "Individual response times",
+    "subtitle": "Each point is a sampled request",
+    "recipe": "dot + dodgeY"
+  },
+  {
+    "slug": "ridgeline",
+    "family": "distributions",
+    "kind": "ridgeline",
+    "state": "default",
+    "title": "Response-time profiles",
+    "subtitle": "Same response-time bins across models",
+    "recipe": "ridgelineY"
+  },
+  {
+    "slug": "heatmap",
+    "family": "density",
+    "kind": "heatmap",
+    "state": "default",
+    "title": "Benchmark results",
+    "subtitle": "Task success by model · shared 0–100% scale",
+    "recipe": "fixed sequential heat ramp + focus-aware value labels"
+  },
+  {
+    "slug": "calendar-heatmap",
+    "family": "density",
+    "kind": "calendar-heatmap",
+    "state": "default",
+    "title": "Daily inference activity",
+    "subtitle": "Requests per day · July–14 October 2026",
+    "recipe": "cell on calendar bins"
+  },
+  {
+    "slug": "hexbin",
+    "family": "density",
+    "kind": "hexbin",
+    "state": "default",
+    "title": "Latency and output size",
+    "subtitle": "Binned request concentration",
+    "recipe": "hexbin + hexagon"
+  },
+  {
+    "slug": "contour",
+    "family": "density",
+    "kind": "contour",
+    "state": "default",
+    "title": "Latency concentration",
+    "subtitle": "Density estimate · same bandwidth",
+    "recipe": "densityContour + native request dots"
+  },
+  {
+    "slug": "error-bars",
+    "family": "intervals",
+    "kind": "error-bars",
+    "state": "default",
+    "title": "Score with uncertainty",
+    "subtitle": "Task success · 95% Wilson intervals, n=1,200",
+    "recipe": "link + tick + dot"
+  },
+  {
+    "slug": "interval",
+    "family": "intervals",
+    "kind": "interval",
+    "state": "default",
+    "title": "Evaluation job durations",
+    "subtitle": "One scheduled run · time in UTC",
+    "recipe": "rect intervals"
+  },
+  {
+    "slug": "candlestick",
+    "family": "intervals",
+    "kind": "candlestick",
+    "state": "default",
+    "title": "Fund price this month",
+    "subtitle": "Open, high, low and close · fictional index fund",
+    "recipe": "link wick + rect body"
+  },
+  {
+    "slug": "stacked-bars",
+    "family": "composition",
+    "kind": "stacked-bars",
+    "state": "default",
+    "title": "Inference cost by model",
+    "subtitle": "Total daily spend · three model contributions",
+    "recipe": "native stacked bars + padded category bands"
+  },
+  {
+    "slug": "stacked-area",
+    "family": "composition",
+    "kind": "stacked-area",
+    "state": "default",
+    "title": "Usage by model",
+    "subtitle": "Requests over time · three model contributions",
+    "recipe": "areaY + stack"
+  },
+  {
+    "slug": "normalized",
+    "family": "composition",
+    "kind": "normalized",
+    "state": "default",
+    "title": "Traffic mix",
+    "subtitle": "Daily share · raw totals remain available",
+    "recipe": "barY + normalized stack"
+  },
+  {
+    "slug": "streamgraph",
+    "family": "composition",
+    "kind": "streamgraph",
+    "state": "default",
+    "title": "Topic demand",
+    "subtitle": "Relative profile across weeks · displaced baseline",
+    "recipe": "areaY + centered stack"
+  },
+  {
+    "slug": "funnel",
+    "family": "composition",
+    "kind": "funnel",
+    "state": "default",
+    "title": "Agent task completion",
+    "subtitle": "Support agent · 1,200 tasks",
+    "recipe": "centered native bars + padded category bands"
+  },
+  {
+    "slug": "mosaic",
+    "family": "composition",
+    "kind": "mosaic",
+    "state": "default",
+    "title": "Outcome by task",
+    "subtitle": "1,200 tasks · volume and outcome share",
+    "recipe": "mosaicX"
+  },
+  {
+    "slug": "facets",
+    "family": "views",
+    "kind": "facets",
+    "state": "default",
+    "title": "Success by task",
+    "subtitle": "Weekly agent evaluations · same prompt set",
+    "recipe": "facetChart"
+  },
+  {
+    "slug": "linked-views",
+    "family": "views",
+    "kind": "linked-views",
+    "state": "default",
+    "title": "Selected requests",
+    "subtitle": "9 of 28 requests selected · support agent",
+    "recipe": "two Chart hosts + caller selection"
+  },
+  {
+    "slug": "sankey",
+    "family": "network",
+    "kind": "sankey",
+    "state": "default",
+    "title": "Request routing",
+    "subtitle": "Fast and reasoning routes · conserved request totals",
+    "recipe": "sankeyDiagram + link/rect/text"
+  },
+  {
+    "slug": "tree",
+    "family": "network",
+    "kind": "tree",
+    "state": "default",
+    "title": "Agent dependencies",
+    "subtitle": "Parent and child tasks",
+    "recipe": "treeLayout + link/dot/text"
+  },
+  {
+    "slug": "network",
+    "family": "network",
+    "kind": "network",
+    "state": "default",
+    "title": "Tool handoffs",
+    "subtitle": "Connections between agent tools · bounded graph",
+    "recipe": "forceLayout + link/dot/text"
+  },
+  {
+    "slug": "treemap",
+    "family": "network",
+    "kind": "treemap",
+    "state": "default",
+    "title": "Cost by workspace",
+    "subtitle": "Area encodes spend · USD",
+    "recipe": "treemap + rect/text"
+  },
+  {
+    "slug": "sunburst",
+    "family": "network",
+    "kind": "sunburst",
+    "state": "default",
+    "title": "Cost hierarchy",
+    "subtitle": "Workspace and model shares",
+    "recipe": "sunburst with radialArc"
+  },
+  {
+    "slug": "choropleth",
+    "family": "maps",
+    "kind": "choropleth",
+    "state": "default",
+    "title": "Regional request volume",
+    "subtitle": "Shared color scale · missing regions are distinct from zero",
+    "recipe": "geoShape + application join"
+  },
+  {
+    "slug": "bubble-map",
+    "family": "maps",
+    "kind": "bubble-map",
+    "state": "default",
+    "title": "Provider latency",
+    "subtitle": "Bubble area encodes median response time",
+    "recipe": "geoShape + projected dot"
+  },
+  {
+    "slug": "flow-map",
+    "family": "maps",
+    "kind": "flow-map",
+    "state": "default",
+    "title": "Cross-region routing",
+    "subtitle": "Source and destination regions",
+    "recipe": "geoShape + projected routes"
+  },
+  {
+    "slug": "donut",
+    "family": "polar",
+    "kind": "donut",
+    "state": "default",
+    "title": "Inference spend",
+    "subtitle": "Model share · current month",
+    "recipe": "pie + polar + radialArc"
+  },
+  {
+    "slug": "pie",
+    "family": "polar",
+    "kind": "pie",
+    "state": "default",
+    "title": "Task outcomes",
+    "subtitle": "Three outcomes · current evaluation set",
+    "recipe": "pie + polar + radialArc"
+  },
+  {
+    "slug": "radar",
+    "family": "polar",
+    "kind": "radar",
+    "state": "default",
+    "title": "Model capability profile",
+    "subtitle": "All five axes use the same 0–100 score scale",
+    "recipe": "polar + radialLine/radialArea"
+  },
+  {
+    "slug": "radial-bars",
+    "family": "polar",
+    "kind": "radial-bars",
+    "state": "default",
+    "title": "Daily budget use",
+    "subtitle": "Three independent budget limits",
+    "recipe": "polar + radialArc"
+  },
+  {
+    "slug": "gauge",
+    "family": "polar",
+    "kind": "gauge",
+    "state": "default",
+    "title": "Monthly budget used",
+    "subtitle": "72% of the workspace limit",
+    "recipe": "partial pie + radialArc + radialText"
+  },
+  {
+    "slug": "rose",
+    "family": "polar",
+    "kind": "rose",
+    "state": "default",
+    "title": "Requests by hour",
+    "subtitle": "Sector area encodes requests · UTC",
+    "recipe": "polar + radialArc area-preserving radius"
+  },
+  {
+    "slug": "polar-line",
+    "family": "polar",
+    "kind": "polar-line",
+    "state": "default",
+    "title": "Latency by time of day",
+    "subtitle": "Cyclic 24-hour comparison · UTC",
+    "recipe": "polar + radialLine"
+  },
+  {
+    "slug": "annotation",
+    "family": "annotations",
+    "kind": "annotation",
+    "state": "default",
+    "title": "Success after prompt update",
+    "subtitle": "Weekly task success · target and prompt-update event",
+    "recipe": "lineY + ruleX/ruleY + text"
+  },
+  {
+    "slug": "tooltip-point",
+    "family": "architecture",
+    "kind": "tooltip-point",
+    "state": "hover",
+    "title": "Model evaluation",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "point tooltip and structured formatting",
+    "purpose": "Inspect one measured model result"
+  },
+  {
+    "slug": "tooltip-grouped",
+    "family": "architecture",
+    "kind": "tooltip-grouped",
+    "state": "hover",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "group-x default structured rows/active series",
+    "purpose": "Compare models at one evaluation date"
+  },
+  {
+    "slug": "tooltip-rich",
+    "family": "architecture",
+    "kind": "tooltip-rich",
+    "state": "pinned",
+    "title": "Model shortlist",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "renderTooltipBody,pinned dialog,dismiss",
+    "purpose": "Inspect lab/version and commit a model comparison"
+  },
+  {
+    "slug": "tooltip-portal",
+    "family": "architecture",
+    "kind": "tooltip-portal",
+    "state": "edge",
+    "title": "Evaluation results",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "native portal/placement/collision",
+    "purpose": "Read a result outside a clipped analytics panel"
+  },
+  {
+    "slug": "legend-categorical",
+    "family": "architecture",
+    "kind": "legend-categorical",
+    "state": "default",
+    "title": "Latency by lab",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "colorLegend/ordinal domain",
+    "purpose": "Identify stable lab colors after filtering/reorder"
+  },
+  {
+    "slug": "legend-continuous",
+    "family": "architecture",
+    "kind": "legend-continuous",
+    "state": "default",
+    "title": "Task success by model",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "continuous colorLegend gradient/ticks",
+    "purpose": "Read the same task-success intensity scale"
+  },
+  {
+    "slug": "legend-threshold",
+    "family": "architecture",
+    "kind": "legend-threshold",
+    "state": "default",
+    "title": "Response time",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "colorLegend threshold bins",
+    "purpose": "Read latency thresholds including exact boundaries"
+  },
+  {
+    "slug": "legend-interactive",
+    "family": "architecture",
+    "kind": "legend-interactive",
+    "state": "filtered",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "controlled small ghost ToggleGroup + stable lab colors",
+    "purpose": "Compare only the active model series"
+  },
+  {
+    "slug": "legend-size",
+    "family": "architecture",
+    "kind": "legend-size",
+    "state": "default",
+    "title": "Quality and request volume",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "caller size legend shares radius mapping",
+    "purpose": "Read request volume encoded as bubble area"
+  },
+  {
+    "slug": "cursor-shared",
+    "family": "architecture",
+    "kind": "cursor-shared",
+    "state": "focus",
+    "title": "Success and spend",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "createChartCursor/cursorHost",
+    "purpose": "Inspect success and spend at the same date"
+  },
+  {
+    "slug": "cursor-continuous",
+    "family": "architecture",
+    "kind": "cursor-continuous",
+    "state": "focus",
+    "title": "Evaluation timeline",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "native continuous cursor + bounded axis Badge",
+    "purpose": "Inspect a semantic unsnapped time position"
+  },
+  {
+    "slug": "focus-group-y",
+    "family": "architecture",
+    "kind": "focus-group-y",
+    "state": "hover",
+    "title": "Task performance",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "group-y/native tooltip",
+    "purpose": "Compare model outcomes by task category"
+  },
+  {
+    "slug": "focus-radial",
+    "family": "architecture",
+    "kind": "focus-radial",
+    "state": "hover",
+    "title": "Task profile",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "focusGroupAngle",
+    "purpose": "Compare model task profiles at one angle"
+  },
+  {
+    "slug": "selection-keyed",
+    "family": "architecture",
+    "kind": "selection-keyed",
+    "state": "selected",
+    "title": "Model shortlist",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "keyedSelection/controlledSignal",
+    "purpose": "Keep a selected model across score updates"
+  },
+  {
+    "slug": "scale-time",
+    "family": "architecture",
+    "kind": "scale-time",
+    "state": "default",
+    "title": "Daily evaluations",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "d3-scale scaleUtc/UTC formatting",
+    "purpose": "Show actual elapsed time between evaluations"
+  },
+  {
+    "slug": "scale-log",
+    "family": "architecture",
+    "kind": "scale-log",
+    "state": "default",
+    "title": "Response time",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "d3-scale scaleLog/positive domain",
+    "purpose": "Compare positive response-time magnitudes across models"
+  },
+  {
+    "slug": "renderer-hybrid",
+    "family": "architecture",
+    "kind": "renderer-hybrid",
+    "state": "default",
+    "title": "Request latency",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "native mark-level Canvas,2,000 deterministic requests;LCG32 seed42 (a=1664525,c=1013904223);tokens=round(100+1900*r);latency=clamp(0.05,2,0.12+tokens/1800+0.6*(r1+r2+r3-1.5))",
+    "purpose": "Inspect a dense request cloud with clear SVG axes"
+  },
+  {
+    "slug": "motion-update",
+    "family": "architecture",
+    "kind": "motion-update",
+    "state": "updated",
+    "title": "Model ranking",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "optional motion renderer/stable keys",
+    "purpose": "Track model rank changes after an evaluation"
+  },
+  {
+    "slug": "export-chart",
+    "family": "architecture",
+    "kind": "export-chart",
+    "state": "success",
+    "title": "Daily inference spend",
+    "subtitle": "Current week · USD",
+    "recipe": "ChartToolbar + SVG download + CSV clipboard",
+    "purpose": "Download the current evaluation view"
+  },
+  {
+    "slug": "shared-tooltip",
+    "family": "interactive",
+    "kind": "multi-line",
+    "state": "hover",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "native group focus + aligned axis Badge"
+  },
+  {
+    "slug": "keyboard-focus",
+    "family": "interactive",
+    "kind": "multi-line",
+    "state": "focus",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "same released definition + explicit state"
+  },
+  {
+    "slug": "point-selection",
+    "family": "interactive",
+    "kind": "scatter",
+    "state": "selected",
+    "title": "Quality vs cost",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "same released definition + explicit state"
+  },
+  {
+    "slug": "range-brush",
+    "family": "interactive",
+    "kind": "line",
+    "state": "brush",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "plot-aligned tick Slider + native dashed range boundaries"
+  },
+  {
+    "slug": "zoomed-range",
+    "family": "interactive",
+    "kind": "line",
+    "state": "zoom",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "native zoom + tick Slider + full-period overview"
+  },
+  {
+    "slug": "streaming-update",
+    "family": "interactive",
+    "kind": "line",
+    "state": "streaming",
+    "title": "Evaluation pass rate",
+    "subtitle": "Evaluation in progress · 846 of 1,200 prompts scored",
+    "recipe": "same released definition + explicit state"
+  },
+  {
+    "slug": "series-visibility",
+    "family": "interactive",
+    "kind": "multi-line",
+    "state": "legend-hidden",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "controlled small ghost ToggleGroup"
+  },
+  {
+    "slug": "dark-theme",
+    "family": "themes",
+    "kind": "scatter",
+    "state": "dark",
+    "title": "Quality vs cost",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "same released definition + explicit state"
+  },
+  {
+    "slug": "monochrome-theme",
+    "family": "themes",
+    "kind": "scatter",
+    "state": "monochrome",
+    "title": "Quality vs cost",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "same released definition + explicit state"
+  },
+  {
+    "slug": "custom-theme",
+    "family": "themes",
+    "kind": "scatter",
+    "state": "custom-theme",
+    "title": "Quality vs cost",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "same released definition + explicit state"
+  },
+  {
+    "slug": "loading",
+    "family": "states",
+    "kind": "line",
+    "state": "loading",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "full-width Skeleton plot and axes"
+  },
+  {
+    "slug": "empty",
+    "family": "states",
+    "kind": "line",
+    "state": "empty",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "same released definition + explicit state"
+  },
+  {
+    "slug": "invalid",
+    "family": "states",
+    "kind": "line",
+    "state": "invalid",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "same released definition + explicit state"
+  },
+  {
+    "slug": "missing",
+    "family": "states",
+    "kind": "line",
+    "state": "missing",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "same released definition + explicit state"
+  },
+  {
+    "slug": "single-point",
+    "family": "states",
+    "kind": "line",
+    "state": "single",
+    "title": "Evaluation pass rate",
+    "subtitle": "Support agent · one completed evaluation run",
+    "recipe": "same released definition + explicit state"
+  },
+  {
+    "slug": "narrow",
+    "family": "states",
+    "kind": "ranked-bars",
+    "state": "narrow",
+    "title": "Task success by model",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "same released definition + explicit state"
+  },
+  {
+    "slug": "data-table",
+    "family": "states",
+    "kind": "scatter",
+    "state": "data",
+    "title": "Quality vs cost",
+    "subtitle": "Support agent · evaluation results",
+    "recipe": "same released definition + explicit state"
+  },
+  {
+    "slug": "tooltip-keyboard",
+    "family": "architecture",
+    "kind": "tooltip-keyboard",
+    "state": "pinned",
+    "title": "Model evaluation",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "native Enter/Space/Escape/focus return",
+    "purpose": "Inspect and dismiss the same datum with keyboard"
+  },
+  {
+    "slug": "tooltip-dark",
+    "family": "architecture",
+    "kind": "tooltip-dark",
+    "state": "dark",
+    "title": "Model shortlist",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "portal theme/font/contrast",
+    "purpose": "Read a pinned result in dark analytics UI"
+  },
+  {
+    "slug": "tooltip-narrow",
+    "family": "architecture",
+    "kind": "tooltip-narrow",
+    "state": "narrow",
+    "title": "Model evaluation",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "viewport clamping/wrap",
+    "purpose": "Read full model versions and values on a narrow panel"
+  },
+  {
+    "slug": "tooltip-nullable",
+    "family": "architecture",
+    "kind": "tooltip-nullable",
+    "state": "hover",
+    "title": "Model evaluation",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "safe formatting/omitted or dash fields",
+    "purpose": "Distinguish zero,missing metadata and valid values"
+  },
+  {
+    "slug": "tooltip-dismissed",
+    "family": "architecture",
+    "kind": "tooltip-dismissed",
+    "state": "dismissed",
+    "title": "Model shortlist",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "native dismiss/unmount/focus return",
+    "purpose": "Return from pinned detail to its chart"
+  },
+  {
+    "slug": "motion-reduced",
+    "family": "architecture",
+    "kind": "motion-reduced",
+    "state": "updated",
+    "title": "Model ranking",
+    "subtitle": "Support agent · June 2026",
+    "recipe": "native reduced-motion policy",
+    "purpose": "Read the updated result with reduced motion"
+  },
+  {
+    "slug": "chart-table",
+    "family": "views",
+    "kind": "scatter",
+    "state": "chart",
+    "title": "Model comparison",
+    "subtitle": "Support agent · 1,200 evaluation prompts per model",
+    "recipe": "Tabs + Chart + Table"
+  },
+  {
+    "slug": "chart-table-controlled",
+    "family": "views",
+    "kind": "line",
+    "state": "table",
+    "title": "Daily inference spend",
+    "subtitle": "Current week · USD",
+    "recipe": "controlled Tabs + SVG download + immediate CSV copy"
+  },
+  {
+    "slug": "native-focus",
+    "family": "architecture",
+    "kind": "scatter",
+    "state": "native",
+    "title": "Quality vs cost",
+    "subtitle": "Authored colors during focus",
+    "recipe": "focusEmphasis=false"
+  },
+  {
+    "slug": "native-placement",
+    "family": "architecture",
+    "kind": "scatter",
+    "state": "native",
+    "title": "Quality vs cost",
+    "subtitle": "Native tooltip placement",
+    "recipe": "tooltipAvoidance=none"
+  },
+  {
+    "slug": "label-contrast",
+    "family": "architecture",
+    "kind": "bar",
+    "state": "contrast",
+    "title": "Evaluation results",
+    "subtitle": "Task success · one shared 0–100% scale",
+    "recipe": "Automatic SVG label colors across six color families; labelContrast=false preserves authored text"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "declaration": true,
+    "stripInternal": false,
+    "sourceMap": false,
+    "declarationMap": false,
+    "outDir": ".tmp-types",
+    "rootDir": "../..",
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noCheck": false
+  },
+  "include": [
+    "src/**/*.ts",
+    "../../src/components/ui/**/*.tsx",
+    "../../src/components/ui/**/*.ts",
+    "../../src/lib/chat-adapters/**/*.ts"
+  ]
+}

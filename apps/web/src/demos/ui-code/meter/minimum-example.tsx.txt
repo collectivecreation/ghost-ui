@@ -1,0 +1,6 @@
+import { Meter } from "@/components/ui/meter";
+import "./meter-example.css";
+function MinimumExample() {
+    return <Meter.Root className="four-meter" value={22} min={16} max={30} aria-valuetext="22 degrees Celsius in a range of 16 to 30"><Meter.Label>Room temperature</Meter.Label><Meter.Value>{() => "22 °C"}</Meter.Value><Meter.Track><Meter.Indicator /></Meter.Track><span className="four-meter__caption">Range 16–30 °C</span></Meter.Root>;
+}
+export default function Example() { return <MinimumExample />; }

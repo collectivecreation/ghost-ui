@@ -1,0 +1,119 @@
+---
+title: "Preview card"
+lede: "Preview a link destination without leaving the current task."
+crumb: "Preview card"
+description: "Preview a link destination without leaving the current task."
+---
+
+import Demo, { TriggerExample, ContentExample, PlacementExample, ArrowPreview, MultipleSourcesPreview, ControlledOpenPreview, ContentStatesExample } from "@web/demos/library/preview-card";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/preview-card.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="preview-card-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="preview-card-preview-1.css"><Demo /></Preview>
+
+<span id="thumbnail"></span>
+
+## Design guidance [#guidance]
+
+Keep the link in its sentence. Show brief context on hover or keyboard focus; keep the full content at the link's destination. The popup starts closed. Use Popover when a click must open essential content or controls.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Hover card, Hovercard.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="preview-card" />
+
+
+## Basic usage [#usage]
+
+```tsx
+import { PreviewCard } from "@/components/ui/preview-card";
+
+export function PreviewCardExample() {
+  return (
+    <PreviewCard.Root>
+      <p>
+        {"Review the "}
+        <PreviewCard.Trigger href="https://www.nngroup.com/articles/user-interviews/">
+          interview guide
+        </PreviewCard.Trigger>
+        {" before the next research session."}
+      </p>
+      <PreviewCard.Portal>
+        <PreviewCard.Positioner side="bottom" align="start" sideOffset={8}>
+          <PreviewCard.Popup>
+            <PreviewCard.Arrow />
+            User Interviews 101 · Nielsen Norman Group
+          </PreviewCard.Popup>
+        </PreviewCard.Positioner>
+      </PreviewCard.Portal>
+    </PreviewCard.Root>
+  );
+}
+```
+
+## Structures [#structure]
+
+<Structure label="Preview Card parts" items={[{id:"root",label:"PreviewCard.Root",code:true,children:[{id:"trigger",label:"PreviewCard.Trigger",code:true},{id:"portal",label:"PreviewCard.Portal",code:true,children:[{id:"positioner",label:"PreviewCard.Positioner",code:true,children:[{id:"popup",label:"PreviewCard.Popup",code:true,children:[{id:"arrow",label:"PreviewCard.Arrow",code:true}]}]}]}]}]} />
+
+`Trigger` uses Link and keeps a native anchor. `Popup` accepts caller content. `Arrow` shares Popover's joined shape; put it inside the popup, outside scrolling content.
+
+## Examples [#examples]
+
+### Trigger composition [#trigger]
+
+Use a text link, a mention composed with Link (`subtle` + `mention` tone), or an image link. Each trigger uses one native anchor. Compose the image trigger with Preview Card.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="preview-card-trigger-composition-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="preview-card-trigger-composition-2.css"><TriggerExample /></Preview>
+
+### Content composition [#content]
+
+Compose text, an image with text, or an avatar with text inside the same popup surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="preview-card-content-composition-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="preview-card-content-composition-3.css"><ContentExample /></Preview>
+
+### Placement [#placement]
+
+Set the preferred `side` and `align`. The positioner can shift or flip the popup when that space is too small.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="preview-card-placement-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="preview-card-placement-4.css"><PlacementExample /></Preview>
+
+### External link indicator [#arrow]
+
+Compose the trigger with Link's render API to use its standard destination indicator.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="preview-card-external-link-indicator-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="preview-card-external-link-indicator-5.css"><ArrowPreview /></Preview>
+
+### One popup for several links [#shared]
+
+A shared handle connects separate links to one popup. Each link supplies its own payload; the popup shows the active link's content.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="preview-card-one-popup-for-several-links-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="preview-card-one-popup-for-several-links-6.css"><MultipleSourcesPreview /></Preview>
+
+### Controlled open state [#open]
+
+The switch sets `Root.open`. `onOpenChange` keeps it in sync with hover, focus and dismissal. `triggerId` identifies the link to anchor to when the switch opens the popup. Ignore an outside-press request from the switch itself so one click changes the state once.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="preview-card-controlled-open-state-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="preview-card-controlled-open-state-7.css"><ControlledOpenPreview /></Preview>
+
+### Content states [#states]
+
+The caller owns data and loading. Loading shows skeleton lines without a spinner. Keep the destination usable while its preview loads or is unavailable. Long titles wrap within the popup width.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="preview-card-content-states-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="preview-card-content-states-8.css"><ContentStatesExample /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="PreviewCard parts" rows={[{name:"Root",type:"Base UI PreviewCard.Root<Payload>",description:"Owns open state. Supports open, defaultOpen, onOpenChange, triggerId and shared handles."},{name:"Trigger",type:"Base UI PreviewCard.Trigger<Payload>",description:"A native link styled by Link. Supports href, render, delay, closeDelay, handle and payload."},{name:"Portal",type:"Base UI PreviewCard.Portal",description:"Places content in the portal layer; accepts a container."},{name:"Positioner",type:"Base UI PreviewCard.Positioner",description:"Preferred side and alignment, sideOffset, alignOffset and collision handling."},{name:"Popup",type:"Base UI PreviewCard.Popup",description:"A surface for caller-owned content."},{name:"Arrow",type:"Base UI PreviewCard.Arrow",description:"Points to the active trigger with Popover's shared joined shape."},{name:"Action",type:'React.ComponentPropsWithRef<"button">',description:"Optional button covering the popup. Defaults to type=button; supply an accessible name and caller-owned action. Keep the trigger link usable."}]} />
+
+See the [Base UI Preview Card API](https://base-ui.com/react/components/preview-card#api-reference) for inherited props, refs, callbacks, and `render` behavior.

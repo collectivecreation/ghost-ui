@@ -1,0 +1,122 @@
+---
+title: "Navigation menu"
+lede: "Help people reach destinations through links and nested navigation."
+crumb: "Navigation menu"
+description: "Help people reach destinations through links and nested navigation."
+---
+
+import Demo, { NestedPopup, NestedInline, NestedSplit, ActiveRoute, ContentStructures, ItemCompositions, LongMenu } from "@web/demos/library/navigation-menu";
+import componentSource from "@/components/ui/navigation-menu.tsx?raw";
+import componentCss from "@/components/ui/navigation-menu.css?raw";
+import demoCss from "@web/demos/library/navigation-menu-demo.css?raw";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/navigation-menu.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="navigation-menu-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="navigation-menu-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Choose nested behavior separately from content layout. Flyouts keep a short parent list compact. Inline disclosure keeps a hierarchy in one panel. Split navigation leaves categories visible beside their destinations. Columns, grids and custom content work inside those regions.
+
+Open menus share one popup. Its position and size move together while the content slides and fades. Simple and grouped lists use one compact inset.
+
+Keep destinations as links and actions as separate buttons. Use `active` or `aria-current="page"` for the current destination; it gets a soft outline and fill, with regular text. Hover, focus and an open submenu keep their own feedback. Application routes and content remain caller-owned. These previews use placeholder links and stay on this page.
+
+## Installation [#installation]
+
+<RegistryInstall item="navigation-menu" />
+
+Inline examples also compose `TreeView`. The mixed-content example composes Button. Each preview includes the source and layout CSS it uses.
+
+
+## Basic usage [#usage]
+
+Pair each trigger with its content inside an item. One popup hosts the active content.
+
+<CodeBlock code={"import { NavigationMenu } from \"@/components/ui/navigation-menu\";\nimport { Button } from \"@/components/ui/button\";\n\nexport function NavigationMenuExample() {\n  return (\n    <NavigationMenu.Root aria-label=\"Workspace navigation\">\n      <NavigationMenu.List>\n        <NavigationMenu.Item>\n          <NavigationMenu.Trigger>Projects</NavigationMenu.Trigger>\n          <NavigationMenu.Content>\n            <ul>\n              <li>\n                <NavigationMenu.Link href=\"/projects/research\" active>\n                  Research\n                </NavigationMenu.Link>\n              </li>\n              <li>\n                <NavigationMenu.Link href=\"/projects/roadmap\">\n                  Roadmap\n                </NavigationMenu.Link>\n              </li>\n            </ul>\n          </NavigationMenu.Content>\n        </NavigationMenu.Item>\n        <NavigationMenu.Item>\n          <Button variant=\"ghost\" render={<NavigationMenu.Link href=\"#\" />}>\n            Docs\n          </Button>\n        </NavigationMenu.Item>\n      </NavigationMenu.List>\n      <NavigationMenu.Portal>\n        <NavigationMenu.Positioner>\n          <NavigationMenu.Popup>\n            <NavigationMenu.Arrow />\n            <NavigationMenu.Viewport />\n          </NavigationMenu.Popup>\n        </NavigationMenu.Positioner>\n      </NavigationMenu.Portal>\n    </NavigationMenu.Root>\n  );\n}"} language="tsx" />
+
+## Structures [#structures]
+
+`NavigationMenu.Icon` is an optional indicator inside `NavigationMenu.Trigger`.
+
+`Content` stays inside its owning `Item`; Base UI places its rendered content in the active `Viewport`. `Arrow` is optional and uses the same smooth shape as Popover. `Trigger` uses Button by default. Compose a top-level direct link with Button too, so its height, corner scale and hover treatment match the triggers. Use `render` for a custom trigger or router link. When the router uses a `to` prop, also pass its resolved `href` to `NavigationMenu.Link` so the link retains native enabled semantics.
+
+<Structure items={[{"id":"root","label":"NavigationMenu.Root","code":true,"children":[{"id":"list","label":"NavigationMenu.List","code":true,"children":[{"id":"item","label":"NavigationMenu.Item","code":true,"children":[{"id":"trigger","label":"NavigationMenu.Trigger (optional caller icon)","code":true},{"id":"content","label":"NavigationMenu.Content (caller links or content)","code":true}]},{"id":"direct-item","label":"NavigationMenu.Item","code":true,"children":[{"id":"direct-link","label":"NavigationMenu.Link (direct destination)","code":true}]}]},{"id":"portal","label":"NavigationMenu.Portal","code":true,"children":[{"id":"positioner","label":"NavigationMenu.Positioner","code":true,"children":[{"id":"popup","label":"NavigationMenu.Popup","code":true,"children":[{"id":"arrow","label":"NavigationMenu.Arrow (optional)","code":true},{"id":"viewport","label":"NavigationMenu.Viewport","code":true}]}]}]}]}]} label="Navigation menu structure" />
+
+## Examples [#examples]
+
+### Item composition [#item-composition]
+
+Projects uses plain labels. Collections adds icons. Templates includes supporting text.
+
+<span id="text-items" /><span id="icon-items" /><span id="supporting-text" />
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="navigation-menu-item-composition-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="navigation-menu-item-composition-2.css"><ItemCompositions /></Preview>
+
+### Organization [#content-structure]
+
+Projects uses one column. Templates groups related destinations. Explore uses a grid. What's new adds a release preview beside quick links.
+
+<span id="compact-links" /><span id="described-templates" /><span id="grid" /><span id="mixed-content" />
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="navigation-menu-organization-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="navigation-menu-organization-3.css"><ContentStructures /></Preview>
+
+### Nested panel behavior [#nested-behavior]
+
+#### Flyout [#nested-popup]
+
+Four levels open in separate panels. Each tier keeps sibling destinations together.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="navigation-menu-flyout-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="navigation-menu-flyout-4.css"><NestedPopup /></Preview>
+
+#### Inline [#nested-inline]
+
+Expand project sections within one menu. Each branch starts collapsed. The panel reserves space for its deepest row; only the latest chosen level stays highlighted.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="navigation-menu-inline-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="navigation-menu-inline-5.css"><NestedInline /></Preview>
+
+#### Split [#nested-split]
+
+Choose a category to reveal the next column. Four levels open gradually; changing an earlier category resets its deeper choices. Columns stack on narrow screens.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="navigation-menu-split-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="navigation-menu-split-6.css"><NestedSplit /></Preview>
+
+### Navigation states [#states]
+
+#### Current page [#active-route]
+
+Every root opens a menu. The soft outline follows the current destination inside its panel. This demo keeps the current page in local state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="navigation-menu-current-page-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="navigation-menu-current-page-7.css"><ActiveRoute /></Preview>
+
+### Edge cases [#edge-cases]
+
+#### Long labels and scrolling [#long-menu]
+
+Labels wrap inside the available width. The viewport scrolls when content exceeds the available height; the outer tip stays visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="navigation-menu-long-labels-and-scrolling-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="navigation-menu-long-labels-and-scrolling-8.css"><LongMenu /></Preview>
+
+## API reference [#api]
+
+All installed Base UI Navigation Menu props remain available. Native attributes, refs and `render` composition pass through. The caller owns open state, routes, category content and actions.
+
+<ApiTable rows={[
+  { name: "Root", type: "Base UI NavigationMenu.Root", description: "Controlled value/onValueChange or defaultValue; orientation defaults to horizontal. Retains Base UI opening and closing delays." },
+  { name: "List / Item / Content", type: "Base UI parts", description: "Group entries and associate each trigger with its caller-owned destination region." },
+  { name: "Trigger", type: "Base UI NavigationMenu.Trigger", description: "Uses a ghost Button by default. Retains disabled, focus and render composition." },
+  { name: "Link", type: "Base UI NavigationMenu.Link", description: "Native anchor with optional router render. active defaults to false; active or aria-current=page applies the shared soft outline and fill without a checkmark or heavier font. closeOnClick retains the Base UI default false; set it when a local action should close its owning root." },
+  { name: "Positioner", type: "Base UI NavigationMenu.Positioner", description: "align defaults to start; sideOffset defaults to 8px. Retains collision handling and caller overrides. Side flyouts align their first/current destination row with the trigger; alignOffset overrides that calculation." },
+  { name: "Popup / Viewport", type: "Base UI parts", description: "Popup owns one border and a shape-following shadow. Viewport bounds and scrolls content. Content fits its widest item with a 10rem minimum and viewport cap. Set --ui-navigation-min-width or --ui-navigation-width in a caller class when the layout needs a different minimum or preferred width. Content owns the compact inset." },
+  { name: "Arrow", type: "Base UI NavigationMenu.Arrow", description: "Optional. Reuses Popover's smooth tip artwork and side-aware styling. Custom children replace the default artwork." },
+  { name: "Portal / Backdrop / Icon", type: "Base UI parts", description: "Optional positioning, backdrop and disclosure-icon composition." },
+]} caption="Navigation menu parts" />
+
+<CodeBlock code={componentSource} language="tsx" />
+
+See the [Base UI Navigation Menu API](https://base-ui.com/react/components/navigation-menu#api-reference) for inherited props, callbacks, refs, and `render` behavior.

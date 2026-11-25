@@ -1,0 +1,208 @@
+/* Portable Postcard layout. The personal-site Ghost Editorial artboards own
+ * the composition; the host supplies Ghost tokens. No utility compiler needed. */
+[data-ui-postcard],
+.ui-postcard {
+  --postcard-paper: var(--background-primary-subtle, var(--card));
+  --postcard-hover: var(--secondary, var(--secondary));
+  --postcard-ink: var(--foreground, #242423);
+  --postcard-muted: var(--muted-foreground, #686862);
+  --postcard-line: var(--ring, #c9c9c2);
+  --postcard-focus: var(--ring, #3c3c37);
+  --postcard-font: var(--font-sans, "IBM Plex Sans", sans-serif);
+  --postcard-hand: "Nothing You Could Do", cursive;
+  box-sizing: border-box;
+  color: var(--postcard-ink);
+  font: 400 14px/1.5 var(--postcard-font);
+}
+[data-ui-postcard] *, [data-ui-postcard] *::before, [data-ui-postcard] *::after { box-sizing: border-box; }
+[data-ui-postcard].ui-postcard-root[data-slot="tabs"] {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 496px; /* Reference artboard: 464px content + two 16px insets. */
+  min-width: 0;
+  margin-inline: auto;
+  container: ui-postcard / inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  perspective: 1200px;
+}
+.ui-postcard-flip-face {
+  display: grid;
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: visible;
+  transform: rotateY(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: transform var(--motion-long) var(--motion-ease), visibility 0s;
+}
+.ui-postcard-face-hidden {
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform var(--motion-long) var(--motion-ease), visibility 0s var(--motion-long);
+}
+.ui-postcard-flip-face:not(.ui-postcard-flip-back).ui-postcard-face-hidden { transform: rotateY(180deg); }
+.ui-postcard-flip-back.ui-postcard-face-hidden { transform: rotateY(-180deg); }
+[data-ui-postcard].ui-postcard {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 366px; /* Reference minimum; long letters increase both faces. */
+  padding: calc(var(--space-card-y, 16px) - 1px) calc(var(--space-card-x, 16px) - 1px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: none;
+  background: transparent;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.ui-postcard[data-variant="subtle"] { background: var(--postcard-paper); }
+.ui-postcard-background-progress {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  --ui-progress-background-duration: 0ms;
+}
+.ui-postcard-front .ui-postcard-background-progress {
+  z-index: 2;
+}
+.ui-postcard-back-grid,
+.ui-postcard-photo,
+.ui-postcard-front-copy { z-index: 1; }
+.ui-postcard-back-grid { position: relative; }
+.ui-postcard-front-copy { z-index: 3; }
+.ui-postcard-flip:focus-within .ui-postcard,
+.ui-postcard:focus-within { background: var(--postcard-hover); }
+@media (hover: hover) {
+  .ui-postcard-flip:hover .ui-postcard,
+  .ui-postcard:hover { background: var(--postcard-hover); }
+}
+.ui-postcard-back-grid { display: grid; gap: 20px; min-height: 334px; }
+.ui-postcard-back-grid[data-address] { grid-template-columns: minmax(0, 1.55fr) minmax(150px, .9fr); }
+.ui-postcard-letter, .ui-postcard-header { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.ui-postcard-letter { padding-bottom: 8px; }
+.ui-postcard .ui-postcard-letter p { margin: 0; font: inherit; }
+.ui-postcard .ui-postcard-letter strong { font-weight: 500; }
+.ui-postcard .ui-postcard-letter .ui-postcard-closing { font-style: italic; }
+.ui-postcard .ui-postcard-letter .ui-postcard-signature { margin-top: 12px; text-align: right; font-style: italic; }
+/* Message wrapper is transparent on desktop so flex gaps match the flat layout. */
+.ui-postcard-message { display: contents; }
+.ui-postcard-toggle { display: none; position: relative; align-self: start; padding: 0; border: 0; background: none; color: var(--postcard-muted); font: inherit; font-size: var(--font-size-caption, 12px); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* 44px touch target without moving layout (gestures checklist). */
+.ui-postcard-toggle::before { content: ""; position: absolute; inset: -12px -8px; }
+.ui-postcard-back-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding-left: 16px;
+  border-left: 1px solid color-mix(in srgb, var(--postcard-ink) 14%, transparent);
+}
+.ui-postcard-address-fields { display: flex; flex-direction: column; justify-content: end; gap: 16px; margin-top: auto; min-width: 0; }
+.ui-postcard-address-block { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ui-postcard-address-row { display: contents; }
+.ui-postcard-address-label { font-size: var(--font-size-caption, 12px); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--postcard-muted); }
+.ui-postcard-address-line { min-height: 21px; padding-bottom: 4px; border-bottom: 1px solid var(--postcard-line); font-size: var(--font-size-caption, 12px); text-align: right; color: var(--postcard-muted); }
+/* Stamp shadow lives on a wrapper: the perforation mask would clip a same-element shadow. */
+[data-ui-postcard].ui-stamp-wrap {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  filter: drop-shadow(0 1px 1px rgb(24 24 23 / 0.22)) drop-shadow(0 5px 12px rgb(24 24 23 / 0.12));
+}
+[data-ui-postcard].ui-stamp {
+  position: relative;
+  flex: none;
+  width: 72px;
+  aspect-ratio: 4 / 5;
+  margin-left: auto;
+  padding: 8px;
+  background: var(--background, var(--card));
+  mask-image: radial-gradient(circle at 50% 0, transparent 2.7px, black 2.8px), radial-gradient(circle at 50% 100%, transparent 2.7px, black 2.8px), radial-gradient(circle at 0 50%, transparent 2.7px, black 2.8px), radial-gradient(circle at 100% 50%, transparent 2.7px, black 2.8px);
+  mask-size: 7px 100%, 7px 100%, 100% 8px, 100% 8px;
+  mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  mask-composite: intersect;
+}
+.ui-stamp-image { position: absolute; inset: 8px; display: block; overflow: hidden; }
+.ui-stamp img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1.08); transform-origin: 50% 15%; }
+.ui-postcard[data-variant="ghost"] .ui-stamp { background: var(--postcard-hover); }
+.ui-postcard-photo { position: absolute; inset: 16px; overflow: hidden; border-radius: 2px; }
+.ui-postcard-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, var(--color-scrim) 100%);
+  pointer-events: none;
+}
+.ui-postcard-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ui-postcard-photo-effect { position: absolute; inset: 0; pointer-events: none; }
+.ui-postcard-front-copy { position: absolute; inset: auto 32px 30px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--color-on-media); }
+.ui-postcard-front-copy .ui-postcard-quote { margin: 0; font: 400 38px/.98 var(--postcard-hand); letter-spacing: -.035em; white-space: pre-line; text-wrap: balance; }
+.ui-postcard-caption { color: inherit; font: 400 var(--font-size-caption, 12px)/1.35 var(--postcard-hand); text-transform: uppercase; text-decoration: none; }
+.ui-postcard-caption:focus-visible { outline: var(--focus-border-width) solid currentColor; outline-offset: var(--focus-outline-offset); }
+.postcard-switcher { display: flex; justify-content: center; width: 100%; }
+.ui-postcard-expanded {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto; }
+.ui-postcard-expanded .ui-postcard-root { max-width: 100%; }
+.ui-postcard-dialog-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The visible face owns height; a long letter must not stretch its cover photo. */
+@container ui-postcard (max-width: 459px) {
+  /* Back is the baseline: front drops its own ratio and stretches to fill. */
+  [data-ui-postcard].ui-postcard-front { min-height: 0; aspect-ratio: 4 / 5; }
+  [data-ui-postcard].ui-postcard-root:has(.ui-postcard-back) .ui-postcard-front { aspect-ratio: auto; }
+  /* Shorter flip on small screens; visibility delay must match the transform. */
+  .ui-postcard-flip-face {
+    -webkit-backface-visibility: hidden;
+    touch-action: manipulation;
+    transition: transform var(--motion-standard) var(--motion-ease), visibility 0s;
+  }
+  .ui-postcard-face-hidden { transition: transform var(--motion-standard) var(--motion-ease), visibility 0s var(--motion-standard); }
+  .ui-postcard-back-grid[data-address] { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ui-postcard-back-side { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: 12px; padding: 14px 0 0; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--postcard-ink) 14%, transparent); }
+  .ui-postcard-back-side:not(:has(.ui-stamp)) { grid-template-columns: minmax(0, 1fr); }
+  .ui-postcard-back-side .ui-stamp { width: 56px; padding: 6px; margin: 0; }
+  .ui-postcard-back-side .ui-stamp-wrap { margin: 0; }
+  .ui-postcard-back-side .ui-stamp-image { inset: 6px; }
+  /* From/To share the underlined row with their value; date gets its own row. */
+  .ui-postcard-address-fields { width: 100%; gap: 8px; }
+  .ui-postcard-address-block { gap: 0; }
+  .ui-postcard-address-row { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--postcard-line); }
+  .ui-postcard-address-label { flex: none; }
+  .ui-postcard-address-line { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: flex-end; height: 21px; padding-bottom: 0; border-bottom: 0; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Short back matches the portrait front: quiet labels, no clock line, clamped letter. */
+  .ui-postcard-address-label { font-size: 11px; font-weight: 400; }
+  .ui-postcard-address-time { display: none; }
+  .ui-postcard-message { display: block; }
+  .ui-postcard-letter:not([data-expanded]) .ui-postcard-message { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; line-clamp: 9; overflow: hidden; }
+  /* Read more keeps the card intact: the same box becomes scrollable. */
+  .ui-postcard-letter[data-expanded] .ui-postcard-message { max-height: 15em; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; }
+  /* Toggle text sits directly under the letter inside a 40px hit area. */
+  .ui-postcard-letter { gap: 2px; padding-bottom: 0; }
+  .ui-postcard-toggle { display: flex; height: 40px; align-items: flex-start; padding-top: 0; margin-top: 13px; }
+  .ui-postcard-toggle::before { inset: 0; }
+  .ui-postcard-front-copy { inset-inline: 28px; }
+  .ui-postcard-front-copy .ui-postcard-quote { font-size: clamp(24px, 8cqi, 34px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-postcard-flip-face, .ui-postcard-face-hidden { transition: none; }
+  .ui-postcard-background-progress { display: none; }
+}
+/* Height baseline is the tallest face at every width: hidden faces stay in
+ * flow, so front and back share one row height and the flip never jumps.
+ * The visible front stretches to fill it (cover photo + caption adjust). */
+[data-ui-postcard].ui-postcard-flip-face[aria-hidden="true"] { display: grid; }
+.postcard-switcher { grid-column: 1; grid-row: 2; align-items: center; gap: var(--space-2); }
+
+.ui-postcard-root[data-keyboard] .ui-postcard-flip-face { transition: none; }
+
+.postcard-switcher [role="tab"] { gap: var(--space-1); }
+.postcard-switcher .ui-kbd { --ui-kbd-background: transparent; }
+
+.ui-postcard-root { -webkit-tap-highlight-color: transparent; }
+.ui-postcard-root:focus { outline: none; }
+.ui-postcard-root:focus-visible > .ui-postcard[aria-hidden="false"],
+.ui-postcard:focus-visible { outline: none; border-color: var(--postcard-focus); }

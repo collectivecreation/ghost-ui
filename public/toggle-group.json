@@ -1,0 +1,28 @@
+{
+  "name": "toggle-group",
+  "type": "registry:ui",
+  "title": "Toggle Group",
+  "description": "Related single or multiple toggle choices.",
+  "dependencies": [
+    "@base-ui/react@1.8.0"
+  ],
+  "registryDependencies": [
+    "ghost-tokens",
+    "toggle"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/toggle-group.tsx",
+      "type": "registry:component",
+      "target": "@ui/toggle-group.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { ToggleGroup as BaseToggleGroup } from \"@base-ui/react/toggle-group\";\nimport { ToggleDefaultsContext, type ToggleContent, type ToggleSize, type ToggleVariant, type ToggleCounterPosition, type TogglePressedAppearance } from \"./toggle\";\nimport \"./toggle-group.css\";\n\nexport type ToggleGroupProps = Omit<React.ComponentProps<typeof BaseToggleGroup>, \"className\"> & {\n  content?: ToggleContent;\n  variant?: ToggleVariant;\n  size?: ToggleSize;\n  counterPosition?: ToggleCounterPosition;\n  pressedAppearance?: TogglePressedAppearance;\n  orientation?: \"horizontal\" | \"vertical\";\n  className?: React.ComponentProps<typeof BaseToggleGroup>[\"className\"];\n};\n\nexport const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(function ToggleGroup(\n  { content = \"icon\", variant = \"ghost\", size = \"base\", counterPosition = \"right\", pressedAppearance, orientation = \"horizontal\", className, ...props }, ref,\n) {\n  return <ToggleDefaultsContext.Provider value={{ content, variant, size, counterPosition, pressedAppearance }}>\n    <BaseToggleGroup {...props} ref={ref} orientation={orientation} data-slot=\"toggle-group\"\n      data-variant={variant} data-content={content} className={typeof className === \"function\"\n        ? (state) => [\"ui-toggle-group\", className(state)].filter(Boolean).join(\" \")\n        : [\"ui-toggle-group\", className].filter(Boolean).join(\" \")} />\n  </ToggleDefaultsContext.Provider>;\n});\n"
+    },
+    {
+      "path": "src/components/ui/toggle-group.css",
+      "type": "registry:file",
+      "target": "@ui/toggle-group.css",
+      "content": ".ui-toggle-group { display: inline-flex; align-items: center; width: max-content; max-width: 100%; gap: var(--space-1); flex-wrap: wrap; }\n.ui-toggle-group > .ui-toggle { align-self: center; }\n.ui-toggle-group[data-orientation=\"vertical\"] { flex-direction: column; flex-wrap: nowrap; }\n.ui-toggle-group[data-orientation=\"vertical\"] > .ui-toggle:not([data-content=\"icon\"]) { align-self: stretch; justify-content: flex-start; width: 100%; }\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

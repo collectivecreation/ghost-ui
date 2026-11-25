@@ -1,0 +1,10 @@
+// apps/web/src/demos/ui/time.tsx
+import * as React from "react";
+import { TimeInput } from "@/components/ui/time-input";
+import { TimePicker } from "@/components/ui/time-picker";
+function TimeInputReadOnlyDemo() {
+  return <TimeInput label="Start time" defaultValue="09:00" readOnly name="start-time" />;
+}
+export {
+  TimeInputReadOnlyDemo as default
+};

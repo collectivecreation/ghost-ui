@@ -1,0 +1,193 @@
+.ui-fill-in-the-blank {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 10 / 7);
+}
+.ui-fill-in-the-blank__sentence {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.ui-fill-in-the-blank__text {
+  overflow-wrap: anywhere;
+}
+.ui-fill-in-the-blank__text[data-punctuation] { margin-inline-start: calc(-1 * var(--space-3)); }
+/* Input retains its shared height. Native content sizing grows each centered answer. */
+.ui-fill-in-the-blank__slot {
+  --blank-border-color: var(--input);
+  display: inline-flex;
+  flex: 0 1 auto;
+  width: max-content;
+  min-width: 0;
+  max-width: 100%;
+  position: relative;
+}
+.ui-fill-in-the-blank__slot .ui-fill-in-the-blank__input,
+.ui-fill-in-the-blank__slot .ui-fill-in-the-blank__select {
+  field-sizing: content;
+  width: auto;
+  min-width: 100px;
+  max-width: 100%;
+  text-align: center;
+  border-color: var(--blank-border-color);
+  color: var(--foreground);
+  font: inherit;
+}
+.ui-fill-in-the-blank__select {
+  justify-content: center;
+}
+@media (pointer: coarse) {
+  .ui-fill-in-the-blank { font-size: max(16px, var(--font-size-base)); }
+}
+.ui-fill-in-the-blank__slot:where(:not([data-disabled])):is(:focus-within, [data-drop-target="true"]) {
+  --blank-border-color: var(--input-focus-border-color);
+}
+.ui-fill-in-the-blank__slot[data-status="correct"] {
+  --blank-border-color: var(--color-success);
+}
+.ui-fill-in-the-blank__slot[data-status="incorrect"] {
+  --blank-border-color: var(--destructive);
+}
+.ui-fill-in-the-blank__bank {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.ui-fill-in-the-blank__separator {
+  width: 100%;
+  margin: 0;
+}
+.ui-fill-in-the-blank__options {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.ui-fill-in-the-blank__option {
+  --blank-border-color: var(--input);
+  position: relative;
+  flex-shrink: 0;
+  max-width: 100%;
+  border: 1px solid transparent;
+  background: var(--secondary);
+}
+.ui-fill-in-the-blank__option:hover:not(:disabled),
+.ui-fill-in-the-blank__option:focus-visible {
+  --blank-border-color: var(--input-focus-border-color);
+}
+.ui-fill-in-the-blank__option[data-dragging="true"] {
+  opacity: 0.6;
+}
+.ui-fill-in-the-blank[data-choice-layout="vertical"]
+  .ui-fill-in-the-blank__options {
+  align-items: flex-start;
+  flex-direction: column;
+}
+.ui-fill-in-the-blank[data-choice-layout="scroll"]
+  .ui-fill-in-the-blank__options {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: var(--space-1);
+  scroll-padding-inline: var(--space-1);
+}
+.ui-fill-in-the-blank[data-choice-layout="scroll"]
+  .ui-fill-in-the-blank__option {
+  max-width: none;
+}
+.ui-fill-in-the-blank__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ui-fill-in-the-blank__feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--font-size-caption);
+  line-height: var(--leading-copy);
+}
+.ui-fill-in-the-blank__hint {
+  color: var(--muted-foreground);
+}
+.ui-fill-in-the-blank__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ui-fill-in-the-blank__status svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  stroke-width: var(--icon-stroke);
+  flex-shrink: 0;
+}
+.ui-fill-in-the-blank__feedback[data-status="correct"]
+  .ui-fill-in-the-blank__status {
+  color: var(--color-success);
+}
+.ui-fill-in-the-blank__feedback[data-status="incorrect"]
+  .ui-fill-in-the-blank__status {
+  color: var(--color-danger-strong);
+}
+.ui-fill-in-the-blank[data-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.ui-fill-in-the-blank__form-select {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Native borders keep one continuous cadence around every control. */
+.ui-fill-in-the-blank[data-variant] .ui-fill-in-the-blank__slot :is(.ui-fill-in-the-blank__input, .ui-fill-in-the-blank__select) {
+  border-color: var(--blank-border-color);
+  border-style: solid;
+  outline: none;
+  box-shadow: none;
+}
+.ui-fill-in-the-blank[data-variant] .ui-fill-in-the-blank__slot[data-empty="true"] :is(.ui-fill-in-the-blank__input, .ui-fill-in-the-blank__select) { border-style: dashed; }
+.ui-fill-in-the-blank[data-variant] .ui-fill-in-the-blank__option {
+  background: var(--secondary);
+  border-color: var(--blank-border-color);
+}
+.ui-fill-in-the-blank[data-variant] .ui-fill-in-the-blank__option { border-style: dotted; }
+.ui-fill-in-the-blank[data-variant] .ui-fill-in-the-blank__option:not(:disabled):is(:hover, :focus-visible, :active) { border-style: solid; }
+.ui-fill-in-the-blank[data-variant="underline"] .ui-fill-in-the-blank__slot :is(.ui-fill-in-the-blank__input, .ui-fill-in-the-blank__select),
+.ui-fill-in-the-blank[data-variant="underline"] .ui-fill-in-the-blank__option {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+}
+.ui-fill-in-the-blank__select { gap: var(--space-2); }
+.ui-fill-in-the-blank__select > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ui-fill-in-the-blank__identity { position: absolute; inset-inline-start: var(--space-2); inset-block-start: 50%; transform: translateY(-50%); pointer-events: none; }
+.ui-fill-in-the-blank__slot[data-has-identity] .ui-fill-in-the-blank__input { padding-inline-start: calc(var(--space-8) + var(--space-1)); }
+.ui-fill-in-the-blank__required { position: absolute; inset-block-start: var(--space-1); inset-inline-end: var(--space-2); font-size: var(--font-size-xs); line-height: 1; color: var(--destructive); pointer-events: none; }
+.ui-fill-in-the-blank__slot[data-required] :is(.ui-fill-in-the-blank__input, .ui-fill-in-the-blank__select) { padding-inline-end: var(--space-6); }
+.ui-fill-in-the-blank__option:not(:disabled) { cursor: grab; }
+.ui-fill-in-the-blank__option[data-dragging="true"] { cursor: grabbing; }
+.ui-fill-in-the-blank .ui-fill-in-the-blank__option .ui-fill-in-the-blank__grip {
+  display: none;
+  flex: none;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.ui-fill-in-the-blank__option:not(:disabled):not([data-drag-active]):is(:hover, :focus-visible) .ui-fill-in-the-blank__grip { display: block; }
+.ui-fill-in-the-blank__option:not(:disabled):not([data-disabled]):not([data-dragging]) { opacity: 1; }
+.ui-fill-in-the-blank__scroll { width: 100%; height: auto; min-width: 0; }
+.ui-fill-in-the-blank__slot:has([aria-invalid="true"]) { --blank-border-color: var(--destructive); }
+.ui-fill-in-the-blank__scroll > .ui-scroll-viewport { width: 100%; height: auto; padding-block-end: var(--space-3); }
+.ui-fill-in-the-blank[data-choice-layout="scroll"] .ui-fill-in-the-blank__options { width: max-content; min-width: 100%; overflow: visible; box-sizing: border-box; }

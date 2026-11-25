@@ -1,0 +1,16 @@
+// apps/web/src/demos/ui/date-picker-variants.tsx
+import * as React from "react";
+import { DatePicker as DatePicker2 } from "@/components/ui/date-picker";
+import { TimeInput } from "@/components/ui/time-input";
+
+// apps/web/src/demos/ui/date-picker-presets.tsx
+import { DatePicker } from "@/components/ui/date-picker";
+
+// apps/web/src/demos/ui/date-picker-variants.tsx
+function DatePickerMultipleTimeDemo() {
+  const [time, setTime] = React.useState("09:00");
+  return <DatePicker2 mode="multiple" name="workshop-dates" defaultValue={["2026-10-21", "2026-10-24", "2026-10-28"]} footer={<TimeInput label="Time for each date" name="workshop-time" value={time} onValueChange={setTime} minuteStep={5} />} />;
+}
+export {
+  DatePickerMultipleTimeDemo as default
+};

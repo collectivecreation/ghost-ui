@@ -1,0 +1,10 @@
+// apps/web/src/demos/ui/date-picker-variants.tsx
+import { DatePicker } from "@/components/ui/date-picker";
+function DatePickerDisabledDemo() {
+  return <DatePicker disabled defaultValue="2026-10-21" />;
+}
+var stdin_default = DatePickerDisabledDemo;
+export {
+  DatePickerDisabledDemo,
+  stdin_default as default
+};

@@ -1,0 +1,143 @@
+---
+title: "Context menu"
+lede: "Open commands tied to the content being acted on."
+crumb: "Context menu"
+description: "Open commands tied to the content being acted on."
+---
+
+import { ContextLeadingLinkDemo, ContextTrailingLinkDemo } from "@web/demos/ui/link";
+
+import Demo from "@web/demos/library/context-menu";
+import contextmenuSource from "@web/demos/library/context-menu.tsx?raw";
+import contextmenuCss from "@/components/ui/context-menu.css?raw";
+import menuCss from "@/components/ui/dropdown-menu.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/context-menu.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="context-menu-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="context-menu-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Selected options use a trailing checkmark. Their resting background stays transparent; hover and keyboard focus provide the row highlight.
+
+Use a context menu for commands tied to the target. It opens from the browser context-menu event, including right-click and keyboard context-menu commands where the browser exposes them; touch users can long-press. Keep equivalent visible actions available for users who do not discover these gestures. The target is caller content; give it a useful accessible name when its purpose is not clear from surrounding text.
+
+## Installation [#installation]
+
+<RegistryInstall item="context-menu" />
+
+
+## Basic usage [#usage]
+
+This composition keeps the required positioning layer and names the action menu for assistive technology. On touch devices, Base UI also supports the native context gesture.
+
+<CodeBlock code={"import { ContextMenu } from \"@/components/ui/context-menu\";\n\nexport function ContextMenuExample() {\n  return (\n    <ContextMenu.Root>\n      <ContextMenu.Trigger aria-label=\"Page actions\">\n        Right click anywhere in this area\n      </ContextMenu.Trigger>\n      <ContextMenu.Portal>\n        <ContextMenu.Positioner>\n          <ContextMenu.Popup aria-label=\"Page actions\">\n            <ContextMenu.Item>Rename</ContextMenu.Item>\n          </ContextMenu.Popup>\n        </ContextMenu.Positioner>\n      </ContextMenu.Portal>\n    </ContextMenu.Root>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+`Root` owns open state. `Trigger` is caller-owned content; the browser context-menu event opens it. `Portal` and `Positioner` place the popup by the pointer or a supplied custom anchor. `Popup` contains actions, optional groups and separators, and nested submenu roots. Checkbox and radio items retain their respective state semantics and use trailing check indicators.
+
+<Structure items={[{"id":"context-menu-part-21","label":"ContextMenu.Root","code":true,"children":[{"id":"context-menu-part-17","label":"ContextMenu.Trigger","code":true},{"id":"context-menu-part-20","label":"ContextMenu.Portal","code":true,"children":[{"id":"context-menu-part-19","label":"ContextMenu.Positioner","code":true,"children":[{"id":"context-menu-part-18","label":"ContextMenu.Popup","code":true,"children":[{"id":"context-menu-part-3","label":"ContextMenu.Group (optional)","code":true,"children":[{"id":"context-menu-part-1","label":"ContextMenu.GroupLabel (optional)","code":true},{"id":"context-menu-part-2","label":"ContextMenu.Item","code":true}]},{"id":"context-menu-part-4","label":"ContextMenu.LinkItem (optional)","code":true},{"id":"context-menu-part-6","label":"ContextMenu.CheckboxItem (optional)","code":true,"children":[{"id":"context-menu-part-5","label":"ContextMenu.CheckboxItemIndicator","code":true}]},{"id":"context-menu-part-9","label":"ContextMenu.RadioGroup (optional)","code":true,"children":[{"id":"context-menu-part-8","label":"ContextMenu.RadioItem","code":true,"children":[{"id":"context-menu-part-7","label":"ContextMenu.RadioItemIndicator","code":true}]}]},{"id":"context-menu-part-10","label":"ContextMenu.Separator (optional)","code":true},{"id":"context-menu-part-16","label":"ContextMenu.SubmenuRoot (optional)","code":true,"children":[{"id":"context-menu-part-11","label":"ContextMenu.SubmenuTrigger","code":true},{"id":"context-menu-part-15","label":"ContextMenu.Portal","code":true,"children":[{"id":"context-menu-part-14","label":"ContextMenu.Positioner","code":true,"children":[{"id":"context-menu-part-13","label":"ContextMenu.Popup","code":true,"children":[{"id":"context-menu-part-12","label":"ContextMenu.Item","code":true}]}]}]}]}]}]}]}]}]} label="Context menu structure" />
+
+## Examples [#examples]
+
+### Item composition [#menu-composition]
+
+#### Short action list [#example-basic]
+
+Use a short action list for the common task. The preview supports copying and downloading.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="context-menu-short-action-list-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="context-menu-short-action-list-2.css"><Demo example="basic" /></Preview>
+
+<a id="navigation-links" />
+
+#### Leading element [#context-leading]
+
+Place a leading icon before each link label. The existing Link example keeps native anchor behavior and inherits the menu row styling.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="context-menu-leading-element-3.css" code={DOC_EXAMPLES["preview-3"].code} filename="context-menu-leading-element-3.jsx"><ContextLeadingLinkDemo /></Preview>
+
+#### Trailing icon [#context-trailing]
+
+Place a trailing icon after the label and mark it with `data-menu-trailing` so it stays in the trailing column.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="context-menu-trailing-icon-4.css" code={DOC_EXAMPLES["preview-4"].code} filename="context-menu-trailing-icon-4.jsx"><ContextTrailingLinkDemo /></Preview>
+
+#### Trailing icon and keyboard shortcut [#example-icons-shortcuts]
+
+Use an icon and shortcut label to help scan an action. Showing a Kbd does not register a keyboard shortcut; this example handles Command+C separately.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="context-menu-trailing-icon-and-keyboard-shortcut-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="context-menu-trailing-icon-and-keyboard-shortcut-5.css"><Demo example="icons" /></Preview>
+
+### Organization [#menu-organization]
+
+#### Groups [#example-groups-links]
+
+Group related commands and pass `Link` to `LinkItem` through its `render` prop for native navigation. Use `variant="plain"`, `icon={false}` and `underline="none"` to inherit menu styling. Wrap the label in a `span` and mark the trailing icon with `data-menu-trailing`, as shown in [Link's context menu example](/components/link#context-trailing). The menu aligns and styles the icon. Demo links keep their anchor styling but do not navigate.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="context-menu-groups-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="context-menu-groups-6.css"><Demo example="groups" /></Preview>
+
+#### Submenu [#example-submenu]
+
+Use a single submenu for a real local destination choice. The chosen destination remains checked when you reopen the submenu.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="context-menu-submenu-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="context-menu-submenu-7.css"><Demo example="submenu" /></Preview>
+
+### Selection [#menu-as-selection]
+
+#### Single choice [#example-radio]
+
+Use `ContextMenu.RadioGroup` when one value must be selected. Each row shows a trailing check when selected.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="context-menu-single-choice-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="context-menu-single-choice-8.css"><Demo example="radio" /></Preview>
+
+#### Multiple choice [#example-checkbox]
+
+Use a checkbox item for an independent preference. The preview controls its checked state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="context-menu-multiple-choice-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="context-menu-multiple-choice-9.css"><Demo example="checkbox" /></Preview>
+
+### Edge cases [#edge-cases]
+
+#### Long labels [#example-long-label]
+
+Long action names wrap within the available popup width; test meaningful content near viewport edges.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="context-menu-long-labels-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="context-menu-long-labels-10.css"><Demo example="long" /></Preview>
+
+#### Mixed composition [#example-mixed]
+
+Keep text-only, leading-icon and trailing-icon actions together when the menu serves one task.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="context-menu-mixed-composition-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="context-menu-mixed-composition-11.css"><Demo example="mixed" /></Preview>
+
+### Trigger configuration [#trigger-configuration]
+
+#### Fallback trigger [#example-fallback]
+
+The Actions button opens the same actions without a right-click gesture.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="context-menu-fallback-trigger-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="context-menu-fallback-trigger-12.css"><Demo example="fallback" /></Preview>
+
+### Menu states [#states]
+
+#### Destructive and disabled items [#example-destructive]
+
+Keep unavailable actions disabled and mark destructive actions with `data-variant="destructive"`. Delete changes the available command to Restore.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="context-menu-destructive-and-disabled-items-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="context-menu-destructive-and-disabled-items-13.css"><Demo example="destructive" /></Preview>
+
+## API reference [#api]
+
+Side submenus align the checked child row with their parent trigger, or the first enabled item when none is checked. `Positioner.alignOffset` overrides this default. Base UI can shift the panel to keep it inside the viewport.
+
+All public parts and props follow the installed Base UI Context Menu API. Styling-layer parts also compose the canonical `DropdownMenu` visual parts. `Popup` preserves the `data-selection-overlay="context-menu"` marker used by selection overlays.
+
+<ApiTable caption="ContextMenu.Root properties" rows={[{"name":"open","type":"boolean","description":"Controls whether the menu is open."},{"name":"defaultOpen","default":"false","type":"boolean","description":"Initial open state."},{"name":"onOpenChange","type":"(open, eventDetails) => void","description":"Called when the menu opens or closes."},{"name":"disabled","default":"false","type":"boolean","description":"Disables the context trigger."}]} />
+
+See the [Base UI Context Menu API](https://base-ui.com/react/components/context-menu#api-reference) for inherited props and event details.

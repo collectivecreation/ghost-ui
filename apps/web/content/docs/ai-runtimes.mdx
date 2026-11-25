@@ -1,0 +1,59 @@
+---
+title: Choose an AI runtime
+crumb: Choose an AI runtime
+lede: "Choose by your existing framework or by the work the interface needs to do."
+description: "Choose by your existing framework or by the work the interface needs to do."
+---
+
+## Start with your application [#start]
+
+A runtime owns conversation state and commands. A provider serves models. A protocol connects a server to a client. Ghost can sit at any of these integration edges without choosing a new state engine for your product. Its views remain React; its pure contracts and normalizers have no React dependency.
+
+Already have messages? Start with [plain data](/docs/ai#installation). Otherwise choose the state owner you want to keep. Complete its first integration before adding advanced commands. [Runtime architecture](/docs/ai-runtime), [adapters](/docs/ai-adapters), [threads](/docs/ai-threads) and [stability](/docs/ai-stability) explain the shared concepts.
+
+## By framework or protocol [#framework]
+
+| You use | Integration | What remains native |
+| --- | --- | --- |
+| [Vercel AI SDK](/docs/ai-runtime-vercel) | `createAiSdkAdapter` over `useChat` | Transport, UI-message state, tools and persistence |
+| [TanStack AI](/docs/ai-runtime-tanstack) | `createTanStackAdapter` over `useChat` | Connection, typed tools and SDK state |
+| [LangChain useStream](/docs/ai-runtime-langchain) | `createLangChainAdapter` | Graph state, checkpoints, branches and interrupts |
+| [LangGraph SDK](/docs/ai-runtime-langgraph) | Native values → shared LangChain projection | Runs, stream decoding, graph state and cancellation |
+| [Eve](/docs/ai-runtime-eve) | `createEveAdapter` over native session hook | Durable events, delivery, session and interactions |
+| [AG-UI](/docs/ai-runtime-ag-ui) | `createAgUiRuntime` over `HttpAgent` | Event reducer, shared state, interrupts and run options |
+| [Google ADK](/docs/ai-runtime-adk) | Native event projection or AG-UI bridge | Server runner, session, transfers and tools |
+| [A2A](/docs/ai-runtime-a2a) | Native message/task projection | Contexts, task status, artifacts and auth requirements |
+| [OpenCode](/docs/ai-runtime-opencode) | Native session snapshot projection | Event cache, permissions, questions, forks and workspaces |
+| [OpenAI Agents SDK](/docs/ai-runtime-openai) | Official UI-message bridge → Vercel | Server agent runs, handoffs, tools and sessions |
+| [Mastra](/docs/ai-runtime-mastra) | Maintained v7 UI-message bridge → Vercel | Memory, run/thread identity and workflow state |
+| [Cloudflare Agents](/docs/ai-runtime-cloudflare) | Native Agent chat hook → Vercel adapter | Durable turn recovery, connection and server continuations |
+| [Pydantic AI](/docs/ai-runtime-pydantic) | Maintained AG-UI or Vercel server interface | Python agent, dependencies, deferred tools and history |
+| [Claude Managed Agents](/docs/ai-runtime-claude) | Ordered session-event projection | Durable sessions, permissions and custom execution handoffs |
+| [OpenRouter](/docs/ai-runtime-openrouter) | Vercel provider **or** Agent SDK item projection | Model routing or native agent state/tools/usage |
+| [Agno](/docs/ai-runtime-agno) | AgentOS AG-UI interface → native AG-UI client | Agent/team execution, sessions and policy |
+| [CrewAI](/docs/ai-runtime-crewai) | Maintained AG-UI endpoint → native AG-UI client | Crew/Flow state, orchestration and human input |
+
+Protocol bridges deliberately share one client and canonical views. A new package that merely renames that same bridge would add another upgrade surface without adding a capability. Direct native paths remain available when conversion would lose useful state. [Checked versions and limits](/docs/ai-stability#versions) distinguish executable frontend evidence from application server setup.
+
+## By need [#needs]
+
+| Need | Start here | Example job |
+| --- | --- | --- |
+| Embed an answer in an existing product | [Plain data](/docs/ai#installation) | A brief summary inside a document |
+| Connect a local or simple API | [Local/simple API](/docs/ai-runtime-local) | Text streaming without tool/artifact semantics |
+| Keep Redux, Zustand or another store | [External store](/docs/ai-runtime#external-store) | Existing product state with subscribed messages |
+| Consume a UI-message or legacy data stream | [Data streams](/docs/ai-runtime-streams) | Current SDK endpoint or an existing v4 backend |
+| Render a live task board beside chat | [AG-UI shared state](/docs/ai-runtime-ag-ui#state) or [full agent state](/docs/ai-runtime-state) | An agent edits a plan while explaining progress |
+| Branch, inspect or resume graph work | [LangChain](/docs/ai-runtime-langchain#native) / [LangGraph](/docs/ai-runtime-langgraph) | Fork a proposal at a checkpoint |
+| Ask for permission or clarification | [Eve](/docs/ai-runtime-eve#native), [OpenCode](/docs/ai-runtime-opencode#native), [Managed Agents](/docs/ai-runtime-claude#tools) | Decide about one identified native request |
+| Track a remote task and its artifacts | [A2A](/docs/ai-runtime-a2a#tasks) | Review a long-running agent's deliverables |
+
+## What Ghost adds [#ownership]
+
+Ghost supplies canonical data/view contracts, optional current-context command guards, capability declarations and reusable React composition. Native clients keep their event reducers, stores and lifecycle. Callers keep transport configuration, persistence, application schema/policy and tool execution. You can use just the views, just a normalizer or the optional runtime binding.
+
+[Assistant UI](https://www.assistant-ui.com/docs/runtimes/pick-a-runtime) offers managed runtimes, external-store integration and standalone elements. Its managed thread features may suit a new chat product; Ghost's integration edge fits an existing product that already owns state. [shadcn](https://ui.shadcn.com/docs/ai-elements) offers copyable parts and SDK helpers. These are useful alternatives; SDK independence alone does not establish performance, bundle or whole-library superiority.
+
+## Continue to the interface [#components]
+
+Use [Message](/components/message), [Composer](/components/composer), [Tool](/components/tool), [Activity](/components/activity), [Citation](/components/citation) and [Questionnaire](/components/questionnaire) for composition and styling. Runtime guides explain data and lifecycle; component pages own appearance. For a new runtime, begin at [adapters](/docs/ai-adapters), preserve native identities and prove the actual SDK path before listing it as supported.

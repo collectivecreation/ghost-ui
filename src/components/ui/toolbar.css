@@ -1,0 +1,27 @@
+/* Toolbar owns the navigation row; children keep their canonical visuals. */
+.ui-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+}
+.ui-toolbar[data-variant="outline"] { padding: var(--space-1); box-shadow: inset 0 0 0 1px var(--outline-border); }
+.ui-toolbar[data-orientation="vertical"] { flex-direction: column; flex-wrap: nowrap; align-items: center; }
+.ui-toolbar-group { display: flex; align-items: center; gap: var(--space-1); max-width: 100%; flex-wrap: wrap; }
+.ui-toolbar-group[data-orientation="vertical"] { flex-direction: column; flex-wrap: nowrap; }
+
+/* Toolbar owns child placement: every direct item keeps its size and centers on the row. */
+:is(.ui-toolbar, .ui-toolbar-group) > * {
+  flex-shrink: 0;
+}
+:is(.ui-toolbar, .ui-toolbar-group) > .ui-button {
+  align-self: center;
+}
+.ui-toolbar > .ui-separator[data-orientation="vertical"], .ui-toolbar-group > .ui-separator[data-orientation="vertical"] { align-self: center; height: var(--space-5); min-height: var(--space-5); }
+.ui-toolbar > .ui-separator[data-orientation="horizontal"], .ui-toolbar-group > .ui-separator[data-orientation="horizontal"] { align-self: center; width: var(--space-5); }

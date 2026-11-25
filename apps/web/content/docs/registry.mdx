@@ -1,0 +1,52 @@
+---
+title: Registry
+lede: "Install inspectable source, or distribute your own component set."
+crumb: Registry
+description: "Understand Ghost’s source registry, inspect an item and build a registry for your own components."
+---
+
+A registry serves JSON that describes source files, runtime dependencies and other registry items. The shadcn CLI reads an item and copies its declared files into your project. You can inspect and maintain that source using your own conventions.
+
+## Install or inspect an item [#index]
+
+Use a component page’s Installation control for its current command. Start with [Installation](/docs/installation) if your project is not configured yet. To inspect Button without installing it:
+
+<Snippet label="terminal" value="npx shadcn@latest view https://ghost-ui.com/r/button.json" />
+
+Look at the file targets, runtime dependencies and `registryDependencies`. Those dependencies bring the composed owners and styles that make the item work. `ghost-kit` is the deliberate full-source option; ordinary components do not require the whole collection.
+
+`ghost-tokens` supplies portable theme values and fonts. `foundation` carries shared control styling; other owners include their own stylesheets. See [Styling](/docs/styling) for host overrides.
+
+## Share your own component set [#share]
+
+Start with components that already work in your project. The [extension example](/docs/extending#worked-example) shows a view with caller-owned state. Share the reusable view and its stylesheet; keep its request simulation and example caller out of your registry item.
+
+Create a `registry.json` at the root of your source project. Replace the example paths and domain with your own:
+
+<CodeBlock language="json" filename="registry.json" code={'{\n  "$schema": "https://ui.shadcn.com/schema/registry.json",\n  "name": "project-ui",\n  "homepage": "https://your-ui.example",\n  "items": [\n    {\n      "name": "save-filter-action",\n      "type": "registry:component",\n      "title": "Save filter action",\n      "registryDependencies": [\n        "https://ghost-ui.com/r/button.json"\n      ],\n      "files": [\n        {\n          "path": "src/components/project/save-filter-action.tsx",\n          "type": "registry:component",\n          "target": "@ui/save-filter-action.tsx"\n        },\n        {\n          "path": "src/components/project/save-filter.css",\n          "type": "registry:file",\n          "target": "@ui/save-filter.css"\n        }\n      ]\n    }\n  ]\n}'} />
+
+This example assumes you extracted `SaveFilterAction` and its props into `save-filter-action.tsx`, retaining the Button and `./save-filter.css` imports. The CSS stays beside it. `@ui` targets the consumer’s configured UI directory.
+
+Generate installable item files:
+
+<Snippet label="terminal" value="npx shadcn@latest build" />
+
+The default output is `public/r`. Serve that directory through your application or a static HTTPS host. Build again whenever the authored source changes. In a separate configured consumer, install the actual hosted item and check its imports, styles and behavior. The [upstream registry guide](https://ui.shadcn.com/docs/registry/getting-started) covers hosting and additional delivery options.
+
+## Inside a Ghost checkout [#ghost-kit]
+
+These commands are for maintainers with access to this repository. You do not need Ghost’s build tooling to extend your own component set.
+
+Ghost’s authored `registry.json` and canonical component source feed `npm run ghost:registry`, which writes generated items to `design/ghost-ui/public/r/`. Edit the authored source or metadata, then regenerate; the output is a delivery artifact.
+
+## Stage a Ghost registry host [#release]
+
+From a Ghost checkout, stage its payloads for your intended host:
+
+<Snippet label="terminal" value="npm run web:release:prepare -- --origin https://your-docs.example" />
+
+Replace the example origin with the HTTPS origin you control. This prepares files; it does not deploy the website. For local development, use [the matching local preparation command](/docs/installation#local-registry).
+
+## Keep product policy with the caller [#gallery]
+
+Registry installation supplies component source and its dependencies. Your application still owns data, persistence, transport and permissions. Keep local changes when updating a copied component; inspect the diff before replacing its files.

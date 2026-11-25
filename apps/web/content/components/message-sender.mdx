@@ -1,0 +1,107 @@
+---
+title: "Message sender"
+lede: "Identify a speaker in a shared conversation."
+crumb: "Message sender"
+description: "Identify a speaker in a shared conversation."
+---
+
+import { FailedIdentityImageDemo, LongIdentityNameDemo, UnknownSenderDemo, HiddenRepeatedNameDemo, ProviderDisclosureDemo, MessageSenderAgentDemo, MessageSenderHumanDemo, MessageSenderPreviewDemo } from "@web/demos/library/message-sender";
+import senderSource from "@web/demos/library/message-sender.tsx?raw";
+import senderCss from "@/components/ui/message-sender.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/message-sender.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="message-sender-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="message-sender-preview-1.css"><MessageSenderPreviewDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Show a speaker row when the conversation has multiple people or agents. Omit it for a single human or agent when authorship is already clear. Use [Avatar](/components/avatar) directly when you only need an image or initials. Message sender adds an optional name and accessible agent/provider disclosure; the caller supplies any visible model details.
+
+<span id="accessibility" />
+
+The name stays accessible when visually hidden. The avatar and provider artwork are decorative; agent kind and a supplied provider label are disclosed as text.
+
+## Installation [#installation]
+
+<RegistryInstall item="message-sender" />
+
+
+## Basic usage [#basic-usage]
+
+```tsx
+import { MessageSender } from "@/components/ui/message-sender";
+
+export function MessageSenderExample() {
+  return <MessageSender name="Marta Chen" />;
+}
+```
+
+## Structures [#structures]
+
+`MessageSender` is a reusable sender row. `MessageHeader` owns message placement and grouped visibility; compose `MessageSender` inside it when you want the avatar and name together. Use `MessageAvatar` with `showName={false}` for a separate avatar column. Keep provider disclosure here and message actions in Message.
+
+Named identities use the same Dylan human and Gaze agent defaults as Avatar. Custom images, provider marks, and the unknown-person fallback take precedence. Agents have the shared AI indicator.
+
+`MessageSender` uses Avatar's identity convenience and composes its public parts when it needs provider artwork. Named humans use Dylan and named agents use Gaze unless `avatarUrl` is supplied. A blank human name defaults to `kind="unknown"`; an explicitly unknown named sender keeps that name. Unknown identities ignore image URLs and generated avatars, show the neutral question badge, and use “Unknown sender” when the name is blank. The caller owns names, artwork, disclosure and whether the row appears.
+
+## Examples [#examples]
+
+### Human [#human]
+
+Use a stable person's name. Named people use a stable Dylan avatar by default. A custom image falls back to initials.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="message-sender-human-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="message-sender-human-2.css"><MessageSenderHumanDemo /></Preview>
+
+### Agent image [#agents]
+
+Use a caller-supplied avatar for a person or agent. If it cannot load, Avatar displays the provider mark or initials.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="message-sender-agent-image-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="message-sender-agent-image-3.css"><MessageSenderAgentDemo /></Preview>
+
+### Name supplied by the message [#hidden-name]
+
+Set `showName={false}` when a message header already supplies the visible speaker name; it remains available to assistive technology.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="message-sender-name-supplied-by-the-message-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="message-sender-name-supplied-by-the-message-4.css"><HiddenRepeatedNameDemo /></Preview>
+
+### Provider disclosure [#provider]
+
+Supply the provider’s label and artwork. The mark fills the avatar when no image is available; it never appears in a corner badge.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="message-sender-provider-disclosure-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="message-sender-provider-disclosure-5.css"><ProviderDisclosureDemo /></Preview>
+
+### Failed image [#failed-image]
+
+Avatar shows the provider mark when an image cannot load. Without a mark, it shows initials.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} code={DOC_EXAMPLES["preview-6"].code} filename="message-sender-failed-image-6.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="message-sender-failed-image-6.css"><FailedIdentityImageDemo /></Preview>
+
+### Long name [#long-name]
+
+Names truncate within the available width while the full name stays in the document.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} code={DOC_EXAMPLES["preview-7"].code} filename="message-sender-long-name-7.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="message-sender-long-name-7.css"><LongIdentityNameDemo /></Preview>
+
+### Unknown sender [#unknown-speaker]
+
+A missing or whitespace-only human name becomes `kind="unknown"` and displays “Unknown sender”. Set `kind="unknown"` for a named sender whose identity is not verified; the name stays visible while the avatar remains generic.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} code={DOC_EXAMPLES["preview-8"].code} filename="message-sender-unknown-sender-8.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="message-sender-unknown-sender-8.css"><UnknownSenderDemo /></Preview>
+
+## API reference [#api-reference]
+
+<ApiTable caption="Message sender properties" rows={[
+  {"name":"name","type":"string","description":"Visible speaker name. Whitespace is trimmed. Blank names default to Agent for agents and Unknown sender for humans."},
+  {"name":"kind","default":"human","type":"human | agent | unknown","description":"Human names use Dylan; agents use Gaze and have an accessible AI agent disclosure. A blank human name is treated as unknown. Set unknown explicitly for a named but unverified sender; unknown avatars ignore avatarUrl and generated images, and use the neutral question badge."},
+  {"name":"seed","type":"string","description":"Stable sender ID for the generated avatar; defaults to the name."},
+  {"name":"size","default":"sm","type":"xs | sm","description":"Shared Avatar size. Transcript uses xs; message identity rows use sm."},
+  {"name":"avatarUrl","type":"string","description":"Optional image URL; Avatar.Fallback remains available while loading or when the image fails."},
+  {"name":"providerLabel","type":"string","description":"Provider identity disclosed once as accessible text, including when no artwork is supplied."},
+  {"name":"providerMark","type":"ReactNode","description":"Caller-supplied artwork centered in Avatar.Fallback when no image is loaded. Replaces initials; the separate AI indicator identifies agent kind."},
+  {"name":"showName","default":"true","type":"boolean","description":"Hide the visible name when MessageHeader already supplies it; the accessible name remains."},
+  {"name":"className","type":"string","description":"Adds a class to the identity row."}
+]} />

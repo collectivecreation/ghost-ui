@@ -1,0 +1,10 @@
+/* Shared Table/Grid frozen-edge paint. The data owners keep positioning. */
+:where(.ui-table-wrap, .ui-data-grid) {
+  --ui-frozen-edge-tint: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --ui-frozen-gradient-start: linear-gradient(to right, var(--ui-frozen-edge-tint), transparent);
+  --ui-frozen-gradient-end: linear-gradient(to left, var(--ui-frozen-edge-tint), transparent);
+}
+:where(.ui-table-wrap, .ui-data-grid):dir(rtl) {
+  --ui-frozen-gradient-start: linear-gradient(to left, var(--ui-frozen-edge-tint), transparent);
+  --ui-frozen-gradient-end: linear-gradient(to right, var(--ui-frozen-edge-tint), transparent);
+}

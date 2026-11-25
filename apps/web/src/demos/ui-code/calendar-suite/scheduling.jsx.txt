@@ -1,0 +1,298 @@
+import * as React2 from "react";
+import { Button as Button2 } from "@/components/ui/button";
+import { Calendar, CalendarEventCard, CalendarEventDetails } from "@/components/ui/calendar";
+import { Card } from "@/components/ui/card";
+
+import * as React from "react";
+import { Button, IconButton } from "@/components/ui/button";
+import { X } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { DatePicker } from "@/components/ui/date-picker";
+import { Dialog } from "@/components/ui/dialog";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { addCalendarDays, calendarDateInZone, resolveCalendarLocalDateTime, validateCalendarData } from "@/components/ui/calendar.utils";
+var knownPeople = [{ id: "mina", label: "Mina Patel" }, { id: "alex", label: "Alex Rivera" }, { id: "jo", label: "Jo Kim" }, { id: "sam", label: "Sam Okafor" }, { id: "lee", label: "Lee Chen" }];
+var fields = { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,180px),1fr))", gap: "var(--space-4)" };
+function Choice({ label, value, options, onChange }) {
+  return <Field.Root fullWidth><Field.Label>{label}</Field.Label><Select.Root value={value} items={options} onValueChange={(next) => {
+    if (next !== null) onChange(String(next));
+  }}><Select.Trigger aria-label={label}><Select.Value /><Select.Icon /></Select.Trigger><Select.Portal><Select.Positioner><Select.Popup>{options.map((option) => <Select.Item key={option.value} value={option.value}><Select.ItemText>{option.label}</Select.ItemText><Select.ItemIndicator /></Select.Item>)}</Select.Popup></Select.Positioner></Select.Portal></Select.Root></Field.Root>;
+}
+function clock(value, zone) {
+  return new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(value));
+}
+function CalendarEventEditor({ draft, timeZone, onSave, onCancel }) {
+  const people = [...draft.event?.participants ?? [], ...knownPeople.filter((person) => !draft.event?.participants?.some((existing) => existing.id === person.id))];
+  const initialZone = draft.event?.eventTimeZone ?? timeZone;
+  const [title, setTitle] = React.useState(draft.event?.title ?? "");
+  const [allDay, setAllDay] = React.useState(draft.slot.allDay);
+  const [startDate2, setStartDate] = React.useState(draft.slot.allDay ? draft.slot.start : calendarDateInZone(Date.parse(draft.slot.start), initialZone));
+  const [endDate, setEndDate] = React.useState(draft.slot.allDay ? addCalendarDays(draft.slot.end, -1) : calendarDateInZone(Date.parse(draft.slot.end), initialZone));
+  const [startTime, setStartTime] = React.useState(draft.slot.allDay ? "09:00" : clock(draft.slot.start, initialZone));
+  const [endTime, setEndTime] = React.useState(draft.slot.allDay ? "10:00" : clock(draft.slot.end, initialZone));
+  const [zone, setZone] = React.useState(initialZone);
+  const [location, setLocation] = React.useState(draft.event?.location ?? "Google Meet");
+  const [calendar, setCalendar] = React.useState(draft.event?.calendarId ?? "team");
+  const [repeat, setRepeat] = React.useState(draft.event?.repeat ?? "none");
+  const [participants2, setParticipants] = React.useState(() => draft.event?.participants?.map((person) => person.id) ?? ["mina", "alex"]);
+  const [notes, setNotes] = React.useState(draft.event?.notes ?? "");
+  const [error, setError] = React.useState(null);
+  const [startValid, setStartValid] = React.useState(true), [endValid, setEndValid] = React.useState(true);
+  const save = (input) => {
+    input.preventDefault();
+    setError(null);
+    try {
+      if (!startValid || !endValid) throw new Error("Enter valid start and end dates.");
+      if (!title.trim() || !startDate2 || !endDate) throw new Error("Enter a title and both dates.");
+      const instant = (date, time) => {
+        const [hour, minute] = time.split(":").map(Number);
+        if (!Number.isInteger(hour) || !Number.isInteger(minute)) throw new Error("Enter a valid time.");
+        return new Date(resolveCalendarLocalDateTime(date, hour, minute, 0, 0, zone)).toISOString();
+      };
+      const event = { ...draft.event, id: draft.event?.id ?? `event-${crypto.randomUUID()}`, title: title.trim(), allDay, start: allDay ? startDate2 : instant(startDate2, startTime), end: allDay ? addCalendarDays(endDate, 1) : instant(endDate, endTime), location, notes, calendarId: calendar, repeat, eventTimeZone: zone, ...draft.slot.resourceId ? { resourceId: draft.slot.resourceId } : {}, participants: people.filter((person) => participants2.includes(person.id)).map((person) => ({ ...draft.event?.participants?.find((existing) => existing.id === person.id), ...person })), creator: draft.event?.creator ?? { kind: "user", id: "alex", label: "Alex Rivera" } };
+      const validation = validateCalendarData({ events: [event], date: startDate2, timeZone: zone });
+      if (!validation.valid) throw new Error(validation.errors[0]);
+      onSave(event);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Check the event dates and times.");
+    }
+  };
+  return <Dialog.Root open onOpenChange={(open) => {
+    if (!open) onCancel();
+  }}><Dialog.Portal><Dialog.Backdrop /><Dialog.Viewport className="ui-calendar__dialog-viewport"><Dialog.Popup className="ui-calendar__dialog">
+    <header className="ui-calendar__dialog-header"><Dialog.Title>{draft.event ? "Edit event" : "New event"}</Dialog.Title><Dialog.Close render={<IconButton variant="ghost" icon={<X />} aria-label="Close event editor" />} /></header><Dialog.Description className="ui-sr-only">Set the event title, dates and participants.</Dialog.Description>
+    <form className="ui-calendar__dialog-body" onSubmit={save} style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
+      <Field.Root fullWidth><Field.Label>Title</Field.Label><Input autoFocus required value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Event title" /></Field.Root>
+      <label style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", minHeight: 44 }}><Checkbox.Root checked={allDay} onCheckedChange={(checked) => setAllDay(checked === true)}><Checkbox.Indicator /></Checkbox.Root>All day</label>
+      <div style={fields}>
+        <DatePicker label="Starts" value={startDate2 || null} onValidityChange={setStartValid} onValueChange={(value) => setStartDate(typeof value === "string" ? value : "")} />
+        {!allDay && <Field.Root fullWidth><Field.Label>Start time</Field.Label><Input type="time" required value={startTime} onChange={(event) => setStartTime(event.target.value)} /></Field.Root>}
+        <DatePicker label="Ends" value={endDate || null} onValidityChange={setEndValid} onValueChange={(value) => setEndDate(typeof value === "string" ? value : "")} />
+        {!allDay && <Field.Root fullWidth><Field.Label>End time</Field.Label><Input type="time" required value={endTime} onChange={(event) => setEndTime(event.target.value)} /></Field.Root>}
+      </div>
+      <div style={fields}><Choice label="Timezone" value={zone} options={[{ value: "Asia/Jakarta", label: "Jakarta \xB7 GMT+7" }, { value: "Asia/Singapore", label: "Singapore \xB7 GMT+8" }, { value: "America/New_York", label: "New York" }]} onChange={setZone} />
+        <Choice label="Calendar" value={calendar} options={[{ value: "team", label: "Product team" }, { value: "personal", label: "Personal" }]} onChange={setCalendar} />
+        <Choice label="Repeat" value={repeat} options={[{ value: "none", label: "Does not repeat" }, { value: "weekly", label: "Every week" }, { value: "weekdays", label: "Every weekday" }]} onChange={setRepeat} />
+        <Field.Root fullWidth><Field.Label>Location</Field.Label><Input value={location} onChange={(event) => setLocation(event.target.value)} /></Field.Root>
+      </div>
+      <fieldset style={{ border: 0, padding: 0, margin: 0 }}><legend style={{ fontSize: "var(--font-size-caption)", marginBottom: "var(--space-2)" }}>Participants</legend><div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-3)" }}>{people.map((person) => <label key={person.id} style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", minHeight: 44 }}><Checkbox.Root checked={participants2.includes(person.id)} onCheckedChange={(checked) => setParticipants((current) => checked ? [...current, person.id] : current.filter((id) => id !== person.id))}><Checkbox.Indicator /></Checkbox.Root>{person.label}</label>)}</div></fieldset>
+      <Field.Root fullWidth><Field.Label>Notes</Field.Label><Textarea value={notes} rows={2} onChange={(event) => setNotes(event.target.value)} /></Field.Root>
+      {error && <p role="alert" style={{ margin: 0, color: "var(--destructive)", fontSize: "var(--font-size-caption)" }}>{error}</p>}
+      <div style={{ display: "flex", justifyContent: "flex-end", gap: "var(--space-3)", position: "sticky", bottom: -1, paddingBlock: "var(--space-3)", background: "var(--background)" }}><Button type="button" variant="ghost" onClick={onCancel}>Cancel</Button><Button type="submit" variant="solid" disabled={!title.trim() || !startDate2 || !endDate || !startValid || !endValid}>Save event</Button></div>
+    </form>
+  </Dialog.Popup></Dialog.Viewport></Dialog.Portal></Dialog.Root>;
+}
+
+import { addCalendarDays as addCalendarDays2, calendarDateInZone as calendarDateInZone2, changeCalendarEvent } from "@/components/ui/calendar.utils";
+
+var calendarTimeZone = "Asia/Jakarta";
+var participants = {
+  mina: { id: "mina", label: "Mina Patel" },
+  alex: { id: "alex", label: "Alex Rivera" },
+  jo: { id: "jo", label: "Jo Kim" },
+  sam: { id: "sam", label: "Sam Okafor" },
+  lee: { id: "lee", label: "Lee Chen" }
+};
+var calendarPreviewEvents = [
+  {
+    id: "onboarding-review",
+    title: "Onboarding flow review",
+    subtitle: "Product design",
+    start: "2026-10-21T09:00+07:00",
+    end: "2026-10-21T10:30+07:00",
+    location: "Studio 2",
+    href: "https://meet.example.test/onboarding-review",
+    organizer: participants.mina,
+    participants: [participants.alex, participants.jo, participants.sam],
+    notes: "Review the first-run prototype and agree on the handoff to research.",
+    creator: { kind: "contact", id: "mina", label: "Mina Patel" },
+    participation: { participantId: "alex", response: "confirmed", respondedBy: { kind: "user", id: "alex", label: "Alex Rivera" } }
+  },
+  {
+    id: "research-synthesis",
+    title: "Research synthesis",
+    subtitle: "New user interviews",
+    start: "2026-10-21T11:00+07:00",
+    end: "2026-10-21T12:00+07:00",
+    location: "Research room",
+    organizer: participants.jo,
+    participants: [participants.alex, participants.mina, participants.lee],
+    notes: "Bring the interview highlights and open questions.",
+    creator: { kind: "ai", label: "AI assistant" },
+    participation: { participantId: "alex", response: "needs-action" },
+    conflict: { id: "customer-interview", title: "Customer interview", start: "11:30", end: "12:15" }
+  },
+  {
+    id: "customer-interview",
+    title: "Customer interview",
+    start: "2026-10-21T11:30+07:00",
+    end: "2026-10-21T12:15+07:00",
+    location: "Google Meet",
+    organizer: participants.jo,
+    participants: [participants.mina]
+  },
+  {
+    id: "focus-suggestion",
+    title: "Protected focus time",
+    start: "2026-10-21T13:00+07:00",
+    end: "2026-10-21T14:30+07:00",
+    allDay: false,
+    organizer: participants.mina,
+    participants: [participants.mina],
+    proposal: { proposedBy: { kind: "ai", label: "AI assistant" }, state: "proposed", reason: "Keeps the afternoon clear after research synthesis." }
+  },
+  {
+    id: "release-planning",
+    title: "Release planning",
+    subtitle: "October milestone",
+    start: "2026-10-22T10:00+07:00",
+    end: "2026-10-22T11:30+07:00",
+    location: "Project room",
+    href: "https://meet.example.test/release-planning",
+    organizer: participants.alex,
+    participants: [participants.mina, participants.jo, participants.lee],
+    notes: "Confirm owners, launch criteria, and the customer update.",
+    kind: "milestone",
+    status: "confirmed"
+  },
+  {
+    id: "handoff",
+    title: "Prototype handoff",
+    subtitle: "Onboarding",
+    start: "2026-10-23T14:00+07:00",
+    end: "2026-10-23T14:45+07:00",
+    location: "Design room",
+    organizer: participants.alex,
+    participants: [participants.mina, participants.sam]
+  }
+];
+var calendarOverlapEvents = [
+  { id: "overlap-onboarding", title: "Onboarding review", start: "2026-10-21T09:00+07:00", end: "2026-10-21T10:30+07:00", organizer: participants.mina, participants: [participants.alex, participants.jo] },
+  { id: "overlap-research", title: "Research synthesis", start: "2026-10-21T09:00+07:00", end: "2026-10-21T10:00+07:00", organizer: participants.jo, participants: [participants.mina] },
+  { id: "overlap-content", title: "Content review", start: "2026-10-21T09:00+07:00", end: "2026-10-21T09:45+07:00", organizer: participants.lee },
+  { id: "overlap-design", title: "Design critique", start: "2026-10-21T09:15+07:00", end: "2026-10-21T10:15+07:00", organizer: participants.alex },
+  { id: "overlap-metrics", title: "Metrics check-in", start: "2026-10-21T09:30+07:00", end: "2026-10-21T10:30+07:00", organizer: participants.sam },
+  { id: "overlap-adjacent", title: "Customer update", start: "2026-10-21T10:30+07:00", end: "2026-10-21T11:00+07:00", organizer: participants.mina },
+  { id: "overlap-followup", title: "Follow-up notes", start: "2026-10-21T10:00+07:00", end: "2026-10-21T10:15+07:00", organizer: participants.jo }
+];
+var calendarDailyEvents = [
+  ...calendarPreviewEvents,
+  { id: "daily-focus", title: "Write research brief", start: "2026-10-21T14:30+07:00", end: "2026-10-21T16:00+07:00", organizer: participants.mina }
+];
+var calendarWeekEvents = [
+  ...calendarPreviewEvents,
+  { id: "week-launch-prep", title: "Release preparation", allDay: true, start: "2026-10-21", end: "2026-10-24", kind: "milestone" },
+  { id: "week-kickoff", title: "Design team kickoff", start: "2026-10-19T09:00+07:00", end: "2026-10-19T09:45+07:00", organizer: participants.alex },
+  { id: "week-demo", title: "Prototype demo", start: "2026-10-20T15:00+07:00", end: "2026-10-20T16:00+07:00", organizer: participants.jo },
+  { id: "week-retro", title: "Sprint retro", start: "2026-10-26T13:00+07:00", end: "2026-10-26T14:00+07:00", organizer: participants.sam }
+];
+var calendarMonthEvents = [
+  { id: "month-planning", title: "October planning", allDay: true, start: "2026-10-01", end: "2026-10-02", kind: "milestone" },
+  { id: "month-launch-prep", title: "Release preparation", allDay: true, start: "2026-10-27", end: "2026-11-02", kind: "milestone" },
+  { id: "month-research", title: "Interview synthesis", start: "2026-10-21T11:00+07:00", end: "2026-10-21T12:00+07:00", organizer: participants.jo },
+  { id: "month-release", title: "Release planning", start: "2026-10-22T10:00+07:00", end: "2026-10-22T11:30+07:00", kind: "milestone" },
+  { id: "month-demo", title: "Release candidate demo", start: "2026-10-15T14:00+07:00", end: "2026-10-15T15:00+07:00" },
+  { id: "month-launch", title: "October release", allDay: true, start: "2026-10-22", end: "2026-10-23", kind: "milestone" },
+  { id: "month-retro", title: "Monthly retro", start: "2026-10-30T15:00+07:00", end: "2026-10-30T16:00+07:00" }
+];
+var calendarResourceEvents = [
+  ...calendarPreviewEvents.filter((event) => !event.allDay).map((event) => ({ ...event, resourceId: event.organizer?.id ?? "mina" })),
+  { id: "alex-pairing", title: "Pairing: release notes", resourceId: "alex", start: "2026-10-21T13:00+07:00", end: "2026-10-21T14:00+07:00", organizer: participants.alex },
+  { id: "jo-review", title: "Interview review", resourceId: "jo", start: "2026-10-21T13:30+07:00", end: "2026-10-21T14:30+07:00", organizer: participants.jo }
+];
+
+var startDate = "2026-10-21";
+var outerStyle = { width: "100%", minWidth: 0 };
+function CalendarExample({
+  initialDate = startDate,
+  initialView = "three-day",
+  initialEvents = calendarPreviewEvents,
+  resources,
+  timeZone: initialTimeZone = calendarTimeZone,
+  editable = false,
+  create = false,
+  aiPlan = false
+}) {
+  const [timeZone, setTimeZone] = React2.useState(initialTimeZone);
+  const [date, setDate] = React2.useState(initialDate);
+  const [view, setView] = React2.useState(initialView);
+  const [events, setEvents] = React2.useState(() => [...initialEvents]);
+  const [slot, setSlot] = React2.useState(null);
+  const failedPlanItem = React2.useRef(false);
+  const [editing, setEditing] = React2.useState(null);
+  const schedule = async (event, response) => {
+    if (response === "dismiss") {
+      setEvents((current) => current.filter((item) => item.id !== event.id));
+      return;
+    }
+    setEvents((current) => current.map((item) => item.id === event.id ? { ...item, proposal: { proposedBy: { kind: "ai", label: "AI assistant" }, state: "pending" } } : item));
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    const shouldFail = aiPlan && event.id === "plan-2" && !failedPlanItem.current;
+    if (shouldFail) failedPlanItem.current = true;
+    setEvents((current) => current.map((item) => item.id === event.id && item.proposal?.state === "pending" ? shouldFail ? { ...item, proposal: { proposedBy: { kind: "ai", label: "AI assistant" }, state: "failed", error: "This block could not be added. Retry this block." } } : { ...item, proposal: void 0, scheduling: void 0, creator: { kind: "ai", label: "AI assistant" }, createdAt: (/* @__PURE__ */ new Date()).toISOString() } : item));
+  };
+  const drafts = events.filter((event) => event.proposal);
+  const pending = drafts.some((event) => event.proposal?.state === "pending");
+  const failed = drafts.filter((event) => event.proposal?.state === "failed");
+  if (aiPlan) return <div style={{ ...outerStyle, display: "grid", gap: "var(--space-4)" }}>
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "var(--space-3)" }}>
+      <span role="status" aria-label="Focus plan status">{pending ? "Adding to your calendar\u2026" : failed.length ? `${events.length - drafts.length} added \xB7 ${failed.length} needs attention` : drafts.length ? "Suggested focus plan" : events.length ? `${events.length} blocks added` : "No blocks added"}</span>
+      {drafts.length > 0 && <Button2 type="button" variant="solid" disabled={pending} onClick={() => {
+    for (const event of failed.length ? failed : drafts) void schedule(event, "accept");
+  }}>{pending ? "Adding\u2026" : failed.length ? `Retry ${failed.length} block` : `Add ${drafts.length} blocks`}</Button2>}
+    </div>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: "var(--space-4)", minWidth: 0 }}>{events.map((event) => <Card.Root key={event.id}><Card.Content><CalendarEventDetails event={event} timeZone={timeZone} onSchedulingResponse={schedule} /></Card.Content></Card.Root>)}</div>
+  </div>;
+  return <div style={outerStyle}>
+    <Calendar
+    events={events}
+    date={date}
+    timeZone={timeZone}
+    timeZoneOptions={["Asia/Jakarta", "Asia/Singapore", "America/New_York"]}
+    onTimeZoneChange={setTimeZone}
+    view={view}
+    resources={resources}
+    editable={editable}
+    onDateChange={setDate}
+    onViewChange={setView}
+    onEventChange={(next) => setEvents((current) => current.map((event) => event.id === next.id ? { ...event, ...next } : event))}
+    onSlotSelect={create ? setSlot : void 0}
+    onEventResponse={(event, response) => setEvents((current) => current.map((item) => item.id === event.id ? { ...item, participation: { ...item.participation, participantId: "alex", response, respondedBy: { kind: "user", id: "alex", label: "Alex Rivera" }, respondedAt: (/* @__PURE__ */ new Date()).toISOString() }, action: void 0 } : item))}
+    onEventEdit={editable ? (event) => {
+      setEditing(event);
+      setSlot({ start: event.start, end: event.end ?? (event.allDay ? addCalendarDays2(event.start, 1) : new Date(Date.parse(event.start) + 30 * 6e4).toISOString()), allDay: Boolean(event.allDay), resourceId: event.resourceId });
+    } : void 0}
+    onSchedulingResponse={schedule}
+    aria-label="Product team calendar"
+  />
+    {slot && <CalendarEventEditor key={`${editing?.id ?? "new"}-${slot.start}`} draft={{ event: editing ?? void 0, slot }} timeZone={timeZone} onCancel={() => {
+    setSlot(null);
+    setEditing(null);
+  }} onSave={(draft) => {
+    const next = editing ? draft : { ...draft, creator: { kind: "user", id: "alex", label: "You" }, createdAt: (/* @__PURE__ */ new Date()).toISOString() };
+    const repeats = [];
+    if (next.repeat && next.repeat !== "none") {
+      const zone = next.eventTimeZone ?? timeZone;
+      const initial = next.allDay ? next.start : calendarDateInZone2(Date.parse(next.start), zone);
+      for (let step = 1; repeats.length < 3; step++) {
+        const deltaDays = next.repeat === "weekly" ? step * 7 : step;
+        const weekday = (/* @__PURE__ */ new Date(`${addCalendarDays2(initial, deltaDays)}T12:00:00Z`)).getUTCDay();
+        if (next.repeat === "weekdays" && (weekday === 0 || weekday === 6)) continue;
+        repeats.push({ ...changeCalendarEvent(next, { action: "move", deltaDays, timeZone: zone }), id: `${next.id}-repeat-${repeats.length + 1}` });
+      }
+    }
+    setEvents((current) => [...current.filter((event) => event.id !== next.id && !event.id.startsWith(`${next.id}-repeat-`)), next, ...repeats]);
+    setSlot(null);
+    setEditing(null);
+  }} />}
+  </div>;
+}
+function CalendarSchedulingDemo() {
+  return <CalendarExample initialView="agenda" initialEvents={calendarPreviewEvents.filter((event) => event.proposal !== void 0 || event.creator?.kind === "ai")} />;
+}
+export {
+  CalendarSchedulingDemo as default
+};

@@ -1,0 +1,22 @@
+{
+  "name": "emoji-icon-picker-data",
+  "type": "registry:lib",
+  "title": "Emoji Icon Picker full data",
+  "description": "Emoji Icon Picker full data. Canonical Emoji Icon Picker owner.",
+  "dependencies": [
+    "emojibase-data@17.0.0"
+  ],
+  "registryDependencies": [
+    "emoji-icon-picker-core",
+    "emoji-icon-picker-adapters"
+  ],
+  "files": [
+    {
+      "path": "src/lib/emoji-icon-picker-data.ts",
+      "type": "registry:lib",
+      "target": "@lib/emoji-icon-picker-data.ts",
+      "content": "import compactEmojis from \"emojibase-data/en/compact.json\";\nimport githubShortcodes from \"emojibase-data/en/shortcodes/github.json\";\nimport { fromEmojibase } from \"./emoji-icon-picker-adapters\";\nimport { createEmojiIconCatalog } from \"./emoji-icon-picker\";\n\n/** Optional English Unicode17 data. No React, CSS, network, or persistent state. */\nconst data = fromEmojibase(\n  compactEmojis.filter((item) => item.group !== undefined && item.group !== 2),\n  githubShortcodes,\n);\nexport const emojiIconPickerData = data.items;\nexport const emojiIconPickerCategories = [\n  { id: \"0\", label: \"Smileys & emotion\" },\n  { id: \"1\", label: \"People & body\" },\n  { id: \"3\", label: \"Animals & nature\" },\n  { id: \"4\", label: \"Food & drink\" },\n  { id: \"5\", label: \"Travel & places\" },\n  { id: \"6\", label: \"Activities\" },\n  { id: \"7\", label: \"Objects\" },\n  { id: \"8\", label: \"Symbols\" },\n  { id: \"9\", label: \"Flags\" },\n] as const;\nexport const emojiIconPickerCatalog = createEmojiIconCatalog(\n  emojiIconPickerData,\n  emojiIconPickerCategories.map((group) => group.id),\n);\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

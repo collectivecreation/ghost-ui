@@ -1,0 +1,119 @@
+---
+title: "Collapsible"
+lede: "Show or hide a supporting section."
+crumb: "Collapsible"
+description: "Show or hide a supporting section."
+---
+
+import Demo, { InlineDemo, HeadingDemo, LongTitleDemo, InlineLongTitleDemo, DisabledDemo, NestedContentDemo, ControlledDemo } from "@web/demos/library/collapsible";
+import collapsibleSource from "@web/demos/library/collapsible.tsx?raw";
+
+import collapsibleCss from "@/components/ui/foundation.css?raw";
+
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { Table } from "@/components/ui/table";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/collapsible.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="collapsible-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="collapsible-preview-1.css">
+  <Demo />
+</Preview>
+
+## Design guidance [#design-guidance]
+
+<p>Use Collapsible for one optional region. Use Accordion when sibling sections share one disclosure model and comparison matters.</p>
+
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Disclosure.
+
+A disclosure shows or hides one supporting region. Use [Accordion](/components/accordion) for a related set of expandable sections.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="collapsible" />
+
+
+
+## Basic usage [#usage]
+
+<span id="accessibility"></span>
+
+<CodeBlock code={"import { Collapsible } from \"@/components/ui/collapsible\";\n\nexport function CollapsibleExample() {\n  return (\n    <Collapsible.Root>\n      <Collapsible.Trigger>Details</Collapsible.Trigger>\n      <Collapsible.Panel>More information</Collapsible.Panel>\n    </Collapsible.Root>\n  );\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+<Structure items={[{"id":"collapsible-root","label":"Collapsible.Root","code":true,"children":[{"id":"collapsible-trigger","label":"Collapsible.Trigger","code":true,"children":[{"id":"collapsible-indicator","label":"Collapsible.Indicator (optional)","code":true}]},{"id":"collapsible-panel","label":"Collapsible.Panel","code":true}]}]} label="Public parts" />
+
+`Collapsible.Root` owns one region's open state. Its Trigger includes an indicator by default in the default and inline variants; Panel holds caller content. The plain variant leaves the trigger's layout and indicator to the caller.
+
+## Examples [#examples]
+
+<span id="variants"></span>
+
+### Inline indicator [#inline]
+
+Keep the indicator beside the label. Hover and open feedback stay on the indicator.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="collapsible-inline-indicator-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="collapsible-inline-indicator-2.css"><InlineDemo /></Preview>
+
+### Heading trigger [#heading]
+
+Place the trigger inside a heading when the optional region belongs in the document outline. Use the heading level below its parent and keep the description outside the panel so its purpose stays visible when closed. The heading contains one button and no extra focus stop.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="collapsible-heading-trigger-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="collapsible-heading-trigger-3.css"><HeadingDemo /></Preview>
+
+### Controlled disclosure [#controlled]
+
+Keep the open state in application state when another part of the interface needs to respond to it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="collapsible-controlled-disclosure-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="collapsible-controlled-disclosure-4.css"><ControlledDemo /></Preview>
+
+### Long titles [#long-title]
+
+Long labels wrap with their indicator aligned to the first line; the inline form places it after the label.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} exampleLabel="Block title" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="collapsible-long-titles-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="collapsible-long-titles-5.css"><LongTitleDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} exampleLabel="Inline title" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="collapsible-long-titles-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="collapsible-long-titles-6.css"><InlineLongTitleDemo /></Preview>
+
+### Disabled [#disabled]
+
+Show the unavailable state without opening the recovery keys.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="collapsible-disabled-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="collapsible-disabled-7.css">
+  <DisabledDemo />
+</Preview>
+
+### Nested focusable content [#nested-content]
+
+The open panel can contain a checkbox. Tab reaches it after the trigger.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="collapsible-nested-focusable-content-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="collapsible-nested-focusable-content-8.css">
+  <NestedContentDemo />
+</Preview>
+
+### No hover background [#no-hover-background]
+
+Set `hoverBackground={false}` to remove pointer-hover backgrounds. Keyboard focus and open-state feedback remain.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="collapsible-no-hover-background-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="collapsible-no-hover-background-9.css"><Demo hoverBackground={false} /></Preview>
+
+## API reference [#api]
+
+`Collapsible.Root` defaults to `variant="default"`, with a row hover surface and an indicator at the far end. Use `variant="inline"` to place the indicator after the label. Both variants keep the expanded surface transparent and mark the open indicator. The arrow points down when closed and up when open. Panel text uses the secondary text color; the title keeps the normal foreground color. `variant="plain"` preserves caller-owned layout and icons for lower-level compositions.
+
+`Collapsible.Trigger` adds its indicator automatically in the default and inline variants. Pass `indicator={null}` to omit it, or provide a `Collapsible.Indicator` with your own decorative icon. The indicator has no separate focus stop.
+
+For inherited behavior and additional part properties, see the Base UI [Collapsible API](https://base-ui.com/react/components/collapsible#api-reference).
+
+<ApiTable caption="Collapsible.Root properties" rows={[{"name":"expandedBackground","type":"boolean","default":"true","description":"Keeps the persistent expanded indicator surface. Set false to remove that surface while retaining hover and keyboard focus feedback.","required":false},{"name":"hoverBackground","type":"boolean","default":"true","description":"Shows pointer-hover backgrounds. Set false to keep only keyboard focus and open-state feedback.","required":false},{"name":"variant","type":"'default' | 'inline' | 'plain'","default":"'default'","description":"Controls hover feedback and indicator placement. Open content keeps a transparent surface.","required":false},{"name":"className","type":"string | ((state: CollapsibleRootState) => string)","description":"CSS class applied to the element, or a function that\nreturns a class based on the component's state.","required":false},{"name":"style","type":"CSSProperties | ((state: CollapsibleRootState) => React.CSSProperties)","description":"Style applied to the element, or a function that\nreturns a style object based on the component's state.","required":false},{"name":"disabled","default":"false","type":"boolean","description":"Whether the component should ignore user interaction.","required":false},{"name":"render","type":"ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, CollapsibleRootState>","description":"Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.","required":false},{"name":"onOpenChange","type":"((open: boolean, eventDetails: CollapsibleRootChangeEventDetails) => void)","description":"Event handler called when the panel is opened or closed.","required":false},{"name":"open","type":"boolean","description":"Whether the collapsible panel is currently open.\n\nTo render an uncontrolled collapsible, use the `defaultOpen` prop instead.","required":false},{"name":"defaultOpen","default":"false","type":"boolean","description":"Whether the collapsible panel is initially open.\n\nTo render a controlled collapsible, use the `open` prop instead.","required":false}]} />

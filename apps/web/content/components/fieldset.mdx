@@ -1,0 +1,103 @@
+---
+title: "Fieldset"
+lede: "Group related controls under a shared legend."
+crumb: "Fieldset"
+description: "Group related controls under a shared legend."
+---
+
+import Demo, { MultiRowFieldsDemo, JoinedFieldsDemo, SegmentedColorDemo, DisabledWorkspaceDemo, PlainFieldsDemo, PaymentJointIFTA, AddressJointIFTA } from "@web/demos/library/fieldset";
+import { exampleModuleSource } from "@web/docs/example-source";
+import fieldsetSource from "@web/demos/library/fieldset.tsx?raw";
+
+import fieldsetCss from "@/components/ui/fieldset.css?raw";
+
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { Table } from "@/components/ui/table";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/fieldset.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="fieldset-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="fieldset-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Fieldset to group related controls under one legend. Use [Field](/components/field) to label and describe an individual control, and [Form](/components/form) for the submission boundary. A visual border alone does not communicate the relationship between several questions.
+
+Grouping labels use the shared 16px/24px regular legend role. Individual field labels keep their caption role. Leave the shared label gap from the legend to its members, 16px between individual fields and 32px between separate groups. The shared `ui-form-title` role uses 20px/28px regular, with 24px before the first group and the submit action.
+
+## Installation [#installation]
+
+<RegistryInstall item="fieldset" />
+
+
+## Basic usage [#usage]
+
+<span id="accessibility"></span>
+
+<CodeBlock code={"import { Field } from \"@/components/ui/field\";\nimport { Fieldset } from \"@/components/ui/fieldset\";\nimport { Input } from \"@/components/ui/input\";\n\nexport function FieldsetExample() {\n  return (\n    <Fieldset.Root>\n      <Fieldset.Legend>Profile</Fieldset.Legend>\n      <Field.Root>\n        <Field.Label>Name</Field.Label>\n        <Input name=\"name\" />\n      </Field.Root>\n    </Fieldset.Root>\n  );\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+<span id="composition"></span>
+
+<Structure items={[{"id":"fieldset-root","label":"Fieldset.Root","code":true,"children":[{"id":"fieldset-legend","label":"Fieldset.Legend","code":true},{"id":"fieldset-field","label":"Field.Root (caller field)","code":true},{"id":"fieldset-joint","label":"Fieldset.Joint (optional shared boundary)","code":true,"children":[{"id":"fieldset-row","label":"Fieldset.Row (optional)","code":true,"children":[{"id":"fieldset-cell","label":"Fieldset.Cell (one field per cell)","code":true}]}]}]}]} label="Fieldset structure" />
+
+Use Root and Legend for semantic grouping. Joint, Row and Cell are optional layout helpers for adjacent fields; each Cell contains one Field.
+
+## Examples [#examples]
+
+### Related fields [#plain]
+
+Workspace details use ordinary top-label fields and a URL addon. Fieldset also groups choices, preferences, permissions and notification settings.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="fieldset-related-fields-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="fieldset-related-fields-2.css"><PlainFieldsDemo /></Preview>
+
+### Joined fields [#joined]
+
+Join adjacent fields without changing their labels or independent values.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="fieldset-joined-fields-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="fieldset-joined-fields-3.css"><JoinedFieldsDemo /></Preview>
+
+### Segmented inputs [#segmented]
+
+Use `Joint layout="segmented"` for related values such as RGB channels. Legend names the group. Each channel uses Number Field's stacked steppers and keeps its own label, name, and numeric limits. Put the short label in `InputGroup.Addon` inside `NumberField.Group`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} code={DOC_EXAMPLES["preview-4"].code} filename="fieldset-segmented-inputs-4.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="fieldset-segmented-inputs-4.css"><SegmentedColorDemo /></Preview>
+
+### Joined rows [#joined-rows]
+
+Use Row and Cell to combine full-width and side-by-side fields.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="fieldset-joined-rows-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="fieldset-joined-rows-5.css"><MultiRowFieldsDemo /></Preview>
+
+### Disabled group [#disabled]
+
+Disable Root to lock the related controls together. Values remain visible inside their ordinary outline boundaries.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="fieldset-disabled-group-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="fieldset-disabled-group-6.jsx"><DisabledWorkspaceDemo /></Preview>
+
+### Payment joint IFTA [#payment]
+
+A compact shared boundary is useful for payment details. Each 48px inset field retains its own validation. Card checks are local examples; payment processing belongs to your application.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="fieldset-payment-joint-ifta-7.css" filename="fieldset-payment-joint-ifta-7.jsx" language="jsx" code={DOC_EXAMPLES["preview-7"].code}><PaymentJointIFTA /></Preview>
+
+### Address joint IFTA [#address]
+
+This row sets `stackOnMobile` so the city and postal code stack on narrow screens. Postal validation depends on the selected country.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="fieldset-address-joint-ifta-8.css" filename="fieldset-address-joint-ifta-8.jsx" language="jsx" code={DOC_EXAMPLES["preview-8"].code}><AddressJointIFTA /></Preview>
+
+
+## API reference [#api]
+
+For inherited behavior and additional part properties, see the Base UI [Fieldset API](https://base-ui.com/react/components/fieldset#api-reference).
+
+<ApiTable caption="Fieldset.Root properties" rows={[{"name": "disabled", "type": "boolean", "default": "false", "description": "Disables controls within the related field group."},{"name":"className","type":"string | ((state: FieldsetRootState) => string)","description":"CSS class applied to the element, or a function that\nreturns a class based on the component's state.","required":false},{"name":"style","type":"CSSProperties | ((state: FieldsetRootState) => React.CSSProperties)","description":"Style applied to the element, or a function that\nreturns a style object based on the component's state.","required":false},{"name":"render","type":"ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, FieldsetRootState>","description":"Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.","required":false}]} />
+
+`Joint`, `Row`, and `Cell` accept native div attributes, className and div refs. Joint owns the shared boundary; Row groups adjacent cells; each Cell contains its own Field. Use `placement="ifta"` for stacked labels or an Input group addon for a short inline label. `Joint.layout` accepts `"stacked"` (default) or `"segmented"`. `Row.stackOnMobile` defaults to `false`, keeping cells side by side. Set it to `true` to stack them at viewport widths of 480px or less. Root and Legend retain Base UI render, state callback and ref support.

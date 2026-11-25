@@ -1,0 +1,15 @@
+/* Documentation supplies reading layout; Table retains semantics and behavior. */
+.web-prose-table .ui-table {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  table-layout: fixed;
+}
+.web-prose-table.ui-table-wrap.ui-table-wrap--wrap :is(.ui-table__head, .ui-table__cell) {
+  width: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  vertical-align: top;
+  padding-block: var(--space-3);
+}

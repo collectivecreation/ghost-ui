@@ -1,0 +1,189 @@
+---
+title: "File upload"
+lede: "Select local files and check the selection."
+crumb: "File upload"
+description: "Select local files and check the selection."
+---
+
+import Demo, { ComposerExample, FormExample, TransferExample } from "@web/demos/library/file-upload";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/file-upload.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} cssFilename="file-upload-preview-1.css" language="jsx" code={DOC_EXAMPLES["preview-1"].code} cssCode={DOC_EXAMPLES["preview-1"].css} filename="file-upload-preview-1.jsx"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use File Upload when a task needs a custom file trigger, a drop area or the same client checks for both. Use [Input](/components/input) with `type="file"` for a plain native file form. Use [Attachment](/components/attachment) for file rows, previews, progress and file actions.
+
+File Upload selects files. The caller keeps the native `File` objects, adds stable IDs, and owns upload, cancellation, storage and AI processing. The Preview starts with sample rows; new selections stay in this browser. No file is sent to a server.
+
+Show the accepted types, size limit and remaining capacity near intake. Render each rejection with its filename and reason. Keep valid files when another file fails. Give Root an accessible name and connect helper/error text with `aria-describedby`.
+
+In a form, use Field's label and helper parts for the name and count. Keep the instruction separate from the “Browse files” action. Use a description-only Banner with a close icon for rejected files; closing it keeps accepted files.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Dropzone, Drop zone.
+
+A dropzone is the drag-and-drop region within File upload. Compose `FileUpload.Dropzone` with a file-picker trigger so people can also choose files without dragging.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="file-upload" />
+
+The file-row and rejection examples also use Attachment and Banner:
+
+<RegistryInstall item="attachment" />
+
+<RegistryInstall item="banner" />
+
+Registry source includes the native-input and React Aria integration. Package users import `FileUpload` from `@ghost-ui/core/components` and load the shared package styles.
+
+## Basic usage [#basic-usage]
+
+Root supplies acquisition settings. Input is required. Trigger opens that input. Dropzone is optional. Keep `selection.accepted` in application state and display `selection.rejected`. Pass the current total as `selectedCount` when `maxFiles` limits the full selection.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssFilename="file-upload-basic-usage-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} cssCode={DOC_EXAMPLES["preview-2"].css} filename="file-upload-basic-usage-2.jsx"><Demo variant="empty" /></Preview>
+
+## Structures [#structures]
+
+<Structure items={[{"id":"file-upload-part-9","label":"FileUpload.Root","code":true,"children":[{"id":"file-upload-part-1","label":"FileUpload.Input","code":true},{"id":"file-upload-part-2","label":"FileUploadHeader (caller label and count)","code":false},{"id":"file-upload-part-5","label":"FileUpload.Dropzone (optional)","code":true,"children":[{"id":"file-upload-part-3","label":"FileUploadContent (caller content)","code":false},{"id":"file-upload-part-4","label":"FileUpload.Trigger","code":true}]},{"id":"file-upload-part-6","label":"FileUploadFeedback (caller rejection feedback)","code":false},{"id":"file-upload-part-8","label":"AttachmentList (optional)","code":true,"children":[{"id":"file-upload-part-7","label":"Attachment","code":true}]}]}]} label="File upload structure" />
+
+Trigger can also sit outside Dropzone, under the same Root. Do not nest Trigger inside another button. Compose a custom Ghost control with its `render` prop. Root does not own an accepted-file queue or a duplicate Attachment API.
+
+## Examples [#examples]
+
+### Compact intake [#compact]
+
+Use inline layout when the surrounding task provides the context. Density controls spacing independently of layout.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssFilename="file-upload-compact-intake-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} cssCode={DOC_EXAMPLES["preview-3"].css} filename="file-upload-compact-intake-3.jsx"><Demo variant="compact" /></Preview>
+
+### Trigger only [#trigger]
+
+A drop area is not required for adding files to an existing task.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssFilename="file-upload-trigger-only-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} cssCode={DOC_EXAMPLES["preview-4"].css} filename="file-upload-trigger-only-4.jsx"><Demo variant="trigger" /></Preview>
+
+### Single-file replacement [#single]
+
+With `multiple={false}`, the caller replaces its file after a valid selection. Cancelling the picker or rejecting a replacement leaves the old file intact.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssFilename="file-upload-single-file-replacement-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} cssCode={DOC_EXAMPLES["preview-5"].css} filename="file-upload-single-file-replacement-5.jsx"><Demo variant="single" /></Preview>
+
+### Image references [#images]
+
+Compose existing vertical Attachments. The caller creates local image URLs and revokes them on removal, replacement and unmount.
+
+Image cards use the shared theme corner recipe. The inner radius is the outer radius minus the full inset, including the border. File details stay below the image. Remove uses Carousel’s glass control paint at the top right.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssFilename="file-upload-image-references-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} cssCode={DOC_EXAMPLES["preview-6"].css} filename="file-upload-image-references-6.jsx"><Demo variant="images" /></Preview>
+
+### In a message draft [#composer]
+
+Compose `FileUpload.Trigger` with Composer. This example prepares a local draft; it does not contact a model.
+
+Keep the plus action, draft and file feedback inside Composer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssFilename="file-upload-in-a-message-draft-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} cssCode={DOC_EXAMPLES["preview-7"].css} filename="file-upload-in-a-message-draft-7.jsx"><ComposerExample /></Preview>
+
+### Form submission [#form]
+
+Build `FormData` from the caller's current native files. The hidden acquisition input does not serialize the accumulated selection. This example prepares the import locally; send the FormData through your own transport.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssFilename="file-upload-form-submission-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} cssCode={DOC_EXAMPLES["preview-8"].css} filename="file-upload-form-submission-8.jsx"><FormExample /></Preview>
+
+### Subtle surface [#subtle]
+
+Use the shared Input surface appearance without changing selection behavior.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssFilename="file-upload-subtle-surface-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} cssCode={DOC_EXAMPLES["preview-9"].css} filename="file-upload-subtle-surface-9.jsx"><Demo variant="subtle" /></Preview>
+
+### Selection limits and recovery [#limits]
+
+Rejected files do not use a slot. Close the error banner to clear feedback and return to the picker. Accepted files remain. A new completed selection replaces the previous rejection feedback. Picker cancellation keeps it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} exampleLabel="Rejected files" cssFilename="file-upload-selection-limits-and-recovery-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} cssCode={DOC_EXAMPLES["preview-10"].css} filename="file-upload-selection-limits-and-recovery-10.jsx"><Demo variant="rejected" /></Preview>
+
+At capacity, intake stops while existing Remove actions remain available.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} exampleLabel="Full selection" cssFilename="file-upload-selection-limits-and-recovery-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} cssCode={DOC_EXAMPLES["preview-11"].css} filename="file-upload-selection-limits-and-recovery-11.jsx"><Demo variant="full" /></Preview>
+
+Disabled intake keeps its label and helper text readable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} exampleLabel="Disabled intake" cssFilename="file-upload-selection-limits-and-recovery-12.css" language="jsx" code={DOC_EXAMPLES["preview-12"].code} cssCode={DOC_EXAMPLES["preview-12"].css} filename="file-upload-selection-limits-and-recovery-12.jsx"><Demo variant="disabled" /></Preview>
+
+### Long filenames [#long]
+
+Use Attachment's compact size in a constrained row. Its full filename remains available to the Tooltip and accessible actions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} cssFilename="file-upload-long-filenames-13.css" language="jsx" code={DOC_EXAMPLES["preview-13"].code} cssCode={DOC_EXAMPLES["preview-13"].css} filename="file-upload-long-filenames-13.jsx"><Demo variant="long" /></Preview>
+
+### Transfer and processing states [#transfer]
+
+These are controlled state examples. Retry moves the file back to Uploading; Cancel stops that state. The examples make no network request. In an application, wire these callbacks to its transfer. Report a percentage only when the transport supplies a known total. Attachment uses `Progress.Background`, so its status stays over the fill without a separate meter row. Rich file rows align the thumbnail and actions at the top.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} exampleLabel="Upload progress" cssFilename="file-upload-transfer-and-processing-states-14.css" language="jsx" code={DOC_EXAMPLES["preview-14"].code} cssCode={DOC_EXAMPLES["preview-14"].css} filename="file-upload-transfer-and-processing-states-14.jsx"><TransferExample /></Preview>
+
+Unknown progress uses `Progress.Background` with `value={null}` and no percentage. Its shimmer travels from left to right on a steady cycle.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} exampleLabel="Unknown progress" cssFilename="file-upload-transfer-and-processing-states-15.css" language="jsx" code={DOC_EXAMPLES["preview-15"].code} cssCode={DOC_EXAMPLES["preview-15"].css} filename="file-upload-transfer-and-processing-states-15.jsx"><TransferExample state="unknown" /></Preview>
+
+Failure and cancellation preserve the file and offer the actions supported by Attachment.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} exampleLabel="Failed transfer" cssFilename="file-upload-transfer-and-processing-states-16.css" language="jsx" code={DOC_EXAMPLES["preview-16"].code} cssCode={DOC_EXAMPLES["preview-16"].css} filename="file-upload-transfer-and-processing-states-16.jsx"><TransferExample state="failed" /></Preview>
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} exampleLabel="Cancelled transfer" cssFilename="file-upload-transfer-and-processing-states-17.css" language="jsx" code={DOC_EXAMPLES["preview-17"].code} cssCode={DOC_EXAMPLES["preview-17"].css} filename="file-upload-transfer-and-processing-states-17.jsx"><TransferExample state="cancelled" /></Preview>
+
+Upload completion does not establish that an AI file is usable. This example composes the same processing `Progress.Background` and caller-owned feedback through Attachment's children.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} exampleLabel="Processing" cssFilename="file-upload-transfer-and-processing-states-18.css" language="jsx" code={DOC_EXAMPLES["preview-18"].code} cssCode={DOC_EXAMPLES["preview-18"].css} filename="file-upload-transfer-and-processing-states-18.jsx"><TransferExample state="processing" /></Preview>
+
+## API reference [#api-reference]
+
+### Root [#root-api]
+
+<ApiTable rows={[
+  { name: "onFilesSelect", type: "(selection: FileUploadSelection) => void", required: true, description: "Receives accepted native files, named rejections and picker/drop source once per nonempty batch. The caller commits the files." },
+  { name: "accept", type: "string", default: "undefined", description: "Native MIME, wildcard or extension list. The same rules check picker and drop files. This is client feedback, not content verification." },
+  { name: "multiple", type: "boolean", default: "false", description: "Accept one replacement candidate or multiple files." },
+  { name: "maxFiles", type: "number", default: "1 for single; unbounded for multiple", description: "Maximum file count. For multiple selection, subtract selectedCount and accept the valid prefix. Zero disables intake." },
+  { name: "selectedCount", type: "number", default: "0", description: "Current caller selection count. A single-file replacement does not count its existing file against the new candidate." },
+  { name: "maxFileSize", type: "number", default: "undefined", description: "Per-file byte limit. Explicit limits must be finite and nonnegative. Counts are safe integers. Zero-byte files are allowed unless caller validation rejects them." },
+  { name: "validate", type: "(file: File) => readonly FileUploadError[] | undefined", description: "Optional synchronous application checks. Runs after type/size checks. An exception rejects that file without exposing the exception text." },
+  { name: "disabled", type: "boolean", default: "false", description: "Blocks acquisition and invalidates pending results. Caller file actions remain independent." },
+  { name: "ref / native attributes", type: "HTMLDivElement / HTMLAttributes", description: "Forwarded to the labelled group. Use aria-labelledby and aria-describedby for visible label/help/error associations." },
+]} />
+
+`FileUploadSelection` is `{ accepted: File[], rejected: FileUploadRejection[], source: "picker" | "drop" }`. A rejection has `{ name, file?, errors: { code, message }[] }`. A directory or read failure can have no File. Built-in codes are `file-type`, `file-size`, `file-count`, `directory`, `file-read`, and `validation-failed`; custom checks can supply their own codes.
+
+Files retain their identity and order. No deduplication by name occurs. If another intake can change the same queue, recheck total capacity in the caller's atomic commit. Remount Root to discard pending work when resetting the whole task.
+
+### Input and Trigger [#input-trigger-api]
+
+<ApiTable rows={[
+  { name: "Input", type: "FileUpload.Input", required: true, description: "One hidden native acquisition input per Root. Forwards its input ref and safe acquisition attributes such as capture. Root owns type, accept, multiple, disabled and change handling." },
+  { name: "Input form attributes", type: "unsupported", description: "name, required, value and defaultValue do not represent the managed queue. Use native Input for native file-form serialization, or submit caller FormData." },
+  { name: "Trigger", type: "FileUpload.Trigger", description: "A real Ghost outline Button by default. Always type=button. Clears the acquisition input before opening so the same file can be selected again." },
+  { name: "Trigger render / ref", type: "useRender render / HTMLButtonElement", description: "Compose a custom control with merged props and refs. Caller preventDefault cancels opening. Disabled Root cannot be re-enabled through the trigger." },
+]} />
+
+### Dropzone [#dropzone-api]
+
+<ApiTable rows={[
+  { name: "variant", type: '"outline" | "subtle"', default: '"outline"', description: "Shared Input.Surface appearance with an owned dashed boundary and drag feedback." },
+  { name: "layout", type: '"stacked" | "inline"', default: '"stacked"', description: "Stack the intake content or arrange it in a wrapping row." },
+  { name: "density", type: '"default" | "compact"', default: '"default"', description: "Standard or compact content inset. Independent of layout." },
+  { name: "children", type: "ReactNode | (state) => ReactNode", description: "State contains dragging, rejected, disabled and pending. Show an instruction for the current intake state." },
+  { name: "ref / native attributes", type: "HTMLDivElement / HTMLAttributes", description: "Forwarded to the shared surface. Native drop prevention stays inside this area; no document-wide file-drop handler is installed." },
+]} />
+
+React Aria owns drop interaction. The hidden accessible drop target does not add a normal tab stop. The visible Trigger is the native file-picker path. Pre-drop metadata can be incomplete: only show rejection when it is known, then validate actual files after drop. Folders and non-file URL/text drops are not imported.
+
+The caller owns server validation, authorization, safe storage, local preview URL lifetime and transfer cancellation. Client `accept`, MIME and filenames cannot prove file contents or upload safety.

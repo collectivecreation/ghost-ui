@@ -1,0 +1,23 @@
+.ui-graph-node.ui-card{position:relative;overflow:visible;border-radius:var(--radius-surface);box-shadow:none;transition:border-color 120ms ease}
+.ui-graph-node[data-interactive]{cursor:pointer}
+.ui-graph-node[data-interactive]:active{border-color:var(--muted-foreground)}
+@media(hover:hover) and (pointer:fine){.ui-graph-node:hover{border-color:var(--muted-foreground)}}
+.ui-graph-node[data-selected],.ui-graph-node[data-staged-parent]{border-color:var(--muted-foreground)}
+.ui-graph-node[data-dragging]{border-color:var(--muted-foreground);cursor:grabbing;transition:none}
+.ui-graph-node[data-disabled]{color:var(--muted-foreground)}
+.ui-graph-node[data-status=running]{border-color:var(--muted-foreground);animation:ui-graph-node-running 1800ms ease-in-out infinite}
+@keyframes ui-graph-node-running{0%,100%{border-color:var(--muted-foreground)}50%{border-color:var(--foreground)}}
+.ui-graph-node[data-status=success]{border-color:var(--color-success)}
+.ui-graph-node[data-status=error]{border-color:var(--destructive)}
+.ui-graph-node:focus-within{border-color:var(--muted-foreground)}
+.ui-graph-node:focus-visible{border-color:var(--muted-foreground);outline:none;box-shadow:none}
+.ui-graph-node__header{display:flex;align-items:flex-start;min-width:0;padding-inline-end:24px}
+.ui-graph-node__title{margin:0;font-size:14px;font-weight:var(--font-weight-regular,400);line-height:20px;overflow-wrap:anywhere}
+.ui-graph-node__content{min-width:0}
+.ui-graph-node__footer{display:flex;min-height:24px;align-items:center;justify-content:space-between;gap:8px;color:var(--muted-foreground);font-size:12px}
+.ui-graph-node__actions{display:flex;align-items:center;gap:4px}
+@media(prefers-reduced-motion:reduce){.ui-graph-node.ui-card{transition:none}.ui-graph-node[data-status=running]{animation:none}}
+@media print{.ui-graph-node[data-status=running]{animation:none}}
+
+.ui-graph-node .ui-button svg.lucide{width:var(--icon-size-sm);height:var(--icon-size-sm);stroke-width:var(--icon-stroke)}
+.ui-graph-node__actions svg.lucide{width:var(--icon-size-sm);height:var(--icon-size-sm);stroke-width:var(--icon-stroke)}

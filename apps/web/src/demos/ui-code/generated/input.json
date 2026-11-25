@@ -1,0 +1,65 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/input.mdx#L37",
+    "assetsHref": "",
+    "code": "import { Input } from \"@/components/ui/input\";\nimport \"credit-card-type\";\nimport \"react-svg-credit-card-payment-icons/icons/logo\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Input\n        aria-label=\"Email\"\n        type=\"email\"\n        name=\"email\"\n        autoComplete=\"email\"\n        placeholder=\"name@example.com\"\n      />\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "input-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/input.mdx#L82",
+    "assetsHref": "",
+    "code": "import { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Input\n      variant=\"subtle\"\n      aria-label=\"Project name\"\n      defaultValue=\"Research notes\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "input-subtle-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/input.mdx#L88",
+    "assetsHref": "",
+    "code": "import { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Input\n      variant=\"underline\"\n      aria-label=\"Workspace alias\"\n      placeholder=\"research-assistant\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "input-bottom-border-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/input.mdx#L94",
+    "assetsHref": "",
+    "code": "import { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Input\n      variant=\"ghost\"\n      aria-label=\"Project name\"\n      defaultValue=\"Research assistant\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "input-ghost-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/input.mdx#L106",
+    "assetsHref": "",
+    "code": "import { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Input\n      controlSize={\"xs\"}\n      aria-label=\"Workspace email\"\n      type=\"email\"\n      autoComplete=\"email\"\n      placeholder=\"name@example.com\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "input-extra-small-24px-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/input.mdx#L114",
+    "assetsHref": "",
+    "code": "import { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Input\n      controlSize={\"sm\"}\n      aria-label=\"Workspace email\"\n      type=\"email\"\n      autoComplete=\"email\"\n      placeholder=\"name@example.com\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "input-small-28px-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/input.mdx#L122",
+    "assetsHref": "",
+    "code": "import { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Input\n      controlSize={\"base\"}\n      aria-label=\"Workspace email\"\n      type=\"email\"\n      autoComplete=\"email\"\n      placeholder=\"name@example.com\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "input-base-32px-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/input.mdx#L130",
+    "assetsHref": "",
+    "code": "import { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Input\n      controlSize={\"lg\"}\n      aria-label=\"Workspace email\"\n      type=\"email\"\n      autoComplete=\"email\"\n      placeholder=\"name@example.com\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "input-large-40px-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/input.mdx#L144",
+    "assetsHref": "",
+    "code": "import { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Input\n      aria-label=\"Workspace alias\"\n      aria-invalid\n      defaultValue=\"research-assistant\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "input-invalid-9.jsx"
+  }
+}

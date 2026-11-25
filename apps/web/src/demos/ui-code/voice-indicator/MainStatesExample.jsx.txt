@@ -1,0 +1,17 @@
+import "./voice-indicator-examples.css";
+
+
+
+
+
+import { VoiceIndicator } from "@/components/ui/voice-indicator";
+var sample = { input: 0.38, output: 0.62 };
+function StateGrid({ values }) {
+  return <div data-preview-wide className="voice-example"><div className="voice-example__grid">{values.map((state) => <VoiceIndicator key={state} state={state} inputLevel={sample.input} outputLevel={sample.output} size="lg" />)}</div></div>;
+}
+function MainStatesExample() {
+  return <StateGrid values={["idle", "listening", "thinking", "speaking"]} />;
+}
+export {
+  MainStatesExample as default
+};

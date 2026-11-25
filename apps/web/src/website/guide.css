@@ -1,0 +1,174 @@
+.website-guide {
+  --website-article-gutter: var(--website-page-gutter);
+  position: relative;
+  padding: var(--website-intro-inset) calc(var(--website-sidebar-offset) + var(--website-page-gutter)) 64px var(--website-page-gutter);
+}
+.website-guide-outline { display: none; position: absolute; top: calc(var(--website-content-start) - var(--website-header-height)); right: 24px; bottom: 64px; width: 208px; }
+.website-guide-outline > * { position: sticky; top: var(--website-content-start); max-height: calc(100dvh - var(--website-content-start) - 64px); overflow: auto; }
+@media (min-width: 1280px) {
+  .website-guide-outline { display: block; }
+}
+.website-guide-article {
+  font-family: var(--font-sans);
+  min-width: 0;
+  max-width: 720px;
+  margin-inline: auto;
+  font-size: var(--font-size-lg);
+  line-height: 24px;
+}
+.website-guide-article :is(h1, h2, h3, h4):not(:where(.not-typeset *, [data-not-typeset] *)) {
+  font-weight: 400;
+  scroll-margin-top: 88px;
+}
+.website-guide-article h1:not(:where(.not-typeset *, [data-not-typeset] *)) {
+  margin: 0 0 12px;
+  font-size: var(--font-size-2xl);
+  line-height: var(--website-title-line-height);
+}
+.website-guide-article h2:not(:where(.not-typeset *, [data-not-typeset] *)) {
+  margin: 40px 0 16px;
+  font-size: 20px;
+  line-height: 28px;
+}
+.website-guide-article h3:not(:where(.not-typeset *, [data-not-typeset] *)) {
+  margin: 32px 0 12px;
+  font-size: 18px;
+  line-height: 26px;
+}
+.website-guide-article p:not(:where(.not-typeset *, [data-not-typeset] *)) {
+  color: var(--muted-foreground);
+}
+.website-guide-intro {
+  margin-bottom: 32px;
+}
+.website-guide-intro[data-copy-docked] .web-copy-page-actions { visibility: hidden; }
+.website-guide-intro > p {
+  font-family: var(--font-sans);
+  margin: 0 0 24px;
+}
+.website-guide-article .not-typeset {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+.website-guide-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 32px 0;
+}
+.website-guide-visual > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  color: var(--foreground);
+  background: var(--background-primary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.website-guide-visual > div > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.website-guide-visual .ui-button {
+  align-self: flex-start;
+}
+.website-guide-visual figcaption {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.website-guide-visual figcaption > p,
+.website-install-example > p {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--muted-foreground);
+}
+.website-install-example {
+  margin-block: 32px 40px;
+}
+.website-install-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-block: 24px;
+}
+.website-install-columns > div {
+  min-width: 0;
+}
+.website-guide-article .website-install-columns h2 {
+  font-size: 16px;
+  line-height: 24px;
+  margin: 0 0 16px;
+}
+.website-install-columns .web-structure {
+  margin: 0;
+}
+.website-install-columns .ui-button {
+  margin-top: 16px;
+}
+.website-craft-ownership {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-block: 24px 32px;
+}
+.website-craft-ownership > div {
+  min-width: 0;
+}
+.website-craft-ownership ul {
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 24px;
+}
+.website-guide-article .craft-pair {
+  margin-block: 24px 32px;
+  gap: 32px;
+}
+.website-guide-article .craft-label {
+  font-size: 14px;
+  line-height: 20px;
+}
+.website-guide-article .craft-copy h3 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+}
+.website-guide-article .craft-copy--heavy h3 {
+  font-weight: 700;
+}
+.website-guide-article .craft-stage {
+  padding: 28px;
+  min-height: 156px;
+}
+.website-guide-article .craft-stage .web-structure {
+  width: 100%;
+  margin: 0;
+}
+.website-guide-article .craft-stage .ui-tree-view {
+  min-width: max-content;
+}
+@media (max-width: 959px) {
+  .website-guide { padding-inline: var(--website-page-gutter); }
+}
+@media (max-width: 800px) {
+  .website-guide-article .craft-stage {
+    padding: 16px;
+  }
+  .website-guide {
+    display: block;
+    padding-block-end: 48px;
+  }
+  .website-guide-outline {
+    display: none;
+  }
+  .website-guide-visual,
+  .website-install-columns,
+  .website-craft-ownership {
+    grid-template-columns: 1fr;
+  }
+}

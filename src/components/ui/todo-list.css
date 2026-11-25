@@ -1,0 +1,8 @@
+/* TodoList is the Plan/Queue composition of Activity. It owns no surface. */
+.ui-todo-list { min-width: 0; }
+.ui-todo-list__summary-line { flex-wrap: wrap; row-gap: 0; }
+/* Done and in-progress tasks read as facts; pending work recedes. */
+.ui-todo-list .ui-activity__item[data-state="complete"] > .ui-activity-line .ui-activity-title { color: var(--foreground); }
+.ui-todo-list .ui-activity__item[data-state="pending"] > .ui-activity-line .ui-activity-title,
+.ui-todo-list .ui-activity__item[data-state="cancelled"] > .ui-activity-line .ui-activity-title { color: var(--muted-foreground); }
+.ui-todo-list__group-line { font-variant-numeric: tabular-nums; }

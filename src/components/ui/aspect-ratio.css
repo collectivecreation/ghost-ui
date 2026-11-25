@@ -1,0 +1,9 @@
+.ui-aspect-ratio{position:relative;box-sizing:border-box;width:100%;overflow:hidden;padding:2px}
+.ui-aspect-ratio:is(:hover,:focus-visible){outline:var(--focus-border-width) solid var(--ring);outline-offset:calc(-1 * var(--focus-border-width))}
+.ui-aspect-ratio>:is(img,video,canvas,svg,iframe){position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);border-radius:inherit}
+.ui-aspect-ratio.ui-radius-inset>:is(img,video,canvas,svg,iframe){border-radius:max(0px,calc(var(--ui-radius-inner) - 2px))}
+.ui-aspect-ratio>:is(img,video,canvas){object-fit:cover}
+.ui-aspect-ratio[data-fit=contain]>:is(img,video,canvas){object-fit:contain}
+.ui-aspect-ratio[data-fit=fill]>:is(img,video,canvas){object-fit:fill}
+.ui-aspect-ratio[data-fit=none]>:is(img,video,canvas){object-fit:none}
+.ui-aspect-ratio[data-fit=scale-down]>:is(img,video,canvas){object-fit:scale-down}

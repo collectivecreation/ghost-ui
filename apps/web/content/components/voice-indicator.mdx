@@ -1,0 +1,126 @@
+---
+title: "Voice indicator"
+lede: "Show caller-supplied voice state and audio level."
+crumb: "Voice indicator"
+description: "Show caller-supplied voice state and audio level."
+---
+
+import Demo, { InteractiveFixtureExample, MainStatesExample, NumericSizeExample, ReducedMotionExample, SizeExamples, SupportStatesExample } from "@web/demos/ui/voice-indicator";
+import { LiveVoiceExample, CompactVoiceExample } from "@web/demos/ui/live-voice";
+import exampleCss from "@web/demos/ui/voice-indicator-examples.css?raw";
+import liveCss from "@web/demos/ui/voice-compositions.css?raw";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/voice-indicator.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="voice-indicator-preview-1.css" code={DOC_EXAMPLES["preview-1"].code} filename="voice-indicator-preview-1.jsx"><Demo /></Preview>
+
+Play the reply to see the form follow the audio. The example measures 20ms loudness windows from decoded audio at the player's current position. Louder speech gently expands the orb; silence lets it settle. To use this example, replace `/audio/voice-response.mp3` with your own audio file.
+
+## Design guidance [#design-guidance]
+
+Use Voice indicator when a voice interaction needs a quiet, visible center: a caller can pair it with a transcript, playback, or session controls. Keep the artwork feeling like one living drop of water. Idle has bright, gently drifting light. Listening is taller and shifts toward shallow turquoise water; Thinking is compact with deeper lake-blue reflections. Speaking follows `outputLevel` with a soft phrase envelope and about 3% size variation. Broad, slowly drifting reflections carry most of the movement; the surface has no repeated stripes. Water shades blend over 280ms. A blue lower rim keeps the drop visible on white surfaces. Muted is desaturated and moves quietly, with no orbiting bubbles. Error has red inner reflections in several shades and an uneven outline. Both still respond to a press or tap unless reduced motion is requested. Keep a readable state label beside the artwork.
+
+The artwork is decorative. Voice indicator does not start capture, play audio, infer a session state, or announce each level change. Keep microphone permission, speech services, transport, and business status with the caller. Supply input and output levels only when real measurements are available; omit either value when it is not. OS reduced-motion preference always wins. Loading starts with a blurred form that clears after the first rendered frame. If graphics cannot start, a clear still drop and its state text remain visible. A press or tap adds a small visual ripple; it does not trigger an action. Offscreen or hidden artwork releases its graphics scene.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Voice orb.
+
+“Voice orb” describes the visual form. The caller supplies voice state and audio level; the indicator does not capture or recognize speech.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="voice-indicator" />
+
+The Liquid Glass renderer uses React Three Fiber and Three.js; the registry source item includes these dependencies. In a source-distribution host, include the `VoiceIndicator` source and install `@react-three/fiber` and `three`. `VoiceIndicator` has no audio or AI SDK requirement. The Preview composes `AudioPlayer`, so install that component too when using the complete example.
+
+
+## Basic usage [#usage]
+
+```tsx
+import { VoiceIndicator } from "@/components/ui/voice-indicator";
+
+export function VoiceStatus({ inputLevel }: { inputLevel?: number }) {
+  return (
+    <VoiceIndicator
+      state="listening"
+      inputLevel={inputLevel}
+      label="Voice session"
+    />
+  );
+}
+```
+
+Levels are finite normalized values from 0 to 1 and are clamped to that range. A missing or non-finite value is treated as zero. The component does not source measurements or choose a state.
+
+## Structures [#structure]
+
+`VoiceIndicator` is the public component. Its state artwork and label are internal slots, not separately imported parts.
+
+The root is a native `div` with forwarded attributes and `HTMLDivElement` ref. The art is hidden from assistive technology; state and optional label remain readable, and description is connected with `aria-describedby`. Caller children render after the state text. Keep actions outside the decorative art so there is no nested or implied audio action.
+
+## Examples [#examples]
+
+### Voice chat [#live-voice]
+
+Keep the transcript beside a smaller orb so people can read while they listen. Start voice replays sample speech events; Stop reply keeps the words already shown. This example does not use a microphone or speech service.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="voice-indicator-voice-chat-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="voice-indicator-voice-chat-2.css"><LiveVoiceExample /></Preview>
+
+### Call bar [#compact-call]
+
+Use `orientation="horizontal"` to put the orb beside its label and state. Keep call controls in the same row, with the current caption below. The bar stays compact in a chat sidebar. It uses the same sample speech events as Voice chat.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="voice-indicator-call-bar-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="voice-indicator-call-bar-3.css"><CompactVoiceExample /></Preview>
+
+### Audio levels [#interactive-fixture]
+
+Compare input and output levels while you change the voice state. These controls use sample values.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="voice-indicator-audio-levels-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="voice-indicator-audio-levels-4.css"><InteractiveFixtureExample /></Preview>
+
+### Voice indicator states [#states]
+
+Compare Idle, Listening, Thinking, and Speaking.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="voice-indicator-voice-indicator-states-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="voice-indicator-voice-indicator-states-5.css"><MainStatesExample /></Preview>
+
+### Connection states [#support-states]
+
+Show connection progress, a muted microphone, or an error. Connecting has a smaller form with traveling rim light. Muted looks quiet and desaturated; Error carries red inner reflections. Both keep gentle liquid movement and tap feedback. Reduced motion keeps the form still. Shape, light, and visible labels preserve meaning when motion stops.
+
+Interruption is an event, not a lasting voice state. After stopping a reply, set `state` to what the session is doing next, such as `listening`, `thinking`, or `idle`. A separate frozen mode is not needed. Transcript segments can still retain their own interrupted status.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="voice-indicator-connection-states-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="voice-indicator-connection-states-6.css"><SupportStatesExample /></Preview>
+
+### Voice indicator sizes [#sizes]
+
+Use `sm` (48px) in a call bar, `base` (96px) in a panel, `lg` (160px) beside a transcript, and `xl` (240px) for a focused voice view. The default is `base`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="voice-indicator-voice-indicator-sizes-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="voice-indicator-voice-indicator-sizes-7.css"><SizeExamples /></Preview>
+
+<span id="custom-size" />
+
+### Custom size [#numeric-size]
+
+Use a number when an existing layout needs a specific size. This assistant panel uses 72px.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="voice-indicator-custom-size-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="voice-indicator-custom-size-8.css"><NumericSizeExample /></Preview>
+
+### Reduced motion [#reduced-motion]
+
+Keep the form still while its state remains clear. The operating-system preference takes priority over this control.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="voice-indicator-reduced-motion-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="voice-indicator-reduced-motion-9.css"><ReducedMotionExample /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="VoiceIndicator" rows={[{name:"VoiceIndicator",type:"forwardRef<HTMLDivElement, VoiceIndicatorProps>",description:"Native div group with forwarded attributes and ref."},{name:"state",type:"VoiceIndicatorState",default:"'idle'",description:"Caller-supplied state: idle, connecting, listening, thinking, speaking, muted, or error."},{name:"inputLevel",type:"number",description:"Optional normalized input level from 0 to 1. Finite values are clamped; missing or non-finite values resolve to zero."},{name:"outputLevel",type:"number",description:"Optional normalized output level from 0 to 1. Finite values are clamped; missing or non-finite values resolve to zero."},{name:"size",type:"VoiceIndicatorSize",default:"'base'",description:"Artwork size: sm (48px), base (96px), lg (160px), xl (240px), or a custom finite pixel size. Values below 1px resolve to 1px; non-finite numeric values use base."},{name:"orientation",type:"'vertical' | 'horizontal'",default:"'vertical'",description:"Place the label and state below the art, or beside it in a call bar."},{name:"reducedMotion",type:"boolean",default:"false",description:"Requests the still artwork when true. The operating-system reduced-motion preference always overrides false."},{name:"label",type:"string",description:"Optional visible name associated with the state."},{name:"description",type:"string",description:"Optional visible supporting text, also referenced by aria-describedby."},{name:"children",type:"React.ReactNode",description:"Optional caller-owned content rendered after the state text."}]} />
+
+`VoiceIndicatorState`, `VoiceIndicatorSize`, and `VoiceIndicatorProps` are exported. The root has no action target or continuous live-region updates. Capture, playback, generated speech, application policy, and session controls remain caller-owned.

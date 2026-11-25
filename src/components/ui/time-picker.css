@@ -1,0 +1,16 @@
+.ui-time-picker { --time-picker-row: 44px; box-sizing: border-box; width: calc(var(--time-picker-columns, 2) * 80px); max-width: 100%; min-width: 0; color: var(--foreground); font-family: var(--font-sans); }
+.ui-time-picker-columns { position: relative; display: grid; grid-template-columns: repeat(var(--time-picker-columns, 2), minmax(0, 1fr)); gap: var(--space-1); }
+.ui-time-picker-columns::before { position: absolute; top: calc(24px + 2 * var(--time-picker-row)); inset-inline: 0; height: var(--time-picker-row); border-radius: var(--radius-control-base); background: var(--muted); content: ""; pointer-events: none; }
+.ui-time-picker-column { position: relative; min-width: 0; }
+.ui-time-picker-label { margin: 0 0 4px; color: var(--muted-foreground); font-size: var(--font-size-caption); font-weight: var(--font-weight-regular); line-height: 20px; text-align: center; }
+.ui-time-picker-list { box-sizing: border-box; height: calc(5 * var(--time-picker-row)); overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; padding-block: calc(2 * var(--time-picker-row)); outline: none; border-radius: var(--radius-control-base); touch-action: pan-y; }
+.ui-time-picker-list::-webkit-scrollbar { display: none; }
+.ui-time-picker-list:focus-visible { outline: var(--focus-border-width) solid var(--ring); outline-offset: var(--focus-outline-offset); }
+.ui-time-picker-option { box-sizing: border-box; display: flex; height: var(--time-picker-row); align-items: center; justify-content: center; padding-inline: var(--space-2); color: var(--muted-foreground); font-size: var(--font-size-base); font-weight: var(--font-weight-regular); line-height: 24px; font-variant-numeric: tabular-nums; scroll-snap-align: center; user-select: none; cursor: pointer; }
+.ui-time-picker-option[data-selected] { color: var(--foreground); }
+@media (hover:hover) and (pointer:fine) { .ui-time-picker-option:hover:not([data-disabled]) { color: var(--foreground); } }
+.ui-time-picker-option[data-disabled] { opacity: var(--disabled-opacity, .5); cursor: not-allowed; }
+.ui-time-picker-list[data-disabled], .ui-time-picker-list[data-readonly] { overflow-y: hidden; }
+.ui-time-picker-list[data-disabled] { opacity: var(--disabled-opacity, .5); }
+.ui-time-picker-list[data-readonly] .ui-time-picker-option { cursor: default; }
+.ui-time-picker-unavailable { margin: 0; color: var(--destructive); font-size: var(--font-size-caption); line-height: var(--leading-copy); }

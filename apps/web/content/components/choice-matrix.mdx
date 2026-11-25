@@ -1,0 +1,77 @@
+---
+title: "Choice matrix"
+lede: "Answer several questions using the same set of options."
+crumb: "Choice matrix"
+description: "Answer several questions using the same set of options."
+---
+
+import Demo, { CheckboxRowsDemo, MatrixStatesDemo, NarrowDemo, EmptyDemo } from "@web/demos/library/choice-matrix";
+import matrixSource from "@web/demos/library/choice-matrix.tsx?raw";
+import matrixCss from "@/components/ui/choice-matrix.css?raw";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/choice-matrix.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="choice-matrix-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="choice-matrix-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Choice matrix when several items share the same answer scale. Use [Radio group](/components/radio-group) for one ordinary choice and separate [Fields](/components/field) for unrelated questions. Keep row and choice labels specific enough to understand each answer without relying on its visual position.
+
+## Installation [#installation]
+
+<RegistryInstall item="choice-matrix" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { ChoiceMatrix } from \"@/components/ui/choice-matrix\";\n\nexport function ChoiceMatrixExample() {\n  return (\n    <ChoiceMatrix\n      selection=\"radio\"\n      columns={[\n        { id: \"yes\", label: \"Yes\" },\n        { id: \"no\", label: \"No\" },\n      ]}\n      rows={[\n        { id: \"shipping\", label: \"Shipping\" },\n        { id: \"support\", label: \"Support\" },\n      ]}\n      defaultValue={{ shipping: \"yes\" }}\n      aria-label=\"Shipping answers\"\n    />\n  );\n}"} language="tsx" />
+
+Each row owns an independent answer. Use `selection="radio"` for one answer per row or `selection="checkbox"` when a row can contain several answers. Put the visible field label in `Field`, and pass stable `id` values for rows and columns.
+
+## Structures [#structure]
+
+`ChoiceMatrix` is the public component; rows, columns and cells are data and rendered control slots, not additional component exports.
+
+Describe the matrix with `rows`, `columns`, and a `selection` mode; each row is answered through the canonical radio or checkbox controls. There is no compound cell part.
+
+## Examples [#examples]
+
+<span id="radio-rows"></span>
+
+### Multiple answers per row [#checkbox-rows]
+
+Select one or more notification channels for each event. Each row requires an answer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="choice-matrix-multiple-answers-per-row-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="choice-matrix-multiple-answers-per-row-2.css"><CheckboxRowsDemo /></Preview>
+
+### Incomplete and disabled rows [#states]
+
+Incomplete rows show validation feedback. Unavailable rows keep their context and cannot change.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="choice-matrix-incomplete-and-disabled-rows-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="choice-matrix-incomplete-and-disabled-rows-3.css"><MatrixStatesDemo /></Preview>
+
+### Narrow layout [#narrow]
+
+The matrix scrolls horizontally and keeps row labels visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="choice-matrix-narrow-layout-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="choice-matrix-narrow-layout-4.css"><NarrowDemo /></Preview>
+
+### Empty data [#empty]
+
+An empty row or column collection shows the empty state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="choice-matrix-empty-data-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="choice-matrix-empty-data-5.css"><EmptyDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Choice matrix properties" rows={[{"name": "form", "type": "string", "description": "External form ID for row controls."},{"name": "label", "type": "ReactNode", "description": "Optional caption content. Field owns the visible question."},{"name":"selection","type":"\"radio\" | \"checkbox\"","description":"Chooses one value or several values per row."},{"name":"columns","type":"readonly ChoiceMatrixColumn[]","description":"Stable column ids and visible labels."},{"name":"rows","type":"readonly ChoiceMatrixRow[]","description":"Stable row ids, labels, and optional descriptions."},{"name":"value","type":"ChoiceMatrixRadioValue | ChoiceMatrixCheckboxValue","description":"Controlled row selections."},{"name":"defaultValue","type":"ChoiceMatrixRadioValue | ChoiceMatrixCheckboxValue","description":"Initial uncontrolled row selections."},{"name":"onValueChange","type":"(value) => void","description":"Called with the complete row selection map after a change."},{"name":"name","type":"string","description":"Form field prefix. Submitted controls use stable row and column ids."},{"name":"required","type":"boolean","description":"Requires one selection in every row and exposes incomplete rows."},{"name":"invalid","type":"boolean","description":"Marks the matrix as invalid when validation is owned by the caller."},{"name":"disabled","type":"boolean","description":"Disables all rows and columns."}]} />
+
+The component composes the canonical `RadioGroup`, `CheckboxGroup`, and their controls. Radio rows submit one value per row. Checkbox rows submit the selected column values for each row. Keyboard focus stays on the native Base UI control and the row and column names remain available to assistive technology.
+
+Native div attributes and a div ref are supported on the root. Labels and business validation belong to the caller.

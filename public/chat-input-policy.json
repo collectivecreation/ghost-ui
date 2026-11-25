@@ -1,0 +1,17 @@
+{
+  "name": "chat-input-policy",
+  "type": "registry:lib",
+  "title": "ChatInputPolicy",
+  "description": "ChatInputPolicy provides its canonical documented behavior.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/chat-input-policy.tsx",
+      "type": "registry:lib",
+      "target": "@ui/chat-input-policy.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\n/** Internal composition policy. No transport or application state lives here. */\nexport const ChatInputPolicyContext = React.createContext<{\n  blocked: boolean;\n  descriptionId?: string;\n}>({ blocked: false });\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

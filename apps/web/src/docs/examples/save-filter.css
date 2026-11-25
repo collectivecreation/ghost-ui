@@ -1,0 +1,17 @@
+.save-filter-action,
+.save-filter-example {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.save-filter-action > p,
+.save-filter-example > p {
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: var(--leading-copy);
+}
+
+.save-filter-action > p {
+  color: var(--destructive);
+}

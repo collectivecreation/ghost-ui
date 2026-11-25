@@ -1,0 +1,32 @@
+---
+title: Foundations and inspirations
+crumb: Foundations and inspirations
+lede: Meet the people and projects whose work makes this library possible.
+description: Credit the foundations, tooling and design references behind Ghost UI, including Base UI, Radix UI, React Aria and shadcn/ui.
+---
+
+## Built on shared work [#foundations]
+
+A good component library carries years of work by other people. Ghost UI adds its own visual identity and compositions to that shared effort. We are grateful for the interaction patterns, open source, writing and design systems that make it possible.
+
+[Base UI](https://base-ui.com/react/overview/about) supplies behavior for Ghost’s foundational controls. Its composition and accessibility work lets us focus on the API and appearance of the Ghost layer. [React](https://react.dev/) supplies the rendering model. The application still needs meaningful labels, sensible content and a tested workflow.
+
+[Radix UI](https://www.radix-ui.com/primitives/docs/overview/introduction) and [React Aria](https://react-spectrum.adobe.com/react-aria/) have helped establish how the React community builds and documents accessible interactions. They are distinct systems with their own APIs. This acknowledgement does not mean every Ghost component wraps either library; inspect the component’s source and dependencies for that boundary. Ghost uses React Aria’s drag-and-drop package in the compositions that need it.
+
+<CharacterLegend character="jack"><p>Open source is shared work. Keep the original notices when you copy or adapt source, and give people credit for the ideas you build on.</p></CharacterLegend>
+
+## Tools and composable foundations [#tools]
+
+[shadcn/ui](https://ui.shadcn.com/docs) made editable component source and a registry workflow familiar to many React developers. Ghost uses its registry installation contract. [TanStack](https://tanstack.com/) supplies tools for tables, virtualization, charts and optional AI integrations; each guide names the dependencies it actually uses. Other optional integrations, including the [Vercel AI SDK](https://ai-sdk.dev/), retain their own data and commands.
+
+The [WAI Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/) and [form tutorials](https://www.w3.org/WAI/tutorials/forms/) are valuable references for interaction and author responsibilities. A foundation can help; it cannot certify the finished application by itself.
+
+## Different useful expressions [#inspirations]
+
+[Untitled UI](https://www.untitledui.com/react) shows a carefully organized system of components, marketing sections and page examples. [ReUI](https://reui.io/docs) connects components with task examples, blocks and templates. [Cloudflare Kumo](https://kumo-ui.com/) is a reference for calm, practical product interfaces. Charting projects such as [Recharts](https://recharts.org/) and [TanStack Charts](https://tanstack.com/charts) contribute useful ways to think about data interfaces.
+
+These are sources of learning, not a league table. Ghost’s particular direction is a quiet feel, explicit application state and parts you can compose into an existing product. Use the library whose contracts, workflow and visual style suit your project. Ghost does not claim to replace the work it builds on.
+
+## Licenses and source [#licenses]
+
+Attribution and permission are different responsibilities. Follow the license and preserve required notices for every dependency, asset and source file you use. A link here is not permission to copy another project’s paid blocks or artwork. Follow [Installation](/docs/installation) for Ghost source and [Brand assets](/brand/assets) for the available Ghost artwork.

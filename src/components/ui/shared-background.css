@@ -1,0 +1,133 @@
+@import "./tokens.css";
+
+/* Shared gliding hover background for quiet lists. One pill follows the
+   hovered or keyboard-focused row; content always paints above it. */
+.ui-shared-background {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-shared-background[data-orientation="horizontal"] {
+  flex-direction: row;
+  align-items: stretch;
+}
+.ui-shared-background[data-orientation="horizontal"] .ui-shared-background__pill {
+  right: auto;
+}
+/* Internal geometry recipe: floating primitives can retain their own measured
+   surface while sharing the same motion as row feedback. */
+.ui-shared-background__pill,
+.ui-shared-background__line {
+  transition:
+    transform 0.18s var(--ease-standard),
+    width 0.18s var(--ease-standard),
+    height 0.18s var(--ease-standard),
+    opacity 0.12s var(--ease-standard);
+}
+/* Floating owners opt into the same recipe using their positioning properties. */
+.ui-shared-background-motion {
+  transition-property: var(--ui-shared-background-properties, transform, width, height, opacity);
+  transition-duration: var(--ui-shared-background-duration, 0.18s);
+  transition-timing-function: var(--ui-shared-background-ease, var(--ease-standard));
+}
+.ui-shared-background__pill {
+  position: absolute;
+  top: 0;
+  z-index: 0;
+  border-radius: var(--ui-shared-background-radius, var(--radius-lg, 12px));
+  background: var(--card);
+  opacity: 0;
+}
+.ui-shared-background[data-surface="secondary-hover"] .ui-shared-background__pill {
+  background: var(--secondary-hover);
+}
+.ui-shared-background[data-surface="secondary"] .ui-shared-background__pill {
+  background: var(--secondary);
+}
+.ui-shared-background__pill[data-visible] {
+  opacity: 1;
+}
+/* Touch can synthesize hover and focus without keyboard navigation. */
+.ui-shared-background[data-presentation="surface"]:not(:has(:focus-visible)) > .ui-shared-background__pill {
+  opacity: 0;
+}
+@media (hover: hover) {
+  .ui-shared-background[data-presentation="surface"]:hover > .ui-shared-background__pill[data-visible] {
+    opacity: 1;
+  }
+}
+.ui-shared-background > :not(.ui-shared-background__pill):not(.ui-shared-background__line) {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-shared-background-motion,
+  .ui-shared-background__pill,
+  .ui-shared-background__line {
+    transition: none;
+  }
+}
+
+/* Line feedback composes ghost Buttons without adding a hover/press surface. */
+.ui-shared-background:is([data-presentation="line"], [data-presentation="line-combined"]) {
+  --quiet-hover: transparent;
+  --quiet-active: transparent;
+}
+.ui-shared-background:is([data-presentation="line"], [data-presentation="line-combined"]) > [data-ui-shared-background-row] > :where([data-variant="ghost"]) {
+  background: transparent;
+}
+.ui-shared-background:is([data-presentation="line"], [data-presentation="line-combined"]) > [data-ui-shared-background-row]:focus-visible,
+.ui-shared-background:is([data-presentation="line"], [data-presentation="line-combined"]) > [data-ui-shared-background-row] > :where([data-variant="ghost"]):focus-visible { outline: none; }
+.ui-shared-background:is([data-presentation="line"], [data-presentation="line-combined"]):has(:focus-visible) > .ui-shared-background__pill { background: var(--foreground); }
+.ui-shared-background[data-presentation="line"] .ui-shared-background__pill {
+  top: 0;
+  left: 0;
+  right: auto;
+  pointer-events: none;
+  border-radius: 0;
+  background: var(--primary);
+  height: 1px;
+}
+.ui-shared-background[data-presentation="line"][data-orientation="vertical"] .ui-shared-background__pill {
+  width: 1px;
+  height: auto;
+}
+.ui-shared-background[data-presentation="line-combined"] .ui-shared-background__pill {
+  top: 0;
+  left: 0;
+  right: auto;
+  pointer-events: none;
+  border-radius: 0;
+  background: var(--muted-foreground);
+  height: 1px;
+}
+.ui-shared-background[data-presentation="line-combined"][data-orientation="vertical"] .ui-shared-background__pill {
+  width: 1px;
+  height: auto;
+}
+.ui-shared-background__line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 0;
+  background: var(--primary);
+  opacity: 0;
+}
+.ui-shared-background__line[data-visible] {
+  opacity: 1;
+}
+.ui-shared-background[data-presentation="line-combined"][data-orientation="horizontal"] .ui-shared-background__line {
+  height: 1px;
+}
+.ui-shared-background[data-presentation="line-combined"][data-orientation="vertical"] .ui-shared-background__line {
+  width: 1px;
+}
+@media (forced-colors: active) {
+  .ui-shared-background:is([data-presentation="line"], [data-presentation="line-combined"]):has(:focus-visible) > .ui-shared-background__pill { background: Highlight; forced-color-adjust: none; }
+}

@@ -1,0 +1,71 @@
+/* One32px choice target; glyph fill and categorical selection have separate owners. */
+.ui-rating {
+  --rating-option-size: var(--space-8);
+  --rating-active-color: var(--primary);
+  --rating-inactive-color: var(--palette-300);
+  display: inline-flex;
+  flex-direction: column;
+  align-self: flex-start;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  inline-size: max-content;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  --rating-option-radius: var(--radius-control-base);
+}
+.ui-rating-content { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); min-inline-size: 0; max-inline-size: 100%; }
+.ui-rating .ui-rating-group { display: inline-flex; flex-direction: row; align-items: center; flex-wrap: wrap; gap: var(--space-1); min-inline-size: 0; max-inline-size: 100%; }
+/* Each half is a separate radio target; reserve 24px without device-based resizing. */
+.ui-rating[data-precision="half"] { --rating-option-size: var(--space-12); }
+.ui-rating-cell { display: inline-flex; position: relative; flex: 0 0 auto; border-radius: var(--rating-option-radius); }
+.ui-rating-option { position: relative; display: inline-flex; align-items: center; justify-content: center; inline-size: var(--rating-option-size); block-size: var(--rating-option-size); flex: 0 0 auto; border-radius: var(--rating-option-radius); color: var(--rating-inactive-color); cursor: pointer; }
+.ui-rating .ui-rating-group .ui-rating-option { border-radius: var(--rating-option-radius); }
+.ui-rating-option .ui-rating-radio { position: absolute; z-index: 1; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: inherit; }
+.ui-rating-option .ui-radio-indicator, .ui-rating-option .ui-radio-dot { display: none; }
+.ui-rating-glyph, .ui-rating-glyph-content { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; inline-size: var(--space-6); block-size: var(--space-6); line-height: 1; }
+.ui-rating-glyph { border-radius: var(--radius-control-xs); color: var(--rating-inactive-color); font-size: var(--font-size-base); font-variant-numeric: tabular-nums; }
+.ui-rating-glyph svg { display: block; inline-size: var(--space-6); block-size: var(--space-6); fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); }
+.ui-rating--star .ui-rating-glyph svg, .ui-rating--custom .ui-rating-glyph svg { fill: currentColor; }
+.ui-rating-option[data-active="true"] .ui-rating-glyph { color: var(--rating-active-color); }
+.ui-rating--number .ui-rating-glyph, .ui-rating--emoji .ui-rating-glyph, .ui-rating--csat .ui-rating-glyph { color: var(--foreground); }
+.ui-rating--emoji .ui-rating-glyph, .ui-rating--csat .ui-rating-glyph { font-size: var(--font-size-xl); }
+.ui-rating--number .ui-rating-option[data-selected="true"] .ui-rating-glyph,
+.ui-rating--emoji .ui-rating-option[data-selected="true"] .ui-rating-glyph,
+.ui-rating--csat .ui-rating-option[data-selected="true"] .ui-rating-glyph { color: var(--secondary-foreground); }
+.ui-rating--number .ui-rating-option[data-selected="true"],
+.ui-rating--emoji .ui-rating-option[data-selected="true"],
+.ui-rating--csat .ui-rating-option[data-selected="true"] { background: var(--secondary); }
+.ui-rating--outline:not(.ui-rating--star):not(.ui-rating--custom) .ui-rating-option { border: 1px solid var(--border); }
+.ui-rating-cell:has(.ui-rating-radio:focus-visible) { outline: var(--focus-border-width) solid var(--ring); outline-offset: var(--focus-outline-offset); }
+.ui-rating-option:has(.ui-rating-radio:focus-visible):not([data-disabled="true"]) { background: var(--secondary); }
+.ui-rating-option[data-disabled="true"] { cursor: not-allowed; opacity: 0.5; }
+.ui-rating[data-readonly="true"] .ui-rating-option { cursor: default; }
+.ui-rating-description, .ui-rating-anchors { color: var(--muted-foreground); font-size: var(--font-size-caption); line-height: var(--leading-copy); overflow-wrap: anywhere; }
+.ui-rating-description { max-inline-size: 24ch; }
+.ui-rating-anchors { display: flex; justify-content: space-between; gap: var(--space-3); }
+.ui-rating-anchors > span { min-inline-size: 0; }
+.ui-rating-anchors > span:last-child { text-align: end; }
+.ui-rating[data-layout="scale"] .ui-rating-option { border: 1px solid var(--border); color: var(--foreground); }
+.ui-rating[data-layout="scale"] .ui-rating-glyph { color: var(--foreground); }
+.ui-rating[data-layout="scale"] .ui-rating-option[data-selected="true"] { background: var(--secondary); }
+/* Each half remains a real radio. Clip a shared virtual glyph cell at its midpoint. */
+.ui-rating .ui-rating-option[data-half] { padding: 0; inline-size: calc(var(--rating-option-size) / 2); overflow: hidden; border-radius: 0; }
+.ui-rating-option[data-half] .ui-rating-glyph { position: absolute; inset-inline-start: 0; inline-size: var(--rating-option-size); border-radius: 0; }
+.ui-rating-option[data-half="end"] .ui-rating-glyph { inset-inline-start: calc(var(--rating-option-size) / -2); }
+@media (max-width: 640px) { .ui-rating-content { flex-direction: column; align-items: flex-start; gap: var(--space-2); } }
+@media (hover: hover) {
+  .ui-rating:not([data-readonly="true"]) .ui-rating-cell:has(.ui-rating-option[data-half]:not([data-disabled="true"]):hover) { background: var(--quiet-hover); }
+  .ui-rating:not([data-readonly="true"]) .ui-rating-option:not([data-disabled="true"]):not([data-half]):hover { background: var(--secondary); }
+  .ui-rating--number:not([data-readonly="true"]) .ui-rating-option[data-selected="true"]:not([data-disabled="true"]):hover .ui-rating-glyph,
+  .ui-rating--emoji:not([data-readonly="true"]) .ui-rating-option[data-selected="true"]:not([data-disabled="true"]):hover .ui-rating-glyph,
+  .ui-rating--csat:not([data-readonly="true"]) .ui-rating-option[data-selected="true"]:not([data-disabled="true"]):hover .ui-rating-glyph { background: var(--palette-200); }
+}
+@media (forced-colors: active) {
+  .ui-rating-glyph svg { forced-color-adjust: auto; }
+  .ui-rating-option .ui-rating-glyph { color: GrayText; }
+  .ui-rating-option[data-active="true"] .ui-rating-glyph { color: Highlight; }
+  .ui-rating-option[data-selected="true"] { outline: 1px solid Highlight; }
+  .ui-rating-cell:has(.ui-rating-radio:focus-visible) { outline-color: Highlight; }
+}
+:where(.dark, [data-theme="dark"], [data-ui-theme="dark"]) .ui-rating { --rating-active-color: var(--foreground); --rating-inactive-color: var(--palette-600); }

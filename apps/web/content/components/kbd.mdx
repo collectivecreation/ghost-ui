@@ -1,0 +1,107 @@
+---
+title: "Kbd"
+lede: "Show a key or shortcut hint beside an action."
+crumb: "Kbd"
+description: "Show a key or shortcut hint beside an action."
+---
+
+import Demo from "@web/demos/ui/kbd";
+import demoSource from "@web/demos/ui/kbd.tsx?raw";
+import kbdCss from "@/components/ui/kbd.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/kbd.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="kbd-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="kbd-preview-1.css"><Demo example="text" /></Preview>
+
+## Design guidance [#design-guidance]
+
+Kbd displays input. It does not register a shortcut, add a tab stop, or create a button. Use it in instructions or beside an action. The action owns its keyboard handler and any `aria-keyshortcuts` attribute. A displayed shortcut must match that handler; the examples here illustrate key displays.
+
+Use `keyName` for common symbols so their geometry and readable names stay consistent. Use children for ordinary keys, localized names, or platform wording such as Ctrl, Alt, or Windows. Choose keys for your application and platform; Kbd does not detect the operating system. Use one Kbd per key and KbdGroup for a chord. A literal `+` stays a key, not a separator parser.
+
+Use outline keycaps for instructions, subtle for a filled keycap without an outline, and plain for quiet shortcut metadata in menus. These variants change appearance only. There is no read-only variant because every Kbd is presentational.
+
+## Installation [#installation]
+
+<RegistryInstall item="kbd" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Kbd, KbdGroup } from \"@/components/ui/kbd\";\n\nexport function KbdExample() {\n  return (\n    <KbdGroup aria-label=\"Command K\">\n      <Kbd keyName=\"Command\" />\n      <Kbd>K</Kbd>\n    </KbdGroup>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+Kbd renders a native `kbd`; KbdGroup renders a wrapping `div` with `role="group"`. Use one Kbd per key and group chord keys in reading order with a readable group label when needed.
+
+## Examples [#examples]
+
+### Content [#content]
+
+#### Keys [#example-keys]
+
+Named Enter and Escape keys include readable text for assistive technology.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="kbd-keys-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="kbd-keys-2.css"><Demo example="keys" /></Preview>
+
+#### Symbols [#example-symbols]
+
+Enter, modifier, navigation, and editing symbols use one SVG set with a shared size and stroke. Escape keeps its familiar text label.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="kbd-symbols-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="kbd-symbols-3.css"><Demo example="symbols" /></Preview>
+
+#### Text [#example-text]
+
+Place the hint beside the action name.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="kbd-text-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="kbd-text-4.css"><Demo example="text" /></Preview>
+
+#### Groups [#example-groups]
+
+A chord preserves key order in either text direction.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="kbd-groups-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="kbd-groups-5.css"><Demo example="groups" /></Preview>
+
+### Appearance [#appearance]
+
+#### Secondary surface [#example-surface]
+
+Set `--ui-kbd-background` on an ancestor when keycaps need separation from the surrounding surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="kbd-secondary-surface-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="kbd-secondary-surface-6.css"><Demo example="surface" /></Preview>
+
+#### Subtle keycaps [#example-subtle]
+
+Keep the fill and remove the visible outline.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="kbd-subtle-keycaps-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="kbd-subtle-keycaps-7.css"><Demo example="subtle" /></Preview>
+
+#### Plain shortcuts [#example-plain]
+
+Use an unboxed hint for menu metadata. Import Kbd and KbdGroup into the menu composition; Menubar itself only owns navigation between menus.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="kbd-plain-shortcuts-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="kbd-plain-shortcuts-8.css"><Demo example="plain" /></Preview>
+
+### Size and overflow [#size-overflow]
+
+#### Small keycaps [#example-small]
+
+The compact size supports both symbols and short labels such as emoji shortcodes.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="kbd-small-keycaps-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="kbd-small-keycaps-9.css"><Demo example="small" /></Preview>
+
+#### Long hints [#example-long]
+
+Text labels and groups can wrap in constrained layouts.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="kbd-long-hints-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="kbd-long-hints-10.css"><Demo example="long" /></Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[{"name":"children","type":"React.ReactNode","description":"Custom key label or glyph. Use children or keyName, not both."},{"name":"keyName","type":"KbdKey","description":"Enter, Command, Shift, Option, Control, Tab, Backspace, Escape, ArrowUp, ArrowDown, ArrowLeft, or ArrowRight. Supplies the symbol and hidden readable name; it does not bind a key."},{"name":"variant","type":"\"outline\" | \"subtle\" | \"plain\"","default":"\"outline\"","description":"Outline and subtle retain the keycap fill. Plain removes the border, fill and horizontal padding."},{"name":"size","type":"\"base\" | \"sm\"","default":"\"base\"","description":"Base has a 20px minimum height and 10px symbols; sm has an 18px minimum height and 10px symbols."},{"name":"keyLabel","type":"string","description":"Optional localized readable text for keyName. Defaults to the English key name. Uses hidden text because native kbd does not support an accessible name."},{"name":"Native props and ref","type":"React.ComponentProps<\"kbd\">","description":"Forwarded to the native element. No implicit listener, tabindex, disabled or read-only state."}]} caption="Kbd properties" />
+
+KbdGroup forwards native `div` props and ref. Its default role is `group`; it adds no keyboard behavior. Set `aria-hidden` on a decorative hint only when the action already communicates the shortcut. Set `--ui-kbd-background` to a CSS color on Kbd or an ancestor to change outline/subtle fill; it defaults to `var(--secondary)`.

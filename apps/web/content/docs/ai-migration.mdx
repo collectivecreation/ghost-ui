@@ -1,0 +1,58 @@
+---
+title: Migrating to Ghost AI views
+crumb: AI view migration
+lede: "Replace one view while keeping your native state, transport and commands."
+description: "Migrate AI interface compositions without adopting another transcript engine."
+---
+
+import { CodeBlock } from "@web/docs/CodeBlock";
+
+## Choose what is changing [#boundary]
+
+Source/prop migration and runtime migration are separate decisions. Keep the current thread store, native hook/client, transport, persistence and execution policy while replacing one visible composition. Ghost provides React views and optional bindings; it does not replace those owners. Check [installed versions and limits](/docs/ai-stability) before changing an SDK.
+
+| Current interface | Ghost composition | Preserve |
+| --- | --- | --- |
+| Trace, Task, Chain of Thought | [Activity](/components/activity#patterns) | Public event IDs/order, lifecycle and user disclosure |
+| Plan / Queue | [TodoList](/components/todo-list), or sectioned Activity | Known forecast versus observed work; scheduling stays native |
+| Tool / Confirmation | [Tool and ToolApproval](/components/tool) | Call/request IDs; permission, acknowledgement and execution separately |
+| Sources / Inline Citation | [Citation](/components/citation) | Source identity, cited versus provided mode and response scope |
+| Terminal / Test Results / Stack Trace | [Activity patterns](/components/activity#terminal) plus [Snippet](/components/snippet) | Native process/run outcome, partial output and safe detail |
+| Message / Prompt Input | [Message](/components/message), [Composer](/components/composer) | Draft, attachments, send/stop ownership and focus |
+
+No new Trace/Plan/Terminal aliases or universal pattern renderer are required. Unknown capabilities remain unknown; richer native checkpoints, branches, permissions and artifacts stay available through their original APIs.
+
+## From shadcn or AI SDK Elements [#shadcn]
+
+The current [shadcn AI Elements](https://ui.shadcn.com/docs/ai-elements) catalogue is already a set of copyable compositions. Existing copied files keep working; there is no mandatory migration or AI Elements package to uninstall.
+
+1. Choose one existing pattern and keep its data/callbacks unchanged.
+2. Replace its presentation with the owner in the table. Use explicit host mappings; a queue is not automatically a scheduler and a Snippet is not a process.
+3. If existing callers depend on legacy exports/props, keep an app-local compatibility wrapper while migrating them. That wrapper belongs to your project, rather than becoming another Ghost public alias.
+4. Verify IDs, streaming replacement, failure/stopped/unknown states, disclosure and the affected action before replacing another view. Retain the old composition as a rollback until that check passes.
+
+This is a source migration, not drop-in prop compatibility with every upstream wrapper. Use [the existing AI SDK path](/docs/ai-runtime-vercel) or [TanStack path](/docs/ai-runtime-tanstack) when that is already your native state owner.
+
+## From Assistant UI [#assistant-ui]
+
+[Assistant UI](https://www.assistant-ui.com/docs/architecture) has managed runtimes, external-store integration and standalone elements. Keep whichever runtime/provider your application already uses. Ghost does not provide a replacement for its thread persistence, branching, editing or server protocol.
+
+Replace an isolated work-history or result view first. Project the native snapshot into explicit Ghost view props, keeping native IDs and the original callbacks. Leave richer native actions on Assistant UI until their meaning can be preserved by a deliberately mapped Ghost command. Do not start a second transcript store or mount a second chat hook for the same thread.
+
+The following adapter-free view accepts **already projected application events**; it does not claim to convert Assistant UI's message format. Your native hook/store remains outside it.
+
+<CodeBlock language="tsx" filename="work-history-view.tsx" code={"import type { ActivityEvent, ActivityState } from \"@ghost-ui/core/chat-model\";\nimport { Activity, ActivityContent, ActivityList, ActivitySummary } from \"@ghost-ui/core/components/activity\";\n\nexport function WorkHistory({ events, state, open, onOpenChange }: {\n  events: readonly ActivityEvent[];\n  state: ActivityState;\n  open: boolean;\n  onOpenChange: (open: boolean) => void;\n}) {\n  return <Activity open={open} onOpenChange={onOpenChange}>\n    <ActivitySummary state={state} statusText={null}>Recorded work</ActivitySummary>\n    <ActivityContent><ActivityList events={events} /></ActivityContent>\n  </Activity>;\n}\n"} />
+
+Keep final answers and pending decisions outside a collapsed history. Do not identify an answer by taking the last text part. Classify a public reasoning summary explicitly; unclassified model reasoning is omitted. The `assistant-stream` decoder route is a separate protocol integration, not Assistant UI runtime parity.
+
+## From a native SDK hook or an existing store [#native]
+
+Use [plain Ghost props](/docs/ai#installation) when your application already projects the required records. Add [the optional runtime binding](/docs/ai-runtime) for current-context command guards or a React store subscription, and select the native recipe in [the runtime chooser](/docs/ai-runtimes). Bind one native state owner per thread/revision.
+
+Vercel AI SDK output can be preliminary while a payload exists. TanStack interrupts, Cloudflare durable recovery and remote task cancellation have their own semantics. A transport stopping does not establish server cancellation; a callback resolving does not establish approval acknowledgement or execution success. Keep the native object alongside the view projection for capabilities outside Ghost's shared contract.
+
+## Check the replacement [#verify]
+
+Use the current view as a baseline for one real task. Confirm that the replacement preserves message/part/call/request identity, order, user disclosure, finality, cancellation scope and permission boundaries. Validate unknown custom data before rendering; preserve false/zero/empty results rather than testing payload truthiness. Exercise the selected native version through its public imports before claiming runtime compatibility. Then remove the obsolete app-local view; keep your dependency lockfile and rollback path.
+
+See [contracts](/docs/ai-contracts), [adapters](/docs/ai-adapters), [stability](/docs/ai-stability) and [Activity patterns](/components/activity#patterns) for the canonical owners and exact boundaries.

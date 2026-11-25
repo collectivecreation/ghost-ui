@@ -1,0 +1,41 @@
+.voice-composition { width: min(100%, 520px); min-width: 0; color: var(--foreground); font: var(--font-size-base)/var(--leading-copy) var(--font-sans); }
+.voice-composition--composer { display: grid; gap: var(--space-4); }
+.voice-composition__capture { display: contents; }
+.voice-composition__capture > .ui-composer-toolbar { padding-inline-end: 0; }
+.voice-composition__capture .ui-audio-recorder__preview > .ui-button { width: var(--space-6); min-width: var(--space-6); height: var(--space-6); min-height: var(--space-6); }
+.voice-composition .ui-message-body { min-width: 0; }
+.voice-composition__transcript { margin-block-start: var(--space-2); }
+.voice-composition__feedback { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--font-size-sm); color: var(--muted-foreground); }
+.voice-composition__feedback p { margin: 0; }
+.voice-composition__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.voice-composition__draft { margin: 0; color: var(--muted-foreground); white-space: pre-wrap; overflow-wrap: anywhere; }
+.voice-session-demo { container-type: inline-size; width: min(100%, 640px); min-width: 0; color: var(--foreground); font-family: var(--font-sans); }
+.voice-session-demo__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block-end: var(--space-4); border-block-end: 1px solid var(--border); }
+.voice-session-demo__header h3 { margin: 0; font-size: var(--font-size-base); font-weight: var(--font-weight-regular); }
+.voice-session-demo__header p { margin: 2px 0 0; color: var(--muted-foreground); font-size: var(--font-size-sm); }
+.voice-session-demo__time { color: var(--muted-foreground); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; }
+.voice-session-demo__body { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: var(--space-6); padding-block: var(--space-5); }
+.voice-session-demo__presence { display: grid; justify-items: center; }
+.voice-session-demo__transcript { min-width: 0; }
+.voice-session-demo__messages { height: 228px; }
+.voice-session-demo__empty { display: grid; align-content: center; min-height: 190px; padding-inline: var(--space-3); }
+.voice-session-demo__empty span { font-weight: var(--font-weight-regular); }
+.voice-session-demo__empty p { margin: var(--space-1) 0 0; color: var(--muted-foreground); }
+.voice-session-demo__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block-start: var(--space-3); border-block-start: 1px solid var(--border); }
+.voice-session-demo__footer > span { color: var(--muted-foreground); font-size: var(--font-size-xs); }
+.voice-session-demo__controls, .voice-call-bar__controls { display: flex; align-items: center; gap: var(--space-1); flex: none; }
+.voice-session-demo[data-layout="focus"] .voice-session-demo__body { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.voice-session-demo[data-layout="focus"] .voice-session-demo__messages { height: 160px; }
+.voice-call-bar { container-type: inline-size; width: min(100%, 560px); min-width: 0; color: var(--foreground); font-family: var(--font-sans); }
+.voice-call-bar__header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); }
+.voice-call-bar__caption { padding-block-start: var(--space-3); margin-block-start: var(--space-3); border-block-start: 1px solid var(--border); min-height: 72px; }
+.voice-call-bar__caption > p { margin: 0; color: var(--muted-foreground); font-size: var(--font-size-sm); line-height: var(--leading-copy); }
+@container (max-width: 440px) {
+  .voice-session-demo__body { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); }
+  .voice-session-demo__messages { height: 180px; }
+  .voice-session-demo__empty { min-height: 150px; text-align: center; }
+}
+@container (max-width: 300px) {
+  .voice-call-bar__header { column-gap: var(--space-2); }
+  .voice-session-demo__footer > span { max-width: 110px; }
+}

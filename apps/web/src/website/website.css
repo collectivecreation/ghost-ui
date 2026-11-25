@@ -1,0 +1,165 @@
+:where(:root, .dark, [data-theme], [data-ui-theme], [data-ui-palette]) {
+  --ui-preview-hover-background: color-mix(in oklab, var(--secondary), light-dark(var(--palette-200), var(--palette-900)));
+}
+
+.site-v2 {
+  --website-sidebar-width: 320px;
+  --website-leading-slot: 24px;
+  --website-leading-icon: 16px;
+  --website-leading-gap: 8px;
+  --website-sidebar-offset: 0px;
+  --sidebar-width: var(--website-sidebar-width);
+  --website-page-gutter: 32px;
+  --website-header-height: 64px;
+  --website-content-start: 96px;
+  --website-title-line-height: 40px;
+  /* Center the first title line on the base search button. */
+  --website-intro-inset: calc(var(--website-content-start) - var(--website-header-height) + (var(--space-8) - var(--website-title-line-height)) / 2);
+  min-height: 100dvh;
+  color: var(--foreground);
+  background: var(--background-primary);
+  font-family: var(--font-sans);
+}
+/* Single gutter rule: --website-page-gutter only (32px desktop, 12px mobile). No per-page override. */
+.site-v2[data-sidebar-open="true"] { --website-sidebar-offset: var(--website-sidebar-width); }
+:root:has(.site-v2[data-page="home"][data-sidebar-open="false"]) { scroll-padding-top: 80px; }
+.website-frame { margin-left: var(--website-sidebar-offset); min-width: 0; }
+.website-main { min-height: 100dvh; padding-top: var(--website-header-height); }
+.website-main--component { padding-top: 0; }
+.website-main:not(.website-main--component) { container: website-content / inline-size; }
+:is(:root:has(.site-v2), .website-sidebar > .ui-sidebar__core, .website-navigation .ui-drawer-core, .website-guide-outline > *, .workspace-page-outline, .workspace-outline .ui-overlay-core, .website-command-discovery .ui-command-list) {
+  scrollbar-width: none;
+}
+:is(:root:has(.site-v2), .website-sidebar > .ui-sidebar__core, .website-navigation .ui-drawer-core, .website-guide-outline > *, .workspace-page-outline, .workspace-outline .ui-overlay-core, .website-command-discovery .ui-command-list)::-webkit-scrollbar {
+  display: none;
+}
+.website-sidebar { position: fixed; inset: 64px auto 0 0; display: flex; flex-direction: column; min-height: 0; width: var(--website-sidebar-width); height: auto; border-right: 1px solid var(--border); background: var(--background-primary); z-index: 30; }
+.website-sidebar > .ui-sidebar__core { padding: calc(var(--website-content-start) - var(--website-header-height)) var(--website-page-gutter) 8px; overscroll-behavior: contain; }
+/* One rule: sidebar inset equals page gutter (32px desktop, 12px mobile). */
+.website-sidebar-controls.ui-sidebar__header { padding: 8px var(--website-page-gutter) 0; justify-content: space-between; }
+.website-sidebar-controls.ui-sidebar__header[data-scrolled] { box-shadow: inset 0 -1px var(--border); }
+.website-sidebar-controls > .website-navigation-actions { margin-inline-start: auto; }
+.website-sidebar-controls + .ui-sidebar__core { padding-top: 8px; }
+.website-search.ui-button { justify-content: flex-start; }
+.website-sidebar-search.ui-button { --ui-button-radius: var(--menu-item-radius); width: 100%; padding-inline: 8px; }
+.website-search > .ui-button-icon:last-child { margin-inline-start: auto; }
+.website-header { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; height: 64px; background: var(--background-primary); }
+.website-header[data-scrolled]::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--website-header-border-end, 0px) 0 var(--website-sidebar-offset);
+  border-bottom: 1px solid var(--border);
+  pointer-events: none;
+}
+.website-header-lane { display: flex; align-items: center; flex: 1; min-width: 0; height: 64px; }
+.website-navigation-lane { display: flex; align-items: center; flex-shrink: 0; padding-inline-start: var(--website-page-gutter); }
+.website-navigation-lane[data-scrolled] { box-shadow: inset 0 -1px var(--border); }
+.website-brand-slot { display: flex; align-items: center; flex-shrink: 0; padding-inline-end: 8px; height: 64px; }
+.website-navigation-control { display: flex; align-items: center; flex-shrink: 0; gap: 4px; height: 64px; }
+.site-v2 :is(.website-navigation-toggle, .website-sidebar-search-handoff, .website-navigation-current) { align-self: center; }
+.website-component-label { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--foreground); font-size: 14px; line-height: 24px; }
+.website-leading-slot { display: inline-grid; place-items: center; flex: 0 0 var(--website-leading-slot, 24px); width: var(--website-leading-slot, 24px); height: var(--website-leading-slot, 24px); }
+.website-header .website-leading-slot > svg,
+.website-sidebar .website-leading-slot > svg { width: var(--website-leading-icon, 16px); height: var(--website-leading-icon, 16px); }
+.website-reader-heading { display: flex; align-items: center; gap: 8px; height: 64px; min-width: 0; padding-inline: var(--website-page-gutter); flex: 1; }
+/* The navigation lane already carries the page gutter; keep the section divider next to the title. */
+.website-header[data-document] .website-reader-heading { padding-inline-start: 4px; }
+/* An open desktop sidebar becomes its own lane; the document title needs the full gutter again. */
+@media (min-width: 960px) {
+  .site-v2[data-sidebar-open="true"] .website-header[data-document] .website-reader-heading { padding-inline-start: var(--website-page-gutter); }
+}
+.website-header-start { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.website-header-section-divider { color: var(--muted-foreground); }
+.website-reader-actions { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.website-header-actions { margin-left: auto; padding-inline: var(--website-page-gutter); display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.website-mobile-home-actions { display: none; }
+.website-brand .gosh-logo { gap: var(--website-leading-gap, 8px); font-size: 24px; line-height: 32px; white-space: nowrap; }
+.website-navigation-viewport { z-index: 200; --drawer-width: 100%; }
+.website-navigation-viewport > .website-navigation.ui-drawer > .ui-drawer-handle { top: auto; bottom: var(--space-2); }
+.website-navigation .ui-drawer-header { display: flex; align-items: center; justify-content: space-between; padding-block: var(--space-card-y); }
+.website-navigation .ui-drawer-header[data-scrolled] { box-shadow: inset 0 -1px var(--border); }
+.website-navigation .gosh-logo { white-space: nowrap; }
+.website-navigation .ui-drawer-core { flex: 1 1 auto; min-height: 0; padding-block: var(--space-3) var(--space-8); }
+.site-v2 .docs-reference > svg { width: 14px; height: 14px; vertical-align: calc((1cap - 14px) / 2); }
+.website-navigation-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.website-drawer-control, .website-mobile-search, .website-document-mark-slot, .website-document-mark.brand-mascot { display: none; }
+@media (min-width: 960px) {
+  .site-v2[data-sidebar-open="true"] .website-header-actions > .website-header-search { display: none; }
+  .site-v2[data-sidebar-open="true"] .website-navigation-lane { width: var(--website-sidebar-width); border-right: 1px solid var(--border); background: var(--background-primary); }
+  .site-v2[data-sidebar-open="true"] .website-brand-slot { flex: 1; min-width: 0; }
+  .site-v2[data-sidebar-open="true"] .website-navigation-control { padding-inline-end: var(--website-page-gutter); }
+  .site-v2[data-page="home"][data-sidebar-open="true"] > .website-header { position: absolute; }
+  .site-v2[data-page="home"][data-sidebar-open="true"] > .website-header::after { content: none; }
+  .site-v2[data-page="home"][data-sidebar-open="true"] .website-header-lane { position: fixed; top: 0; left: 0; width: var(--website-sidebar-width); flex: none; background: var(--background-primary); }
+  .site-v2[data-page="home"] .website-reader-heading { display: none; }
+  .website-header--article .website-reader-heading { position: absolute; left: calc(var(--website-sidebar-offset) + var(--website-article-gutter, 32px)); right: max(calc(var(--website-sidebar-offset) + var(--website-article-gutter, 32px)), calc(var(--website-header-actions-width, 0px) + 8px)); max-width: 720px; padding-inline: 0; }
+  .website-header--article .website-header-start { flex: 1; }
+}
+@media (max-width: 959px) {
+  .website-drawer-control, .website-mobile-search { display: contents; }
+  .website-header[data-document] .website-desktop-document-mark.brand-mascot { display: none; }
+  .website-sidebar-control { display: none; }
+  .site-v2[data-sidebar-open] .website-brand-slot { padding-inline-end: 4px; }
+  .site-v2, .site-v2:is([data-page="home"], [data-page="guide"]) { --website-sidebar-offset: 0px; --website-page-gutter: var(--space-3); }
+  .website-frame { margin-left: 0; }
+  .website-sidebar { display: none; }
+  .website-sidebar.website-sidebar--mobile { --website-leading-slot: 24px; --website-leading-icon: 16px; --website-leading-gap: 8px; position: static; display: flex; width: 100%; height: 100%; border: 0; }
+  .website-sidebar--mobile > .ui-sidebar__core { padding: var(--website-page-gutter); }
+  .website-sidebar--mobile .website-sidebar-controls { min-height: 64px; padding: 8px var(--website-page-gutter); }
+  .website-reader-heading { padding-inline: 4px var(--website-page-gutter); gap: 4px; }
+  .website-header-actions :is(.website-theme, .website-github) { display: none; }
+  .website-mobile-home-actions { display: flex; align-items: center; gap: 4px; }
+  .website-header-actions .website-mobile-home-actions :is(.website-theme, .website-github) { display: inline-flex; }
+  .website-mobile-home-actions > .ui-separator { height: 16px; margin-inline: 4px; }
+  .website-header[data-document] > .website-header-actions { padding-inline-start: 0; }
+  .website-header--reader .website-header-start { flex: 1; }
+  .website-navigation-lane { padding-inline-start: var(--website-page-gutter); }
+  .website-header[data-document] .website-navigation-lane {
+    position: relative;
+    min-inline-size: 0;
+    flex-shrink: 1;
+  }
+  .website-document-mark.brand-mascot {
+    display: inline-flex;
+    position: absolute;
+    inset-inline-start: var(--website-page-gutter);
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  .website-document-mark-slot { display: block; width: 20px; height: 20px; flex: none; }
+  .website-header--reader .website-navigation-toggle { min-width: 0; flex-shrink: 1; gap: var(--space-1); }
+  .website-header[data-document] .website-navigation-control { flex-shrink: 1; min-inline-size: 0; }
+  .website-header[data-document] .website-navigation-control .website-navigation-toggle {
+    block-size: auto;
+    min-inline-size: calc(20px + var(--space-1));
+    text-align: start;
+  }
+  .website-header[data-document] .website-component-label {
+    line-height: var(--space-4);
+  }
+  .website-header[data-document] .website-reader-heading:has(.workspace-location) {
+    min-inline-size: var(--space-16);
+  }
+  .website-header[data-document] :is(.gosh-logo > span:last-child, .website-component-label, .workspace-location) {
+    transition: opacity var(--motion-short) var(--motion-ease);
+  }
+  @starting-style {
+    .website-header[data-document] :is(.gosh-logo > span:last-child, .website-component-label, .workspace-location) { opacity: 0; }
+  }
+  .website-header-search.ui-button { width: 32px; min-width: 32px; padding-inline: 4px; justify-content: center; }
+  .website-header-search .website-search-label,
+  .website-header-search > .ui-button-icon:last-child { display: none; }
+  .website-brand .gosh-logo { font-size: 22px; gap: var(--website-leading-gap); }
+  .website-mobile-brand .gosh-logo { gap: var(--website-leading-gap); font-size: 22px; line-height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-v2 *, .site-v2 *::before, .site-v2 *::after { scroll-behavior: auto !important; }
+}
+
+@media (max-width: 959px) {
+  .website-header[data-document] .website-reader-heading { min-width: 0; padding-inline-end: 4px; }
+  .website-header--reader .website-header-start { min-width: 0; gap: 4px; }
+  .website-header--reader .website-header-start > .workspace-location { flex: 0 1 auto; justify-content: flex-start; }
+  .website-navigation-actions .ui-separator { margin-inline: 4px; }
+}

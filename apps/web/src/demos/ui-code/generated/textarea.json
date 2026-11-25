@@ -1,0 +1,86 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/textarea.mdx#L19",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  return (\n    <div\n      data-preview-wide\n      style={{\n        width: 480,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label>Agent instructions</Field.Label>\n        <Field.Control\n          render={\n            <Textarea defaultValue=\"Use concise language. Ask one question at a time. Cite the source when a claim needs evidence.\" />\n          }\n        />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "textarea-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/textarea.mdx#L62",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  return (\n    <div\n      data-preview-wide\n      style={{\n        width: 480,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label>Agent instructions</Field.Label>\n        <Field.Control\n          render={\n            <Textarea\n              variant=\"ghost\"\n              placeholder=\"Summarize the key decision in one sentence.\"\n            />\n          }\n        />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "textarea-ghost-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/textarea.mdx#L68",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  return (\n    <div\n      data-preview-wide\n      style={{\n        width: 480,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label>Agent instructions</Field.Label>\n        <Field.Control\n          render={\n            <Textarea\n              variant=\"subtle\"\n              placeholder=\"Summarize the key decision in one sentence.\"\n            />\n          }\n        />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "textarea-subtle-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/textarea.mdx#L78",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  return (\n    <div\n      data-preview-wide\n      style={{\n        width: 480,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label>Agent instructions</Field.Label>\n        <Field.Control\n          render={\n            <Textarea\n              style={{\n                width: \"50%\",\n              }}\n              placeholder=\"Half the host width.\"\n            />\n          }\n        />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "textarea-default-dashed-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/textarea.mdx#L84",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  return (\n    <div\n      data-preview-wide\n      style={{\n        width: 480,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label>Escalation details</Field.Label>\n        <Field.Control\n          render={\n            <Textarea\n              resizeGrip=\"inset\"\n              placeholder=\"Add the decision and next step.\"\n            />\n          }\n        />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "textarea-inset-grip-rounded-bar-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/textarea.mdx#L90",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  return (\n    <div\n      data-preview-wide\n      style={{\n        width: 480,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label>Agent instructions</Field.Label>\n        <Field.Control\n          render={\n            <Textarea\n              resizeGrip=\"none\"\n              placeholder=\"The native field can still resize from its corner.\"\n            />\n          }\n        />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "textarea-no-grip-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/textarea.mdx#L98",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  return (\n    <div\n      data-preview-wide\n      style={{\n        width: 480,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label>Response feedback</Field.Label>\n        <Field.Control\n          render={\n            <Textarea\n              rows={2}\n              placeholder=\"Make the recommendation more specific.\"\n            />\n          }\n        />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "textarea-short-feedback-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/textarea.mdx#L104",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  const [value, setValue] = useState(\n    \"Compare onboarding tools for a small product team.\\n\\nFocus on setup effort, feedback collection, and export options. Include sources and call out uncertain claims.\",\n  );\n  return (\n    <div\n      data-preview-wide\n      style={{\n        width: 480,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label>Research brief</Field.Label>\n        <Field.Control\n          value={value}\n          onValueChange={setValue}\n          render={<Textarea rows={8} />}\n        />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "textarea-long-content-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/textarea.mdx#L110",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  return (\n    <div\n      data-preview-wide\n      style={{\n        width: 480,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label>Response format</Field.Label>\n        <Field.Control\n          render={\n            <Textarea\n              style={{\n                resize: \"none\",\n              }}\n              defaultValue=\"Return a title, summary, and three next steps.\"\n            />\n          }\n        />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "textarea-fixed-size-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/textarea.mdx#L118",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  return (\n    <div\n      data-preview-wide\n      style={{\n        width: 480,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root invalid>\n        <Field.Label>Review reason</Field.Label>\n        <Field.Control\n          required\n          render={\n            <Textarea\n              aria-invalid\n              placeholder=\"Explain why this response needs review.\"\n            />\n          }\n        />\n        <Field.Error match={true}>\n          Add a reason before requesting a review.\n        </Field.Error>\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "textarea-invalid-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/textarea.mdx#L124",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  return (\n    <div\n      data-preview-wide\n      style={{\n        width: 480,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label>Workspace policy</Field.Label>\n        <Field.Control\n          readOnly\n          defaultValue=\"Do not include personal data in shared summaries.\"\n          render={<Textarea />}\n        />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "textarea-read-only-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/textarea.mdx#L130",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  return (\n    <div\n      data-preview-wide\n      style={{\n        width: 480,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label>Archived instructions</Field.Label>\n        <Field.Control\n          disabled\n          defaultValue=\"This assistant has been archived.\"\n          render={<Textarea />}\n        />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "textarea-disabled-12.jsx"
+  }
+}

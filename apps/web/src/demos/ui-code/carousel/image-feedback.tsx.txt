@@ -1,0 +1,15 @@
+import { Carousel } from "@/components/ui/carousel";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Tabs } from "@/components/ui/tabs";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Loader } from "@/components/ui/loader";
+import "./carousel-example.css";
+function ImageFeedback() { return <Tabs defaultValue="loading" size="sm" variant="line" width="full" className="four-gallery-options"><Tabs.List aria-label="Image state"><Tabs.Tab value="loading">Loading</Tabs.Tab><Tabs.Tab value="unavailable">Unavailable</Tabs.Tab></Tabs.List><Tabs.Panel value="loading"><LoadingImage /></Tabs.Panel><Tabs.Panel value="unavailable"><UnavailableImage /></Tabs.Panel></Tabs>; }
+function ImageState({ unavailable = false }: {
+    unavailable?: boolean;
+}) {
+    return <Carousel.Root aria-label="Painting image" className="four-gallery"><AspectRatio ratio={16 / 9} className="four-gallery__media"><Carousel.Content className="four-gallery__track" viewportProps={{ className: "four-gallery__viewport" }}><Carousel.Item className="four-gallery__slide"><div className="four-gallery__image-state">{unavailable ? <span role="status">Image unavailable</span> : <><Skeleton variant="rectangle" className="four-gallery__skeleton" style={{ height: "100%" }}/><Loader label="Loading painting" size={20} className="four-gallery__loading-indicator"/></>}</div></Carousel.Item></Carousel.Content></AspectRatio></Carousel.Root>;
+}
+function LoadingImage() { return <ImageState />; }
+function UnavailableImage() { return <ImageState unavailable/>; }
+export default function Example() { return <ImageFeedback />; }

@@ -1,0 +1,196 @@
+import * as React from "react";
+import { Carousel, useCarousel, type CarouselRootProps } from "@/components/ui/carousel";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import Autoplay from "embla-carousel-autoplay";
+import "./carousel-example.css";
+type Artwork = {
+    title: string;
+    image: string;
+    year: string;
+    source: string;
+};
+const artworks: Artwork[] = [
+    { title: "Water Lilies (Agapanthus)", image: "https://openaccess-cdn.clevelandart.org/1960.81/1960.81_web.jpg", year: "c. 1915–26", source: "https://www.clevelandart.org/art/1960.81" },
+    { title: "Gardener’s House at Antibes", image: "https://openaccess-cdn.clevelandart.org/1916.1044/1916.1044_web.jpg", year: "1888", source: "https://www.clevelandart.org/art/1916.1044" },
+    { title: "Low Tide at Pourville", image: "https://openaccess-cdn.clevelandart.org/1947.196/1947.196_web.jpg", year: "1882", source: "https://www.clevelandart.org/art/1947.196" },
+    { title: "Spring Flowers", image: "https://openaccess-cdn.clevelandart.org/1953.155/1953.155_web.jpg", year: "1864", source: "https://www.clevelandart.org/art/1953.155" },
+];
+const secondPainting = { startIndex: 1 };
+type Appearance = "default" | "bare" | "glass";
+type Placement = "start" | "center" | "end";
+type Rail = "above" | "below" | "inside" | "left" | "right";
+type GalleryProps = {
+    items?: Artwork[];
+    dots?: "inside" | "outside" | "none";
+    arrows?: "inside" | "outside" | "none";
+    appearance?: Appearance;
+    indicatorAppearance?: Appearance;
+    align?: Placement;
+    thumbnails?: Rail;
+    orientation?: "horizontal" | "vertical";
+    fit?: "contain" | "cover";
+    aspect?: number;
+    mediaWidth?: React.CSSProperties["width"];
+    basis?: string;
+    gap?: number;
+    opts?: CarouselRootProps["opts"];
+    caption?: boolean;
+    showCount?: boolean;
+    maxVisible?: number;
+    thumbnailMaxHeight?: React.CSSProperties["maxHeight"];
+    overflow?: "hidden" | "visible";
+    captionInitiallyHidden?: boolean;
+};
+function ArtworkImage({ item, fit }: {
+    item: Artwork;
+    fit: "contain" | "cover";
+}) {
+    const [failed, setFailed] = React.useState(false);
+    return <div className="four-gallery__artwork">{failed
+            ? <span className="four-gallery__image-state" role="img" aria-label={item.title + " could not be loaded"}>Image unavailable</span>
+            : <img src={item.image} alt={item.title + " — Claude Monet, " + item.year} style={{ objectFit: fit }} onError={() => setFailed(true)}/>}</div>;
+}
+function ArtworkSlides({ items, fit, basis, overflow = "hidden" }: Pick<GalleryProps, "basis" | "overflow"> & {
+    items: Artwork[];
+    fit: "contain" | "cover";
+}) {
+    return <Carousel.Content overflow={overflow} className="four-gallery__track" viewportProps={{ className: "four-gallery__viewport", "aria-label": "Paintings" }}>
+    {items.map(item => <Carousel.Item key={item.source} className="four-gallery__slide" style={{ flexBasis: basis ?? "100%" }}><ArtworkImage item={item} fit={fit}/></Carousel.Item>)}
+  </Carousel.Content>;
+}
+function PlaybackContent({ plugin }: {
+    plugin: ReturnType<typeof Autoplay>;
+}) {
+    const { api, selected, count } = useCarousel();
+    const [playing, setPlaying] = React.useState(false);
+    const [progress, setProgress] = React.useState(0);
+    const playingRef = React.useRef(false);
+    const manuallyPaused = React.useRef(false);
+    const visibleRef = React.useRef(false);
+    const frameRef = React.useRef(0);
+    const sample = React.useCallback(() => {
+        const remaining = plugin.timeUntilNext();
+        if (remaining !== null)
+            setProgress(Math.min(1, Math.max(0, 1 - remaining / 5000)));
+    }, [plugin]);
+    const stop = React.useCallback(() => {
+        if (playingRef.current)
+            sample();
+        plugin.stop();
+        playingRef.current = false;
+        setPlaying(false);
+        cancelAnimationFrame(frameRef.current);
+    }, [plugin, sample]);
+    const start = React.useCallback(() => {
+        if (!api || count < 2 || playingRef.current || plugin.isPlaying() || !visibleRef.current || document.hidden || manuallyPaused.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+            return;
+        setProgress(0);
+        plugin.play();
+    }, [api, count, plugin]);
+    React.useEffect(() => {
+        if (!api)
+            return;
+        const paint = () => {
+            if (!playingRef.current || !plugin.isPlaying())
+                return;
+            sample();
+            frameRef.current = requestAnimationFrame(paint);
+        };
+        const onPlay = () => {
+            playingRef.current = true;
+            setPlaying(true);
+            cancelAnimationFrame(frameRef.current);
+            frameRef.current = requestAnimationFrame(paint);
+        };
+        const onStop = () => {
+            if (playingRef.current)
+                sample();
+            playingRef.current = false;
+            setPlaying(false);
+            cancelAnimationFrame(frameRef.current);
+        };
+        const onTimer = () => setProgress(0);
+        const onReInit = () => { stop(); setProgress(0); };
+        const visibility = () => {
+            if (document.hidden)
+                stop();
+            else
+                start();
+        };
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const motionChanged = () => {
+            if (motion.matches)
+                stop();
+            else
+                start();
+        };
+        api.on('autoplay:play', onPlay).on('autoplay:stop', onStop).on('autoplay:timerset', onTimer).on('select', onTimer).on('reInit', onReInit);
+        document.addEventListener('visibilitychange', visibility);
+        motion.addEventListener('change', motionChanged);
+        motionChanged();
+        return () => {
+            api.off('autoplay:play', onPlay).off('autoplay:stop', onStop).off('autoplay:timerset', onTimer).off('select', onTimer).off('reInit', onReInit);
+            document.removeEventListener('visibilitychange', visibility);
+            motion.removeEventListener('change', motionChanged);
+            cancelAnimationFrame(frameRef.current);
+            plugin.stop();
+        };
+    }, [api, plugin, sample, start, stop]);
+    const onIndicator = (index: number, event: React.MouseEvent<HTMLButtonElement>) => {
+        if (index === selected) {
+            event.preventDefault();
+            if (playingRef.current) {
+                manuallyPaused.current = true;
+                stop();
+            }
+            else {
+                manuallyPaused.current = false;
+                start();
+            }
+        }
+        else {
+            manuallyPaused.current = true;
+            stop();
+        }
+    };
+    const onVisibilityChange = React.useCallback((visible: boolean) => {
+        visibleRef.current = visible;
+        if (visible)
+            start();
+        else
+            stop();
+    }, [start, stop]);
+    return <div className="four-gallery__playback">
+    <AspectRatio ratio={16 / 9} fit="cover" className="four-gallery__media">
+      <ArtworkSlides items={artworks} fit="cover"/>
+      <Carousel.Previous className="four-gallery__previous"/>
+      <Carousel.Next className="four-gallery__next"/>
+      <Carousel.Indicators className="four-gallery__dots four-gallery__dots--center" appearance="bare">{artworks.map((item, index) => <Carousel.Indicator key={item.source} index={index} progress={index === selected ? progress : undefined} aria-label={index === selected ? (playing ? 'Pause automatic rotation' : 'Resume automatic rotation') : `Go to slide ${index + 1}`} aria-pressed={index === selected ? playing : undefined} onClick={event => onIndicator(index, event)}/>)}</Carousel.Indicators>
+    </AspectRatio>
+    <PlaybackVisibility onChange={onVisibilityChange}/>
+  </div>;
+}
+function PlaybackVisibility({ onChange }: {
+    onChange: (visible: boolean) => void;
+}) {
+    const ref = React.useRef<HTMLDivElement>(null);
+    React.useEffect(() => {
+        const node = ref.current;
+        if (!node)
+            return;
+        if (typeof IntersectionObserver === 'undefined') {
+            onChange(true);
+            return;
+        }
+        const observer = new IntersectionObserver(entries => onChange(entries.some(entry => entry.isIntersecting && entry.intersectionRatio > 0)), { threshold: 0.01 });
+        observer.observe(node);
+        return () => observer.disconnect();
+    }, [onChange]);
+    return <span ref={ref} className="four-gallery__visibility" aria-hidden="true"/>;
+}
+function TimedPlayback() {
+    const plugin = React.useMemo(() => Autoplay({ delay: 5000, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: false, stopOnFocusIn: false }), []);
+    const plugins = React.useMemo(() => [plugin], [plugin]);
+    return <Carousel.Root className="four-gallery" aria-label="Claude Monet paintings with optional automatic rotation" appearance="glass" opts={{ ...secondPainting, loop: true }} plugins={plugins}><PlaybackContent plugin={plugin}/></Carousel.Root>;
+}
+export default function Example() { return <TimedPlayback />; }

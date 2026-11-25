@@ -1,0 +1,116 @@
+---
+title: Typeset
+lede: "Give HTML and rendered Markdown a shared reading rhythm."
+crumb: Typeset
+description: "Install and tune Ghost UI’s prose styles with a live reading example."
+---
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import TypesetExample from "@web/docs/typeset-example";
+
+Typeset styles document content: headings, paragraphs, lists, links, code and tables. It supplies reading rhythm and theme roles. Your layout sets the article’s width; interactive components keep their own styles.
+
+## Type scale and reading style [#type-scale]
+
+The reference shows H1–H6, paragraph, link, inline code, list and quote styles before the adjustable reading sample. The docs preset shares H5 and H6 sizes; at larger body sizes, H4 and lower can clamp to the body size.
+
+<TypesetExample />
+
+## Install and use [#container-preset]
+
+In a [configured registry consumer](/docs/installation), add the reading stylesheet and its token dependency:
+
+<RegistryInstall item="ghost-typeset" />
+
+Import the installed styles once in your application, then apply `typeset` to a content container. The optional `typeset-docs` preset uses `--font-size-lg` (16px by default), a 1.7 line height and 1.35em block spacing.
+
+```tsx
+import "@/components/ui/tokens.css";
+import "@/components/ui/typeset.css";
+
+export function ReleaseNotes() {
+  return (
+    <article className="typeset typeset-docs">
+      <h2>Release notes</h2>
+      <p>Saved filters keep their names when you change a query.</p>
+      <ul><li>Existing filters keep their settings.</li><li>New filters use the current theme.</li></ul>
+    </article>
+  );
+}
+```
+
+If you already use the local component package, its public CSS exports are an alternative to copied registry files:
+
+<CodeBlock language="tsx" filename="app.tsx" code={'import "@ghost-ui/core/styles.css";\nimport "@ghost-ui/core/typeset.css";'} />
+
+Follow [Installation](/docs/installation#package) to obtain that package artifact. Do not mix repository-relative stylesheet imports into a separate application.
+
+## Tune body size and spacing [#rhythm]
+
+Three custom properties control body text and block flow:
+
+- `--typeset-size`: body font size.
+- `--typeset-leading`: line height.
+- `--typeset-flow`: leading space between sibling content blocks.
+
+Set them on the content container after loading the defaults. The width remains a caller-owned layout choice:
+
+```css
+.release-notes {
+  --typeset-size: 16px;
+  --typeset-leading: 1.75;
+  --typeset-flow: 1.4em;
+  max-width: 68ch;
+}
+```
+
+Headings also use shared type tokens and viewport-based clamps. They are not all derived from the body-size property.
+
+## Keep the theme’s meaning [#roles-theme]
+
+Typeset uses `--font-sans` for body and headings and `--font-mono` for code. Foreground, muted content, code surfaces, borders and native document links use shared theme roles. The stylesheet follows the active light/dark theme and neutral palette. Ghost’s Link component retains its own link styling.
+
+Change shared colors in [Theme tokens](/docs/primitives), rather than adding a second palette to a reading preset.
+
+## Keep components independent [#elements-overrides]
+
+Typeset’s element rules use `:where()`, so ordinary component CSS and utilities can override them. Use `data-not-typeset` or `not-typeset` on an interactive region when its subtree should retain component-owned typography and geometry:
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function ReleaseActions() {
+  return (
+    <article className="typeset typeset-docs">
+      <p>Review the release before continuing.</p>
+      <div data-not-typeset><Button>Continue</Button></div>
+    </article>
+  );
+}
+```
+
+Your Markdown renderer can produce the same semantic HTML. Typeset does not parse Markdown, sanitize HTML or provide copy controls; those remain the renderer’s responsibility.
+
+## Tables and code [#tables-code]
+
+Tables keep native table semantics. If a genuinely wide data table must retain its columns, put it inside an element with the `typeset-scroll` class. For ordinary explanations, prefer concise cells and wrapping so a narrow screen can show the full meaning.
+
+The `--font-mono-scale` token defaults to `0.9`. Inline code uses `--font-size-mono-inline`, which applies that scale and subtracts 1px: code inside a 14px text context is 11.6px. Preformatted code inherits its block size so that scale is not applied twice. Adjust it only when code needs a different optical size:
+
+```css
+.release-notes { --font-mono-scale: 1; }
+```
+
+Code blocks may need their own scroll container, syntax highlighting and copy behavior. Typeset supplies the surrounding prose styles.
+
+## Appending streamed content [#streaming]
+
+The flow rule adds `margin-block-start` to a new sibling. It does not remove a margin from the previous last block when another arrives. This avoids that spacing shift in streamed Markdown; loading fonts, images and changes inside existing blocks can still move content.
+
+## Readability and accessibility [#accessibility]
+
+Keep semantic headings in order, real lists and tables, readable contrast and visible focus. Test long content and browser text zoom in the layout that owns the article. A theme-aware stylesheet alone does not establish accessibility.
+
+## Other reading contexts [#custom-contexts]
+
+Use a preset when a recurring context needs different rhythm, such as a compact chat message or a larger reading view. Start with the three body/flow properties above. Keep shared colors, component sizing, focus and interaction states in their existing owners; a reading preset should not become another design system.

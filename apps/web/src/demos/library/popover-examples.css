@@ -1,0 +1,10 @@
+.popover-demo { display: flex; position: relative; flex-direction: column; align-items: center; inline-size: 100%; min-block-size: 280px; padding-block-start: var(--space-6); }
+.popover-thumbnail { inline-size: 248px; min-block-size: 236px; padding-block-start: 0; }
+.popover-examples { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: var(--space-3); inline-size: 100%; }
+.popover-example { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.popover-demo > button, .popover-example > button { align-self: center; }
+.popover-answer { white-space: pre-line; }
+.popover-feedback { max-inline-size: 248px; margin: 0; overflow-wrap: anywhere; color: var(--muted-foreground); font-size: var(--font-size-caption); }
+.popover-source-list { max-block-size: 208px; }
+.popover-source-list h3 { margin: 0 0 var(--space-1); font: var(--font-weight-medium) var(--font-size-sm)/var(--space-5) var(--font-sans); }
+.popover-source-list p { margin: 0; color: var(--muted-foreground); font-size: var(--font-size-caption); }

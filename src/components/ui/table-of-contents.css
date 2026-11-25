@@ -1,0 +1,89 @@
+.ui-table-of-contents {
+  --ui-tree-view-font-size: var(--font-size-xs);
+  position: sticky;
+  top: var(--ui-table-of-contents-sticky-offset, var(--space-4));
+  display: grid;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-width: 0;
+  gap: var(--space-2);
+  align-self: start;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.ui-table-of-contents__header {
+  grid-column: 1 / -1;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block-end: var(--space-1);
+}
+
+.ui-table-of-contents__label {
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-tight);
+}
+
+.ui-table-of-contents__compact { display: none; }
+.ui-table-of-contents__tree { position: relative; min-width: 0; padding-inline-start: var(--space-3); }
+.ui-table-of-contents__tree::before,
+.ui-table-of-contents__tree[data-active-row]::after { content: ""; position: absolute; inset-inline-start: 0; width: 1px; border-radius: var(--radius-sm); pointer-events: none; }
+.ui-table-of-contents__tree::before { top: var(--ui-table-of-contents-rail-top, 0px); height: var(--ui-table-of-contents-rail-height, 100%); background: var(--border); }
+.ui-table-of-contents__tree[data-active-row]::after { top: var(--ui-table-of-contents-active-top); height: var(--ui-table-of-contents-active-height); background: var(--foreground); }
+
+/* Text variant carries no padding (button.css proof); keep trigger tight with gap + ellipsis. */
+.ui-table-of-contents__trigger.ui-button--text { gap: var(--space-1); min-inline-size: 0; min-width: 0; max-inline-size: 100%; }
+.ui-table-of-contents__trigger .ui-progress-clock { flex: none; }
+.ui-table-of-contents__value { min-inline-size: 0; text-align: start; white-space: nowrap; }
+
+.ui-table-of-contents__panel { width: min(320px, calc(100vw - 32px)); }
+.ui-table-of-contents__panel :is(.ui-popover-header, .ui-drawer-header) { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2); }
+.ui-table-of-contents__panel :is(.ui-popover-header, .ui-drawer-header)[data-scrolled] { box-shadow: inset 0 -1px var(--border); }
+.ui-table-of-contents__toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; }
+.ui-table-of-contents__panel-title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ui-table-of-contents__panel-header { flex: 1; min-width: 0; min-inline-size: 0; display: flex; }
+.ui-table-of-contents__actions { display: flex; align-items: center; flex-shrink: 0; }
+.ui-table-of-contents__panel :is(.ui-popover-core, .ui-drawer-core) { max-block-size: min(360px, 50dvh); overflow: auto; overscroll-behavior: contain; }
+
+/* Trailing hugs row end; rows stay full-width. No row hover in content mode. */
+.ui-table-of-contents .ui-tree-view__row { width: 100%; }
+/* Inside the popover the list fills the panel so trailing markers hug the
+   panel's right edge instead of the widest row. Hover stays on the padded
+   link bounds (content mode), never under the trailing marker. */
+.ui-table-of-contents__panel .ui-tree-view[data-item-width] { width: 100%; }
+/* Rail at the panel's left edge. Rows start at that edge too, so the active
+   segment sits on the rail for any depth; nesting is row padding only. */
+.ui-table-of-contents__panel .ui-tree-view > .ui-tree-view__list { position: relative; }
+.ui-table-of-contents__panel .ui-tree-view > .ui-tree-view__list::before,
+.ui-table-of-contents__panel .ui-tree-view__row.is-active::before { content: ""; position: absolute; inset-inline-start: 0; inset-block: 0; width: 1px; pointer-events: none; }
+.ui-table-of-contents__panel .ui-tree-view > .ui-tree-view__list::before { background: var(--border); }
+.ui-table-of-contents__panel .ui-tree-view__row.is-active::before { background: var(--foreground); }
+/* Row padding ends 8px inside the panel; pull the marker to the close button's edge. */
+.ui-table-of-contents__panel .ui-tree-view__trailing { margin-inline-end: calc(-1 * var(--ui-tree-view-padding)); }
+
+/* Popover mode is a compact trigger plus its panel. The tree rail never
+   renders inline here, at any viewport width: the trigger owns navigation
+   and the panel owns the list. --select is a deprecated alias of --popover.
+   The aside hugs its content so a header keeps room for the page title. */
+.ui-table-of-contents--popover,
+.ui-table-of-contents--select { position: static; display: inline-grid; grid-template-columns: minmax(0, 1fr); align-items: center; inline-size: auto; max-inline-size: 100%; min-width: max-content; }
+.ui-table-of-contents--popover .ui-table-of-contents__compact,
+.ui-table-of-contents--select .ui-table-of-contents__compact { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; }
+.ui-table-of-contents--popover .ui-table-of-contents__tree,
+.ui-table-of-contents--select .ui-table-of-contents__tree { display: none; }
+.ui-table-of-contents--popover .ui-table-of-contents__header,
+.ui-table-of-contents--select .ui-table-of-contents__header { display: none; }
+
+/* Tree mode is a desktop rail. The compact trigger never renders. */
+.ui-table-of-contents--tree .ui-table-of-contents__compact { display: none; }
+
+/* Hidden mode renders nothing. */
+.ui-table-of-contents--hidden { display: none; }
+.ui-table-of-contents--hidden .ui-table-of-contents__compact,
+.ui-table-of-contents--hidden .ui-table-of-contents__tree { display: none; }

@@ -1,0 +1,16 @@
+import * as React from "react";
+import { Item } from "@/components/ui/item";
+import "./item-example.css";
+type Thread = {
+    id: string;
+    title: string;
+    time: string;
+    messages: string[];
+};
+const initialThreads: Thread[] = [
+    { id: "interview-synthesis", title: "Interview synthesis", time: "Last message 2 minutes ago", messages: ["I grouped the interviews around the moments customers hesitate.", "The clearest theme is uncertainty before the first successful import."] },
+    { id: "onboarding-review", title: "Onboarding flow review", time: "Last message 1 hour ago", messages: ["The shorter setup path keeps the first decision visible.", "I saved the two open questions for the next review."] },
+    { id: "release-notes", title: "Release notes", time: "Last message yesterday", messages: ["The draft covers the new workspace controls and import flow.", "I left the migration detail out until the wording is confirmed."] },
+];
+function GroupExample() { return <Item.Group role="list" aria-label="Recent conversations">{initialThreads.map((thread, index) => <React.Fragment key={thread.id}>{index > 0 && <Item.Separator aria-hidden="true"/>}<Item.Root role="listitem"><Item.Content><Item.Title>{thread.title}</Item.Title><Item.Description>{thread.time}</Item.Description></Item.Content></Item.Root></React.Fragment>)}</Item.Group>; }
+export default function Example() { return <GroupExample />; }

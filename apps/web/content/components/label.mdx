@@ -1,0 +1,94 @@
+---
+title: "Label"
+lede: "Give a native form control a visible, associated name."
+crumb: "Label"
+description: "Give a native form control a visible, associated name."
+---
+
+import Demo, { RequiredExample, OptionalExample, DescriptionExample, TooltipExample, DisabledExample, InvalidExample, WrappingExample, SubtleExample } from "@web/demos/ui/label";
+import source from "@web/demos/ui/label.tsx?raw";
+import css from "@/components/ui/label.css?raw";
+import { exampleSource } from "@web/docs/example-source";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/label.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="label-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="label-preview-1.css"><Demo /></Preview>
+
+## Design guidance
+
+Use Label when the caller owns the native control and its associations. Give the control an ID and match it with `htmlFor`. Required and optional markers are visual cues; set native constraints on the control. For coordinated validation and field state, use [Field](/components/field).
+
+Keep help text and help triggers outside the label. Give persistent help its own ID and connect it with `aria-describedby`.
+
+## Installation [#installation]
+
+<RegistryInstall item="label" />
+
+Label uses React and native HTML. These examples also compose the `input`, `button` and `popover` registry items.
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Label } from \"@/components/ui/label\";\n\nexport function LabelExample() {\n  return (\n    <>\n      <Label htmlFor=\"assistant-name\">Assistant name</Label>\n      <input id=\"assistant-name\" />\n    </>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+Label renders one native `label` element. Native attributes, `htmlFor`, `className`, `style` and the ref go to that element. Help belongs beside the label and remains caller-owned.
+
+## Examples [#examples]
+
+### Label with a subtle input [#subtle]
+
+Use the same label style with an outlined or subtle Input. The input surface changes; the label keeps the shared font size, weight, and state colors. `variant` can inherit from Field without creating another label style.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="label-label-with-a-subtle-input-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="label-label-with-a-subtle-input-2.css"><SubtleExample /></Preview>
+
+### Required [#required]
+
+Show a marker and apply native required validation to the control.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="label-required-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="label-required-3.jsx"><RequiredExample /></Preview>
+
+### Optional [#optional]
+
+Show optional status without changing the control's validity.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="label-optional-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="label-optional-4.jsx"><OptionalExample /></Preview>
+
+### Caller-owned feedback [#description]
+
+The caller creates the help ID and connects it to the input with `aria-describedby`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="label-caller-owned-feedback-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="label-caller-owned-feedback-5.jsx"><DescriptionExample /></Preview>
+
+### Help popover [#tooltip]
+
+Use a small popover for help that opens on tap, click, or hover. Keep the help button beside the label and outside its native element.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="label-help-popover-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="label-help-popover-6.jsx"><TooltipExample /></Preview>
+
+### Disabled [#disabled]
+
+Apply the visual state to Label and disable the input itself.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="label-disabled-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="label-disabled-7.jsx"><DisabledExample /></Preview>
+
+### Invalid [#invalid]
+
+Show the caller's invalid state and associate its message with the input.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="label-invalid-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="label-invalid-8.jsx"><InvalidExample /></Preview>
+
+### Wrapping [#wrapping]
+
+Let a long label wrap while preserving its native input association.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="label-wrapping-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="label-wrapping-9.jsx"><WrappingExample /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Label properties" rows={[{"name":"variant","type":"\"outline\" | \"subtle\"","description":"Inherits Field.Root when omitted. Keeps shared label typography and native association."},{"name":"htmlFor","type":"string","description":"Associates the native label with a control ID."},{"name":"required","default":"false","type":"boolean","description":"Shows a visual required marker. It does not set native validity and takes precedence over optional."},{"name":"optional","default":"false","type":"boolean","description":"Shows a visual optional marker when required is false."},{"name":"disabled","default":"false","type":"boolean","description":"Overrides inherited Field disabled presentation; otherwise uses that state or false. Disable the control separately."},{"name":"invalid","default":"false","type":"boolean","description":"Overrides inherited Field invalid presentation; otherwise uses that state or false. The caller owns validation."},{"name":"ref / native props / className / style","type":"React label props","description":"Forwarded to the native label element."}]} />

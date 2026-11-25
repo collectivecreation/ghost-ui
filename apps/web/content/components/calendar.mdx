@@ -1,0 +1,265 @@
+---
+title: "Calendar"
+lede: "Read schedules, inspect events and adjust plans from minutes to years."
+crumb: "Calendar"
+description: "Read schedules, inspect events and adjust plans from minutes to years."
+---
+
+import CalendarPreview, { CalendarBasicDemo, CalendarAgendaDemo, CalendarDayDemo, CalendarThreeDayDemo, CalendarWeekDemo, CalendarMonthDemo, CalendarResourceScheduleDemo, CalendarOverlapDemo, CalendarMonthDensityDemo, CalendarMonthLimitDemo, CalendarMoveResizeDemo, CalendarMoveFailureDemo, CalendarPlanningDemo, CalendarEmptyDemo, CalendarMinuteMidnightDemo, CalendarDSTDemo, CalendarInvalidDemo, CalendarYearsDemo, CalendarHalfHourDemo } from "@web/demos/ui/calendar";
+import { CalendarEventStatesDemo } from "@web/demos/ui/calendar-event-states";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/calendar.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="calendar-preview-1.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="calendar-preview-1.jsx"><CalendarPreview /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Calendar to arrange events in time and [Date picker](/components/date-picker) to choose dates. The caller owns stable IDs, timezone, invitations, conflicts and persistence.
+
+Calendar opens a compact event preview; View details opens the full event details. A bottom Drawer contains inspection on small or constrained viewports. Tap then Edit to change dates and times on touch; scrolling an event body never starts a drag. The date picker retains Today and navigation when the command row cannot fit every control.
+
+Category surfaces and rails stay consistent across views. Maybe adds a restrained hatch, Not going keeps a readable struck title, and only uncommitted drafts use dashed outlines. A proposed new time keeps the saved time and previous reply until the caller accepts a change.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Event calendar.
+
+Use Calendar to display schedules and work with events. Use [Date picker](/components/date-picker) when “calendar” means a grid for choosing dates rather than managing events.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="calendar" />
+
+Follow [installation](/docs/installation) to load the foundation and Button styles. Calendar imports its own stylesheet. The editor example composes `field`, `input`, `input-group`, `switch`, `select`, `tabs`, `date-input`, `date-picker` and `time-input`; those are example dependencies.
+
+
+
+## Basic usage [#usage]
+
+A single event is enough. The default view is Agenda; add controlled date/view callbacks when navigation should change application state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="calendar-basic-usage-2.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="calendar-basic-usage-2.jsx"><CalendarBasicDemo /></Preview>
+
+## Structures [#structure]
+
+`Calendar` owns the data-driven view. `CalendarEventCard` and `CalendarEventDetails` are independent renderers, not required nested children. `renderEvent` replaces content inside the event interaction; `renderEventDetails` replaces the deliberate full Details composition. Calendar composes the existing Popover, Drawer and Dialog owners. Use `renderEventEditor(event, close, { presentation })` to mount the matching caller-owned Dialog or Drawer inside retained Details. Mobile uses the original [nested Drawer composition](/components/drawer#nested-settings), including its default grip. The parent supplies `presentation` as `"dialog"` or `"drawer"`; keep that owner while editing, then call `close()` after save or cancel. Without this callback, `onEventEdit` retains its external-editor behavior.
+
+Full details scan from date and timezone to location/link, participants, notes, then response, proposal, scheduling, action and audit state. The editor example owns its recurrence configuration and persistence. It keeps the existing `repeat` string values and adds an optional typed `recurrence` draft; it does not expand occurrences or schedule a series. The editor stores its link in `url` and mirrors it to Calendar's `href` display field.
+
+Empty timed slots show a dashed event preview. Hovering an existing event limits the preview to the time separator; clicking the event opens it. The event editor marks dependent repeat settings with the same CornerDownRight icon as Table, shares an intrinsic label column without padding indents, groups frequency and interval, and gives Starts and Ends dedicated rows on mobile. Monthly pattern tabs become horizontal in the mobile drawer. Active drag previews use one dashed border in the defined indigo-700 shade. All day precedes Starts; Participants and Notes use top labels on mobile. Read-only previews put the date and time on separate mobile lines. Drag handles reuse Banner’s shared Button tone recipe for subtle, theme-calculated feedback.
+
+## Examples [#examples]
+
+### Views [#views]
+
+#### Agenda [#agenda]
+
+Read events in time order without a grid.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="calendar-agenda-3.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="calendar-agenda-3.jsx"><CalendarAgendaDemo /></Preview>
+
+#### Day [#daily]
+
+Inspect one workday and create a timed slot.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="calendar-day-4.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="calendar-day-4.jsx"><CalendarDayDemo /></Preview>
+
+#### Three days [#three-day]
+
+Adjacent dates share an axis. When columns become too narrow, choose a date above one readable timeline.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} maxWidth="wide" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="calendar-three-days-5.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="calendar-three-days-5.jsx"><CalendarThreeDayDemo /></Preview>
+
+#### Week [#week]
+
+Wide containers show seven columns. Narrow containers preserve the week selector and selected-day timeline.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} maxWidth="wide" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="calendar-week-6.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="calendar-week-6.jsx"><CalendarWeekDemo /></Preview>
+
+#### Month [#month]
+
+All-day bars continue across weeks and month boundaries. Their ends are exclusive. Select a date or open its count to reach every event.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} maxWidth="wide" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="calendar-month-7.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="calendar-month-7.jsx"><CalendarMonthDemo /></Preview>
+
+#### Resources [#schedule]
+
+Compare resource calendars, including unassigned events. A narrow container selects one resource without changing the data.
+
+<span id="resource-layout" />
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} maxWidth="wide" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="calendar-resources-8.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="calendar-resources-8.jsx"><CalendarResourceScheduleDemo /></Preview>
+
+### Time scale [#time-scale]
+
+Keep the same vertical calendar and change the unit on its axis. The event contract, inspection and caller-owned edits stay the same.
+
+#### Career timeline [#years]
+
+Track a career across five years. Year positions follow actual calendar boundaries, including leap years. `view="timeline"` supports minute, hour, day, month and year units through `timeScale`; it remains vertical.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} code={DOC_EXAMPLES["preview-9"].code} filename="calendar-career-timeline-9.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="calendar-career-timeline-9.css" maxWidth="wide" minHeight={0}><CalendarYearsDemo /></Preview>
+
+#### Half-hour grid [#time-resolution]
+
+Set `timeScale={{unit:"minute",step:30}}` to show each half hour in the same day grid. Tick spacing is independent from `slotDuration` and `snapDuration`, which govern creation and editing.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} code={DOC_EXAMPLES["preview-10"].code} filename="calendar-half-hour-grid-10.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="calendar-half-hour-grid-10.css" maxWidth="wide" minHeight={0}><CalendarHalfHourDemo /></Preview>
+
+### Event states [#event-states]
+
+Compare organized-by-you, Needs reply, Going, Not going, Maybe, proposed time and an assistant-created saved event in one preview. Open a card to inspect or respond. Creator, organizer, RSVP, response actor, attendance and proposed time remain separate facts; omitted participation stays unknown.
+
+<span id="event-data" /><span id="combined" /><span id="invitations" /><span id="details" /><span id="event-rendering" />
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="calendar-event-states-11.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="calendar-event-states-11.jsx"><CalendarEventStatesDemo /></Preview>
+
+### Dense schedules [#overlap]
+
+The two-hour session and nested 30-minute meeting retain their actual extents. A crowded later cluster uses a disclosure lane. Its list includes all original events. The disclosure spans the connected interval; at most two backing cards shift right, while up to three short rails and the total count share one row.
+
+Auto ceilings are three lanes for Day and two for the other grid views or touch. Available column width can lower these; `maxVisibleOverlaps` sets an explicit maximum. Expanded hit targets never change semantic overlap.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="calendar-dense-schedules-12.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="calendar-dense-schedules-12.jsx"><CalendarOverlapDemo /></Preview>
+
+### Month density [#crowded]
+
+Resize this preview vertically from its lower corner. `monthEventLimit="auto"` measures the bounded Calendar container, reserves room for a count and includes spanning all-day events in that budget. Unbounded layouts show at most three event rows plus overflow. Very short containers scroll rather than remove dates.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} maxWidth="wide" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="calendar-month-density-13.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="calendar-month-density-13.jsx"><CalendarMonthDensityDemo /></Preview>
+
+#### Set a maximum [#month-maximum]
+
+A maximum can reduce visible rows; it cannot force clipping. Zero keeps the event count and complete list available.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} maxWidth="wide" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="calendar-set-a-maximum-14.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="calendar-set-a-maximum-14.jsx"><CalendarMonthLimitDemo /></Preview>
+
+### Move, resize and create [#editing]
+
+Move an event with its grip, resize either endpoint, or choose a slot. On touch screens, the visible grip and edge handles edit one event while the card body keeps page scrolling. Edit provides date/start/end fields for pointer and keyboard use, including touch. All-day conversion is an explicit editor choice.
+
+The original remains a ghost during the gesture; a solid outline marks the candidate. Escape, pointer cancellation, an invalid drop or changed inputs discard the preview. `onEventChange` emits once; the caller decides whether to save it.
+
+<span id="editing-creation" />
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} maxWidth="wide" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="calendar-move-resize-and-create-15.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="calendar-move-resize-and-create-15.jsx"><CalendarMoveResizeDemo /></Preview>
+
+#### Recover a failed move [#move-failure]
+
+The first edit in this example fails to save. The original stays in place; retry applies only the requested event when its saved time is still current.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="calendar-recover-a-failed-move-16.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="calendar-recover-a-failed-move-16.jsx"><CalendarMoveFailureDemo /></Preview>
+
+### AI scheduling [#ai-scheduling]
+
+Review two suggested blocks, add them, and retry the one that fails. A saved block becomes solid; approval alone is not execution. Pending, failure and retry belong to this caller-owned example, not a runtime dependency in Calendar.
+
+<span id="planning" /><span id="actions" />
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="calendar-ai-scheduling-17.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="calendar-ai-scheduling-17.jsx"><CalendarPlanningDemo /></Preview>
+
+### Temporal boundaries [#temporal-data]
+
+#### Short and overnight events [#midnight]
+
+Short events and points retain their timestamps; larger hit targets do not create a scheduling conflict. Overnight segments preserve one event identity.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="calendar-short-and-overnight-events-18.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="calendar-short-and-overnight-events-18.jsx"><CalendarMinuteMidnightDemo /></Preview>
+
+#### Daylight saving time [#dst]
+
+Day lengths and repeated-hour offsets follow the supplied IANA timezone.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="calendar-daylight-saving-time-19.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="calendar-daylight-saving-time-19.jsx"><CalendarDSTDemo /></Preview>
+
+### Empty calendar [#empty]
+
+Creation remains available without placeholder events.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="calendar-empty-calendar-20.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-20"].code} filename="calendar-empty-calendar-20.jsx"><CalendarEmptyDemo /></Preview>
+
+### Invalid data [#invalid]
+
+Invalid dates, duplicate identities and unsupported settings produce an explicit error.
+
+<span id="kinds" />
+
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="calendar-invalid-data-21.css" minHeight={0} language="jsx" code={DOC_EXAMPLES["preview-21"].code} filename="calendar-invalid-data-21.jsx"><CalendarInvalidDemo /></Preview>
+
+### Caller-owned recurrence [#recurrence]
+
+`CalendarEvent` has no recurrence field. The Calendar editor demo adds recurrence data to its own event type and leaves occurrence expansion and persistence to its caller.
+
+```ts
+const event = {
+  repeat: "custom",
+  recurrence: { frequency: "weekly", interval: 2, weekdays: [0, 2], until: "2026-11-18" },
+};
+```
+
+## API reference [#api]
+
+<ApiTable caption="Calendar props" rows={[
+{name:"events",type:"readonly CalendarEvent[]",required:true,description:"Stable unique IDs and controlled event data."},
+{name:"date / timeZone",type:"string",required:true,description:"YYYY-MM-DD anchor and IANA timezone."},
+{name:"timeZoneOptions / onTimeZoneChange",type:"readonly CalendarTimeZoneChoice[] / (zone: string) => void",description:"Optional caller-owned timezone choices and selection request. A choice is an IANA string or value/label record."},
+{name:"view",type:'"agenda" | "day" | "three-day" | "week" | "month" | "schedule" | "timeline"',default:"agenda",description:"Controlled visible view."},
+{name:"resources",type:"readonly CalendarResource[]",description:"Resource columns for schedule and Timeline."},
+{name:"timeScale",type:"CalendarTimeScale",description:"Timeline units minute/hour/day/month/year, with positive integer step and 1–120 count. Defaults to hour/1/24 in Timeline. Other hour-grid views accept minute/hour spacing between 15 and 120 minutes; count is Timeline-only."},
+{name:"onDateChange / onViewChange",type:"callbacks",description:"Request controlled navigation."},
+{name:"maxVisibleOverlaps",type:'"auto" | number',default:"auto",description:"Maximum timed lanes including overflow disclosure; readable column width remains the upper bound."},
+{name:"monthEventLimit",type:'"auto" | number',default:"auto",description:"Maximum visible event rows per Month date, including spans. Zero shows counts only; auto follows bounded height."},
+{name:"style",type:"React.CSSProperties",description:"Root styles. Set height for a bounded, automatically sized Month; percentage heights require a bounded parent."},
+{name:"editable",type:"boolean",default:"false",description:"Enables gestures when onEventChange exists. Event editable:false disables one event."},
+{name:"onEventChange",type:"(next, { previous, action }) => void",description:"Proposes an immutable move or endpoint resize. Commit by updating events."},
+{name:"onSlotSelect",type:"(slot: CalendarSlot) => void",description:"Opens a caller-owned creation flow; creates no event itself."},
+{name:"slotDuration / snapDuration",type:"number",default:"30 / 15",description:"Draft duration and movement increment, in minutes."},
+{name:"onEventSelect / onEventEdit",type:"(event: CalendarEvent) => void",description:"Selection notification and caller-owned edit action; selection opens a quick preview."},
+{name:"onEventResponse",type:'(event, "confirmed" | "tentative" | "declined") => void',description:"Requests Going, Maybe, or Not going. Caller updates participation after success."},
+{name:"onSchedulingResponse",type:'(event, "accept" | "dismiss") => void',description:"Requests a proposal decision, including legacy scheduling suggestions."},
+{name:"onEventAction",type:'(event, action, "accept" | "dismiss" | "retry") => void',description:"Requests a response or reschedule action. Caller owns execution, pending, failure, and retry."},
+{name:"renderEventEditor",type:"(event, close, { presentation }) => ReactNode",description:"Render the matching caller-owned Dialog or Drawer inside retained Details. presentation stays stable during editing. Call close after save or cancel. Takes precedence over external onEventEdit navigation."},
+{name:"renderEvent / renderEventDetails",type:"render callbacks",description:"Replace card content or the detail composition."},
+{name:"className / aria-label",type:"string",description:"Root styling and accessible name."}
+]} />
+
+<ApiTable caption="CalendarEvent fields" rows={[
+{name:"id / title / start",type:"string",required:true,description:"Identity, title, and offset timestamp or all-day date."},
+{name:"end / allDay",type:"string / boolean",description:"Timed endpoint or exclusive all-day end. Default allDay:false."},
+{name:"creator / createdAt",type:"CalendarActor / string",description:"Known creation provenance and optional timestamp. Does not imply a response."},
+{name:"participation",type:"{ response; participantId?; respondedBy?; respondedAt? }",description:"confirmed, tentative, declined, or needs-action. participantId identifies whose RSVP is shown. Reply actor is independent from attendee and creator."},
+{name:"attendance",type:'"attended" | "not-attended"',description:"Known actual attendance; omit when unknown."},
+{name:"proposal",type:"CalendarProposal",description:"Uncommitted draft with proposedBy, proposed/pending/failed state, optional reason/error. Suppresses RSVP and attendance."},
+{name:"action",type:"CalendarEventAction",description:"Caller-proposed response or reschedule, with stable ID, actor, lifecycle, reason, and error. Reschedule dates use the same timed/all-day format as the event."},
+{name:"conflict",type:"CalendarConflict",description:"Caller-known conflict, independent from geometric overlap."},
+{name:"organizer / participants",type:"CalendarParticipant / readonly CalendarParticipant[]",description:"People with IDs, labels, optional avatar URLs, and optional known response. Missing response stays unknown."},
+{name:"resourceId / editable",type:"string / boolean",description:"Resource assignment and per-event editing permission."},
+{name:"subtitle / summary / location / href / notes",type:"string",description:"Caller-owned content and detail fields."},
+{name:"status / scheduling",type:"legacy metadata",description:"Compatibility fields normalized once. New explicit metadata takes precedence. pending maps to needs-action; attended only supplies attendance."}
+]} />
+
+For full event shapes, timezone rules and controlled updates, see the [Calendar library guide](/docs/calendar).
+
+### Lower-level parts [#parts]
+
+`CalendarEventCard` takes `event`, `timeZone`, optional `compact`, `view`, `className`, and `onSelect`. A card without `onSelect` is read-only. `CalendarEventDetails` takes `event`, `timeZone`, optional `resources`, `className`, and the response, scheduling, and action callbacks above. Actions appear only when their callback exists.
+
+`CalendarActor.kind` is `user`, `external`, `contact`, `ai`, or `unknown`, with optional `id`, `label`, `avatar`, and `provider`. Omitted actor or attendance data stays unknown.
+
+### Source utilities [#source]
+
+Use `calendar.utils` from installed source, or the package's `calendar-core` entry, for strict parsing, zone-aware dates, intervals, overlap lanes, immutable changes, and `normalizeCalendarEvent`. These helpers have no React or AI SDK dependency.
+
+```ts
+import { addCalendarDays, getCalendarDay } from "@/components/ui/calendar.utils";
+const day = getCalendarDay(addCalendarDays("2026-10-21", 1), "Asia/Jakarta");
+```
+
+### Keyboard and accessibility [#accessibility]
+
+Enter or Space opens an event. Alt+Arrow moves editable events. Arrow keys on resize handles change endpoints. Escape cancels an unfinished gesture or closes a dialog. When creation is enabled, focusing the hour axis or timed grid shows the selected slot immediately; arrow keys choose its time and Enter creates it. Scroll-only containers stay out of the Tab sequence. Resize previews keep the event’s title/time typography and a single dashed border; keyboard resize grips retain their solid focus outline with the corresponding card-edge corners. The caller-owned editor gives date/time alternatives to pointer gestures. Agenda remains a chronological list.

@@ -1,0 +1,25 @@
+@import "./layer-card.css";
+.ui-icon-button { display: inline-grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0; border: 0; border-radius: calc(var(--radius) * .9375); background: transparent; color: var(--muted-foreground); }
+@media (hover: hover) {
+  .ui-icon-button:hover {
+    background: var(--secondary);
+    color: var(--foreground);
+  }
+}
+@media (pointer: coarse) {
+  .ui-chart-data summary::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+  }
+}
+.ui-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--color-scrim);
+  z-index: 0;
+}
+
+.ui-tabs-empty{font-size:var(--font-size-caption, 12px);color:var(--muted-foreground);padding:var(--space-4, 16px)}
+@media (forced-colors: active) {
+}

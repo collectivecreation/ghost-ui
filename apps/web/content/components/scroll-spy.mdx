@@ -1,0 +1,145 @@
+---
+title: "Scroll spy"
+lede: "Keep a reader’s place as sections move through a page or panel."
+crumb: "Scroll spy"
+description: "Keep a reader’s place as sections move through a page or panel."
+---
+
+import { Preview } from "@web/docs/Preview";
+import { ScrollSpyDemo, NestedScrollSpyDemo, CompactScrollSpyDemo, CustomScrollSpyDemo, DynamicScrollSpyDemo } from "@web/demos/library/scroll-spy";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/scroll-spy.json";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { CodeBlock } from "@web/docs/CodeBlock";
+import { ApiTable } from "@web/docs/ApiTable";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="scroll-spy-preview-1.css" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="scroll-spy-preview-1.jsx" maxWidth="wide"><ScrollSpyDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Scroll spy to follow a reader through a report, guide or other long document. It supplies the active section and reading progress; your interface decides how to display them. Compose it with [Table of contents](/components/table-of-contents) for heading navigation, or use the hook with your own links.
+
+[Scroll area](/components/scroll-area) supplies a scrolling viewport. [Message scroller](/components/message-scroller) follows new conversation turns and lets readers return to the latest message. Scroll spy observes a reader’s position and never scrolls, moves focus or changes the URL by itself.
+
+Keep the section list short enough to scan. Use nested headings to explain a real hierarchy and a compact selector when an outline would crowd the document. Reading progress measures distance through content; it does not indicate whether a task or AI response is complete.
+
+## Installation [#installation]
+
+<RegistryInstall item="scroll-spy" />
+
+Scroll spy needs React and browser APIs. It has no stylesheet, provider or AI SDK dependency. Install [Table of contents](/components/table-of-contents) separately to use the navigation shown above.
+
+
+## Basic usage [#usage]
+
+Pass stable target IDs and a ref to the element that actually scrolls. The hook returns an `activeId` and a `progress` fraction from 0 to 1. Targets can be headings or sections; their order follows the document, regardless of the order of `ids`.
+
+<CodeBlock code={"import { useRef } from \"react\";\nimport { useScrollSpy } from \"@/components/ui/scroll-spy\";\nimport { TableOfContents } from \"@/components/ui/table-of-contents\";\n\nconst items = [\n  { id: \"overview\", label: \"Overview\" },\n  { id: \"evidence\", label: \"Evidence\" },\n];\n\nexport function ResearchBrief() {\n  const rootRef = useRef<HTMLDivElement>(null);\n  const { activeId, progress } = useScrollSpy({\n    rootRef,\n    ids: items.map((item) => item.id),\n  });\n\n  return (\n    <>\n      <TableOfContents\n        items={items}\n        activeId={activeId}\n        readingProgress={progress}\n        compact=\"tree\"\n      />\n\n      <div\n        ref={rootRef}\n        tabIndex={0}\n        role=\"region\"\n        aria-label=\"Research brief\"\n        style={{ height: 320, overflowY: \"auto\" }}\n      >\n        <section id=\"overview\" style={{ minHeight: 280 }}>\n          <h2>Overview</h2>\n          <p>What we learned.</p>\n        </section>\n        <section id=\"evidence\" style={{ minHeight: 280 }}>\n          <h2>Evidence</h2>\n          <p>Sources behind the findings.</p>\n        </section>\n      </div>\n    </>\n  );\n}"} language="tsx" />
+
+The links above retain their native anchor behavior. The interactive examples use caller-owned `onNavigate` handlers to scroll only their reading pane, respect modified clicks and reduced motion, and place focus on the destination. Use unique IDs when the same example appears more than once.
+
+## Structures [#structure]
+
+`useScrollSpy(options)` observes caller-owned targets and returns state. `ScrollSpy` is a component form of the same hook and renders no DOM. Neither requires a parent provider, a specific target tag or a navigation component.
+
+<CodeBlock code={`import { ScrollSpy } from "@/components/ui/scroll-spy";
+
+<ScrollSpy
+  rootRef={rootRef}
+  ids={sectionIds}
+  onActiveChange={setActiveId}
+  onChange={({ progress }) => setReadingProgress(progress)}
+/>`} language="tsx" />
+
+The component excerpt above uses existing `rootRef`, `sectionIds` and state setters. `onActiveChange` reports a found ID only when it changes. `onChange` reports changed snapshots, including `{ activeId: undefined, progress: 0 }` when there are no eligible targets or observation is disabled. Both are optional. Use the hook when the same component renders from its state; use callbacks when observation feeds existing caller state.
+
+## Examples [#examples]
+
+### Nested headings [#nested-headings]
+
+Keep hierarchy in Table of contents. Scroll spy tracks the supplied IDs without assigning heading depth or changing the content.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="scroll-spy-nested-headings-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="scroll-spy-nested-headings-2.jsx" maxWidth="wide"><NestedScrollSpyDemo /></Preview>
+
+### Compact reading navigation [#compact-navigation]
+
+The same active ID drives a selector, and reading distance fills its clock. Choosing a section uses the same caller navigation handler as the outline.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="scroll-spy-compact-reading-navigation-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="scroll-spy-compact-reading-navigation-3.jsx"><CompactScrollSpyDemo /></Preview>
+
+### Custom links [#custom-links]
+
+Use native anchors for a different layout. Set `aria-current="location"` on the active link; keep hover and keyboard focus distinct from the section in view.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="scroll-spy-custom-links-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="scroll-spy-custom-links-4.jsx" maxWidth="wide"><CustomScrollSpyDemo /></Preview>
+
+### Changing content [#changing-content]
+
+Add a follow-up study at the end of the brief. Its ID is already in the observation list, so the observer discovers the arriving section without a manual refresh. When the list of sections itself changes, pass the new IDs. Text growth, image loading, font loading, visibility changes and content resizing also update measurement.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="scroll-spy-changing-content-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="scroll-spy-changing-content-5.jsx" maxWidth="wide"><DynamicScrollSpyDemo /></Preview>
+
+### Page scrolling and scoped content [#page-scrolling]
+
+Omit `rootRef` and `root` to observe the browser window. A `contentRef` limits targets and progress to an article, so the surrounding navigation and footer do not count as reading content. This composition belongs on a page that scrolls the window; the examples above use panels inside this documentation workspace.
+
+<CodeBlock code={`import { useRef } from "react";
+import { useScrollSpy } from "@/components/ui/scroll-spy";
+
+export function ResearchPage() {
+  const contentRef = useRef<HTMLElement>(null);
+  const { activeId } = useScrollSpy({
+    contentRef,
+    ids: ["summary", "findings"],
+    offset: 80,
+  });
+
+  return <>
+    <nav aria-label="Report sections">
+      <a href="#summary" aria-current={activeId === "summary" ? "location" : undefined}>Summary</a>
+      <a href="#findings" aria-current={activeId === "findings" ? "location" : undefined}>Findings</a>
+    </nav>
+    <article ref={contentRef}>
+      <section id="summary" style={{ minHeight: "100vh", scrollMarginTop: 80 }}><h2>Summary</h2></section>
+      <section id="findings" style={{ minHeight: "100vh", scrollMarginTop: 80 }}><h2>Findings</h2></section>
+    </article>
+  </>;
+}`} language="tsx" />
+
+For a sticky header, align `offset` with the visible reading edge and the destination’s CSS `scroll-margin-top`. `offset` changes tracking only. A function such as `offset: () => headerRef.current?.offsetHeight ?? 20` reads a changing header height when measurement runs; it does not install a separate header observer.
+
+### Pausing and replacing a pane [#independent-panes]
+
+Set `enabled={false}` while a reading pane is hidden or replaced. State becomes empty and resumes from the current position when enabled again. Render one observer per independent pane.
+
+A ref is read when observation attaches; changing only `.current` is not reactive. For a pane replaced after mount, store its element in state and pass `root={element}`. An explicit `root={null}` waits for that element; omitting `root` observes the window. When `rootRef` is supplied, it takes precedence. Reattach observation when a `contentRef` is pointed at a replacement element.
+
+## API reference [#api]
+
+### Options [#options]
+
+`useScrollSpy` and `ScrollSpy` accept the same observation options. IDs are compared as strings, so IDs containing punctuation need no CSS escaping. Missing, excluded and hidden targets are ignored; duplicate IDs resolve to the first eligible target in document order. Give each real section a unique ID.
+
+<ApiTable rows={[
+  { name: "ids", type: "readonly string[]", description: "Required IDs to observe. Empty IDs are ignored; target IDs are never generated or changed." },
+  { name: "rootRef", type: "React.RefObject<HTMLElement | null>", description: "Optional ref to the scrolling element. A null current waits for a mounted host; takes precedence over root." },
+  { name: "root", type: "HTMLElement | null", description: "Resolved scrolling element. Omit for window; null means pending. Use a state-backed element when the host can change." },
+  { name: "contentRef", type: "React.RefObject<HTMLElement | null>", description: "Scopes targets and reading progress. Defaults to the root’s content or the document scrolling region." },
+  { name: "offset", type: "number | (() => number)", default: "20", description: "Pixels below the scroll viewport’s inner top edge. A function is evaluated during measurement. Non-finite values use 20." },
+  { name: "enabled", type: "boolean", default: "true", description: "Attaches observation when true; resets state and releases resources when false." },
+  { name: "exclude", type: "string", description: "CSS selector for subtrees to ignore, such as embedded previews. Supply a valid selector." },
+  { name: "onActiveChange", type: "(id: string) => void", description: "Optional callback for a changed, found active ID. Does not fire for empty state." },
+  { name: "onChange", type: "(state: ScrollSpyState) => void", description: "Optional callback for a changed activeId/progress snapshot, including empty state." },
+]} caption="Scroll spy options" />
+
+### Returned state [#returned-state]
+
+<ApiTable rows={[
+  { name: "activeId", type: "string | undefined", description: "Last eligible target at or above the offset boundary. Before the first target, uses the first. At a scrollable root’s end, uses the final target. Undefined when empty, pending or disabled." },
+  { name: "progress", type: "number", description: "Clamped 0–1 reading distance through the content’s scrollable extent. Zero for empty or non-scrollable content. With contentRef, measures that content rather than the surrounding page." },
+]} caption="ScrollSpyState" />
+
+The hook is safe to render on the server and starts with empty state until browser measurement runs. Scroll, resize and content changes are coalesced into an animation frame. Target discovery is cached between content changes; avoid observing an entire application when an article scope will do. Observation cleans up on unmount and when its options change. Equivalent ID lists do not reconnect it.
+
+The module exports `ScrollSpy`, `useScrollSpy`, `ScrollSpyProps`, `UseScrollSpyOptions` and `ScrollSpyState`. The existing `rootRef` / `ids` / `onActiveChange` component composition remains supported.

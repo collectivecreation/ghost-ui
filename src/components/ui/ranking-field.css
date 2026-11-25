@@ -1,0 +1,190 @@
+.ui-ranking-field {
+  --ui-ranking-action-hover: var(--quiet-active);
+  display: flex;
+  min-width: 0;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.ui-ranking-field__list {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-ranking-field__option {
+  box-sizing: border-box;
+  display: flex;
+  min-width: 0;
+  min-height: var(--space-8);
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control-base);
+  overflow: hidden;
+  outline: none;
+  cursor: grab;
+}
+
+/* Clip the complete native drag image, including its transparent outer corners.
+   Keep the row's outer focus outline visible during keyboard interaction. */
+.ui-ranking-field__option:not(:focus-visible) {
+  clip-path: inset(0 round var(--radius-control-base));
+}
+
+@media (hover: hover) {
+  .ui-ranking-field__option:not([data-disabled="true"]):hover {
+    background: var(--quiet-hover);
+  }
+
+  .ui-ranking-field__option:not([data-disabled="true"]):hover .ui-ranking-field__number {
+    background: var(--secondary-active);
+  }
+}
+
+.ui-ranking-field__option:focus-visible {
+  outline: var(--focus-border-width) solid var(--ring);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.ui-ranking-field__option[data-drop-target="true"] {
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.ui-ranking-field__option[data-dragging="true"] {
+  background: var(--secondary);
+  cursor: grabbing;
+  opacity: 0.55;
+}
+
+.ui-ranking-field__option[data-disabled="true"] {
+  color: var(--muted-foreground);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ui-ranking-field__number {
+  box-sizing: border-box;
+  display: inline-flex;
+  min-width: var(--space-5);
+  height: var(--space-5);
+  margin: calc((var(--space-6) - var(--space-5)) / 2);
+  padding-inline: calc(var(--space-1) / 2);
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control-keycap);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-copy);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-ranking-field__drag {
+  display: inline-flex;
+  width: var(--space-6);
+  height: var(--space-6);
+  flex: 0 0 var(--space-6);
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+}
+
+.ui-ranking-field__drag svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  stroke-width: var(--icon-stroke);
+}
+
+.ui-ranking-field__label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-base);
+  line-height: var(--space-6);
+}
+
+.ui-ranking-field__actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+/* One surface deeper than the row; Button still owns hover and press visuals. */
+.ui-ranking-field__moves {
+  --quiet-hover: var(--ui-ranking-action-hover);
+  --quiet-active: var(--secondary-active);
+}
+
+/* Reserve the move controls' space so labels and grips do not shift on hover.
+   Opacity preserves keyboard access; focus-within reveals the focused control. */
+@media (hover: hover) and (pointer: fine) {
+  .ui-ranking-field__moves {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ui-ranking-field__option:hover .ui-ranking-field__moves,
+  .ui-ranking-field__option:focus-within .ui-ranking-field__moves {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.ui-ranking-field__empty {
+  margin: 0;
+  padding: var(--space-2);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-base);
+}
+
+.ui-ranking-field__add {
+  align-self: flex-start;
+  padding-inline: var(--space-2);
+}
+
+.ui-ranking-field__add svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  stroke-width: var(--icon-stroke);
+}
+
+.ui-ranking-field__add-form {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: start;
+  padding: var(--space-2);
+}
+
+.ui-ranking-field__add-actions {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.ui-ranking-field__add-error {
+  grid-column: 1 / -1;
+  color: var(--destructive);
+  font-size: var(--font-size-xs);
+  line-height: var(--leading-tight);
+}
+
+@media (max-width: 30rem) {
+  .ui-ranking-field__actions {
+    gap: 0;
+  }
+
+  .ui-ranking-field__add-form {
+    grid-template-columns: 1fr;
+  }
+}

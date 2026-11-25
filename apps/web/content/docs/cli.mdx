@@ -1,0 +1,45 @@
+---
+title: CLI
+lede: "Choose the tool for installing components, installing skills or inspecting a Ghost checkout."
+crumb: CLI
+description: "Use shadcn for component source, Skills CLI for agent instructions and the repository helper for local metadata."
+---
+
+## Install component source [#install]
+
+Use the shadcn CLI from your application. After [configuring the project](/docs/installation), a component page’s Installation control supplies its registry URL. For example:
+
+<Snippet label="terminal" value="npx shadcn@latest add https://ghost-ui.com/r/button.json" />
+
+This installs source files and declared dependencies. To inspect the item first, use `view` instead of `add`. See [Registry](/docs/registry).
+
+## Install agent instructions [#skills]
+
+The Skills CLI installs instructions for your coding agent. It does not install React components:
+
+<Snippet label="terminal" value="npx skills@latest add https://ghost-ui.com/skill.md" />
+
+See [Skills](/docs/skill/overview) to choose Component design or Technical writing, select an agent and confirm installation.
+
+## Inspect a Ghost checkout [#commands]
+
+The repository helper requires a Ghost checkout and Node.js 26 or later. Run it from the repository root:
+
+<Snippet label="terminal" value={'node bin/ghost-ui.mts ls\nnode bin/ghost-ui.mts doc Button\nnode bin/ghost-ui.mts docs\nnode bin/ghost-ui.mts blocks'} />
+
+- `ls` lists component names and source paths.
+- `doc Button` prints that component’s current manifest record.
+- `docs` lists the canonical guide routes.
+- `blocks` reports whether a separately installable blocks collection exists; copyable workflow recipes are not registered block packages.
+
+## Resolve a local source item [#add]
+
+The helper’s `add` command prints an item’s source files and an optional registry URL. It does not modify an application or invoke an installer:
+
+<Snippet label="terminal" value="node bin/ghost-ui.mts add button --origin http://localhost:3110" />
+
+Use the origin you actually prepared and served. Remote origins require HTTPS; HTTP is accepted for local development. Without `--origin` or `GHOST_REGISTRY_ORIGIN`, the helper prints source paths without inventing a host.
+
+## Metadata and errors [#source]
+
+The helper reads the canonical component manifest, authored registry and documentation inventory. Unknown names/items and invalid origins exit nonzero with an error. Generated payloads are delivery outputs rather than another authored catalogue.

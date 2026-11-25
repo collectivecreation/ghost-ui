@@ -1,0 +1,26 @@
+---
+title: OpenAI Agents SDK
+crumb: OpenAI Agents SDK
+lede: "Use the official UI-message stream bridge, then the existing Vercel view integration."
+description: "Use the official UI-message stream bridge, then the existing Vercel view integration."
+---
+
+import { CodeBlock } from "@web/docs/CodeBlock";
+
+## Bridge on the server [#start]
+
+Install `@openai/agents@0.21.0` and `@openai/agents-extensions@0.21.0` on your server. The official `ai-sdk-ui` extension emits UI-message streams; it is different from choosing an AI SDK model adapter or returning plain text.
+
+<CodeBlock language="tsx" filename="openai-ui-stream.ts" code={"import { run, type Agent } from \"@openai/agents\";\nimport { createAiSdkUiMessageStreamResponse } from \"@openai/agents-extensions/ai-sdk-ui\";\nexport async function streamAgent(agent: Agent, input: string, signal: AbortSignal) {\n  const result = await run(agent, input, { stream: true, signal });\n  return createAiSdkUiMessageStreamResponse(result);\n}\n"} />
+
+Call this from your authenticated server route with an application-configured agent, validated input and the request signal. Return its `Response` unchanged so stream headers survive. Persist and authorize conversation/session state in your server owner; a client-provided transcript is not authenticated history.
+
+## Connect Ghost [#react]
+
+Use the [Vercel AI SDK recipe](/docs/ai-runtime-vercel) with `DefaultChatTransport({ api: "/api/chat" })` pointing at that route. It feeds `createAiSdkAdapter` and the same `MessageParts` used by plain data and other runtimes. No separate OpenAI-specific message renderer or Ghost engine is needed.
+
+## Native capabilities and troubleshooting [#native]
+
+Agents SDK owns handoffs, sessions, tools, guardrails and interruptions. The stream bridge only exposes what its UI-message protocol can express. Keep richer native run/interruption state in your application and bind a deliberate approval/resumption command when needed; a displayed tool call does not execute it.
+
+A successful text stream alone does not prove approval, handoff or session recovery. Check those native flows separately if your application uses them. See the [official extension](https://github.com/openai/openai-agents-js/tree/main/extensions/ai-sdk-ui) for bridge behavior and [SDK integration boundaries](/docs/ai-adapters).

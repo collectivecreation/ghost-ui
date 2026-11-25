@@ -1,0 +1,332 @@
+{
+  "characters": {
+    "gosh": {
+      "name": "Gosh",
+      "legendLabel": "Tip",
+      "body": "M25 100V50a35 35 0 0 1 70 0v50L80 90 60 100 40 90 25 100Z",
+      "eyes": [
+        "M45 50v10",
+        "M75 50v10"
+      ],
+      "pastel": "#DEE8FA",
+      "darkPastel": "#34415C",
+      "role": "Our quiet host",
+      "motion": {
+        "rise": -4,
+        "turn": -2,
+        "stretch": [
+          102,
+          98
+        ]
+      }
+    },
+    "lumi": {
+      "name": "Lumi",
+      "legendLabel": "Inspiration",
+      "body": "M60 10Q69 48 110 60 69 69 60 110 51 72 10 60 49 49 60 10Z",
+      "eyes": [
+        "M48 57v5",
+        "M69 57v5"
+      ],
+      "pastel": "#F2EDBF",
+      "darkPastel": "#5C5638",
+      "role": "Ideas and inspiration",
+      "motion": {
+        "rise": -3,
+        "turn": 8,
+        "stretch": [
+          104,
+          104
+        ]
+      }
+    },
+    "ember": {
+      "name": "Ember",
+      "legendLabel": "Next step",
+      "body": "M60 12C64 31 87 39 88 62C89 84 76 101 59 103C41 106 27 95 27 76C27 60 38 53 40 39C44 45 47 48 50 49C58 38 63 27 60 12Z",
+      "eyes": [
+        "M45 59v9",
+        "M71 59v9"
+      ],
+      "pastel": "#F3D9DA",
+      "darkPastel": "#63454D",
+      "role": "Encouragement and momentum",
+      "motion": {
+        "rise": -5,
+        "turn": 2,
+        "stretch": [
+          97,
+          105
+        ]
+      }
+    },
+    "jack": {
+      "name": "Jack",
+      "legendLabel": "Credits",
+      "body": "M52 30L51 17 65 14 63 29C80 21 99 36 101 58C104 75 99 91 87 99Q79 105 71 97Q61 110 51 99Q39 107 29 96C16 87 15 67 20 50C26 30 41 23 52 30Z",
+      "eyes": [
+        "M46 55v10",
+        "M74 55v10"
+      ],
+      "pastel": "#F4DEC3",
+      "darkPastel": "#62503B",
+      "role": "Gratitude and good company",
+      "motion": {
+        "rise": 2,
+        "turn": -5,
+        "stretch": [
+          102,
+          98
+        ]
+      }
+    },
+    "hex": {
+      "name": "Hex",
+      "legendLabel": "More detail",
+      "body": "M39 72L51 25Q58 8 75 15L66 29 84 70 104 80Q109 84 103 89L84 92L80 103 66 97 56 106 43 98 32 102 34 92 15 87Q11 84 17 80L39 72Z",
+      "eyes": [
+        "M49 66v9",
+        "M71 66v9"
+      ],
+      "pastel": "#E6DFF4",
+      "darkPastel": "#4E435F",
+      "role": "Details and possibilities",
+      "motion": {
+        "rise": -2,
+        "turn": 7,
+        "stretch": [
+          100,
+          100
+        ]
+      }
+    }
+  },
+  "faces": {
+    "rest": [
+      {
+        "tag": "path",
+        "role": "left-eye",
+        "d": "M45 50v10"
+      },
+      {
+        "tag": "path",
+        "role": "right-eye",
+        "d": "M75 50v10"
+      }
+    ],
+    "curious": [
+      {
+        "tag": "path",
+        "role": "left-eye",
+        "d": "M45 50v10"
+      },
+      {
+        "tag": "path",
+        "role": "right-eye",
+        "d": "M75 50v10"
+      },
+      {
+        "tag": "ellipse",
+        "role": "mouth",
+        "cx": "62",
+        "cy": "76",
+        "rx": "3",
+        "ry": "4",
+        "filled": true
+      }
+    ],
+    "quiet": [
+      {
+        "tag": "path",
+        "role": "left-eye",
+        "d": "M42 56L50 52"
+      },
+      {
+        "tag": "path",
+        "role": "right-eye",
+        "d": "M70 52L78 56"
+      },
+      {
+        "tag": "path",
+        "role": "mouth",
+        "d": "M54 76C57 82 63 82 66 76"
+      }
+    ],
+    "delighted": [
+      {
+        "tag": "path",
+        "role": "left-eye",
+        "d": "M45 57C41 54 41 50 44 49C46 48 48 50 49 52C50 50 52 48 54 49C57 50 57 54 53 57L49 60Z",
+        "filled": true
+      },
+      {
+        "tag": "path",
+        "role": "right-eye",
+        "d": "M69 57C65 54 65 50 68 49C70 48 72 50 73 52C74 50 76 48 78 49C81 50 81 54 77 57L73 60Z",
+        "filled": true
+      },
+      {
+        "tag": "path",
+        "role": "mouth",
+        "d": "M52 72Q60 80 68 72"
+      }
+    ],
+    "thinking": [
+      {
+        "tag": "path",
+        "role": "left-eye",
+        "d": "M44 48v8"
+      },
+      {
+        "tag": "path",
+        "role": "right-eye",
+        "d": "M73 48v8"
+      },
+      {
+        "tag": "path",
+        "role": "mouth",
+        "d": "M59 76h8"
+      }
+    ],
+    "working": [
+      {
+        "tag": "path",
+        "role": "left-eye",
+        "d": "M45 50v10"
+      },
+      {
+        "tag": "path",
+        "role": "right-eye",
+        "d": "M75 50v10"
+      }
+    ],
+    "concern": [
+      {
+        "tag": "path",
+        "role": "left-eye",
+        "d": "M45 53l1 7"
+      },
+      {
+        "tag": "path",
+        "role": "right-eye",
+        "d": "M75 53l-1 7"
+      },
+      {
+        "tag": "path",
+        "role": "mouth",
+        "d": "M54 77Q60 72 66 77"
+      }
+    ],
+    "grateful": [
+      {
+        "tag": "path",
+        "role": "left-eye",
+        "d": "M42 55q4 6 8 0"
+      },
+      {
+        "tag": "path",
+        "role": "right-eye",
+        "d": "M70 55q4 6 8 0"
+      },
+      {
+        "tag": "path",
+        "role": "mouth",
+        "d": "M55 73q5 4 10 0"
+      }
+    ],
+    "celebrate": [
+      {
+        "tag": "path",
+        "role": "left-eye",
+        "d": "M41 56q5-9 10 0"
+      },
+      {
+        "tag": "path",
+        "role": "right-eye",
+        "d": "M69 56q5-9 10 0"
+      },
+      {
+        "tag": "path",
+        "role": "mouth",
+        "d": "M50 70Q60 75 70 70Q68 87 60 87Q52 87 50 70Z",
+        "filled": true
+      }
+    ],
+    "resting": [
+      {
+        "tag": "path",
+        "role": "left-eye",
+        "d": "M41 58h10"
+      },
+      {
+        "tag": "path",
+        "role": "right-eye",
+        "d": "M69 58h10"
+      }
+    ],
+    "wink": [
+      {
+        "tag": "path",
+        "role": "left-eye",
+        "d": "M41 57h10"
+      },
+      {
+        "tag": "path",
+        "role": "right-eye",
+        "d": "M74 51v10"
+      }
+    ]
+  },
+  "emotions": [
+    {
+      "key": "rest",
+      "name": "At ease",
+      "use": "Our resting face. A quiet welcome."
+    },
+    {
+      "key": "curious",
+      "name": "Curious",
+      "use": "A small acknowledgement of something new."
+    },
+    {
+      "key": "quiet",
+      "name": "A little happy",
+      "use": "The selected aligned rotations. Warm, low-key joy."
+    },
+    {
+      "key": "delighted",
+      "name": "Delighted",
+      "use": "A useful moment, warmly acknowledged."
+    },
+    {
+      "key": "thinking",
+      "name": "Thinking",
+      "use": "An answer is still taking shape."
+    },
+    {
+      "key": "working",
+      "name": "Working",
+      "use": "Attentive while a real task is pending."
+    },
+    {
+      "key": "concern",
+      "name": "Concern",
+      "use": "Something needs care and a clear next step."
+    },
+    {
+      "key": "grateful",
+      "name": "Grateful",
+      "use": "A quiet thank-you to someone who helped."
+    },
+    {
+      "key": "celebrate",
+      "name": "Celebrate",
+      "use": "A brief hooray after confirmed success."
+    },
+    {
+      "key": "resting",
+      "name": "Resting",
+      "use": "Paused, sleeping, or taking a breather."
+    }
+  ]
+}

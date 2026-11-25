@@ -1,0 +1,28 @@
+import * as React from "react";
+import { Meter } from "@/components/ui/meter";
+import { Button } from "@/components/ui/button";
+import "./meter-example.css";
+type ReadingProps = {
+    value?: number;
+    min?: number;
+    max?: number;
+    label?: string;
+    unit?: string;
+    segments?: boolean;
+    caption?: string;
+};
+function Reading({ value = 6400, min = 0, max = 10000, label = "Monthly usage", unit = "credits", segments = false, caption }: ReadingProps) {
+    const formatted = (amount: number) => amount.toLocaleString("en-US", { maximumFractionDigits: 1 });
+    return <Meter.Root className="four-meter" value={value} min={min} max={max} aria-valuetext={formatted(value) + " of " + formatted(max) + " " + unit}>
+    <Meter.Label>{label}</Meter.Label>
+    <Meter.Value>{() => formatted(value) + " / " + formatted(max) + " " + unit}</Meter.Value>
+    {segments ? <Meter.SegmentedTrack /> : <Meter.Track><Meter.Indicator /></Meter.Track>}
+    {caption && <span className="four-meter__caption">{caption}</span>}
+  </Meter.Root>;
+}
+function ContextExample() {
+    const [used, setUsed] = React.useState(768);
+    return <div className="four-meter-group"><Reading value={used} max={1024} label="Context window" unit="tokens" caption={used >= 1024 ? "Context limit reached" : (1024 - used) + " tokens available"}/><div className="four-meter__actions"><Button variant="outline" size="sm" disabled={used >= 1024} onClick={() => setUsed(value => Math.min(1024, value + 128))}>Use 128 tokens</Button><Button variant="ghost" size="sm" disabled={used === 768} onClick={() => setUsed(768)}>Reset usage</Button></div></div>;
+}
+function ContextMeterDemo() { return <ContextExample />; }
+export default function Example() { return <ContextMeterDemo />; }

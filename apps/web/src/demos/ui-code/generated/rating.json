@@ -1,0 +1,107 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L24",
+    "assetsHref": "",
+    "code": "import { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"How useful was this answer?\">\n      <Rating.Root aria-label=\"How useful was this answer?\" defaultValue={3} />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"How useful was this answer?\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L57",
+    "assetsHref": "",
+    "code": "import { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"How useful was this answer?\">\n      <Rating.Root aria-label=\"How useful was this answer?\" defaultValue={3} />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"How useful was this answer?\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-star-rating-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L61",
+    "assetsHref": "",
+    "code": "import { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"Rate the answer from one to five\">\n      <Rating.Root\n        aria-label=\"Rate the answer from one to five\"\n        variant=\"number\"\n        defaultValue={4}\n      />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"Rate the answer from one to five\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-number-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L65",
+    "assetsHref": "",
+    "code": "import { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"How did this session feel?\">\n      <Rating.Root\n        aria-label=\"How did this session feel?\"\n        variant=\"emoji\"\n        defaultValue={4}\n      />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"How did this session feel?\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-emoji-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L69",
+    "assetsHref": "",
+    "code": "import { Heart } from \"lucide-react\";\nimport { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"How much did you like this idea?\">\n      <Rating.Root\n        aria-label=\"How much did you like this idea?\"\n        variant=\"custom\"\n        icon={<Heart />}\n        getDescription={(option) =>\n          [\n            \"Not useful\",\n            \"Needs work\",\n            \"Useful\",\n            \"Great idea\",\n            \"Save this idea\",\n          ][option.value - 1] ?? option.label\n        }\n        defaultValue={3}\n      />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"How much did you like this idea?\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-custom-icon-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L75",
+    "assetsHref": "",
+    "code": "import { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <div data-preview-wide>\n      <RatingExample label=\"How likely are you to recommend this assistant?\">\n        <Rating.Root\n          aria-label=\"How likely are you to recommend this assistant?\"\n          variant=\"nps\"\n          defaultValue={8}\n          appearance=\"outline\"\n        />\n      </RatingExample>\n    </div>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>\n        {\"How likely are you to recommend this assistant?\"}\n      </Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-nps-0-10-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L79",
+    "assetsHref": "",
+    "code": "import { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"How confident are you about this release?\">\n      <Rating.Root\n        aria-label=\"How confident are you about this release?\"\n        variant=\"linear\"\n        defaultValue={5}\n        appearance=\"outline\"\n      />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"How confident are you about this release?\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-seven-point-linear-scale-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L83",
+    "assetsHref": "",
+    "code": "import { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"I can find the information I need.\">\n      <Rating.Root\n        aria-label=\"I can find the information I need.\"\n        variant=\"opinion\"\n        defaultValue={4}\n        appearance=\"outline\"\n      />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"I can find the information I need.\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-five-point-opinion-scale-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L87",
+    "assetsHref": "",
+    "code": "import { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"How satisfied are you with the answer?\">\n      <Rating.Root\n        aria-label=\"How satisfied are you with the answer?\"\n        variant=\"csat\"\n        defaultValue={4}\n      />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"How satisfied are you with the answer?\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-csat-satisfaction-emoji-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L93",
+    "assetsHref": "",
+    "code": "import { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"Rate the answer quality\">\n      <Rating.Root\n        aria-label=\"Rate the answer quality\"\n        name=\"answer-quality\"\n        precision={0.5}\n        defaultValue={3.5}\n      />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"Rate the answer quality\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-half-star-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L97",
+    "assetsHref": "",
+    "code": "import { Heart } from \"lucide-react\";\nimport { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"How much did you like this idea?\">\n      <Rating.Root\n        aria-label=\"Idea rating in half points\"\n        variant=\"custom\"\n        icon={<Heart />}\n        precision={0.5}\n        defaultValue={1.5}\n      />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"How much did you like this idea?\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-half-custom-icon-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L103",
+    "assetsHref": "",
+    "code": "import { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"How useful was this answer?\">\n      <Rating.Root\n        aria-label=\"Answer rating with visible feedback\"\n        defaultValue={3}\n        showDescription\n      />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"How useful was this answer?\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-visible-description-12.jsx"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L107",
+    "assetsHref": "",
+    "code": "import { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"Rate the research quality\">\n      <Rating.Root\n        aria-label=\"Rate the research quality\"\n        variant=\"number\"\n        appearance=\"outline\"\n        defaultValue={4}\n      />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"Rate the research quality\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-outlined-choices-13.jsx"
+  },
+  "preview-14": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L108",
+    "assetsHref": "",
+    "code": "import { Rating } from \"@/components/ui/rating\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <RatingExample label=\"How did this session feel?\">\n      <Rating.Root\n        aria-label=\"Session sentiment with outlined choices\"\n        variant=\"emoji\"\n        appearance=\"outline\"\n        defaultValue={4}\n      />\n    </RatingExample>\n  );\n}\n\nfunction RatingExample({ label, children }) {\n  return (\n    <Field.Root\n      style={{\n        width: \"fit-content\",\n        maxWidth: \"100%\",\n        marginInline: \"auto\",\n        alignItems: \"flex-start\",\n        textAlign: \"start\",\n      }}\n    >\n      <Field.Label>{\"How did this session feel?\"}</Field.Label>\n      {children}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-outlined-choices-14.jsx"
+  },
+  "preview-15": {
+    "sourcePath": "apps/web/content/components/rating.mdx#L112",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Rating } from \"@/components/ui/rating\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: 16,\n      }}\n    >\n      <Field.Root>\n        <Field.Label>Not answered</Field.Label>\n        <Rating.Root aria-label=\"Unanswered rating\" />\n      </Field.Root>\n      <Field.Root>\n        <Field.Label>Saved answer</Field.Label>\n        <Rating.Root aria-label=\"Saved rating\" value={4} readOnly />\n      </Field.Root>\n      <Field.Root disabled>\n        <Field.Label>Unavailable</Field.Label>\n        <Rating.Root aria-label=\"Unavailable rating\" value={3} disabled />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "rating-unanswered-read-only-and-disabled-15.jsx"
+  }
+}

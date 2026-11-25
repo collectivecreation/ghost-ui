@@ -1,0 +1,154 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L18",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  const formatted = (amount) =>\n    amount.toLocaleString(\"en-US\", {\n      maximumFractionDigits: 1,\n    });\n  return (\n    <Meter.Root\n      className=\"four-meter\"\n      value={2.4}\n      min={0}\n      max={10}\n      aria-valuetext={formatted(2.4) + \" of \" + formatted(10) + \" GB\"}\n    >\n      <Meter.Label>{\"Workspace storage\"}</Meter.Label>\n      <Meter.Value>\n        {() => formatted(2.4) + \" / \" + formatted(10) + \" GB\"}\n      </Meter.Value>\n      <Meter.Track>\n        <Meter.Indicator />\n      </Meter.Track>\n      <span className=\"four-meter__caption\">{\"7.6 GB available\"}</span>\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter__caption {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n  line-height: 20px;\n}\n.four-meter__caption {\n  grid-column: 1 / -1;\n}\n",
+    "filename": "meter-preview-1.jsx",
+    "cssFilename": "meter-preview-1.css"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L37",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  const formatted = (amount) =>\n    amount.toLocaleString(\"en-US\", {\n      maximumFractionDigits: 1,\n    });\n  return (\n    <Meter.Root\n      className=\"four-meter\"\n      value={6400}\n      min={0}\n      max={10000}\n      aria-valuetext={formatted(6400) + \" of \" + formatted(10000) + \" credits\"}\n    >\n      <Meter.Label>{\"Monthly usage\"}</Meter.Label>\n      <Meter.Value>\n        {() => formatted(6400) + \" / \" + formatted(10000) + \" credits\"}\n      </Meter.Value>\n      <Meter.Track>\n        <Meter.Indicator />\n      </Meter.Track>\n      <span className=\"four-meter__caption\">{\"3,600 credits available\"}</span>\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter__caption {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n  line-height: 20px;\n}\n.four-meter__caption {\n  grid-column: 1 / -1;\n}\n",
+    "filename": "meter-basic-usage-2.jsx",
+    "cssFilename": "meter-basic-usage-2.css"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L53",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  const formatted = (amount) =>\n    amount.toLocaleString(\"en-US\", {\n      maximumFractionDigits: 1,\n    });\n  return (\n    <Meter.Root\n      className=\"four-meter\"\n      value={6400}\n      min={0}\n      max={10000}\n      aria-valuetext={formatted(6400) + \" of \" + formatted(10000) + \" credits\"}\n    >\n      <Meter.Label>{\"Monthly usage\"}</Meter.Label>\n      <Meter.Value>\n        {() => formatted(6400) + \" / \" + formatted(10000) + \" credits\"}\n      </Meter.Value>\n      <Meter.SegmentedTrack />\n      <span className=\"four-meter__caption\">{\"3,600 credits available\"}</span>\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter__caption {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n  line-height: 20px;\n}\n.four-meter__caption {\n  grid-column: 1 / -1;\n}\n",
+    "filename": "meter-rounded-segments-3.jsx",
+    "cssFilename": "meter-rounded-segments-3.css"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L59",
+    "assetsHref": "",
+    "code": "import { LayerCard } from \"@/components/ui/layer-card\";\nimport { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  return (\n    <LayerCard.Primary\n      className=\"four-meter-surface\"\n      density=\"compact\"\n      style={{\n        padding: \"var(--space-3)\",\n      }}\n      render={\n        <Meter.Background\n          value={6400}\n          max={10000}\n          label=\"Monthly usage\"\n          aria-valuetext=\"6,400 of 10,000 credits used; 3,600 available\"\n        />\n      }\n    >\n      <div className=\"four-meter-surface__row\">\n        <div>\n          <span>Monthly usage</span>\n          <span>3,600 available · Renews 1 Nov</span>\n        </div>\n        <span>6,400 / 10,000 credits</span>\n      </div>\n    </LayerCard.Primary>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter-surface {\n  width: min(100%, 420px);\n  padding: var(--space-3);\n  border: 1px solid var(--border);\n  border-radius: var(--radius);\n}\n.four-meter-surface__row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.four-meter-surface__row > div {\n  display: grid;\n  gap: 4px;\n}\n.four-meter-surface__row strong {\n  font-size: var(--font-size-base);\n  font-weight: var(--font-weight-regular);\n}\n.four-meter-surface__row > div > span {\n  font-size: var(--font-size-base);\n}\n.four-meter-surface__row > div > span + span {\n  color: var(--muted-foreground);\n  font-size: 10px;\n  line-height: 16px;\n}\n.four-meter-surface__row > span {\n  font-size: var(--font-size-base);\n  font-variant-numeric: tabular-nums;\n}\n.four-meter-surface[data-unavailable] {\n  padding: var(--space-3);\n}\n@media (max-width: 480px) {\n  .four-meter-surface__row {\n    align-items: flex-start;\n    flex-direction: column;\n    gap: 12px;\n  }\n}\n",
+    "filename": "meter-background-surface-4.jsx",
+    "cssFilename": "meter-background-surface-4.css"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L67",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  const formatted = (amount) =>\n    amount.toLocaleString(\"en-US\", {\n      maximumFractionDigits: 1,\n    });\n  return (\n    <Meter.Root\n      className=\"four-meter\"\n      value={2.4}\n      min={0}\n      max={10}\n      aria-valuetext={formatted(2.4) + \" of \" + formatted(10) + \" GB\"}\n    >\n      <Meter.Label>{\"Workspace storage\"}</Meter.Label>\n      <Meter.Value>\n        {() => formatted(2.4) + \" / \" + formatted(10) + \" GB\"}\n      </Meter.Value>\n      <Meter.Track>\n        <Meter.Indicator />\n      </Meter.Track>\n      <span className=\"four-meter__caption\">{\"7.6 GB available\"}</span>\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter__caption {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n  line-height: 20px;\n}\n.four-meter__caption {\n  grid-column: 1 / -1;\n}\n",
+    "filename": "meter-decimal-units-5.jsx",
+    "cssFilename": "meter-decimal-units-5.css"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L73",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  return (\n    <Meter.Root\n      className=\"four-meter\"\n      value={22}\n      min={16}\n      max={30}\n      aria-valuetext=\"22 degrees Celsius in a range of 16 to 30\"\n    >\n      <Meter.Label>Room temperature</Meter.Label>\n      <Meter.Value>{() => \"22 \\xB0C\"}</Meter.Value>\n      <Meter.Track>\n        <Meter.Indicator />\n      </Meter.Track>\n      <span className=\"four-meter__caption\">Range 16–30 °C</span>\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter__caption {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n  line-height: 20px;\n}\n.four-meter__caption {\n  grid-column: 1 / -1;\n}\n",
+    "filename": "meter-nonzero-minimum-6.jsx",
+    "cssFilename": "meter-nonzero-minimum-6.css"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L81",
+    "assetsHref": "",
+    "code": "import * as React from \"react\";\nimport { Meter } from \"@/components/ui/meter\";\nimport { Button } from \"@/components/ui/button\";\n\nexport default function Example() {\n  const [used, setUsed] = React.useState(768);\n  return (\n    <div className=\"four-meter-group\">\n      <Reading\n        value={used}\n        max={1024}\n        label=\"Context window\"\n        unit=\"tokens\"\n        caption={\n          used >= 1024\n            ? \"Context limit reached\"\n            : 1024 - used + \" tokens available\"\n        }\n      />\n      <div className=\"four-meter__actions\">\n        <Button\n          variant=\"outline\"\n          size=\"sm\"\n          disabled={used >= 1024}\n          onClick={() => setUsed((value) => Math.min(1024, value + 128))}\n        >\n          Use 128 tokens\n        </Button>\n        <Button\n          variant=\"ghost\"\n          size=\"sm\"\n          disabled={used === 768}\n          onClick={() => setUsed(768)}\n        >\n          Reset usage\n        </Button>\n      </div>\n    </div>\n  );\n}\n\nfunction Reading({\n  value = 6400,\n  min = 0,\n  max = 10000,\n  label = \"Monthly usage\",\n  unit = \"credits\",\n  segments = false,\n  caption,\n}) {\n  const formatted = (amount) =>\n    amount.toLocaleString(\"en-US\", {\n      maximumFractionDigits: 1,\n    });\n  return (\n    <Meter.Root\n      className=\"four-meter\"\n      value={value}\n      min={0}\n      max={1024}\n      aria-valuetext={formatted(value) + \" of \" + formatted(1024) + \" tokens\"}\n    >\n      <Meter.Label>{\"Context window\"}</Meter.Label>\n      <Meter.Value>\n        {() => formatted(value) + \" / \" + formatted(1024) + \" tokens\"}\n      </Meter.Value>\n      <Meter.Track>\n        <Meter.Indicator />\n      </Meter.Track>\n      {caption && <span className=\"four-meter__caption\">{caption}</span>}\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter-group {\n  display: grid;\n  gap: 18px;\n  width: min(100%, 420px);\n}\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter__caption {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n  line-height: 20px;\n}\n.four-meter__caption {\n  grid-column: 1 / -1;\n}\n.four-meter__actions {\n  display: flex;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n",
+    "filename": "meter-context-budget-7.jsx",
+    "cssFilename": "meter-context-budget-7.css"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L87",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  return (\n    <Meter.Root\n      className=\"four-meter-inline\"\n      value={64}\n      max={100}\n      aria-valuetext=\"64 percent context capacity used\"\n    >\n      <Meter.Label>Context usage</Meter.Label>\n      <Meter.Track className=\"four-meter-inline__track\">\n        <Meter.Indicator />\n      </Meter.Track>\n      <Meter.Value />\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter-inline {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  flex-wrap: wrap;\n}\n.four-meter-inline__track {\n  flex: 1 1 120px;\n  width: auto;\n}\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n",
+    "filename": "meter-compact-inline-8.jsx",
+    "cssFilename": "meter-compact-inline-8.css"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L93",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  return (\n    <div className=\"four-meter-group\">\n      {budgets.map((item) => (\n        <Meter.Root key={item.name} value={item.value} max={item.max}>\n          <Meter.Label>{item.name}</Meter.Label>\n          <Meter.Value />\n          <Meter.Track>\n            <Meter.Indicator />\n          </Meter.Track>\n        </Meter.Root>\n      ))}\n    </div>\n  );\n}\n\nvar budgets = [\n  {\n    name: \"Research agent\",\n    value: 3200,\n    max: 10000,\n  },\n  {\n    name: \"Image generation\",\n    value: 42,\n    max: 100,\n  },\n  {\n    name: \"Context window\",\n    value: 64000,\n    max: 128000,\n  },\n];\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter-group {\n  display: grid;\n  gap: 18px;\n  width: min(100%, 420px);\n}\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n",
+    "filename": "meter-grouped-readings-9.jsx",
+    "cssFilename": "meter-grouped-readings-9.css"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L101",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  const formatted = (amount) =>\n    amount.toLocaleString(\"en-US\", {\n      maximumFractionDigits: 1,\n    });\n  return (\n    <Meter.Root\n      className=\"four-meter\"\n      value={0}\n      min={0}\n      max={10000}\n      aria-valuetext={formatted(0) + \" of \" + formatted(10000) + \" credits\"}\n    >\n      <Meter.Label>{\"Monthly usage\"}</Meter.Label>\n      <Meter.Value>\n        {() => formatted(0) + \" / \" + formatted(10000) + \" credits\"}\n      </Meter.Value>\n      <Meter.Track>\n        <Meter.Indicator />\n      </Meter.Track>\n      <span className=\"four-meter__caption\">{\"10,000 credits available\"}</span>\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter__caption {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n  line-height: 20px;\n}\n.four-meter__caption {\n  grid-column: 1 / -1;\n}\n",
+    "filename": "meter-zero-10.jsx",
+    "cssFilename": "meter-zero-10.css"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L107",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  const formatted = (amount) =>\n    amount.toLocaleString(\"en-US\", {\n      maximumFractionDigits: 1,\n    });\n  return (\n    <Meter.Root\n      className=\"four-meter\"\n      value={9200}\n      min={0}\n      max={10000}\n      aria-valuetext={formatted(9200) + \" of \" + formatted(10000) + \" credits\"}\n    >\n      <Meter.Label>{\"Monthly usage\"}</Meter.Label>\n      <Meter.Value>\n        {() => formatted(9200) + \" / \" + formatted(10000) + \" credits\"}\n      </Meter.Value>\n      <Meter.Track>\n        <Meter.Indicator />\n      </Meter.Track>\n      <span className=\"four-meter__caption\">{\"800 credits available\"}</span>\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter__caption {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n  line-height: 20px;\n}\n.four-meter__caption {\n  grid-column: 1 / -1;\n}\n",
+    "filename": "meter-near-capacity-11.jsx",
+    "cssFilename": "meter-near-capacity-11.css"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L113",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  const formatted = (amount) =>\n    amount.toLocaleString(\"en-US\", {\n      maximumFractionDigits: 1,\n    });\n  return (\n    <Meter.Root\n      className=\"four-meter\"\n      value={10000}\n      min={0}\n      max={10000}\n      aria-valuetext={formatted(10000) + \" of \" + formatted(10000) + \" credits\"}\n    >\n      <Meter.Label>{\"Monthly usage\"}</Meter.Label>\n      <Meter.Value>\n        {() => formatted(10000) + \" / \" + formatted(10000) + \" credits\"}\n      </Meter.Value>\n      <Meter.Track>\n        <Meter.Indicator />\n      </Meter.Track>\n      <span className=\"four-meter__caption\">{\"Monthly limit reached\"}</span>\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter__caption {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n  line-height: 20px;\n}\n.four-meter__caption {\n  grid-column: 1 / -1;\n}\n",
+    "filename": "meter-at-capacity-12.jsx",
+    "cssFilename": "meter-at-capacity-12.css"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L119",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  const formatted = (amount) =>\n    amount.toLocaleString(\"en-US\", {\n      maximumFractionDigits: 1,\n    });\n  return (\n    <Meter.Root\n      className=\"four-meter\"\n      value={11200}\n      min={0}\n      max={10000}\n      aria-valuetext={formatted(11200) + \" of \" + formatted(10000) + \" credits\"}\n    >\n      <Meter.Label>{\"Monthly usage\"}</Meter.Label>\n      <Meter.Value>\n        {() => formatted(11200) + \" / \" + formatted(10000) + \" credits\"}\n      </Meter.Value>\n      <Meter.Track>\n        <Meter.Indicator />\n      </Meter.Track>\n      <span className=\"four-meter__caption\">\n        {\"1,200 credits over the monthly limit\"}\n      </span>\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter__caption {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n  line-height: 20px;\n}\n.four-meter__caption {\n  grid-column: 1 / -1;\n}\n",
+    "filename": "meter-over-capacity-13.jsx",
+    "cssFilename": "meter-over-capacity-13.css"
+  },
+  "preview-14": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L125",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  return (\n    <Meter.Background\n      className=\"four-meter-surface\"\n      value={6400}\n      max={0}\n      label=\"Monthly usage\"\n      aria-valuetext=\"6,400 credits used; capacity unavailable\"\n    >\n      <div className=\"four-meter-surface__row\">\n        <div>\n          <span>Monthly usage</span>\n          <span>Capacity unavailable</span>\n        </div>\n        <span>6,400 credits used</span>\n      </div>\n    </Meter.Background>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter-surface {\n  width: min(100%, 420px);\n  padding: var(--space-3);\n  border: 1px solid var(--border);\n  border-radius: var(--radius);\n}\n.four-meter-surface__row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.four-meter-surface__row > div {\n  display: grid;\n  gap: 4px;\n}\n.four-meter-surface__row strong {\n  font-size: var(--font-size-base);\n  font-weight: var(--font-weight-regular);\n}\n.four-meter-surface__row > div > span {\n  font-size: var(--font-size-base);\n}\n.four-meter-surface__row > div > span + span {\n  color: var(--muted-foreground);\n  font-size: 10px;\n  line-height: 16px;\n}\n.four-meter-surface__row > span {\n  font-size: var(--font-size-base);\n  font-variant-numeric: tabular-nums;\n}\n.four-meter-surface[data-unavailable] {\n  padding: var(--space-3);\n}\n@media (max-width: 480px) {\n  .four-meter-surface__row {\n    align-items: flex-start;\n    flex-direction: column;\n    gap: 12px;\n  }\n}\n",
+    "filename": "meter-unavailable-capacity-14.jsx",
+    "cssFilename": "meter-unavailable-capacity-14.css"
+  },
+  "preview-15": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L131",
+    "assetsHref": "",
+    "code": "import { LayerCard } from \"@/components/ui/layer-card\";\nimport { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  return (\n    <LayerCard.Primary\n      className=\"four-meter-surface\"\n      density=\"compact\"\n      style={{\n        padding: \"var(--space-3)\",\n      }}\n      render={\n        <Meter.Background value={800} max={10000} label=\"Monthly usage\" />\n      }\n    >\n      <div className=\"four-meter-surface__row\">\n        <div>\n          <span>Monthly usage</span>\n          <span>9,200 available · Renews 1 Nov</span>\n        </div>\n        <span>800 / 10,000 credits</span>\n      </div>\n    </LayerCard.Primary>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter-surface {\n  width: min(100%, 420px);\n  padding: var(--space-3);\n  border: 1px solid var(--border);\n  border-radius: var(--radius);\n}\n.four-meter-surface__row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.four-meter-surface__row > div {\n  display: grid;\n  gap: 4px;\n}\n.four-meter-surface__row strong {\n  font-size: var(--font-size-base);\n  font-weight: var(--font-weight-regular);\n}\n.four-meter-surface__row > div > span {\n  font-size: var(--font-size-base);\n}\n.four-meter-surface__row > div > span + span {\n  color: var(--muted-foreground);\n  font-size: 10px;\n  line-height: 16px;\n}\n.four-meter-surface__row > span {\n  font-size: var(--font-size-base);\n  font-variant-numeric: tabular-nums;\n}\n.four-meter-surface[data-unavailable] {\n  padding: var(--space-3);\n}\n@media (max-width: 480px) {\n  .four-meter-surface__row {\n    align-items: flex-start;\n    flex-direction: column;\n    gap: 12px;\n  }\n}\n",
+    "filename": "meter-background-at-low-usage-15.jsx",
+    "cssFilename": "meter-background-at-low-usage-15.css"
+  },
+  "preview-16": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L137",
+    "assetsHref": "",
+    "code": "import { LayerCard } from \"@/components/ui/layer-card\";\nimport { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  return (\n    <LayerCard.Primary\n      className=\"four-meter-surface\"\n      density=\"compact\"\n      style={{\n        padding: \"var(--space-3)\",\n      }}\n      render={\n        <Meter.Background value={10000} max={10000} label=\"Monthly usage\" />\n      }\n    >\n      <div className=\"four-meter-surface__row\">\n        <div>\n          <span>Monthly usage</span>\n          <span>Monthly limit reached</span>\n        </div>\n        <span>10,000 / 10,000 credits</span>\n      </div>\n    </LayerCard.Primary>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter-surface {\n  width: min(100%, 420px);\n  padding: var(--space-3);\n  border: 1px solid var(--border);\n  border-radius: var(--radius);\n}\n.four-meter-surface__row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.four-meter-surface__row > div {\n  display: grid;\n  gap: 4px;\n}\n.four-meter-surface__row strong {\n  font-size: var(--font-size-base);\n  font-weight: var(--font-weight-regular);\n}\n.four-meter-surface__row > div > span {\n  font-size: var(--font-size-base);\n}\n.four-meter-surface__row > div > span + span {\n  color: var(--muted-foreground);\n  font-size: 10px;\n  line-height: 16px;\n}\n.four-meter-surface__row > span {\n  font-size: var(--font-size-base);\n  font-variant-numeric: tabular-nums;\n}\n.four-meter-surface[data-unavailable] {\n  padding: var(--space-3);\n}\n@media (max-width: 480px) {\n  .four-meter-surface__row {\n    align-items: flex-start;\n    flex-direction: column;\n    gap: 12px;\n  }\n}\n",
+    "filename": "meter-background-at-capacity-16.jsx",
+    "cssFilename": "meter-background-at-capacity-16.css"
+  },
+  "preview-17": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L143",
+    "assetsHref": "",
+    "code": "import { LayerCard } from \"@/components/ui/layer-card\";\nimport { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  return (\n    <LayerCard.Primary\n      className=\"four-meter-surface\"\n      density=\"compact\"\n      style={{\n        padding: \"var(--space-3)\",\n      }}\n      render={\n        <Meter.Background value={11200} max={10000} label=\"Monthly usage\" />\n      }\n    >\n      <div className=\"four-meter-surface__row\">\n        <div>\n          <span>Monthly usage</span>\n          <span>1,200 credits over the monthly limit</span>\n        </div>\n        <span>11,200 / 10,000 credits</span>\n      </div>\n    </LayerCard.Primary>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter-surface {\n  width: min(100%, 420px);\n  padding: var(--space-3);\n  border: 1px solid var(--border);\n  border-radius: var(--radius);\n}\n.four-meter-surface__row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}\n.four-meter-surface__row > div {\n  display: grid;\n  gap: 4px;\n}\n.four-meter-surface__row strong {\n  font-size: var(--font-size-base);\n  font-weight: var(--font-weight-regular);\n}\n.four-meter-surface__row > div > span {\n  font-size: var(--font-size-base);\n}\n.four-meter-surface__row > div > span + span {\n  color: var(--muted-foreground);\n  font-size: 10px;\n  line-height: 16px;\n}\n.four-meter-surface__row > span {\n  font-size: var(--font-size-base);\n  font-variant-numeric: tabular-nums;\n}\n.four-meter-surface[data-unavailable] {\n  padding: var(--space-3);\n}\n@media (max-width: 480px) {\n  .four-meter-surface__row {\n    align-items: flex-start;\n    flex-direction: column;\n    gap: 12px;\n  }\n}\n",
+    "filename": "meter-background-over-capacity-17.jsx",
+    "cssFilename": "meter-background-over-capacity-17.css"
+  },
+  "preview-18": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L149",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  const formatted = (amount) =>\n    amount.toLocaleString(\"en-US\", {\n      maximumFractionDigits: 1,\n    });\n  return (\n    <Meter.Root\n      className=\"four-meter\"\n      value={0}\n      min={0}\n      max={10000}\n      aria-valuetext={formatted(0) + \" of \" + formatted(10000) + \" credits\"}\n    >\n      <Meter.Label>{\"Monthly usage\"}</Meter.Label>\n      <Meter.Value>\n        {() => formatted(0) + \" / \" + formatted(10000) + \" credits\"}\n      </Meter.Value>\n      <Meter.SegmentedTrack />\n      <span className=\"four-meter__caption\">{\"10,000 credits available\"}</span>\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter__caption {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n  line-height: 20px;\n}\n.four-meter__caption {\n  grid-column: 1 / -1;\n}\n",
+    "filename": "meter-empty-segmented-track-18.jsx",
+    "cssFilename": "meter-empty-segmented-track-18.css"
+  },
+  "preview-19": {
+    "sourcePath": "apps/web/content/components/meter.mdx#L155",
+    "assetsHref": "",
+    "code": "import { Meter } from \"@/components/ui/meter\";\n\nexport default function Example() {\n  const formatted = (amount) =>\n    amount.toLocaleString(\"en-US\", {\n      maximumFractionDigits: 1,\n    });\n  return (\n    <Meter.Root\n      className=\"four-meter\"\n      value={9200}\n      min={0}\n      max={10000}\n      aria-valuetext={formatted(9200) + \" of \" + formatted(10000) + \" credits\"}\n    >\n      <Meter.Label>{\"Monthly usage\"}</Meter.Label>\n      <Meter.Value>\n        {() => formatted(9200) + \" / \" + formatted(10000) + \" credits\"}\n      </Meter.Value>\n      <Meter.SegmentedTrack />\n      <span className=\"four-meter__caption\">{\"800 credits available\"}</span>\n    </Meter.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/four-component-examples.css */\n.four-meter {\n  width: min(100%, 420px);\n  min-width: 0;\n}\n.four-meter__caption {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n  line-height: 20px;\n}\n.four-meter__caption {\n  grid-column: 1 / -1;\n}\n",
+    "filename": "meter-fractional-final-segment-19.jsx",
+    "cssFilename": "meter-fractional-final-segment-19.css"
+  }
+}

@@ -1,0 +1,9 @@
+.model-select__trigger {
+  gap: var(--space-2);
+  min-inline-size: 0;
+  max-inline-size: calc(100vw - (var(--space-4) * 2));
+}
+.ui-popup.ui-select-popup.model-select__popup {
+  max-inline-size: calc(100vw - (var(--space-4) * 2));
+}
+.ui-select-trigger.model-select__trigger[data-compact] { max-inline-size: min(100%, 272px, calc(100vw - (var(--space-4) * 2))); }

@@ -1,0 +1,6 @@
+import { Meter } from "@/components/ui/meter";
+import "./meter-example.css";
+function UnavailableExample() {
+    return <Meter.Background className="four-meter-surface" value={6400} max={0} label="Monthly usage" aria-valuetext="6,400 credits used; capacity unavailable"><div className="four-meter-surface__row"><div><span>Monthly usage</span><span>Capacity unavailable</span></div><span>6,400 credits used</span></div></Meter.Background>;
+}
+export default function Example() { return <UnavailableExample />; }

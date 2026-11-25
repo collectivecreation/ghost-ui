@@ -1,0 +1,65 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/collapsible.mdx#L24",
+    "assetsHref": "",
+    "code": "import { Collapsible } from \"@/components/ui/collapsible\";\n\nexport default function Example() {\n  return (\n    <>\n      <Demo />\n    </>\n  );\n}\n\nvar RECOVERY_KEYS = [\n  \"demo-violet-orbit\",\n  \"demo-silver-maple\",\n  \"demo-copper-field\",\n];\n\nfunction Keys() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-1)\",\n      }}\n    >\n      {RECOVERY_KEYS.map((key) => (\n        <code key={key}>{key}</code>\n      ))}\n    </div>\n  );\n}\n\nfunction Demo({ hoverBackground = true } = {}) {\n  return (\n    <Collapsible.Root hoverBackground={true}>\n      <Collapsible.Trigger>Recovery keys</Collapsible.Trigger>\n      <Collapsible.Panel>\n        <Keys />\n      </Collapsible.Panel>\n    </Collapsible.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "collapsible-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/collapsible.mdx#L68",
+    "assetsHref": "",
+    "code": "import { Collapsible } from \"@/components/ui/collapsible\";\n\nexport default function Example() {\n  return (\n    <Collapsible.Root variant=\"inline\">\n      <Collapsible.Trigger>Recovery keys</Collapsible.Trigger>\n      <Collapsible.Panel>\n        <Keys />\n      </Collapsible.Panel>\n    </Collapsible.Root>\n  );\n}\n\nvar RECOVERY_KEYS = [\n  \"demo-violet-orbit\",\n  \"demo-silver-maple\",\n  \"demo-copper-field\",\n];\n\nfunction Keys() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-1)\",\n      }}\n    >\n      {RECOVERY_KEYS.map((key) => (\n        <code key={key}>{key}</code>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "collapsible-inline-indicator-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/collapsible.mdx#L74",
+    "assetsHref": "",
+    "code": "import { Collapsible } from \"@/components/ui/collapsible\";\n\nexport default function Example() {\n  return (\n    <section aria-labelledby=\"context-heading\">\n      <h2\n        id=\"context-heading\"\n        style={{\n          fontSize: 24,\n          fontWeight: 400,\n          margin: \"0 0 16px\",\n        }}\n      >\n        Project context\n      </h2>\n      <Collapsible.Root variant=\"plain\">\n        <h3\n          style={{\n            fontSize: 20,\n            fontWeight: 400,\n            margin: 0,\n          }}\n        >\n          <Collapsible.Trigger\n            className=\"ui-disclosure\"\n            style={{\n              display: \"inline-flex\",\n              alignItems: \"center\",\n              gap: 8,\n              font: \"inherit\",\n            }}\n            indicator={<Collapsible.Indicator />}\n          >\n            Supporting sources\n          </Collapsible.Trigger>\n        </h3>\n        <p\n          style={{\n            color: \"var(--muted-foreground)\",\n            margin: \"8px 0 16px\",\n          }}\n        >\n          Optional references to help the team explore the project.\n        </p>\n        <Collapsible.Panel>\n          <ul\n            style={{\n              margin: 0,\n              paddingInlineStart: 20,\n            }}\n          >\n            <li>Research notes</li>\n            <li>Product decisions</li>\n            <li>Technical references</li>\n          </ul>\n        </Collapsible.Panel>\n      </Collapsible.Root>\n    </section>\n  );\n}\n",
+    "css": "",
+    "filename": "collapsible-heading-trigger-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/collapsible.mdx#L80",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Collapsible } from \"@/components/ui/collapsible\";\n\nexport default function Example() {\n  const [open, setOpen] = useState(false);\n  return (\n    <section aria-label=\"Controlled recovery keys\">\n      <Collapsible.Root open={open} onOpenChange={setOpen}>\n        <Collapsible.Trigger>Recovery keys</Collapsible.Trigger>\n        <Collapsible.Panel>\n          <Keys />\n        </Collapsible.Panel>\n      </Collapsible.Root>\n    </section>\n  );\n}\n\nvar RECOVERY_KEYS = [\n  \"demo-violet-orbit\",\n  \"demo-silver-maple\",\n  \"demo-copper-field\",\n];\n\nfunction Keys() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-1)\",\n      }}\n    >\n      {RECOVERY_KEYS.map((key) => (\n        <code key={key}>{key}</code>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "collapsible-controlled-disclosure-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/collapsible.mdx#L86",
+    "assetsHref": "",
+    "code": "import { Collapsible } from \"@/components/ui/collapsible\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: \"100%\",\n        maxWidth: 320,\n      }}\n    >\n      <Collapsible.Root>\n        <Collapsible.Trigger>\n          Review recovery keys before updating the security settings for this\n          workspace\n        </Collapsible.Trigger>\n        <Collapsible.Panel>\n          <Keys />\n        </Collapsible.Panel>\n      </Collapsible.Root>\n    </div>\n  );\n}\n\nvar RECOVERY_KEYS = [\n  \"demo-violet-orbit\",\n  \"demo-silver-maple\",\n  \"demo-copper-field\",\n];\n\nfunction Keys() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-1)\",\n      }}\n    >\n      {RECOVERY_KEYS.map((key) => (\n        <code key={key}>{key}</code>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "collapsible-long-titles-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/collapsible.mdx#L87",
+    "assetsHref": "",
+    "code": "import { Collapsible } from \"@/components/ui/collapsible\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: \"100%\",\n        maxWidth: 320,\n      }}\n    >\n      <Collapsible.Root variant=\"inline\">\n        <Collapsible.Trigger>\n          Review recovery keys before updating the security settings for this\n          workspace\n        </Collapsible.Trigger>\n        <Collapsible.Panel>\n          <Keys />\n        </Collapsible.Panel>\n      </Collapsible.Root>\n    </div>\n  );\n}\n\nvar RECOVERY_KEYS = [\n  \"demo-violet-orbit\",\n  \"demo-silver-maple\",\n  \"demo-copper-field\",\n];\n\nfunction Keys() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-1)\",\n      }}\n    >\n      {RECOVERY_KEYS.map((key) => (\n        <code key={key}>{key}</code>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "collapsible-long-titles-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/collapsible.mdx#L93",
+    "assetsHref": "",
+    "code": "import { Collapsible } from \"@/components/ui/collapsible\";\n\nexport default function Example() {\n  return (\n    <Collapsible.Root disabled>\n      <Collapsible.Trigger>Recovery keys unavailable</Collapsible.Trigger>\n      <Collapsible.Panel>\n        <Keys />\n      </Collapsible.Panel>\n    </Collapsible.Root>\n  );\n}\n\nvar RECOVERY_KEYS = [\n  \"demo-violet-orbit\",\n  \"demo-silver-maple\",\n  \"demo-copper-field\",\n];\n\nfunction Keys() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-1)\",\n      }}\n    >\n      {RECOVERY_KEYS.map((key) => (\n        <code key={key}>{key}</code>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "collapsible-disabled-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/collapsible.mdx#L101",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Check } from \"lucide-react\";\nimport { Checkbox } from \"@/components/ui/checkbox\";\nimport { Collapsible } from \"@/components/ui/collapsible\";\n\nexport default function Example() {\n  const [saved, setSaved] = useState(false);\n  return (\n    <Collapsible.Root>\n      <Collapsible.Trigger>Recovery keys</Collapsible.Trigger>\n      <Collapsible.Panel>\n        <Keys />\n        <label\n          style={{\n            display: \"flex\",\n            alignItems: \"center\",\n            gap: \"var(--space-2)\",\n            marginTop: \"var(--space-2)\",\n          }}\n        >\n          <Checkbox.Root\n            checked={saved}\n            onCheckedChange={(value) => setSaved(value === true)}\n          >\n            <Checkbox.Indicator>\n              <Check size={14} aria-hidden=\"true\" />\n            </Checkbox.Indicator>\n          </Checkbox.Root>\n          I saved these keys\n        </label>\n      </Collapsible.Panel>\n    </Collapsible.Root>\n  );\n}\n\nvar RECOVERY_KEYS = [\n  \"demo-violet-orbit\",\n  \"demo-silver-maple\",\n  \"demo-copper-field\",\n];\n\nfunction Keys() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-1)\",\n      }}\n    >\n      {RECOVERY_KEYS.map((key) => (\n        <code key={key}>{key}</code>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "collapsible-nested-focusable-content-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/collapsible.mdx#L109",
+    "assetsHref": "",
+    "code": "import { Collapsible } from \"@/components/ui/collapsible\";\n\nexport default function Example() {\n  return (\n    <>\n      <Demo hoverBackground={false} />\n    </>\n  );\n}\n\nvar RECOVERY_KEYS = [\n  \"demo-violet-orbit\",\n  \"demo-silver-maple\",\n  \"demo-copper-field\",\n];\n\nfunction Keys() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-1)\",\n      }}\n    >\n      {RECOVERY_KEYS.map((key) => (\n        <code key={key}>{key}</code>\n      ))}\n    </div>\n  );\n}\n\nfunction Demo({ hoverBackground = true } = {}) {\n  return (\n    <Collapsible.Root hoverBackground={false}>\n      <Collapsible.Trigger>Recovery keys</Collapsible.Trigger>\n      <Collapsible.Panel>\n        <Keys />\n      </Collapsible.Panel>\n    </Collapsible.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "collapsible-no-hover-background-9.jsx"
+  }
+}

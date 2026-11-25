@@ -1,0 +1,20 @@
+import * as React from "react";
+import { FileText, Sparkles } from "lucide-react";
+import { Item } from "@/components/ui/item";
+import { Button } from "@/components/ui/button";
+import "./item-example.css"
+
+const icon = <FileText aria-hidden="true" />;
+
+const PromptCard = ({ size = "default" }: { size?: Item.Size }) => {
+  const [used, setUsed] = React.useState(false);
+  return <Item.Root variant="outline" orientation="vertical" size={size} className="four-item-prompt">
+    <Item.Header><Item.Media variant="icon">{icon}</Item.Media></Item.Header>
+    <Item.Content><Item.Title>Summarize interviews</Item.Title><Item.Description className="ui-hint">Find themes across your research</Item.Description></Item.Content>
+    <Item.Footer><Button type="button" size="sm" onClick={() => setUsed(value => !value)}>{used ? "Prompt added" : "Use prompt"}</Button>{used && <span className="ui-hint" role="status">Ready in your prompt</span>}</Item.Footer>
+  </Item.Root>;
+};
+
+function ItemPreview() { return <div className="web-demo"><PromptCard /></div>; }
+
+export default function Example() { return <ItemPreview /> }

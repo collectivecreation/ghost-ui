@@ -1,0 +1,132 @@
+---
+title: "Citation"
+lede: "Link claims to their supporting sources."
+crumb: "Citation"
+description: "Link claims to their supporting sources."
+---
+
+import CitationDemo, { DefaultCitationDemo, GroupedCitationFooterDemo, InlineCitationDemo, NumberedCitationDemo, NumberedCitationListDemo, PreviewCitationListDemo, ProvidedSourcesDemo, UnresolvedCitationDemo } from "@web/demos/library/citation";
+import citationSource from "@web/demos/library/citation.tsx?raw";
+import { SourceFooterExample } from "@web/demos/library/badge";
+import citationCss from "@/components/ui/citation.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { Terminal } from "lucide-react";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/citation.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="citation-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="citation-preview-1.css"><CitationDemo /></Preview>
+
+## Design guidance [#guidance]
+
+Use the source-title marker at the end of a supported paragraph. The grouped trigger shows its visible label first, then up to three overlapping informational source marks and one total counter as the last mark. `CitationList` belongs in `MessageActions.sources` so its action order and spacing stay with the message footer. Provided sources describe what the model returned, not evidence for a specific claim.
+
+Citation also composes inside [Activity](/components/activity#sources), beside a standalone result, or with current draft evidence in Composer. Scope its provider to the relevant response/draft. Use `mode="provided"` for retrieved or attached sources that have no claim anchors; use cited mode and explicit source IDs for actual support. A Sources pattern does not need another public owner, and source display does not perform retrieval.
+
+Click pins a source preview open. Optional `openOnHover` uses Base UI's native hover behavior on desktop. Citation previews and grouped source previews use an arrow Popover on desktop and a bottom Drawer below 640px; the Drawer keeps Escape, focus return, and its accessible name. An open preview keeps its presentation until closed; the next opening uses the current viewport. A source preview shows one source at a time. Multiple sources expose Previous/Next; View all opens the response’s source Drawer. The built-in drawer and caller-composed drawers that already provide a title suppress the standalone CitationList section title. The provider keeps stable citation numbering and the first record for a duplicate ID. Only credential-free HTTP(S) URLs become links; unsafe or missing URLs remain readable text. Unresolved IDs keep an honest unresolved label and do not imply source evidence.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Inline citation, Footnote, Sources.
+
+Use Citation to connect a claim to a source. “Footnote” describes the reference pattern; it does not imply automatic numbering or a document footnote engine.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="citation" />
+
+<Snippet variant="block" title="Source files" icon={<Terminal size={16} />} value={"src/components/ui/citation.tsx\nsrc/components/ui/citation.css"} contentType="text" />
+
+Import `foundation.css` once after shared tokens when using the canonical Button and Popover owners.
+
+
+## Basic usage [#usage]
+
+The default marker belongs at the paragraph end. Put the grouped source action in the message footer.
+
+<CodeBlock code={"import {\n  Citation,\n  CitationList,\n  CitationProvider,\n  type SourceRecord,\n} from \"@/components/ui/citation\";\nimport {\n  Message,\n  MessageBody,\n  MessageContent,\n  MessageFooter,\n} from \"@/components/ui/message\";\nimport { MessageActions } from \"@/components/ui/message-actions\";\n\nconst sources: SourceRecord[] = [\n  {\n    id: \"rollout-plan\",\n    type: \"url\",\n    title: \"Mobile rollout plan\",\n    url: \"https://product.example/rollout\",\n  },\n];\n\nconst answer = \"The rollout starts with 10% of accounts.\";\n\nexport function CitationExample() {\n  return (\n    <CitationProvider sources={sources} citationOrder={[\"rollout-plan\"]}>\n      <Message actor=\"assistant\">\n        <MessageContent>\n          <MessageBody>\n            <p>\n              {\"The rollout starts with 10% of accounts. \"}\n              <Citation sourceIds={[\"rollout-plan\"]} />\n            </p>\n          </MessageBody>\n          <MessageFooter>\n            <MessageActions text={answer} sources={<CitationList />} />\n          </MessageFooter>\n        </MessageContent>\n      </Message>\n    </CitationProvider>\n  );\n}"} language="tsx" />
+
+## Structures [#anatomy]
+
+<Structure items={[{"id":"citation-provider","label":"CitationProvider","code":true,"children":[{"id":"citation","label":"Citation","code":true},{"id":"citation-list","label":"CitationList","code":true}]}]} label="Citation public parts" />
+
+`CitationProvider` supplies source metadata and stable order. In citation mode, `citationOrder` reserves first-occurrence claim positions, including IDs with missing metadata; in provided mode, omit `citationOrder` and list returned sources without claiming they support a passage. `Citation` marks a claim; `CitationList` renders the source disclosure. When metadata is missing, the ID remains unresolved and no source or URL is invented.
+
+## Examples [#examples]
+
+### Reference placement [#reference-placement]
+
+#### Paragraph-end source title [#paragraph-end-source-title]
+
+The default marker displays the source title with the total count, including a single source.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="citation-paragraph-end-source-title-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="citation-paragraph-end-source-title-2.css"><DefaultCitationDemo /></Preview>
+
+#### Inline source-title label [#inline-source-title-label]
+
+Use children to name a phrase-level source while retaining the source's full accessible name.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="citation-inline-source-title-label-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="citation-inline-source-title-label-3.css"><InlineCitationDemo /></Preview>
+
+### Label and number appearance [#label-number-appearance]
+
+#### Numeric and inline references [#numeric-reference]
+
+Use `appearance="numbered"` with `placement="inline"` for an explicit reference chip. Use `appearance="inline"` when the number belongs in the running text like a footnote: it has no chip chrome, so it reads as a source ID rather than a count.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="citation-numeric-and-inline-references-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="citation-numeric-and-inline-references-4.css"><NumberedCitationDemo /></Preview>
+
+### List and group disclosure [#list-group-disclosure]
+
+#### Response source group [#response-source-stack]
+
+Place the grouped source action in the actual `MessageActions.sources` slot. The preview retains response order and offers View all.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="citation-response-source-group-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="citation-response-source-group-5.css"><GroupedCitationFooterDemo /></Preview>
+
+#### Detailed full list [#detailed-full-list]
+
+Use `variant="preview"` when titles, locations, and snippets should stay visible, including in a caller-composed Drawer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="citation-detailed-full-list-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="citation-detailed-full-list-6.css"><PreviewCitationListDemo /></Preview>
+
+#### Numbered list [#numbered-list]
+
+Use `variant="numbered"` for a compact ordered list.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="citation-numbered-list-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="citation-numbered-list-7.css"><NumberedCitationListDemo /></Preview>
+
+### Resolution and unknown data [#resolution-unknown-data]
+
+#### Provided sources [#provided-sources]
+
+Provided mode lists model-returned sources without suggesting they support a claim.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="citation-provided-sources-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="citation-provided-sources-8.css"><ProvidedSourcesDemo /></Preview>
+
+#### Unresolved citation [#unresolved-citation]
+
+An ID without source metadata stays visible and keeps its reserved citation number; no record or URL is fabricated.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="citation-unresolved-citation-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="citation-unresolved-citation-9.css"><UnresolvedCitationDemo /></Preview>
+
+### Custom source rendering [#custom-source-marks]
+
+Citation uses [Badge](/components/badge) for source labels, grouped marks and counters. Replace the grouped trigger's `leading` content to supply favicons or other source marks. Keep those child badges informational; Citation owns the shared popover and View all behavior.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="citation-custom-source-rendering-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="citation-custom-source-rendering-10.jsx"><SourceFooterExample /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="CitationProvider properties" rows={[{"name":"sources","type":"readonly SourceRecord[]","description":"Provides source metadata. The first record for each ID owns the source identity.","required":true},{"name":"mode","default":"'citations'","type":"'citations' | 'provided'","description":"Selects claim-aware citation mode or a truthful provided-source list.","required":false},{"name":"citationOrder","type":"readonly string[]","description":"Supplies first-occurrence claim order in citations mode; missing records keep their reserved position.","required":false},{"name":"onViewAll","type":"(sourceId?: string) => void","description":"Overrides the provider's local response Drawer and receives the active source ID when available.","required":false}]} />
+
+<ApiTable caption="Citation properties" rows={[{"name":"sourceIds","type":"readonly string[]","description":"Identifies one or more sources. Duplicate IDs are removed while preserving order.","required":true},{"name":"placement","default":"'end'","type":"'end' | 'inline'","description":"Marks paragraph-end or mid-paragraph placement for caller composition.","required":false},{"name":"appearance","default":"'source-title'","type":"'source-title' | 'numbered' | 'inline'","description":"Shows the source title and total count, an explicit numbered chip, or a footnote-style inline marker inside running text.","required":false},{"name":"openOnHover","default":"false","type":"boolean","description":"Also opens the preview on hover using the native Popover trigger behavior.","required":false},{"name":"label","type":"string","description":"Sets the accessible trigger name; by default source titles and unresolved status are included.","required":false},{"name":"children","type":"ReactNode","description":"Replaces the compact visual label while keeping the accessible source name.","required":false}]} />
+
+<ApiTable caption="CitationList properties" rows={[{"name":"showTitle","type":"boolean","default":"true","description":"Hide the standalone list section heading when a parent already supplies the visible title.","required":false},{"name":"leading","type":"React.ReactNode","description":"Replaces the grouped trigger’s source marks with caller-owned informational content. BadgeGroup and single-object Badges keep the same geometry as the default.","required":false},{"name":"variant","default":"'grouped'","type":"'grouped' | 'preview' | 'numbered'","description":"Shows the grouped Badge popover, full details, or a compact numbered list.","required":false},{"name":"sourceIds","type":"readonly string[]","description":"Selects sources in display order. Omit to use provider citation order or all provided sources.","required":false},{"name":"mode","default":"provider mode","type":"'citations' | 'provided'","description":"Controls whether entries express claim order or only caller-provided sources.","required":false},{"name":"title","type":"string","description":"Sets the list heading or grouped trigger label.","required":false},{"name":"openOnHover","default":"false","type":"boolean","description":"Also opens the grouped preview on hover.","required":false},{"name":"selectedSourceId","type":"string","description":"Highlights and scrolls the matching row into view in a caller-composed Drawer.","required":false}]} />
+
+<ApiTable caption="MessageParts source options" rows={[{"name":"sourceList","default":"true","type":"boolean","description":"Renders a grouped footer for ordered citations or provided-mode sources. Set false when composing a separate footer control.","required":false},{"name":"sourceListVariant","default":"'grouped'","type":"CitationListVariant","description":"Selects grouped, detailed preview, or numbered legacy source-list rendering.","required":false}]} />

@@ -1,0 +1,103 @@
+---
+title: "Button group"
+lede: "Keep closely related actions together."
+crumb: "Button group"
+description: "Keep closely related actions together."
+---
+
+import Outline from "@web/demos/library/button-group/outline";
+import Icon from "@web/demos/library/button-group/icon";
+import Separator from "@web/demos/library/button-group/separator";
+import Split from "@web/demos/library/button-group/split";
+import Nested from "@web/demos/library/button-group/nested";
+import Sizes from "@web/demos/library/button-group/sizes";
+import { ButtonGroupOrientationExample } from "@web/demos/ui/composition-examples";
+import buttonGroupCss from "@/components/ui/button-group.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/button-group.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="button-group-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="button-group-preview-1.css"><Outline /></Preview>
+
+## Design guidance [#guidance]
+
+Group actions that share a subject. Choose hierarchy and size on each Button. Use a split action when one action is the default and the menu contains alternatives. Nest groups when separate clusters need space between them.
+
+Give each group an accessible name with `aria-label` or `aria-labelledby`. Tab visits the buttons in document order. For a persistent choice, use Toggle group; for a set of controls with arrow-key navigation, use Toolbar.
+
+## Installation [#installation]
+
+<RegistryInstall item="button-group" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Button } from \"@/components/ui/button\";\nimport {\n  ButtonGroup,\n  ButtonGroupSeparator,\n} from \"@/components/ui/button-group\";\n\nexport function ButtonGroupExample() {\n  return (\n    <ButtonGroup aria-label=\"Document actions\">\n      <Button variant=\"subtle\">Duplicate</Button>\n      <ButtonGroupSeparator />\n      <Button variant=\"subtle\">Archive</Button>\n    </ButtonGroup>\n  );\n}"} language="tsx" />
+
+Button group owns the layout. Buttons keep their own labels, variants, sizes, disabled state and callbacks. Add an explicit separator for a visual division; outline buttons share their own stroke.
+
+## Structures [#structure]
+
+<Structure items={[{"id":"button-group-root","label":"ButtonGroup","code":true,"children":[{"id":"button-group-action","label":"Button (caller action)","code":false},{"id":"button-group-separator","label":"ButtonGroupSeparator — optional","code":true},{"id":"button-group-next-action","label":"IconButton (caller action)","code":true}]}]} label="Button group structure" />
+
+`ButtonGroup` may contain other `ButtonGroup` components. Each nested group owns its local joined actions; the outer group spaces the clusters.
+
+## Examples [#examples]
+
+### Orientation [#orientation]
+
+Choose a row or stack while keeping actions in document order. Separators follow the group orientation unless you set their orientation explicitly.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="button-group-orientation-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="button-group-orientation-2.css"><ButtonGroupOrientationExample /></Preview>
+
+### Button group sizes [#sizes]
+
+Set the same size on each Button in a group.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="button-group-button-group-sizes-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="button-group-button-group-sizes-3.css"><Sizes /></Preview>
+
+<span id="ghost"></span><span id="subtle-document"></span><span id="solid-publish"></span><span id="file-editing"></span>
+
+### Icon actions [#icon-editing]
+
+Use icons for familiar editing commands. Give every icon button an accessible name.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="button-group-icon-actions-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="button-group-icon-actions-4.css"><Icon /></Preview>
+
+### Separators [#separators]
+
+Add an optional separator between ghost or filled buttons. Its mark matches the icon height.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="button-group-separators-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="button-group-separators-5.css"><Separator /></Preview>
+
+### Split action [#split]
+
+Place a default action beside a menu of related alternatives.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="button-group-split-action-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="button-group-split-action-6.css"><Split /></Preview>
+
+<span id="vertical"></span>
+
+### Nested actions [#nested]
+
+Nest groups to separate action clusters. Each cluster retains its own corners.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="button-group-nested-actions-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="button-group-nested-actions-7.css"><Nested /></Preview>
+
+## API reference [#api]
+
+### Button group [#api-group]
+
+A `div` with a forwarded `HTMLDivElement` ref and native div attributes, including `aria-label`, `aria-labelledby`, `className` and `children`.
+
+<ApiTable rows={[{ name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Arranges actions in a row or stack." }, { name: "role", type: "React.AriaRole", default: '"group"', description: "The native group role. Supply an accessible group name." }]} caption="Button group properties" />
+
+### ButtonGroupSeparator [#api-separator]
+
+Composes Separator and forwards its div ref, native attributes and `render` prop. Its orientation describes the divider line, so use `orientation="horizontal"` inside a vertical group. Omit it between outline buttons.
+
+<ApiTable rows={[{ name: "orientation", type: '"horizontal" | "vertical"', default: '"vertical"', description: "The direction of the divider line." }, { name: "decorative", type: "boolean", default: "true", description: "Keeps a purely visual divider out of the accessibility tree." }, { name: "render", type: "React.ReactElement | render function", description: "Composes a custom element using Separator’s render contract." }]} caption="ButtonGroupSeparator properties" />

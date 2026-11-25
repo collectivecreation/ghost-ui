@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "ghost-ui-owned-surfaces",
+  "sourceProject": "../familyflow",
+  "scannedAt": "2026-09-10",
+  "purpose": "Promote reusable Ghost UI anatomy into the shared React component library.",
+  "classificationPolicy": {
+    "component": "Reusable behavior or display contract with stable props, states, and accessibility behavior.",
+    "block": "Page-level composition copied into an app and customized around a product workflow.",
+    "rule": "Task completion belongs to Progress. Measured capacity belongs to Meter. Both can fill caller-owned surfaces; a demo workflow is not a separate component."
+  },
+  "primitives": [
+    {
+      "name": "Color roles",
+      "source": "Sources/WiseLifeDesignSystem/WLColor.swift",
+      "reactSurface": "design-system/tokens.css"
+    },
+    {
+      "name": "Spacing, radius, and elevation",
+      "source": "Sources/WiseLifeDesignSystem/DesignTokens.swift",
+      "reactSurface": "design-system/tokens.css"
+    },
+    {
+      "name": "Motion and effects",
+      "source": "Sources/WiseLifeDesignSystem/WLEffect.swift",
+      "reactSurface": "design-system/skill.md"
+    },
+    {
+      "name": "Iconography",
+      "source": "Sources/WiseLifeDesignSystem/WLLucide.swift",
+      "reactSurface": "lucide-react"
+    }
+  ],
+  "components": [
+    {
+      "name": "Avatar",
+      "source": "Sources/WiseLifeDesignSystem/Components/MemberAvatarStack.swift",
+      "reactSurface": "src/components/ui/avatar.tsx"
+    },
+    {
+      "name": "Date Strip",
+      "source": "Sources/WiseLifeDesignSystem/Components/DateStrip.swift",
+      "reactSurface": "src/components/ui/date-strip.tsx"
+    },
+    {
+      "name": "Empty State",
+      "source": "Sources/WiseLifeDesignSystem/Components/WLEmptyState.swift",
+      "reactSurface": "src/components/ui/empty-state.tsx"
+    },
+    {
+      "name": "Progress",
+      "source": "Sources/WiseLifeDesignSystem/Components/HarveyBall.swift",
+      "reactSurface": "src/components/ui/progress.tsx"
+    },
+    {
+      "name": "Meter",
+      "source": "Sources/WiseLifeUI/Expenses/ExpenseBudgetCard.swift",
+      "reactSurface": "src/components/ui/meter.tsx"
+    },
+    {
+      "name": "Schedule Calendar",
+      "source": "Sources/WiseLifeUI/Calendar/CalendarHomeView.swift; CalendarAppearance.swift",
+      "reactSurface": "src/components/ui/calendar-components.tsx"
+    },
+    {
+      "name": "Day Calendar",
+      "source": "Sources/WiseLifeUI/Calendar/CalendarHomeView.swift",
+      "reactSurface": "src/components/ui/calendar-components.tsx"
+    },
+    {
+      "name": "Postcard",
+      "source": "registry/ui/postcard",
+      "reactSurface": "registry/ui/postcard"
+    },
+    {
+      "name": "Timeline Calendar",
+      "source": "registry/ui/calendar",
+      "reactSurface": "registry/ui/calendar"
+    },
+    {
+      "name": "SpeakerIdentity",
+      "source": "src/components/ui/speaker-identity.tsx",
+      "reactSurface": "src/components/ui/speaker-identity.tsx"
+    },
+    {
+      "name": "MessageActions",
+      "source": "src/components/ui/message-actions.tsx",
+      "reactSurface": "src/components/ui/message-actions.tsx"
+    }
+  ],
+  "blocks": []
+}

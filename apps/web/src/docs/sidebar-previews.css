@@ -1,0 +1,110 @@
+.docs-sidebar-navigation > .ui-sidebar__group > .ui-sidebar__group-trigger.ui-button {
+  padding-inline: var(--space-2);
+}
+
+.docs-sidebar-navigation > .ui-sidebar__group > .ui-sidebar__group-content.ui-disclosure-panel {
+  padding-inline-start: 32px;
+}
+
+.docs-sidebar-group-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.docs-sidebar-group-label > svg {
+  box-sizing: content-box;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  padding: 4px;
+  color: var(--muted-foreground);
+  stroke-width: var(--icon-stroke);
+}
+
+.docs-sidebar-navigation .ui-sidebar__item.ui-link,
+.docs-sidebar-navigation .ui-sidebar__item.ui-link:hover {
+  color: inherit;
+}
+
+.docs-sidebar-navigation .ui-sidebar__item.ui-link:not([aria-current="page"]) {
+  padding-inline-end: 36px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .docs-sidebar-navigation .ui-sidebar__item.ui-link:hover {
+    background: transparent;
+  }
+
+  .docs-sidebar-hover:has(.ui-sidebar__item:not([aria-current="page"]):hover) > .ui-shared-background__pill[data-visible] {
+    visibility: visible;
+  }
+}
+
+.docs-sidebar-navigation .ui-sidebar__item.ui-link[aria-current="page"] {
+  color: var(--foreground);
+  background: var(--quiet-hover);
+}
+
+.docs-sidebar-ember {
+  flex: none;
+  margin-inline-start: auto;
+  pointer-events: none;
+  scale: 1.2;
+}
+
+.docs-sidebar-ember .brand-face {
+  transform-box: fill-box;
+  transform-origin: center;
+  /* Match the 16px marker's eye scale inside Ember's 24px footprint. */
+  scale: calc(16 / 24);
+}
+
+.docs-sidebar-hover > .ui-shared-background__pill {
+  --ui-shared-background-radius: var(--menu-item-radius);
+  background: var(--background-primary-subtle);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.docs-sidebar-hover > .ui-shared-background__pill::before,
+.docs-sidebar-hover > .ui-shared-background__pill::after {
+  content: "";
+  position: absolute;
+  /* Match the open Ember eyes after scaling the face. */
+  inset-block-start: calc(50% - 0.5px);
+  inset-inline-end: 16px;
+  inline-size: 1.2px;
+  block-size: 2.4px;
+  border-radius: var(--radius-pill);
+  background: var(--muted-foreground);
+}
+
+.docs-sidebar-hover > .ui-shared-background__pill::after {
+  inset-inline-end: 19.5px;
+}
+
+.website-component-preview {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  width: 100%;
+  height: 280px;
+  min-width: 0;
+  overflow: hidden;
+}
+.website-component-preview > * {
+  max-width: 100%;
+  max-height: 100%;
+}
+.ui-popover[data-component-preview] {
+  --ui-popover-background: var(--secondary);
+  padding: 0;
+}
+.ui-layer-card.website-component-preview-card {
+  --ui-radius-outer: var(--ui-popover-content-radius, var(--radius-lg));
+  isolation: isolate;
+  background-color: var(--ui-popover-background);
+}
+.website-component-preview-link { z-index: 1; }

@@ -1,0 +1,24 @@
+/* Prose opt-out resets to the browser font; examples inherit the Ghost host role. */
+.web-preview.not-typeset { font-family: var(--font-sans); }
+.web-preview-deferred > * { min-width: 0; max-width: 100%; }
+.web-preview-deferred > [data-preview-wide] { width: 100%; }
+
+/* Recipe rows are denser than the default component showcase composition. */
+.web-blocks-accordion > .ui-disclosure-surface { gap: var(--space-1); }
+.website-guide-article .web-blocks-accordion > .ui-disclosure-surface > [data-ui-shared-background-row] > h3 { margin: 0; font: inherit; }
+
+/* Chart examples fill the documentation stage; exported recipes do not need it. */
+.ui-snippet-preview-demo:has(.chart-example) { width: 100%; }
+
+/* Center stand-alone dialog actions through ordinary demo wrappers. */
+:is(.web-preview-deferred, .workspace-live-demo):has(> button[aria-haspopup="dialog"]),
+:is(.web-preview-deferred, .workspace-live-demo) > :is(div:not([class]), .ui-stack):has(> button[aria-haspopup="dialog"]),
+:is(.web-preview-deferred, .workspace-live-demo) > :is(div:not([class]), .ui-stack) > div:not([class]):has(> button[aria-haspopup="dialog"]) {
+  text-align: center;
+}
+:is(.web-preview-deferred, .workspace-live-demo):has(> button[aria-haspopup="dialog"]) > button,
+:is(.web-preview-deferred, .workspace-live-demo) > :is(div:not([class]), .ui-stack):has(> button[aria-haspopup="dialog"]) > button,
+:is(.web-preview-deferred, .workspace-live-demo) > :is(div:not([class]), .ui-stack) > div:not([class]):has(> button[aria-haspopup="dialog"]) > button {
+  align-self: center;
+  justify-self: center;
+}

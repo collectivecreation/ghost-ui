@@ -1,0 +1,310 @@
+/* Base UI owns focus, modality, portals, snap state, and swipe progress. */
+/* Keep an explicit local portal container as the containing block. */
+.ui-drawer-portal:has(> .ui-drawer-viewport--contained) { position: static; }
+.ui-drawer-viewport {
+  --drawer-gutter-left: max(var(--space-2), env(safe-area-inset-left, 0px));
+  --drawer-gutter-right: max(var(--space-2), env(safe-area-inset-right, 0px));
+  position: fixed;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  inset-block-start: max(var(--space-2), env(safe-area-inset-top, 0px));
+  left: var(--drawer-gutter-left);
+  right: var(--drawer-gutter-right);
+  max-width: calc(100dvw - var(--drawer-gutter-left) - var(--drawer-gutter-right));
+  inset-block-end: calc(max(var(--space-2), env(safe-area-inset-bottom, 0px)) + var(--drawer-keyboard-inset, 0px));
+  /* Popup owns its rounded clipping; inset viewport edges must not crop its frame. */
+  overflow: visible;
+}
+.ui-drawer-viewport--gap-flush {
+  inset-block-start: 0;
+  inset-inline: 0;
+  inset-block-end: var(--drawer-keyboard-inset, 0px);
+  max-width: none;
+}
+.ui-drawer-viewport--gap-flush > .ui-drawer {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.ui-drawer-viewport--gap-flush:not(.ui-drawer-viewport--left):not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--top) > .ui-drawer:not([data-full-snap]) { padding-top: 0; }
+.ui-drawer-viewport--gap-flush.ui-drawer-viewport--top > .ui-drawer:not([data-full-snap]) { padding-bottom: 0; }
+.ui-drawer-viewport > .ui-backdrop { z-index: 0; }
+.ui-drawer-backdrop:not([data-dimmed]) { background: transparent; }
+.ui-drawer {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--card);
+  color: var(--card-foreground);
+  outline: 0;
+  box-shadow: var(--shadow);
+  transition: transform var(--motion-standard) var(--motion-ease);
+}
+.ui-drawer::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ui-drawer[data-swiping] { user-select: none; transition: none; }
+.ui-drawer:has(> .ui-drawer-handle) {
+  --drawer-grip-size: 0px;
+  --drawer-grip-inset: var(--space-1);
+}
+.ui-drawer[data-swipe-direction="up"]:has(> .ui-drawer-handle) {
+  padding-top: 0;
+  padding-bottom: var(--space-1);
+}
+.ui-drawer-handle {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: auto;
+  height: var(--space-4);
+  margin: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background: transparent;
+}
+.ui-drawer-handle::before { content: ""; width: var(--space-8); height: var(--space-1); border-radius: var(--radius-pill); background: var(--border); }
+.ui-drawer[data-swiping] > .ui-drawer-handle { cursor: grabbing; }
+.ui-drawer[data-swipe-direction="up"] { flex-direction: column-reverse; }
+.ui-drawer[data-swipe-direction="up"] > .ui-drawer-handle { top: auto; bottom: 0; }
+.ui-drawer-header, .ui-drawer-footer { position: relative; }
+.ui-drawer-header:has(> .ui-drawer-handle) { padding-top: calc(var(--space-card-y) + var(--space-1)); }
+.ui-drawer-footer:has(> .ui-drawer-handle) { padding-bottom: calc(var(--space-card-y) + var(--space-1)); }
+.ui-drawer-footer > .ui-drawer-handle { top: auto; bottom: 0; }
+.ui-drawer [data-drawer-grip-only] { height: var(--space-4); min-height: var(--space-4); padding: 0; border: 0; background: transparent; }
+.ui-drawer:has(> [data-drawer-grip-only]) { --drawer-grip-size: var(--space-4); }
+/* Keep side grips in the header row, outside Content's text-selection boundary. */
+.ui-drawer:is([data-swipe-direction="right"], [data-swipe-direction="left"]):has(> .ui-drawer-handle:not([data-drawer-auto-grip])) {
+  --drawer-grip-size: 0px;
+  --drawer-grip-inset: 0px;
+  padding-top: 0;
+}
+.ui-drawer[data-swipe-direction="right"]:has(> .ui-drawer-handle:not([data-drawer-auto-grip])) { padding-left: var(--space-1); }
+.ui-drawer[data-swipe-direction="left"]:has(> .ui-drawer-handle:not([data-drawer-auto-grip])) { padding-right: var(--space-1); }
+.ui-drawer:is([data-swipe-direction="right"], [data-swipe-direction="left"]) > [data-drawer-auto-grip] { display: none; }
+.ui-drawer:is([data-swipe-direction="right"], [data-swipe-direction="left"]) > .ui-drawer-handle,
+.ui-drawer:is([data-swipe-direction="right"], [data-swipe-direction="left"]) .ui-drawer-header > .ui-drawer-handle {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--space-card-y) + (var(--space-6) - var(--space-8)) / 2);
+  left: 0;
+  right: auto;
+  width: var(--space-4);
+  height: var(--space-8);
+}
+.ui-drawer[data-swipe-direction="left"] > .ui-drawer-handle,
+.ui-drawer[data-swipe-direction="left"] .ui-drawer-header > .ui-drawer-handle { left: auto; right: 0; }
+.ui-drawer:is([data-swipe-direction="right"], [data-swipe-direction="left"]) > .ui-drawer-handle::before,
+.ui-drawer:is([data-swipe-direction="right"], [data-swipe-direction="left"]) .ui-drawer-header > .ui-drawer-handle::before { width: var(--space-1); height: var(--space-6); }
+.ui-drawer:is([data-swipe-direction="right"], [data-swipe-direction="left"]) .ui-drawer-header:has(> .ui-drawer-handle) { padding-top: var(--space-card-y); }
+.ui-drawer .ui-title {
+  font-size: var(--font-size-lg);
+  line-height: var(--space-6);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-normal);
+}
+
+
+.ui-drawer-viewport.ui-drawer-viewport--right,
+.ui-drawer-viewport.ui-drawer-viewport--left {
+  align-items: stretch;
+}
+
+.ui-drawer-viewport.ui-drawer-viewport--right { justify-content: flex-end; }
+.ui-drawer-viewport.ui-drawer-viewport--left { justify-content: flex-start; }
+.ui-drawer-viewport.ui-drawer-viewport--top { align-items: flex-start; }
+
+.ui-drawer-viewport > .ui-drawer {
+  width: 100%;
+  min-width: 0;
+  max-width: min(100%, var(--drawer-width, 460px));
+  max-height: 100%;
+  border-radius: var(--radius-lg);
+  transform-origin: center;
+}
+
+.ui-drawer-viewport:not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--left):not(.ui-drawer-viewport--top) > .ui-drawer {
+  width: 100%;
+  max-height: 100%;
+  border-radius: var(--radius-lg);
+  transform: translateY(calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px) - var(--drawer-stack-shift, 0px))) scaleX(var(--drawer-stack-scale, 1));
+  transform-origin: center bottom;
+}
+
+.ui-drawer-viewport--right > .ui-drawer,
+.ui-drawer-viewport--left > .ui-drawer {
+  width: min(var(--drawer-width, 400px), 100%);
+  height: 100%;
+  max-height: 100%;
+}
+
+/* Keep a predecessor strip when a nested side drawer fills a narrow screen. */
+.ui-drawer-viewport--right[data-nested] > .ui-drawer,
+.ui-drawer-viewport--left[data-nested] > .ui-drawer {
+  width: min(var(--drawer-width, 400px), calc(100% - var(--space-4)));
+}
+
+.ui-drawer-viewport--right > .ui-drawer {
+  transform: translateX(calc(var(--drawer-swipe-movement-x, 0px) + var(--drawer-stack-shift, 0px))) scale(var(--drawer-stack-scale, 1));
+  transform-origin: right center;
+}
+
+.ui-drawer-viewport--left > .ui-drawer {
+  transform: translateX(calc(var(--drawer-swipe-movement-x, 0px) - var(--drawer-stack-shift, 0px))) scale(var(--drawer-stack-scale, 1));
+  transform-origin: left center;
+}
+
+.ui-drawer-viewport--top > .ui-drawer {
+  width: 100%;
+  max-height: 100%;
+  transform: translateY(calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px) + var(--drawer-stack-shift, 0px))) scaleX(var(--drawer-stack-scale, 1));
+  transform-origin: center top;
+}
+.ui-drawer-viewport--gap-flush:not(.ui-drawer-viewport--left):not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--top) > .ui-drawer { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.ui-drawer-viewport--gap-flush.ui-drawer-viewport--top > .ui-drawer { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.ui-drawer-viewport--gap-flush.ui-drawer-viewport--left > .ui-drawer,
+.ui-drawer-viewport--gap-flush.ui-drawer-viewport--right > .ui-drawer { border-radius: 0; }
+
+.ui-drawer-viewport > .ui-drawer {
+  --drawer-stack-scale: max(0.85, calc(1 - (var(--nested-drawers, 0) * 0.04)));
+  --drawer-stack-shift: calc(var(--nested-drawers, 0) * var(--space-8));
+}
+/* Equal parent heights and inline-only scaling make every vertical peek exactly 8px. */
+.ui-drawer-viewport:not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--left) > .ui-drawer {
+  --drawer-stack-shift: calc(var(--nested-drawers, 0) * var(--space-2));
+}
+
+.ui-drawer-viewport:not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--left):not(.ui-drawer-viewport--top) > .ui-drawer[data-nested-drawer-open] {
+  height: var(--drawer-frontmost-height, var(--drawer-height, auto));
+  max-height: 100%;
+}
+
+.ui-drawer-viewport--right > .ui-drawer[data-nested-drawer-open] { transform: translateX(calc(var(--drawer-swipe-movement-x, 0px) - var(--drawer-stack-shift, 0px))) scale(var(--drawer-stack-scale, 1)); }
+.ui-drawer-viewport--left > .ui-drawer[data-nested-drawer-open] { transform: translateX(calc(var(--drawer-swipe-movement-x, 0px) + var(--drawer-stack-shift, 0px))) scale(var(--drawer-stack-scale, 1)); }
+.ui-drawer-viewport--top > .ui-drawer[data-nested-drawer-open] { height: var(--drawer-frontmost-height, var(--drawer-height, auto)); }
+
+/* Preserve each axis and Base UI's snap offset in both transition states. */
+.ui-drawer-viewport:not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--left):not(.ui-drawer-viewport--top) > .ui-drawer[data-starting-style],
+.ui-drawer-viewport:not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--left):not(.ui-drawer-viewport--top) > .ui-drawer[data-ending-style] {
+  transform: translateY(calc(100% + var(--space-2) + var(--drawer-swipe-movement-y, 0px) + var(--drawer-snap-point-offset, 0px) - var(--drawer-stack-shift, 0px))) scaleX(var(--drawer-stack-scale, 1));
+}
+.ui-drawer-viewport--right > .ui-drawer[data-starting-style],
+.ui-drawer-viewport--right > .ui-drawer[data-ending-style] { transform: translateX(calc(100% + var(--space-2) + var(--drawer-swipe-movement-x, 0px) + var(--drawer-stack-shift, 0px))) scale(var(--drawer-stack-scale, 1)); }
+.ui-drawer-viewport--left > .ui-drawer[data-starting-style],
+.ui-drawer-viewport--left > .ui-drawer[data-ending-style] { transform: translateX(calc(-100% - var(--space-2) + var(--drawer-swipe-movement-x, 0px) - var(--drawer-stack-shift, 0px))) scale(var(--drawer-stack-scale, 1)); }
+.ui-drawer-viewport--top > .ui-drawer[data-starting-style],
+.ui-drawer-viewport--top > .ui-drawer[data-ending-style] { transform: translateY(calc(-100% - var(--space-2) + var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px) + var(--drawer-stack-shift, 0px))) scaleX(var(--drawer-stack-scale, 1)); }
+
+.ui-drawer[data-nested-drawer-open] { overflow: hidden; }
+.ui-drawer .ui-drawer-content { display: flex; flex-direction: column; gap: 0; min-width: 0; min-height: 0; width: auto; height: auto; max-height: 100%; flex: 1 1 auto; overflow: hidden; transition: opacity var(--motion-standard) var(--motion-ease); }
+.ui-drawer[data-swipe-direction="down"]:has(> .ui-drawer-handle) :is(.ui-drawer-header, .ui-drawer-core, .ui-drawer-footer):first-child { padding-top: calc(var(--space-card-y) + var(--drawer-grip-inset)); }
+/* Drawer actions fill the panel; shared regions own all other treatment. */
+.ui-drawer-footer { flex-direction: column; flex-wrap: nowrap; align-items: stretch; --overlay-footer-background: var(--drawer-footer-background, var(--background-primary-subtle)); }
+.ui-drawer-footer > * { width: 100%; }
+.ui-drawer-viewport--top > .ui-drawer:not(.ui-drawer--snap) .ui-drawer-core, .ui-drawer-viewport:not(.ui-drawer-viewport--left):not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--top) > .ui-drawer:not(.ui-drawer--snap) .ui-drawer-core { flex-grow: 0; }
+.ui-drawer-viewport--top > .ui-drawer:not(.ui-drawer--snap):not([data-nested-drawer-open]), .ui-drawer-viewport:not(.ui-drawer-viewport--left):not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--top) > .ui-drawer:not(.ui-drawer--snap):not([data-nested-drawer-open]) { height: auto; }
+.ui-drawer-viewport--top > .ui-drawer:not(.ui-drawer--snap) .ui-drawer-content, .ui-drawer-viewport:not(.ui-drawer-viewport--left):not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--top) > .ui-drawer:not(.ui-drawer--snap) .ui-drawer-content { height: auto; }
+.ui-drawer[data-nested-drawer-open] .ui-drawer-content { opacity: 0; }
+.ui-drawer[data-nested-drawer-open][data-nested-drawer-swiping] .ui-drawer-content { opacity: 1; }
+
+/* Resolve Base UI's non-inheriting snap variables on Popup before passing the
+   resulting length to Content. Unregistered calc aliases resolve in the child. */
+@property --drawer-visible-offset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.ui-drawer--snap {
+  --drawer-visible-offset: max(0px, calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px)));
+  height: min(600px, 100%);
+  max-height: 100%;
+  clip-path: inset(0 0 var(--drawer-visible-offset) 0 round var(--radius-lg));
+  transition: transform var(--motion-standard) var(--motion-ease), clip-path var(--motion-standard) var(--motion-ease);
+}
+.ui-drawer-viewport--top > .ui-drawer--snap {
+  --drawer-visible-offset: max(0px, calc(-1 * (var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px))));
+  clip-path: inset(var(--drawer-visible-offset) 0 0 0 round var(--radius-lg));
+}
+.ui-drawer--snap[data-swiping] { transition: none; }
+.ui-drawer--snap::after { inset-block-end: var(--drawer-visible-offset); }
+.ui-drawer-viewport--top > .ui-drawer--snap::after { inset-block-start: var(--drawer-visible-offset); inset-block-end: 0; }
+
+@media (max-width: 639px) {
+  .ui-drawer-viewport:not(.ui-drawer-viewport--left):not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--top) > .ui-drawer { box-shadow: var(--shadow); }
+  .ui-drawer-viewport--mobile-peek:not(.ui-drawer-viewport--left):not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--top) { inset-block-start: max(var(--space-8), env(safe-area-inset-top, 0px)); }
+  .ui-drawer-viewport--mobile-peek.ui-drawer-viewport--top { inset-block-end: max(var(--space-8), env(safe-area-inset-bottom, 0px)); }
+  .ui-drawer-viewport--mobile-peek.ui-drawer-viewport--left { inset-inline-end: max(var(--space-8), env(safe-area-inset-right, 0px)); }
+  .ui-drawer-viewport--mobile-peek.ui-drawer-viewport--right { inset-inline-start: max(var(--space-8), env(safe-area-inset-left, 0px)); }
+  .ui-drawer-viewport--mobile-full > .ui-drawer { max-width: none; }
+  .ui-drawer-viewport--mobile-full.ui-drawer-viewport--left > .ui-drawer,
+  .ui-drawer-viewport--mobile-full.ui-drawer-viewport--right > .ui-drawer { width: 100%; }
+  .ui-drawer-viewport--mobile-full .ui-drawer--snap { height: 100%; }
+  .ui-drawer-viewport--gap-flush.ui-drawer-viewport--mobile-full:is(.ui-drawer-viewport--left, .ui-drawer-viewport--right) > .ui-drawer,
+  .ui-drawer-viewport--gap-flush.ui-drawer-viewport--mobile-full > .ui-drawer[data-full-snap]:not([data-swiping]) { border-radius: 0; }
+  .ui-drawer-viewport--gap-flush:not(.ui-drawer-viewport--left):not(.ui-drawer-viewport--right):not(.ui-drawer-viewport--top) > .ui-drawer--snap { clip-path: inset(0 0 var(--drawer-visible-offset) 0 round var(--radius-lg) var(--radius-lg) 0 0); }
+  .ui-drawer-viewport--gap-flush.ui-drawer-viewport--top > .ui-drawer--snap { clip-path: inset(var(--drawer-visible-offset) 0 0 0 round 0 0 var(--radius-lg) var(--radius-lg)); }
+  .ui-drawer-viewport--gap-flush.ui-drawer-viewport--mobile-full > .ui-drawer--snap[data-full-snap]:not([data-swiping]) { clip-path: inset(0); }
+}
+/* Base UI translates the full popup at each snap. Size its visible regions to
+   that offset so the footer remains on screen and only Core scrolls. */
+.ui-drawer--snap .ui-drawer-content {
+  box-sizing: border-box;
+  flex: none;
+  height: max(0px, calc(100% - var(--drawer-visible-offset) - var(--drawer-grip-size, 0px)));
+  transition: height var(--motion-standard) var(--motion-ease), opacity var(--motion-standard) var(--motion-ease);
+}
+.ui-drawer--snap[data-swiping] .ui-drawer-content { transition: none; }
+.ui-drawer-viewport .ui-drawer--snap .ui-drawer-core { flex-grow: 1; }
+.ui-drawer-viewport--nonmodal { pointer-events: none; }
+.ui-drawer-viewport--nonmodal > .ui-drawer { pointer-events: auto; }
+
+.ui-drawer-swipe-area::before { content: ""; width: var(--space-1); height: var(--space-8); border-radius: var(--radius-pill); background: var(--border); }
+.ui-drawer-swipe-area {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: var(--space-8);
+  display: grid;
+  place-items: center;
+  border-inline-start: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-caption, 12px);
+  cursor: grab;
+  user-select: none;
+}
+
+/* ButtonGroup owns the action seams, corners and gaps between nested clusters. */
+.ui-drawer--action-sheet { background: transparent; box-shadow: none; }
+.ui-drawer--action-sheet::after { display: none; }
+.ui-drawer--action-sheet .ui-drawer-content { box-sizing: border-box; padding: var(--space-1); overflow: auto; }
+.ui-drawer--action-sheet .ui-button-group[data-orientation="vertical"] { width: 100%; align-items: stretch; }
+.ui-drawer--action-sheet .ui-button-group > .ui-button-group { flex: none; background: var(--card); }
+.ui-drawer--action-sheet .ui-button-group[data-orientation="vertical"] > .ui-button { width: 100%; justify-content: center; text-align: center; }
+.ui-drawer-viewport--contained { position: absolute; z-index: 1; max-width: none; pointer-events: none; }
+.ui-drawer-viewport--contained > .ui-backdrop { position: absolute; inset: calc(-1 * var(--space-2)); pointer-events: auto; }
+.ui-drawer-viewport--contained > .ui-drawer { pointer-events: auto; }
+.ui-drawer-indent-background { position: absolute; inset: 0; background: var(--secondary); }
+.ui-drawer-indent { position: relative; width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; background: var(--card); transition: transform var(--motion-standard) var(--motion-ease); }
+.ui-drawer-indent[data-active] { transform: translateY(calc(-1 * var(--space-2))) scale(0.96); border-radius: var(--radius-lg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-drawer, .ui-drawer-content, .ui-drawer--snap .ui-drawer-content, .ui-drawer-indent { transition: none; }
+}
+.ui-drawer--action-sheet .ui-drawer-content { height: auto; }

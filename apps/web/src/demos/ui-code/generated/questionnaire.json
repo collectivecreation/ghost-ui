@@ -1,0 +1,86 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/questionnaire.mdx#L20",
+    "assetsHref": "",
+    "code": "import { Questionnaire } from \"@/components/ui/questionnaire\";\n\nexport default function Example() {\n  return (\n    <Preview>\n      <Questionnaire\n        questions={[deliveryQuestions[0]]}\n        onSubmit={() => undefined}\n      />\n    </Preview>\n  );\n}\n\nvar deliveryQuestions = [\n  {\n    id: \"delivery\",\n    title: \"How should we deliver the replacement?\",\n    kind: \"single\",\n    custom: {\n      placeholder: \"Type a delivery option\\u2026\",\n      maxLength: 120,\n    },\n    required: true,\n    options: [\n      {\n        value: \"standard\",\n        label: \"Standard delivery\",\n        description: \"Arrives in 3\\u20135 business days.\",\n      },\n      {\n        value: \"express\",\n        label: \"Express delivery\",\n        description: \"Arrives tomorrow.\",\n      },\n    ],\n  },\n  {\n    id: \"details\",\n    title: \"What else should we know?\",\n    kind: \"text\",\n    placeholder: \"Add a short note\",\n    maxLength: 160,\n  },\n];\n\nfunction Preview({ children }) {\n  return <div data-preview-wide>{children}</div>;\n}\n",
+    "css": "",
+    "filename": "questionnaire-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/questionnaire.mdx#L57",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\nimport {\n  Questionnaire,\n  QuestionnaireActions,\n  QuestionnaireItem,\n} from \"@/components/ui/questionnaire\";\n\nexport default function Example() {\n  const [answers, setAnswers] = useState({\n    location: \"\",\n  });\n  const questions = [\n    {\n      id: \"location\",\n      title: \"Where should we deliver the replacement?\",\n      kind: \"text\",\n      required: true,\n    },\n  ];\n  return (\n    <Preview>\n      <Questionnaire\n        questions={questions}\n        value={answers}\n        onValueChange={setAnswers}\n        onSubmit={() => undefined}\n      >\n        <QuestionnaireItem id=\"location\">\n          {(question) => (\n            <Field.Root>\n              <Field.Label>{question.title}</Field.Label>\n              <Field.Control\n                render={\n                  <Input\n                    variant=\"ghost\"\n                    required\n                    value={String(answers[question.id] ?? \"\")}\n                    onChange={(event) =>\n                      setAnswers((current) => ({\n                        ...current,\n                        [question.id]: event.target.value,\n                      }))\n                    }\n                  />\n                }\n              />\n            </Field.Root>\n          )}\n        </QuestionnaireItem>\n        <QuestionnaireActions />\n      </Questionnaire>\n    </Preview>\n  );\n}\n\nfunction Preview({ children }) {\n  return <div data-preview-wide>{children}</div>;\n}\n",
+    "css": "",
+    "filename": "questionnaire-question-and-answer-types-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/questionnaire.mdx#L63",
+    "assetsHref": "",
+    "code": "import { Questionnaire } from \"@/components/ui/questionnaire\";\n\nexport default function Example() {\n  return (\n    <Preview>\n      <Questionnaire questions={deliveryQuestions} onSubmit={() => undefined} />\n    </Preview>\n  );\n}\n\nvar deliveryQuestions = [\n  {\n    id: \"delivery\",\n    title: \"How should we deliver the replacement?\",\n    kind: \"single\",\n    custom: {\n      placeholder: \"Type a delivery option\\u2026\",\n      maxLength: 120,\n    },\n    required: true,\n    options: [\n      {\n        value: \"standard\",\n        label: \"Standard delivery\",\n        description: \"Arrives in 3\\u20135 business days.\",\n      },\n      {\n        value: \"express\",\n        label: \"Express delivery\",\n        description: \"Arrives tomorrow.\",\n      },\n    ],\n  },\n  {\n    id: \"details\",\n    title: \"What else should we know?\",\n    kind: \"text\",\n    placeholder: \"Add a short note\",\n    maxLength: 160,\n  },\n];\n\nfunction Preview({ children }) {\n  return <div data-preview-wide>{children}</div>;\n}\n",
+    "css": "",
+    "filename": "questionnaire-required-single-choice-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/questionnaire.mdx#L69",
+    "assetsHref": "",
+    "code": "import { Questionnaire } from \"@/components/ui/questionnaire\";\n\nexport default function Example() {\n  return (\n    <Preview>\n      <Questionnaire\n        questions={preferencesQuestions}\n        onSubmit={() => undefined}\n      />\n    </Preview>\n  );\n}\n\nvar preferencesQuestions = [\n  {\n    id: \"updates\",\n    title: \"Which updates should we send?\",\n    kind: \"multiple\",\n    custom: {\n      placeholder: \"Type another update\\u2026\",\n      maxLength: 120,\n    },\n    required: true,\n    minSelections: 1,\n    options: [\n      {\n        value: \"email\",\n        label: \"Email\",\n      },\n      {\n        value: \"sms\",\n        label: \"SMS\",\n      },\n      {\n        value: \"push\",\n        label: \"Push notification\",\n      },\n    ],\n  },\n];\n\nfunction Preview({ children }) {\n  return <div data-preview-wide>{children}</div>;\n}\n",
+    "css": "",
+    "filename": "questionnaire-multiple-choices-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/questionnaire.mdx#L75",
+    "assetsHref": "",
+    "code": "import { Questionnaire } from \"@/components/ui/questionnaire\";\n\nexport default function Example() {\n  return (\n    <Preview>\n      <Questionnaire questions={freeformQuestions} onSubmit={() => undefined} />\n    </Preview>\n  );\n}\n\nvar freeformQuestions = [\n  {\n    id: \"note\",\n    title: \"Tell us what changed.\",\n    kind: \"text\",\n    required: true,\n    maxLength: 240,\n  },\n];\n\nfunction Preview({ children }) {\n  return <div data-preview-wide>{children}</div>;\n}\n",
+    "css": "",
+    "filename": "questionnaire-freeform-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/questionnaire.mdx#L86",
+    "assetsHref": "",
+    "code": "import { Questionnaire } from \"@/components/ui/questionnaire\";\n\nexport default function Example() {\n  return (\n    <Preview>\n      <Questionnaire\n        questions={preferencesQuestions}\n        onSubmit={() => undefined}\n      />\n    </Preview>\n  );\n}\n\nvar preferencesQuestions = [\n  {\n    id: \"updates\",\n    title: \"Which updates should we send?\",\n    kind: \"multiple\",\n    custom: {\n      placeholder: \"Type another update\\u2026\",\n      maxLength: 120,\n    },\n    required: true,\n    minSelections: 1,\n    options: [\n      {\n        value: \"email\",\n        label: \"Email\",\n      },\n      {\n        value: \"sms\",\n        label: \"SMS\",\n      },\n      {\n        value: \"push\",\n        label: \"Push notification\",\n      },\n    ],\n  },\n];\n\nfunction Preview({ children }) {\n  return <div data-preview-wide>{children}</div>;\n}\n",
+    "css": "",
+    "filename": "questionnaire-validation-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/questionnaire.mdx#L92",
+    "assetsHref": "",
+    "code": "import { Questionnaire } from \"@/components/ui/questionnaire\";\n\nexport default function Example() {\n  const questions = [\n    {\n      id: \"required\",\n      title: \"What is your order number?\",\n      kind: \"text\",\n      required: true,\n      placeholder: \"Order number\",\n    },\n    {\n      id: \"optional\",\n      title: \"Add a delivery note?\",\n      kind: \"text\",\n      placeholder: \"Optional note\",\n    },\n  ];\n  return (\n    <Preview>\n      <Questionnaire questions={questions} onSubmit={() => undefined} />\n    </Preview>\n  );\n}\n\nfunction Preview({ children }) {\n  return <div data-preview-wide>{children}</div>;\n}\n",
+    "css": "",
+    "filename": "questionnaire-optional-skip-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/questionnaire.mdx#L102",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Questionnaire } from \"@/components/ui/questionnaire\";\n\nexport default function Example() {\n  const [attempts, setAttempts] = useState(0);\n  const [status, setStatus] = useState(\"editing\");\n  const [lastResponse, setLastResponse] = useState();\n  const submit = (next) => {\n    setLastResponse(next);\n    setAttempts((count) => count + 1);\n    if (attempts === 0)\n      return Promise.reject(\n        new Error(\"The response could not be sent. Try again.\"),\n      );\n    return Promise.resolve();\n  };\n  return (\n    <Preview>\n      <Questionnaire\n        questions={deliveryQuestions}\n        status={status}\n        response={lastResponse}\n        onSubmit={submit}\n      />\n      {lastResponse && status === \"editing\" && attempts > 1 ? (\n        <Button type=\"button\" onClick={() => setStatus(\"submitted\")}>\n          Confirm received response\n        </Button>\n      ) : null}\n    </Preview>\n  );\n}\n\nvar deliveryQuestions = [\n  {\n    id: \"delivery\",\n    title: \"How should we deliver the replacement?\",\n    kind: \"single\",\n    custom: {\n      placeholder: \"Type a delivery option\\u2026\",\n      maxLength: 120,\n    },\n    required: true,\n    options: [\n      {\n        value: \"standard\",\n        label: \"Standard delivery\",\n        description: \"Arrives in 3\\u20135 business days.\",\n      },\n      {\n        value: \"express\",\n        label: \"Express delivery\",\n        description: \"Arrives tomorrow.\",\n      },\n    ],\n  },\n  {\n    id: \"details\",\n    title: \"What else should we know?\",\n    kind: \"text\",\n    placeholder: \"Add a short note\",\n    maxLength: 160,\n  },\n];\n\nfunction Preview({ children }) {\n  return <div data-preview-wide>{children}</div>;\n}\n",
+    "css": "",
+    "filename": "questionnaire-failed-send-and-acknowledgement-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/questionnaire.mdx#L108",
+    "assetsHref": "",
+    "code": "import { Questionnaire } from \"@/components/ui/questionnaire\";\n\nexport default function Example() {\n  const response = {\n    answers: {\n      delivery: \"express\",\n      details: \"Please leave it with reception.\",\n    },\n    skipped: [],\n  };\n  return (\n    <Preview>\n      <Questionnaire\n        questions={deliveryQuestions}\n        status=\"submitted\"\n        response={response}\n        onSubmit={() => undefined}\n      />\n    </Preview>\n  );\n}\n\nvar deliveryQuestions = [\n  {\n    id: \"delivery\",\n    title: \"How should we deliver the replacement?\",\n    kind: \"single\",\n    custom: {\n      placeholder: \"Type a delivery option\\u2026\",\n      maxLength: 120,\n    },\n    required: true,\n    options: [\n      {\n        value: \"standard\",\n        label: \"Standard delivery\",\n        description: \"Arrives in 3\\u20135 business days.\",\n      },\n      {\n        value: \"express\",\n        label: \"Express delivery\",\n        description: \"Arrives tomorrow.\",\n      },\n    ],\n  },\n  {\n    id: \"details\",\n    title: \"What else should we know?\",\n    kind: \"text\",\n    placeholder: \"Add a short note\",\n    maxLength: 160,\n  },\n];\n\nfunction Preview({ children }) {\n  return <div data-preview-wide>{children}</div>;\n}\n",
+    "css": "",
+    "filename": "questionnaire-submitted-record-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/questionnaire.mdx#L114",
+    "assetsHref": "",
+    "code": "import { Questionnaire } from \"@/components/ui/questionnaire\";\n\nexport default function Example() {\n  const response = {\n    answers: {\n      delivery: \"express\",\n      details: \"Please leave it with reception.\",\n    },\n    skipped: [],\n  };\n  return (\n    <Preview>\n      <Questionnaire\n        questions={deliveryQuestions}\n        status=\"cancelled\"\n        response={response}\n        onSubmit={() => undefined}\n      />\n    </Preview>\n  );\n}\n\nvar deliveryQuestions = [\n  {\n    id: \"delivery\",\n    title: \"How should we deliver the replacement?\",\n    kind: \"single\",\n    custom: {\n      placeholder: \"Type a delivery option\\u2026\",\n      maxLength: 120,\n    },\n    required: true,\n    options: [\n      {\n        value: \"standard\",\n        label: \"Standard delivery\",\n        description: \"Arrives in 3\\u20135 business days.\",\n      },\n      {\n        value: \"express\",\n        label: \"Express delivery\",\n        description: \"Arrives tomorrow.\",\n      },\n    ],\n  },\n  {\n    id: \"details\",\n    title: \"What else should we know?\",\n    kind: \"text\",\n    placeholder: \"Add a short note\",\n    maxLength: 160,\n  },\n];\n\nfunction Preview({ children }) {\n  return <div data-preview-wide>{children}</div>;\n}\n",
+    "css": "",
+    "filename": "questionnaire-cancelled-expired-or-unavailable-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/questionnaire.mdx#L115",
+    "assetsHref": "",
+    "code": "import { Questionnaire } from \"@/components/ui/questionnaire\";\n\nexport default function Example() {\n  return (\n    <Preview>\n      <Questionnaire\n        questions={deliveryQuestions}\n        status=\"expired\"\n        response={{\n          answers: {},\n          skipped: [\"delivery\", \"details\"],\n        }}\n        onSubmit={() => undefined}\n      />\n    </Preview>\n  );\n}\n\nvar deliveryQuestions = [\n  {\n    id: \"delivery\",\n    title: \"How should we deliver the replacement?\",\n    kind: \"single\",\n    custom: {\n      placeholder: \"Type a delivery option\\u2026\",\n      maxLength: 120,\n    },\n    required: true,\n    options: [\n      {\n        value: \"standard\",\n        label: \"Standard delivery\",\n        description: \"Arrives in 3\\u20135 business days.\",\n      },\n      {\n        value: \"express\",\n        label: \"Express delivery\",\n        description: \"Arrives tomorrow.\",\n      },\n    ],\n  },\n  {\n    id: \"details\",\n    title: \"What else should we know?\",\n    kind: \"text\",\n    placeholder: \"Add a short note\",\n    maxLength: 160,\n  },\n];\n\nfunction Preview({ children }) {\n  return <div data-preview-wide>{children}</div>;\n}\n",
+    "css": "",
+    "filename": "questionnaire-cancelled-expired-or-unavailable-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/questionnaire.mdx#L116",
+    "assetsHref": "",
+    "code": "import { QuestionnaireRecord } from \"@/components/ui/questionnaire\";\n\nexport default function Example() {\n  return (\n    <Preview>\n      <QuestionnaireRecord questions={deliveryQuestions} status=\"unavailable\" />\n    </Preview>\n  );\n}\n\nvar deliveryQuestions = [\n  {\n    id: \"delivery\",\n    title: \"How should we deliver the replacement?\",\n    kind: \"single\",\n    custom: {\n      placeholder: \"Type a delivery option\\u2026\",\n      maxLength: 120,\n    },\n    required: true,\n    options: [\n      {\n        value: \"standard\",\n        label: \"Standard delivery\",\n        description: \"Arrives in 3\\u20135 business days.\",\n      },\n      {\n        value: \"express\",\n        label: \"Express delivery\",\n        description: \"Arrives tomorrow.\",\n      },\n    ],\n  },\n  {\n    id: \"details\",\n    title: \"What else should we know?\",\n    kind: \"text\",\n    placeholder: \"Add a short note\",\n    maxLength: 160,\n  },\n];\n\nfunction Preview({ children }) {\n  return <div data-preview-wide>{children}</div>;\n}\n",
+    "css": "",
+    "filename": "questionnaire-cancelled-expired-or-unavailable-12.jsx"
+  }
+}

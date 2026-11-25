@@ -1,0 +1,93 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L18",
+    "assetsHref": "",
+    "code": "import { useId } from \"react\";\nimport { TagGroup } from \"@/components/ui/tag-group\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  const labelId = useId();\n  return (\n    <Field.Root\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label id={labelId}>What are you working on?</Field.Label>\n      <TagGroup\n        aria-labelledby={labelId}\n        name=\"interests\"\n        defaultValue={[\"design\", \"research\"]}\n      >\n        <TagGroup.Item value=\"design\">Product design</TagGroup.Item>\n        <TagGroup.Item value=\"engineering\">Engineering</TagGroup.Item>\n        <TagGroup.Item value=\"research\">Research</TagGroup.Item>\n        <TagGroup.Item value=\"writing\">Writing</TagGroup.Item>\n        <TagGroup.Item value=\"data\">Data</TagGroup.Item>\n      </TagGroup>\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L55",
+    "assetsHref": "",
+    "code": "import { TagGroup } from \"@/components/ui/tag-group\";\n\nexport default function Example() {\n  return (\n    <TagGroup\n      type=\"single\"\n      aria-label=\"Starting point\"\n      name=\"start\"\n      defaultValue=\"research\"\n    >\n      <TagGroup.Item value=\"research\">Research</TagGroup.Item>\n      <TagGroup.Item value=\"draft\">Draft</TagGroup.Item>\n      <TagGroup.Item value=\"review\">Review</TagGroup.Item>\n    </TagGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-single-and-multiple-selection-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L61",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TagGroup } from \"@/components/ui/tag-group\";\n\nexport default function Example() {\n  const [selected, setSelected] = useState([\"Product design\"]);\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: 12,\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      <TagGroup\n        aria-label=\"Workspace labels\"\n        aria-describedby=\"tag-limit\"\n        value={selected}\n        onValueChange={setSelected}\n        max={3}\n      >\n        {[\"Product design\", \"Engineering\", \"Research\", \"Writing\", \"Data\"].map(\n          (tag) => (\n            <TagGroup.Item key={tag} value={tag}>\n              {tag}\n            </TagGroup.Item>\n          ),\n        )}\n      </TagGroup>\n      <p\n        id=\"tag-limit\"\n        style={{\n          margin: 0,\n          color: \"var(--muted-foreground)\",\n          fontSize: \"var(--font-size-sm)\",\n        }}\n      >\n        {\"Choose up to 3. \"}\n        {selected.length}\n        {\" selected.\"}\n      </p>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-selection-limit-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L71",
+    "assetsHref": "",
+    "code": "import { TagGroup } from \"@/components/ui/tag-group\";\n\nexport default function Example() {\n  return (\n    <TagGroup\n      variant=\"subtle\"\n      aria-label=\"Research topics\"\n      defaultValue={[\"product\"]}\n    >\n      <TagGroup.Item value=\"product\">Product</TagGroup.Item>\n      <TagGroup.Item value=\"engineering\">Engineering</TagGroup.Item>\n      <TagGroup.Item value=\"research\">Research</TagGroup.Item>\n    </TagGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-subtle-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L77",
+    "assetsHref": "",
+    "code": "import { TagGroup } from \"@/components/ui/tag-group\";\n\nexport default function Example() {\n  return (\n    <TagGroup\n      variant=\"underline\"\n      aria-label=\"Research topics\"\n      defaultValue={[\"product\"]}\n    >\n      <TagGroup.Item value=\"product\">Product</TagGroup.Item>\n      <TagGroup.Item value=\"engineering\">Engineering</TagGroup.Item>\n      <TagGroup.Item value=\"research\">Research</TagGroup.Item>\n    </TagGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-bottom-border-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L83",
+    "assetsHref": "",
+    "code": "import { TagGroup } from \"@/components/ui/tag-group\";\n\nexport default function Example() {\n  return (\n    <TagGroup\n      aria-label=\"Topics with leading icons\"\n      defaultValue={[\"research\"]}\n    >\n      <TagGroup.Item value=\"research\" indicator=\"plus\">\n        Research\n      </TagGroup.Item>\n      <TagGroup.Item value=\"engineering\" indicator=\"plus\">\n        Engineering\n      </TagGroup.Item>\n      <TagGroup.Item value=\"writing\" indicator=\"plus\">\n        Writing\n      </TagGroup.Item>\n    </TagGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-leading-plus-and-check-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L89",
+    "assetsHref": "",
+    "code": "import { TagGroup } from \"@/components/ui/tag-group\";\n\nexport default function Example() {\n  return (\n    <TagGroup\n      aria-label=\"Topics with trailing icons\"\n      defaultValue={[\"research\"]}\n    >\n      <TagGroup.Item\n        value=\"research\"\n        indicator=\"plus\"\n        indicatorPlacement=\"trailing\"\n      >\n        Research\n      </TagGroup.Item>\n      <TagGroup.Item\n        value=\"engineering\"\n        indicator=\"plus\"\n        indicatorPlacement=\"trailing\"\n      >\n        Engineering\n      </TagGroup.Item>\n      <TagGroup.Item\n        value=\"writing\"\n        indicator=\"plus\"\n        indicatorPlacement=\"trailing\"\n      >\n        Writing\n      </TagGroup.Item>\n    </TagGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-trailing-plus-and-check-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L95",
+    "assetsHref": "",
+    "code": "import { TagGroup } from \"@/components/ui/tag-group\";\n\nexport default function Example() {\n  return (\n    <TagGroup aria-label=\"Topics without icons\" defaultValue={[\"research\"]}>\n      <TagGroup.Item value=\"research\" indicator=\"none\">\n        Research\n      </TagGroup.Item>\n      <TagGroup.Item value=\"engineering\" indicator=\"none\">\n        Engineering\n      </TagGroup.Item>\n    </TagGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-without-icons-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L101",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TagGroup } from \"@/components/ui/tag-group\";\n\nexport default function Example() {\n  const [custom, setCustom] = useState([]);\n  const options = [\"Bug\", \"Feature\", \"Research\", \"Documentation\", ...custom];\n  const [selected, setSelected] = useState([\"Bug\"]);\n  const [draft, setDraft] = useState(\"\");\n  const addLabel = () => {\n    const tag = draft.trim();\n    if (!tag || selected.length >= 5) return;\n    if (!options.includes(tag)) setCustom((current) => [...current, tag]);\n    setSelected((current) =>\n      [.../* @__PURE__ */ new Set([...current, tag])].slice(0, 5),\n    );\n    setDraft(\"\");\n  };\n  return (\n    <TagGroup\n      aria-label=\"Project labels\"\n      value={selected}\n      onValueChange={setSelected}\n      max={5}\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      {options.map((tag) => (\n        <TagGroup.Item\n          key={tag}\n          value={tag}\n          aria-description={custom.includes(tag) ? \"Custom label\" : undefined}\n          onRemove={\n            custom.includes(tag)\n              ? () => {\n                  setCustom((current) =>\n                    current.filter((item) => item !== tag),\n                  );\n                  setSelected((current) =>\n                    current.filter((item) => item !== tag),\n                  );\n                }\n              : undefined\n          }\n          removeLabel={`Remove custom label ${tag}`}\n        >\n          {tag}\n        </TagGroup.Item>\n      ))}\n      <TagGroup.Input\n        aria-label=\"Add a project label\"\n        placeholder=\"Add a label…\"\n        value={draft}\n        onChange={(event) => setDraft(event.target.value)}\n        disabled={selected.length >= 5}\n        onSubmit={addLabel}\n        submitLabel=\"Add project label\"\n      />\n    </TagGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-custom-entry-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L107",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TagGroup } from \"@/components/ui/tag-group\";\nimport { Button } from \"@/components/ui/button\";\nimport { ChevronDown } from \"lucide-react\";\n\nexport default function Example() {\n  const [visible, setVisible] = useState(3);\n  const options = [\"Search\", \"Files\", \"Code\", \"Images\", \"Voice\", \"Data\"];\n  return (\n    <TagGroup\n      aria-label=\"Assistant capabilities\"\n      defaultValue={[\"Search\"]}\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      {options.slice(0, visible).map((option) => (\n        <TagGroup.Item key={option} value={option}>\n          {option}\n        </TagGroup.Item>\n      ))}\n      {visible < options.length && (\n        <Button\n          type=\"button\"\n          variant=\"outline\"\n          size=\"base\"\n          trailingIcon={<ChevronDown />}\n          onClick={() =>\n            setVisible((count) => Math.min(options.length, count + 3))\n          }\n        >\n          {Math.min(3, options.length - visible)}\n          {\" more\"}\n        </Button>\n      )}\n    </TagGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-more-options-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L113",
+    "assetsHref": "",
+    "code": "import { TagGroup } from \"@/components/ui/tag-group\";\n\nexport default function Example() {\n  return (\n    <TagGroup aria-label=\"Available interests\" defaultValue={[\"research\"]}>\n      <TagGroup.Item value=\"research\">Research</TagGroup.Item>\n      <TagGroup.Item value=\"engineering\">Engineering</TagGroup.Item>\n      <TagGroup.Item value=\"data\" disabled>\n        Data · unavailable\n      </TagGroup.Item>\n    </TagGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-unavailable-tags-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L119",
+    "assetsHref": "",
+    "code": "import { TagGroup } from \"@/components/ui/tag-group\";\n\nexport default function Example() {\n  return (\n    <TagGroup\n      aria-label=\"Long interests\"\n      defaultValue={[\"strategy\"]}\n      style={{\n        width: 300,\n        maxWidth: \"100%\",\n      }}\n    >\n      <TagGroup.Item value=\"strategy\">\n        Product strategy and discovery\n      </TagGroup.Item>\n      <TagGroup.Item value=\"engineering\">Engineering</TagGroup.Item>\n      <TagGroup.Item value=\"workflows\">\n        AI-assisted research workflows\n      </TagGroup.Item>\n    </TagGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-long-labels-12.jsx"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/tag-group.mdx#L125",
+    "assetsHref": "",
+    "code": "import { TagGroup } from \"@/components/ui/tag-group\";\n\nexport default function Example() {\n  return (\n    <TagGroup\n      layout=\"scroll\"\n      aria-label=\"Work interests\"\n      defaultValue={[\"design\"]}\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      <TagGroup.Item value=\"design\">Product design</TagGroup.Item>\n      <TagGroup.Item value=\"engineering\">Engineering</TagGroup.Item>\n      <TagGroup.Item value=\"research\">Research</TagGroup.Item>\n      <TagGroup.Item value=\"writing\">Writing</TagGroup.Item>\n      <TagGroup.Item value=\"data\">Data</TagGroup.Item>\n    </TagGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-group-horizontal-scroll-13.jsx"
+  }
+}

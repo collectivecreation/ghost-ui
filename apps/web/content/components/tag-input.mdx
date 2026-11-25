@@ -1,0 +1,110 @@
+---
+title: "Tag input"
+lede: "Enter, validate, and remove short values."
+crumb: "Tag input"
+description: "Enter, validate, and remove short values."
+---
+
+import Demo, { SubtleInput, BottomBorderInput, Suggestions, LimitedInput, ValidatedInput, ControlledInput, DisabledInput, ReadOnlyInput } from "@web/demos/ui/tag-input";
+import source from "@web/demos/ui/tag-input.tsx?raw";
+import css from "@/components/ui/tag-input.css?raw";
+import { exampleSource } from "@web/docs/example-source";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/tag-input.json";
+import { ParticipantTagInputDemo } from "@web/demos/ui/calendar-input-variants";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="tag-input-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="tag-input-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Tag input for editable values. Add suggestions when users can search existing values and create their own. Use Tag group when all available options should stay visible. Enter, comma, Tab or leaving the field commits text. Pasted comma/newline values preserve accepted entries and retain the rejected suffix. Backspace in an empty input removes the last tag. Composition input remains uninterrupted. Give the input a visible associated label; disabled omits values from form submission and readOnly preserves them.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Chip input, Token input.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="tag-input" />
+
+Install `fieldset` or `field` as well when using the labelled example compositions.
+
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { TagInput } from \"@/components/ui/tag-input\";\n\nexport function TagInputExample() {\n  return (\n    <TagInput\n      aria-label=\"Knowledge labels\"\n      name=\"labels\"\n      defaultValue={[\"Research\"]}\n    />\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+`TagInput` is a single public component. It renders selected values and the editable input; use [Tag item](/components/tag-item) when composing individual tag parts yourself.
+
+## Examples [#examples]
+
+### Suggestions and creation [#suggestions]
+
+Search known labels or create a new value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="tag-input-suggestions-and-creation-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="tag-input-suggestions-and-creation-2.jsx"><Suggestions /></Preview>
+
+### Appearance [#appearance]
+
+The Preview uses an outline surface. Use `surfaceVariant` to change the input boundary; the selected tags retain their own readable surfaces and removal feedback.
+
+#### Subtle [#subtle]
+
+Keep value chips distinct from the input surface. Remove controls retain their own hover and focus feedback.
+
+<Preview code={DOC_EXAMPLES["preview-3"].code} filename="tag-input-subtle-3.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="tag-input-subtle-3.css" sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref}><SubtleInput /></Preview>
+
+#### Bottom border [#bottom-border]
+
+Use `surfaceVariant="underline"` for a bottom boundary without changing entry, validation or removal.
+
+<Preview code={DOC_EXAMPLES["preview-4"].code} filename="tag-input-bottom-border-4.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="tag-input-bottom-border-4.css" sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref}><BottomBorderInput /></Preview>
+
+### Selection limit [#limit]
+
+Pass the existing Field.Description to `description`. The same helper shows the limit and turns red after a rejection. A rejected value stays available to correct after removing a tag.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="tag-input-selection-limit-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="tag-input-selection-limit-5.jsx"><LimitedInput /></Preview>
+
+### Validate new values [#validation]
+
+Use `validateValue` to accept or reject new labels. This example also uses `invalid` to mark drafts longer than 20 characters; the existing description shows the limit.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="tag-input-validate-new-values-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="tag-input-validate-new-values-6.jsx"><ValidatedInput /></Preview>
+
+### Controlled values and query [#controlled]
+
+Control selected values and draft text independently.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="tag-input-controlled-values-and-query-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="tag-input-controlled-values-and-query-7.jsx"><ControlledInput /></Preview>
+
+### Disabled [#disabled]
+
+Editing and removal are disabled; values are not submitted.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="tag-input-disabled-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="tag-input-disabled-8.jsx"><DisabledInput /></Preview>
+
+### Read only [#readonly]
+
+Keep values focusable and submitted while blocking edits.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="tag-input-read-only-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="tag-input-read-only-9.jsx"><ReadOnlyInput /></Preview>
+
+### Composition: people with optional status [#participants]
+
+Use vertical layout for named records. Search stays above the selected values. Values remain participant IDs; `getValueLabel` supplies visible names, `renderLeading` adds an Avatar or icon before each selected name and its search suggestion, and `renderActions` adds caller-owned controls to each row. This example only accepts the listed participant IDs.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="tag-input-composition-people-with-optional-status-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="tag-input-composition-people-with-optional-status-10.jsx"><ParticipantTagInputDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[{"name": "value / defaultValue", "type": "string[]", "description": "Controlled values or initial uncontrolled values. Exact case is preserved; blank and duplicate entries are ignored."}, {"name": "onValueChange", "type": "(values: string[]) => void", "description": "Receives a proposed change. Controlled state stays caller-owned."}, {"name": "query / defaultQuery / onQueryChange", "type": "string / string / (query: string) => void", "description": "Control or initialize the draft independently of selected values."}, {"name": "suggestions", "type": "readonly string[] | undefined", "description": "Optional searchable suggestions. New text can still create a value."}, {"name": "layout", "type": "\"inline\" | \"vertical\"", "default": "\"inline\"", "description": "Show values in the existing wrapping layout or in full-width rows."}, {"name": "getValueLabel", "type": "(value: string) => string", "description": "Resolve accepted values and suggestions to display names. Values and callbacks remain unchanged."}, {"name": "renderLeading", "type": "(value: string) => ReactNode", "description": "Render an identity or icon before each selected value in either layout and before each existing suggestion. New-value creation rows keep their text prompt."}, {"name": "renderActions", "type": "(value: string) => ReactNode", "description": "Render caller-owned row actions after the canonical remove control. Actions are absent when disabled or readOnly."}, {"name": "surfaceVariant", "type": "\"outline\" | \"subtle\" | \"underline\"", "default": "\"outline\"", "description": "Select the control surface while preserving the default outline appearance."}, {"name": "maxValues", "type": "number | undefined", "description": "Non-negative whole-number cap; 0 blocks additions. Invalid limits fail closed."}, {"name": "validateValue", "type": "(value, acceptedValues) => boolean", "description": "Validates each new tag against the already accepted values."}, {"name": "invalid", "type": "boolean", "default": "false", "description": "Marks caller-owned validation state invalid, including while the draft is being edited."}, {"name": "description", "type": "ReactElement", "description": "Existing helper element, such as Field.Description. Rendered once beside the editor, linked through aria-describedby, and given data-validation-state=invalid on rejection. Its text, explicit ID and ref are preserved. Editing, removal or acceptance clears the rejection state. Without it, rejection uses the default feedback paragraph."}, {"name": "labels", "type": "TagInputLabels", "description": "Override input, removal, invalid-value and limit announcements and default feedback text."}, {"name": "variant", "type": "\"default\" | \"error\"", "description": "The error compatibility value also marks the editor invalid; use `invalid` for validation state."}, {"name": "disabled / readOnly", "type": "boolean = false", "description": "Disabled omits values; readOnly preserves submitted values and blocks edits."}, {"name": "name / id / ref / native input props", "type": "native input attributes", "description": "name submits one value per tag. ref targets the editable input. aria-describedby is preserved with feedback. Uncontrolled form reset restores defaults."}]} />

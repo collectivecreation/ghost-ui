@@ -1,0 +1,156 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L20",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <Notice dismissible />\n    </div>\n  );\n}\n\nfunction Notice({ dismissible = false, actionPosition }) {\n  const [visible, setVisible] = useState(true);\n  return visible ? (\n    <Banner\n      title=\"Knowledge is up to date\"\n      actionPosition={undefined}\n      onDismiss={() => setVisible(false)}\n    >\n      24 sources are ready for your next conversation.\n    </Banner>\n  ) : (\n    <p role=\"status\">Notice dismissed.</p>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L45",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <Notice />\n    </div>\n  );\n}\n\nfunction Notice({ dismissible = false, actionPosition }) {\n  const [visible, setVisible] = useState(true);\n  return visible ? (\n    <Banner\n      title=\"Knowledge is up to date\"\n      actionPosition={undefined}\n      onDismiss={undefined}\n    >\n      24 sources are ready for your next conversation.\n    </Banner>\n  ) : (\n    <p role=\"status\">Notice dismissed.</p>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-basic-usage-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L67",
+    "assetsHref": "",
+    "code": "import { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <Banner icon={null} title=\"Knowledge is up to date\">\n        24 sources are ready for your next conversation.\n      </Banner>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-text-only-banner-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L73",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <Notice dismissible />\n    </div>\n  );\n}\n\nfunction Notice({ dismissible = false, actionPosition }) {\n  const [visible, setVisible] = useState(true);\n  return visible ? (\n    <Banner\n      title=\"Knowledge is up to date\"\n      actionPosition={undefined}\n      onDismiss={() => setVisible(false)}\n    >\n      24 sources are ready for your next conversation.\n    </Banner>\n  ) : (\n    <p role=\"status\">Notice dismissed.</p>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-removable-banner-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L79",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <ActionNotice />\n    </div>\n  );\n}\n\nfunction ActionNotice({\n  tone = \"neutral\",\n  dismissible = false,\n  multiple = false,\n  buttonVariant = \"solid\",\n  ...layout\n}) {\n  const [visible, setVisible] = useState(true);\n  const [reviewed, setReviewed] = useState(false);\n  if (!visible) return <p role=\"status\">Notice dismissed.</p>;\n  return (\n    <Banner\n      {...layout}\n      tone={\"neutral\"}\n      title={reviewed ? \"Sources reviewed\" : \"Knowledge is ready\"}\n      onDismiss={undefined}\n      actions={\n        <>\n          <Button\n            variant={\"solid\"}\n            size=\"sm\"\n            disabled={reviewed}\n            onClick={() => setReviewed(true)}\n          >\n            {reviewed ? \"Reviewed\" : \"View sources\"}\n          </Button>\n          {false}\n        </>\n      }\n    >\n      {reviewed\n        ? \"The source review is complete.\"\n        : \"24 sources are ready for your next conversation.\"}\n    </Banner>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-action-banner-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L85",
+    "assetsHref": "",
+    "code": "import { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <Banner>Your sources are ready for the next conversation.</Banner>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-description-only-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L91",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <Notice dismissible actionPosition=\"bottom\" />\n    </div>\n  );\n}\n\nfunction Notice({ dismissible = false, actionPosition }) {\n  const [visible, setVisible] = useState(true);\n  return visible ? (\n    <Banner\n      title=\"Knowledge is up to date\"\n      actionPosition={\"bottom\"}\n      onDismiss={() => setVisible(false)}\n    >\n      24 sources are ready for your next conversation.\n    </Banner>\n  ) : (\n    <p role=\"status\">Notice dismissed.</p>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-close-without-actions-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L95",
+    "assetsHref": "",
+    "code": "export default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <p role=\"status\">Notice dismissed.</p>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-dismissed-state-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L101",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <ActionNotice tone=\"warning\" />\n    </div>\n  );\n}\n\nfunction ActionNotice({\n  tone = \"neutral\",\n  dismissible = false,\n  multiple = false,\n  buttonVariant = \"solid\",\n  ...layout\n}) {\n  const [visible, setVisible] = useState(true);\n  const [reviewed, setReviewed] = useState(false);\n  if (!visible) return <p role=\"status\">Notice dismissed.</p>;\n  return (\n    <Banner\n      {...layout}\n      tone={\"warning\"}\n      title={reviewed ? \"Sources reviewed\" : \"3 sources need attention\"}\n      onDismiss={undefined}\n      actions={\n        <>\n          <Button\n            variant={\"solid\"}\n            size=\"sm\"\n            disabled={reviewed}\n            onClick={() => setReviewed(true)}\n          >\n            {reviewed ? \"Reviewed\" : \"Review sources\"}\n          </Button>\n          {false}\n        </>\n      }\n    >\n      {reviewed\n        ? \"The source review is complete.\"\n        : \"Reconnect the sources to include the latest changes.\"}\n    </Banner>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-warning-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L105",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <ActionNotice tone=\"success\" />\n    </div>\n  );\n}\n\nfunction ActionNotice({\n  tone = \"neutral\",\n  dismissible = false,\n  multiple = false,\n  buttonVariant = \"solid\",\n  ...layout\n}) {\n  const [visible, setVisible] = useState(true);\n  const [reviewed, setReviewed] = useState(false);\n  if (!visible) return <p role=\"status\">Notice dismissed.</p>;\n  return (\n    <Banner\n      {...layout}\n      tone={\"success\"}\n      title={reviewed ? \"Sources reviewed\" : \"Sources connected\"}\n      onDismiss={undefined}\n      actions={\n        <>\n          <Button\n            variant={\"solid\"}\n            size=\"sm\"\n            disabled={reviewed}\n            onClick={() => setReviewed(true)}\n          >\n            {reviewed ? \"Reviewed\" : \"View sources\"}\n          </Button>\n          {false}\n        </>\n      }\n    >\n      {reviewed\n        ? \"The source review is complete.\"\n        : \"Your assistant can reference the project knowledge.\"}\n    </Banner>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-success-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L109",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <ActionNotice tone=\"danger\" />\n    </div>\n  );\n}\n\nfunction ActionNotice({\n  tone = \"neutral\",\n  dismissible = false,\n  multiple = false,\n  buttonVariant = \"solid\",\n  ...layout\n}) {\n  const [visible, setVisible] = useState(true);\n  const [reviewed, setReviewed] = useState(false);\n  if (!visible) return <p role=\"status\">Notice dismissed.</p>;\n  return (\n    <Banner\n      {...layout}\n      tone={\"danger\"}\n      title={reviewed ? \"Sources reviewed\" : \"Source sync failed\"}\n      onDismiss={undefined}\n      actions={\n        <>\n          <Button\n            variant={\"solid\"}\n            size=\"sm\"\n            disabled={reviewed}\n            onClick={() => setReviewed(true)}\n          >\n            {reviewed ? \"Reviewed\" : \"Retry\"}\n          </Button>\n          {false}\n        </>\n      }\n    >\n      {reviewed\n        ? \"The source review is complete.\"\n        : \"Check the source connection and retry.\"}\n    </Banner>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-danger-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L113",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <ActionNotice tone=\"primary\" />\n    </div>\n  );\n}\n\nfunction ActionNotice({\n  tone = \"neutral\",\n  dismissible = false,\n  multiple = false,\n  buttonVariant = \"solid\",\n  ...layout\n}) {\n  const [visible, setVisible] = useState(true);\n  const [reviewed, setReviewed] = useState(false);\n  if (!visible) return <p role=\"status\">Notice dismissed.</p>;\n  return (\n    <Banner\n      {...layout}\n      tone={\"primary\"}\n      title={reviewed ? \"Sources reviewed\" : \"Workspace update\"}\n      onDismiss={undefined}\n      actions={\n        <>\n          <Button\n            variant={\"solid\"}\n            size=\"sm\"\n            disabled={reviewed}\n            onClick={() => setReviewed(true)}\n          >\n            {reviewed ? \"Reviewed\" : \"View update\"}\n          </Button>\n          {false}\n        </>\n      }\n    >\n      {reviewed\n        ? \"The source review is complete.\"\n        : \"Shared knowledge is available to your team.\"}\n    </Banner>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-primary-12.jsx"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L119",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <ActionNotice tone=\"warning\" buttonVariant=\"ghost\" />\n    </div>\n  );\n}\n\nfunction ActionNotice({\n  tone = \"neutral\",\n  dismissible = false,\n  multiple = false,\n  buttonVariant = \"solid\",\n  ...layout\n}) {\n  const [visible, setVisible] = useState(true);\n  const [reviewed, setReviewed] = useState(false);\n  if (!visible) return <p role=\"status\">Notice dismissed.</p>;\n  return (\n    <Banner\n      {...layout}\n      tone={\"warning\"}\n      title={reviewed ? \"Sources reviewed\" : \"3 sources need attention\"}\n      onDismiss={undefined}\n      actions={\n        <>\n          <Button\n            variant={\"ghost\"}\n            size=\"sm\"\n            disabled={reviewed}\n            onClick={() => setReviewed(true)}\n          >\n            {reviewed ? \"Reviewed\" : \"Review sources\"}\n          </Button>\n          {false}\n        </>\n      }\n    >\n      {reviewed\n        ? \"The source review is complete.\"\n        : \"Reconnect the sources to include the latest changes.\"}\n    </Banner>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-ghost-action-13.jsx"
+  },
+  "preview-14": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L129",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <ActionNotice tone=\"warning\" actionPosition=\"bottom\" dismissible />\n    </div>\n  );\n}\n\nfunction ActionNotice({\n  tone = \"neutral\",\n  dismissible = false,\n  multiple = false,\n  buttonVariant = \"solid\",\n  ...layout\n}) {\n  const [visible, setVisible] = useState(true);\n  const [reviewed, setReviewed] = useState(false);\n  if (!visible) return <p role=\"status\">Notice dismissed.</p>;\n  return (\n    <Banner\n      {...layout}\n      tone={\"warning\"}\n      title={reviewed ? \"Sources reviewed\" : \"3 sources need attention\"}\n      onDismiss={() => setVisible(false)}\n      actions={\n        <>\n          <Button\n            variant={\"solid\"}\n            size=\"sm\"\n            disabled={reviewed}\n            onClick={() => setReviewed(true)}\n          >\n            {reviewed ? \"Reviewed\" : \"Review sources\"}\n          </Button>\n          {false}\n        </>\n      }\n    >\n      {reviewed\n        ? \"The source review is complete.\"\n        : \"Reconnect the sources to include the latest changes.\"}\n    </Banner>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-bottom-actions-14.jsx"
+  },
+  "preview-15": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L135",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <ActionNotice tone=\"primary\" iconPosition=\"top\" dismissible />\n    </div>\n  );\n}\n\nfunction ActionNotice({\n  tone = \"neutral\",\n  dismissible = false,\n  multiple = false,\n  buttonVariant = \"solid\",\n  ...layout\n}) {\n  const [visible, setVisible] = useState(true);\n  const [reviewed, setReviewed] = useState(false);\n  if (!visible) return <p role=\"status\">Notice dismissed.</p>;\n  return (\n    <Banner\n      {...layout}\n      tone={\"primary\"}\n      title={reviewed ? \"Sources reviewed\" : \"Workspace update\"}\n      onDismiss={() => setVisible(false)}\n      actions={\n        <>\n          <Button\n            variant={\"solid\"}\n            size=\"sm\"\n            disabled={reviewed}\n            onClick={() => setReviewed(true)}\n          >\n            {reviewed ? \"Reviewed\" : \"View update\"}\n          </Button>\n          {false}\n        </>\n      }\n    >\n      {reviewed\n        ? \"The source review is complete.\"\n        : \"Shared knowledge is available to your team.\"}\n    </Banner>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-top-icon-15.jsx"
+  },
+  "preview-16": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L141",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <ActionNotice\n        tone=\"danger\"\n        iconPosition=\"top\"\n        actionPosition=\"bottom\"\n        buttonVariant=\"ghost\"\n        dismissible\n      />\n    </div>\n  );\n}\n\nfunction ActionNotice({\n  tone = \"neutral\",\n  dismissible = false,\n  multiple = false,\n  buttonVariant = \"solid\",\n  ...layout\n}) {\n  const [visible, setVisible] = useState(true);\n  const [reviewed, setReviewed] = useState(false);\n  if (!visible) return <p role=\"status\">Notice dismissed.</p>;\n  return (\n    <Banner\n      {...layout}\n      tone={\"danger\"}\n      title={reviewed ? \"Sources reviewed\" : \"Source sync failed\"}\n      onDismiss={() => setVisible(false)}\n      actions={\n        <>\n          <Button\n            variant={\"ghost\"}\n            size=\"sm\"\n            disabled={reviewed}\n            onClick={() => setReviewed(true)}\n          >\n            {reviewed ? \"Reviewed\" : \"Retry\"}\n          </Button>\n          {false}\n        </>\n      }\n    >\n      {reviewed\n        ? \"The source review is complete.\"\n        : \"Check the source connection and retry.\"}\n    </Banner>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-top-icon-and-bottom-actions-16.jsx"
+  },
+  "preview-17": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L147",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <ActionNotice actionPosition=\"bottom\" multiple dismissible />\n    </div>\n  );\n}\n\nfunction ActionNotice({\n  tone = \"neutral\",\n  dismissible = false,\n  multiple = false,\n  buttonVariant = \"solid\",\n  ...layout\n}) {\n  const [visible, setVisible] = useState(true);\n  const [reviewed, setReviewed] = useState(false);\n  if (!visible) return <p role=\"status\">Notice dismissed.</p>;\n  return (\n    <Banner\n      {...layout}\n      tone={\"neutral\"}\n      title={reviewed ? \"Sources reviewed\" : \"Knowledge is ready\"}\n      onDismiss={() => setVisible(false)}\n      actions={\n        <>\n          <Button\n            variant={\"solid\"}\n            size=\"sm\"\n            disabled={reviewed}\n            onClick={() => setReviewed(true)}\n          >\n            {reviewed ? \"Reviewed\" : \"View sources\"}\n          </Button>\n          <Button variant=\"ghost\" size=\"sm\" onClick={() => setVisible(false)}>\n            Later\n          </Button>\n        </>\n      }\n    >\n      {reviewed\n        ? \"The source review is complete.\"\n        : \"24 sources are ready for your next conversation.\"}\n    </Banner>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-multiple-actions-17.jsx"
+  },
+  "preview-18": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L151",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <ActionNotice\n        tone=\"success\"\n        icon={null}\n        actionPosition=\"bottom\"\n        dismissible\n      />\n    </div>\n  );\n}\n\nfunction ActionNotice({\n  tone = \"neutral\",\n  dismissible = false,\n  multiple = false,\n  buttonVariant = \"solid\",\n  ...layout\n}) {\n  const [visible, setVisible] = useState(true);\n  const [reviewed, setReviewed] = useState(false);\n  if (!visible) return <p role=\"status\">Notice dismissed.</p>;\n  return (\n    <Banner\n      {...layout}\n      tone={\"success\"}\n      title={reviewed ? \"Sources reviewed\" : \"Sources connected\"}\n      onDismiss={() => setVisible(false)}\n      actions={\n        <>\n          <Button\n            variant={\"solid\"}\n            size=\"sm\"\n            disabled={reviewed}\n            onClick={() => setReviewed(true)}\n          >\n            {reviewed ? \"Reviewed\" : \"View sources\"}\n          </Button>\n          {false}\n        </>\n      }\n    >\n      {reviewed\n        ? \"The source review is complete.\"\n        : \"Your assistant can reference the project knowledge.\"}\n    </Banner>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-without-leading-icon-18.jsx"
+  },
+  "preview-19": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L155",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  const [visible, setVisible] = useState(true);\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      {visible ? (\n        <Banner\n          tone=\"primary\"\n          title=\"Workspace update\"\n          actionPosition=\"bottom\"\n          onDismiss={() => setVisible(false)}\n          actions={\n            <Button variant=\"solid\" size=\"sm\" onClick={() => setVisible(false)}>\n              Review project sources\n            </Button>\n          }\n        >\n          Your research assistant can now use the interview notes and source\n          summaries that your team added to the project this week.\n        </Banner>\n      ) : (\n        <p role=\"status\">Notice dismissed.</p>\n      )}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-long-content-19.jsx"
+  },
+  "preview-20": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L165",
+    "assetsHref": "",
+    "code": "import { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <Banner title=\"Sources connected\">\n        Your assistant can use the project knowledge.\n      </Banner>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-content-width-20.jsx"
+  },
+  "preview-21": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L171",
+    "assetsHref": "",
+    "code": "import { Banner } from \"@/components/ui/banner\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <Banner width=\"fill\" title=\"Sources connected\">\n        Your assistant can use the project knowledge.\n      </Banner>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-fill-width-21.jsx"
+  },
+  "preview-22": {
+    "sourcePath": "apps/web/content/components/banner.mdx#L181",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Banner } from \"@/components/ui/banner\";\nimport { Skeleton } from \"@/components/ui/skeleton\";\n\nexport default function Example() {\n  const [headerVisible, setHeaderVisible] = useState(true);\n  const [footerVisible, setFooterVisible] = useState(true);\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        alignItems: \"center\",\n      }}\n      data-preview-wide\n    >\n      <div\n        style={{\n          position: \"relative\",\n          isolation: \"isolate\",\n          height: \"calc(8 * var(--space-10))\",\n          width: \"100%\",\n          overflowY: \"auto\",\n          background: \"var(--background)\",\n        }}\n        role=\"region\"\n        aria-label=\"Page with header and footer announcements\"\n        tabIndex={0}\n      >\n        {headerVisible && (\n          <Banner\n            placement=\"top\"\n            tone=\"primary\"\n            title=\"Header announcement\"\n            onDismiss={() => setHeaderVisible(false)}\n            dismissLabel=\"Dismiss header announcement\"\n          >\n            This banner stays at the top of the page.\n          </Banner>\n        )}\n        <div\n          style={{\n            display: \"grid\",\n            alignContent: \"start\",\n            minHeight: \"calc(10 * var(--space-10))\",\n            gap: \"var(--space-8)\",\n            padding: \"var(--space-8)\",\n          }}\n        >\n          <Skeleton\n            animation=\"none\"\n            style={{\n              width: \"40%\",\n            }}\n          />\n          <div\n            style={{\n              display: \"grid\",\n              gap: \"var(--space-4)\",\n            }}\n          >\n            <Skeleton animation=\"none\" />\n            <Skeleton\n              animation=\"none\"\n              style={{\n                width: \"94%\",\n              }}\n            />\n            <Skeleton\n              animation=\"none\"\n              style={{\n                width: \"76%\",\n              }}\n            />\n          </div>\n          <div\n            style={{\n              display: \"grid\",\n              gap: \"var(--space-4)\",\n            }}\n          >\n            <Skeleton animation=\"none\" />\n            <Skeleton\n              animation=\"none\"\n              style={{\n                width: \"90%\",\n              }}\n            />\n            <Skeleton\n              animation=\"none\"\n              style={{\n                width: \"64%\",\n              }}\n            />\n          </div>\n        </div>\n        {footerVisible && (\n          <Banner\n            placement=\"bottom\"\n            tone=\"primary\"\n            title=\"Footer announcement\"\n            onDismiss={() => setFooterVisible(false)}\n            dismissLabel=\"Dismiss footer announcement\"\n          >\n            This banner stays at the bottom of the page.\n          </Banner>\n        )}\n      </div>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "banner-header-and-footer-announcements-22.jsx"
+  }
+}

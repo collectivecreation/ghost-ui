@@ -1,0 +1,181 @@
+---
+title: "Fill in the blank"
+lede: "Complete a sentence with typed answers or choices."
+crumb: "Fill in the blank"
+description: "Complete a sentence with typed answers or choices."
+---
+
+import Demo, { ChoiceBlanksDemo, ChoiceSelectDemo, MultipleChoiceBlanksDemo, UnderlineTypedDemo, UnderlineChoiceDemo, WrapChoicesDemo, VerticalChoicesDemo, ScrollChoicesDemo, CheckedBlanksDemo, CorrectBlanksDemo, IncorrectBlanksDemo, HintBlanksDemo, RequiredBlanksDemo, DisabledBlanksDemo, SharedDragDemo } from "@web/demos/library/fill-in-the-blank";
+import basicSource from "@web/demos/library/fill-in-the-blank/basic.tsx?raw";
+import choiceSource from "@web/demos/library/fill-in-the-blank/choice.tsx?raw";
+import multipleSource from "@web/demos/library/fill-in-the-blank/multiple.tsx?raw";
+import underlineSource from "@web/demos/library/fill-in-the-blank/underline.tsx?raw";
+import layoutsSource from "@web/demos/library/fill-in-the-blank/layouts.tsx?raw";
+import selectSource from "@web/demos/library/fill-in-the-blank/select.tsx?raw";
+import checkingSource from "@web/demos/library/fill-in-the-blank/checking.tsx?raw";
+import statesSource from "@web/demos/library/fill-in-the-blank/states.tsx?raw";
+import sharedDragSource from "@web/demos/library/fill-in-the-blank/shared-drag.tsx?raw";
+import fillInTheBlankCss from "@/components/ui/fill-in-the-blank.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/fill-in-the-blank.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="fill-in-the-blank-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="fill-in-the-blank-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+<span id="accessibility"></span>
+Use typed blanks for open answers and a choice bank for a finite set. Give each slot an accessible label. The sentence supplies visible context; empty answers can remain text-free.
+
+Blanks share Input’s compact sizing and text scale. Filled answers use a solid stroke; empty typed blanks use dashes and empty choice targets use dots. Hover and focus change the existing stroke color while preserving its pattern.
+
+Choice values identify consumable answers. A selected choice stays visible and disabled in the bank. Click or tap another choice to replace it. Focus a blank and press its option key to assign, or Delete/Backspace to clear. Drag a choice onto an eligible blank to assign it directly. Keyboard dragging uses Enter to start, Tab between eligible targets, Enter to drop and Escape to cancel.
+
+Keep the answer key and checking action in your application. Supply status only after checking, and clear it when an answer changes. Put the checking action inside `FillInTheBlank`; result feedback and explicitly revealed hints follow it.
+
+## Installation [#installation]
+
+<RegistryInstall item="fill-in-the-blank" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={basicSource} language="tsx" />
+
+## Structures [#structure]
+
+<span id="anatomy"></span>
+`parts` contains text and stable, named slots. Typed answers compose Input. Choice answers compose a read-only Input and Button bank, or Select for the popup presentation. A hidden native select keeps bank answers available to form submission and required validation. The bank follows the focused choice slot.
+
+`children` holds caller-owned checking actions. Feedback and hints follow those actions. `FillInTheBlank` and `RankingField` share drag behavior internally; each owner keeps its own data and result policy.
+
+## Examples [#examples]
+
+### Answer mode
+
+#### Typed blanks [#typed]
+
+Use open text when the answer cannot be represented by a fixed choice list. Inputs use the shared default control height. Answer text stays centered. Boxes start at 100px, grow with their text, and stay within the sentence width. Empty boxes are dashed; filled boxes are solid.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="fill-in-the-blank-typed-blanks-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="fill-in-the-blank-typed-blanks-2.css"><Demo /></Preview>
+
+#### Choice answer bank [#choice]
+
+Keep finite choices visible below the sentence. Bank items have dotted borders and can be clicked, selected by key, or dragged into the answer box. Every empty answer box uses the same dashed Input surface. Filled boxes use a solid border. A drag grip appears inside the hovered or focused bank item.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="fill-in-the-blank-choice-answer-bank-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="fill-in-the-blank-choice-answer-bank-3.css"><ChoiceBlanksDemo /></Preview>
+
+#### Select presentation [#select]
+
+Use a popup when choices need less space. The values and single-use rule stay the same; dragging applies to the bank presentation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="fill-in-the-blank-select-presentation-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="fill-in-the-blank-select-presentation-4.css"><ChoiceSelectDemo /></Preview>
+
+#### Multiple choice targets [#multiple-choice]
+
+Focus either blank to choose its answer. The same option value can be used once across the sentence. Replacing or clearing an answer makes its old choice available again.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="fill-in-the-blank-multiple-choice-targets-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="fill-in-the-blank-multiple-choice-targets-5.css"><MultipleChoiceBlanksDemo /></Preview>
+
+### Appearance and layout
+
+#### Underline typed answers [#underline-typed]
+
+Use `variant="underline"` to give answers only a bottom boundary. The line stays thin: subtle at rest, darker on hover, and the theme accent on focus. Hover and focus add no background fill. Checked states use their result color.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="fill-in-the-blank-underline-typed-answers-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="fill-in-the-blank-underline-typed-answers-6.css"><UnderlineTypedDemo /></Preview>
+
+#### Underline choices [#underline-choice]
+
+The same variant applies to the answer box and bank. Empty answer lines are dashed; choice lines are dotted.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="fill-in-the-blank-underline-choices-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="fill-in-the-blank-underline-choices-7.css"><UnderlineChoiceDemo /></Preview>
+
+#### Horizontal wrap [#wrap]
+
+The default `choiceLayout="wrap"` moves choices onto another line when space runs out.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="fill-in-the-blank-horizontal-wrap-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="fill-in-the-blank-horizontal-wrap-8.css"><WrapChoicesDemo /></Preview>
+
+#### Vertical choices [#vertical]
+
+Use `choiceLayout="vertical"` for a list of choices.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="fill-in-the-blank-vertical-choices-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="fill-in-the-blank-vertical-choices-9.css"><VerticalChoicesDemo /></Preview>
+
+#### Horizontal scroll [#scroll]
+
+Use `choiceLayout="scroll"` to keep choices in one bounded row. Keyboard focus brings each choice into view.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="fill-in-the-blank-horizontal-scroll-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="fill-in-the-blank-horizontal-scroll-10.css"><ScrollChoicesDemo /></Preview>
+
+### Checking and hints
+
+#### Optional answer checking [#checking]
+
+The caller supplies the button and evaluates the answers. Basic use has no checking action.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="fill-in-the-blank-optional-answer-checking-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="fill-in-the-blank-optional-answer-checking-11.css"><CheckedBlanksDemo /></Preview>
+
+#### Correct answer [#correct]
+
+Apply `status="correct"` to checked answers. Editing clears the caller's result.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="fill-in-the-blank-correct-answer-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="fill-in-the-blank-correct-answer-12.css"><CorrectBlanksDemo /></Preview>
+
+#### Incorrect answer [#incorrect]
+
+Apply `status="incorrect"` to the wrong answer. This example gives feedback without revealing the answer key.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="fill-in-the-blank-incorrect-answer-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="fill-in-the-blank-incorrect-answer-13.css"><IncorrectBlanksDemo /></Preview>
+
+#### Incorrect answer with a hint [#hint]
+
+Set a slot's `hint` and `showHint` when your application chooses to reveal help. The hint appears below Check answer and stays associated with its input.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="fill-in-the-blank-incorrect-answer-with-a-hint-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="fill-in-the-blank-incorrect-answer-with-a-hint-14.css"><HintBlanksDemo /></Preview>
+
+### Required and disabled states
+
+#### Required answers [#states]
+
+Named values participate in native forms. Required empty answers prevent submission.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="fill-in-the-blank-required-answers-15.css" language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="fill-in-the-blank-required-answers-15.jsx"><RequiredBlanksDemo /></Preview>
+
+#### Disabled answers [#disabled]
+
+Use `disabled` to preserve a visible answer while preventing changes.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="fill-in-the-blank-disabled-answers-16.css" language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="fill-in-the-blank-disabled-answers-16.jsx"><DisabledBlanksDemo /></Preview>
+
+### Shared drag behavior
+
+#### Shared dragging behavior [#shared-drag]
+
+Ranking field uses the same drag transport for reordering. Its move controls remain available as an alternative.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="fill-in-the-blank-shared-dragging-behavior-17.css" language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="fill-in-the-blank-shared-dragging-behavior-17.jsx"><SharedDragDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Fill in the blank properties" rows={[
+  {name:"parts",type:"readonly FillInTheBlankPart[]",description:"Caller-owned text and stable, uniquely identified typed or choice slots.",required:true},
+  {name:"values",type:"Record<string, string>",description:"Controlled values indexed by slot ID. The caller owns reconciliation and checking.",required:false},
+  {name:"defaultValues",type:"Record<string, string>",description:"Initial values for uncontrolled use.",required:false},
+  {name:"onValuesChange",type:"(values, { id, kind }) => void",description:"Receives accepted changes. Clear stale status and hints here. No-op or unavailable choices emit no change.",required:false},
+  {name:"disabled",type:"boolean",default:"false",description:"Disables every answer, choice and drag target.",required:false},
+  {name:"variant",type:"\"outline\" | \"underline\"",default:"\"outline\"",description:"Full control boundary or bottom boundary only. Applies to answers and choices.",required:false},
+  {name:"choiceLayout",type:"\"wrap\" | \"vertical\" | \"scroll\"",default:"\"wrap\"",description:"Independent answer-bank layout. Ignored for the select presentation.",required:false},
+  {name:"choicePresentation",type:"\"bank\" | \"select\"",default:"\"bank\"",description:"Visible choice bank with dragging, or Select popup.",required:false},
+  {name:"children",type:"ReactNode",description:"Optional caller-owned checking actions. Feedback and hints follow this region.",required:false}
+]} />
+
+Text parts use `type="text"` and `text`. Slots use `type="slot"`, `id`, `kind="typed" | "choice"`, and `label`. Optional slot properties are `placeholder`, `disabled`, `required`, `status="correct" | "incorrect"`, `hint`, and `showHint` (false by default).
+
+Choice slots accept `options` with non-empty unique `value`, `label`, optional keyboard `key`, and optional `disabled`. The same `value` across choice slots identifies the same single-use answer. Keys default to A–Z for the first 26 choices; use explicit single-character keys for longer banks. Typed text does not consume choices. Caller-supplied values are preserved; pass valid choice values and avoid duplicate controlled assignments.
+
+Native div attributes, `className`, children and the div ref are forwarded. Bank shortcuts apply only to a focused read-only answer control and ignore modified or composing keys. No answer key, automatic grading or hint reveal is built in.

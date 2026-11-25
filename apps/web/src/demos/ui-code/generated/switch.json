@@ -1,0 +1,58 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/switch.mdx#L21",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Switch } from \"@/components/ui/switch\";\n\nexport default function Example() {\n  const [webSearch, setWebSearch] = useState(true);\n  const [citations, setCitations] = useState(true);\n  const [dark, setDark] = useState(false);\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-3)\",\n        width: \"min(360px, 100%)\",\n      }}\n    >\n      <Switch.Row\n        style={{\n          width: \"100%\",\n          justifyContent: \"space-between\",\n        }}\n      >\n        Web search\n        <Switch.Root checked={webSearch} onCheckedChange={setWebSearch}>\n          <Switch.Thumb />\n        </Switch.Root>\n      </Switch.Row>\n      <Switch.Row\n        style={{\n          width: \"100%\",\n          justifyContent: \"space-between\",\n        }}\n      >\n        Show citations\n        <Switch.Root\n          checked={citations}\n          onCheckedChange={setCitations}\n          data-icon=\"check-x\"\n        >\n          <Switch.Thumb />\n        </Switch.Root>\n      </Switch.Row>\n      <Switch.Row\n        style={{\n          width: \"100%\",\n          justifyContent: \"space-between\",\n        }}\n      >\n        Dark appearance\n        <Switch.Root checked={dark} onCheckedChange={setDark}>\n          <Switch.Thumb />\n        </Switch.Root>\n      </Switch.Row>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "switch-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/switch.mdx#L60",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Switch } from \"@/components/ui/switch\";\n\nexport default function Example() {\n  const [primary, setPrimary] = useState(true);\n  const [secondary, setSecondary] = useState(true);\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: 12,\n      }}\n    >\n      <Switch.Row\n        style={{\n          width: \"100%\",\n          justifyContent: \"space-between\",\n        }}\n      >\n        Web search\n        <Switch.Root\n          checked={primary}\n          data-variant=\"solid\"\n          onCheckedChange={setPrimary}\n        >\n          <Switch.Thumb />\n        </Switch.Root>\n      </Switch.Row>\n      <Switch.Row\n        style={{\n          width: \"100%\",\n          justifyContent: \"space-between\",\n        }}\n      >\n        Conversation context\n        <Switch.Root\n          checked={secondary}\n          data-variant=\"subtle\"\n          onCheckedChange={setSecondary}\n        >\n          <Switch.Thumb />\n        </Switch.Root>\n      </Switch.Row>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "switch-appearance-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/switch.mdx#L66",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Sun, Moon } from \"lucide-react\";\nimport { Switch } from \"@/components/ui/switch\";\n\nexport default function Example() {\n  const [dark, setDark] = useState(false);\n  return (\n    <span\n      style={{\n        display: \"inline-flex\",\n        alignItems: \"center\",\n        gap: \"var(--space-3)\",\n        color: \"var(--muted-foreground)\",\n      }}\n    >\n      <Sun\n        aria-hidden=\"true\"\n        size={20}\n        strokeWidth={1.5}\n        style={{\n          color: dark\n            ? \"color-mix(in srgb, var(--muted-foreground) 50%, var(--background))\"\n            : \"var(--muted-foreground)\",\n        }}\n      />\n      <Switch.Root\n        aria-label=\"Dark appearance\"\n        checked={dark}\n        onCheckedChange={setDark}\n      >\n        <Switch.Thumb />\n      </Switch.Root>\n      <Moon\n        aria-hidden=\"true\"\n        size={20}\n        strokeWidth={1.5}\n        style={{\n          color: dark\n            ? \"var(--muted-foreground)\"\n            : \"color-mix(in srgb, var(--muted-foreground) 50%, var(--background))\",\n        }}\n      />\n    </span>\n  );\n}\n",
+    "css": "",
+    "filename": "switch-labels-and-icons-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/switch.mdx#L72",
+    "assetsHref": "",
+    "code": "import { Switch } from \"@/components/ui/switch\";\n\nexport default function Example() {\n  return (\n    <Switch.Row\n      data-align=\"start\"\n      style={{\n        maxWidth: \"20rem\",\n      }}\n    >\n      <Switch.Root defaultChecked>\n        <Switch.Thumb />\n      </Switch.Root>\n      <span>\n        Send a weekly summary of activity from every project that I follow\n      </span>\n    </Switch.Row>\n  );\n}\n",
+    "css": "",
+    "filename": "switch-long-label-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/switch.mdx#L78",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Fieldset } from \"@/components/ui/fieldset\";\nimport { Switch } from \"@/components/ui/switch\";\nimport { CheckboxGroup } from \"@/components/ui/checkbox-group\";\nimport \"@/components/ui/label.css\";\n\nexport default function Example() {\n  const [enabled, setEnabled] = useState({\n    email: true,\n    sms: false,\n    push: false,\n  });\n  return (\n    <Fieldset.Root\n      style={{\n        minWidth: 0,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Fieldset.Legend className=\"ui-form-label\">\n        Notification settings\n      </Fieldset.Legend>\n      <CheckboxGroup.Rows\n        style={{\n          display: \"grid\",\n          gap: 4,\n          minWidth: 0,\n        }}\n      >\n        {options.map((option) => (\n          <Switch.Row key={option.key}>\n            <Switch.Root\n              checked={enabled[option.key]}\n              onCheckedChange={(checked) =>\n                setEnabled((previous) => ({\n                  ...previous,\n                  [option.key]: checked,\n                }))\n              }\n            >\n              <Switch.Thumb />\n            </Switch.Root>\n            {option.label}\n          </Switch.Row>\n        ))}\n      </CheckboxGroup.Rows>\n    </Fieldset.Root>\n  );\n}\n\nvar options = [\n  {\n    key: \"email\",\n    label: \"Email notifications\",\n  },\n  {\n    key: \"sms\",\n    label: \"SMS notifications\",\n  },\n  {\n    key: \"push\",\n    label: \"Push notifications\",\n  },\n];\n",
+    "css": "",
+    "filename": "switch-grouped-settings-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/switch.mdx#L84",
+    "assetsHref": "",
+    "code": "import { useEffect, useRef, useState } from \"react\";\nimport { Switch } from \"@/components/ui/switch\";\nimport { Button } from \"@/components/ui/button\";\n\nexport default function Example() {\n  const [checked, setChecked] = useState(false);\n  const [pending, setPending] = useState(false);\n  const [failedOnce, setFailedOnce] = useState(false);\n  const [error, setError] = useState(false);\n  const timer = useRef(undefined);\n  useEffect(\n    () => () => {\n      if (timer.current !== undefined) clearTimeout(timer.current);\n    },\n    [],\n  );\n  const save = (next) => {\n    setPending(true);\n    setError(false);\n    timer.current = setTimeout(() => {\n      setPending(false);\n      if (!failedOnce) {\n        setFailedOnce(true);\n        setError(true);\n      } else {\n        setChecked(next);\n      }\n    }, 500);\n  };\n  return (\n    <section\n      aria-busy={pending}\n      style={{\n        display: \"grid\",\n        gap: 8,\n        width: \"min(100%, 300px)\",\n      }}\n    >\n      <Switch.Row\n        style={{\n          width: \"100%\",\n          justifyContent: \"space-between\",\n        }}\n      >\n        Share usage data\n        <Switch.Root\n          checked={checked}\n          disabled={pending}\n          onCheckedChange={save}\n        >\n          <Switch.Thumb />\n        </Switch.Root>\n      </Switch.Row>\n      <span role={error ? \"alert\" : \"status\"}>\n        {pending\n          ? \"Saving setting\\u2026\"\n          : error\n            ? \"Could not save this setting.\"\n            : \"\"}\n      </span>\n      {error && (\n        <Button size=\"sm\" variant=\"subtle\" onClick={() => save(!checked)}>\n          Try again\n        </Button>\n      )}\n    </section>\n  );\n}\n",
+    "css": "",
+    "filename": "switch-controlled-save-with-failure-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/switch.mdx#L90",
+    "assetsHref": "",
+    "code": "import { Switch } from \"@/components/ui/switch\";\n\nexport default function Example() {\n  return (\n    <Switch.Row>\n      <Switch.Root disabled checked aria-label=\"Automatic backup\">\n        <Switch.Thumb />\n      </Switch.Root>\n      Automatic backup\n    </Switch.Row>\n  );\n}\n",
+    "css": "",
+    "filename": "switch-disabled-and-form-value-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/switch.mdx#L91",
+    "assetsHref": "",
+    "code": "import { useId, useState } from \"react\";\nimport { Switch } from \"@/components/ui/switch\";\nimport { Button } from \"@/components/ui/button\";\n\nexport default function Example() {\n  const id = useId();\n  const [result, setResult] = useState(\"\");\n  return (\n    <form\n      onSubmit={(event) => {\n        event.preventDefault();\n        setResult(\n          new FormData(event.currentTarget).has(\"summary\")\n            ? \"Weekly summary enabled.\"\n            : \"Weekly summary disabled.\",\n        );\n      }}\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-4)\",\n        width: \"min(100%, 20rem)\",\n      }}\n    >\n      <Switch.Row\n        style={{\n          width: \"100%\",\n        }}\n      >\n        <Switch.Root id={id} name=\"summary\" value=\"weekly\" defaultChecked>\n          <Switch.Thumb />\n        </Switch.Root>\n        Weekly summary\n      </Switch.Row>\n      <Button\n        type=\"submit\"\n        variant=\"solid\"\n        style={{\n          width: \"100%\",\n        }}\n      >\n        Save preference\n      </Button>\n      <span role=\"status\">{result}</span>\n    </form>\n  );\n}\n",
+    "css": "",
+    "filename": "switch-disabled-and-form-value-8.jsx"
+  }
+}

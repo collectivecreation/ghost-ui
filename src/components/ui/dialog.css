@@ -1,0 +1,74 @@
+.ui-dialog-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6) var(--space-4);
+}
+
+/* Region composition opts in; existing direct-child popup layouts stay intact. */
+.ui-dialog:has(> :is(.ui-overlay-header, .ui-overlay-core, .ui-overlay-footer)),
+.ui-dialog .ui-dialog-card:has(> :is(.ui-overlay-header, .ui-overlay-core, .ui-overlay-footer)) {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.ui-dialog-viewport > .ui-dialog {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  width: min(420px, 100%);
+  max-height: none;
+  margin: auto;
+}
+
+/* A closed Base UI popup can remain mounted briefly. Hide only that state.
+ * Entry visibility must not depend on animation frames in a background tab. */
+.ui-dialog[data-closed] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ui-dialog--inside-scroll {
+  max-height: min(360px, calc(100dvh - 2 * var(--space-6)));
+}
+
+.ui-dialog.ui-dialog--uncontained {
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.ui-dialog--uncontained > .ui-dialog-card {
+  width: 100%;
+  padding: var(--space-card-y) var(--space-card-x);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ui-dialog--uncontained > .ui-dialog-outside-action {
+  align-self: flex-end;
+  pointer-events: auto;
+}
+
+.ui-dialog[data-nested-dialog-open] {
+  opacity: 0.55;
+  transform: translate(-50%, calc(-50% - var(--space-4))) scale(0.97);
+}
+/* Grid viewports already center their popup; retain the legacy direct-popup transform above. */
+.ui-dialog-viewport > .ui-dialog[data-nested-dialog-open] {
+  transform: translateY(calc(-1 * var(--space-4))) scale(0.97);
+}
+.ui-dialog:not(.ui-dialog--uncontained) {
+  box-shadow: var(--shadow);
+}

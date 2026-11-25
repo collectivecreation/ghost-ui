@@ -1,0 +1,24 @@
+{
+  "name": "primitives",
+  "type": "registry:ui",
+  "title": "Primitives",
+  "description": "Link and table-of-contents primitives with token-owned styles.",
+  "registryDependencies": [
+    "ghost-tokens"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/primitives.tsx",
+      "type": "registry:ui",
+      "target": "@ui/primitives.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport \"./primitives.css\";\n\nfunction classes(...values: Array<string | undefined>) {\n  return values.filter(Boolean).join(\" \");\n}\n\nexport type LinkUnderline = \"auto\" | \"always\" | \"hover\" | \"none\";\n\n/**\n * Plain anchor with an explicit underline contract. \"auto\" underlines content\n * links; \"hover\" underlines on hover/focus for wayfinding; \"none\" never\n * underlines. Without an href the link reports aria-disabled (overridable).\n */\nexport function Link({\n  underline = \"auto\",\n  className,\n  href,\n  ...rest\n}: React.AnchorHTMLAttributes<HTMLAnchorElement> & {\n  underline?: LinkUnderline;\n}) {\n  const { [\"aria-disabled\"]: ariaDisabled, ...anchorProps } = rest;\n  return (\n    <a\n      href={href}\n      aria-disabled={ariaDisabled ?? (href ? undefined : true)}\n      className={classes(\"ui-link\", `ui-link--${underline}`, className)}\n      {...anchorProps}\n    />\n  );\n}\n"
+    },
+    {
+      "path": "src/components/ui/primitives.css",
+      "type": "registry:ui",
+      "target": "@ui/primitives.css",
+      "content": "@import \"./tokens.css\";\n\n/* Link primitive. EmptyState owns empty-state styling. */\n\n.ui-link {\n  color: var(--foreground);\n  text-decoration: underline;\n  text-underline-offset: 4px;\n}\n.ui-link--auto {\n  text-decoration: underline;\n}\n.ui-link--always {\n  text-decoration: underline;\n}\n.ui-link--hover {\n  text-decoration: none;\n}\n.ui-link--hover:focus-visible {\n  text-decoration: underline;\n}\n@media (hover: hover) {\n  .ui-link--hover:hover {\n    text-decoration: underline;\n  }\n}\n.ui-link--none {\n  text-decoration: none;\n}\n.ui-link:focus-visible {\n  outline: 2px solid var(--ring);\n  outline-offset: 2px;\n}\n.ui-link[aria-disabled=\"true\"] {\n  color: var(--muted-foreground);\n  cursor: default;\n}\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

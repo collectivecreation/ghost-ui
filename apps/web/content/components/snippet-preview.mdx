@@ -1,0 +1,138 @@
+---
+title: "Snippet preview"
+lede: "Show a working example with copyable source."
+crumb: "Snippet preview"
+description: "Show a working example with copyable source."
+---
+
+import { SnippetPreviewSpecimen } from "@web/demos/ui/snippet-preview";
+import { SnippetPreview } from "@/components/ui/snippet-preview";
+import previewCss1 from "@/components/ui/snippet-preview.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/snippet-preview.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="snippet-preview-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="snippet-preview-preview-1.css" maxWidth="wide">
+<SnippetPreviewSpecimen />
+</Preview>
+
+## Design guidance [#design-guidance]
+
+Use Snippet preview when a reader needs to try a rendered example and inspect its source. Use [Snippet](/components/snippet) for source or copyable text without a live stage. The displayed code should reproduce the current preview, including required imports, state and example styles.
+
+## Installation [#installation]
+
+<RegistryInstall item="snippet-preview" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { SnippetPreview } from \"@/components/ui/snippet-preview\";\n\nexport function SnippetPreviewExample() {\n  return (\n    <SnippetPreview code=\"<p>Hello</p>\" filename=\"hello.tsx\">\n      <p>Hello</p>\n    </SnippetPreview>\n  );\n}"} language="tsx" />
+
+The demo remains visible while its source starts collapsed. View Code reveals the headed Snippet and its Copy action. Collapse hides the source and Copy action. The preview owns the language/CSS source tabs and filename metadata; the composed Snippet owns disclosure, scrolling, syntax and copy feedback. The preview uses compact underline source tabs and omits the divider below its header.
+
+## Structures [#structure]
+
+`SnippetPreview` is one component: it places caller content in a preview stage and discloses source through a composed Snippet. There are no public child parts.
+
+## Examples [#examples]
+
+The embedded source panes below show JSX excerpts to render inside a component. Each outer View Code contains the complete example. The CSS tabs show the stylesheet equivalents of the preview’s inline styles.
+
+### Stage sizing [#stage-sizing]
+
+Control how the preview stage sizes its demo area.
+
+#### Content height [#content-height]
+
+The demo area keeps a 240px minimum height and grows with its content by default. Set `minHeight={0}` when the frame should hug a short demo.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="snippet-preview-content-height-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="snippet-preview-content-height-2.jsx">
+  <SnippetPreview minHeight={0} code="<p>A small dream.</p>">
+    <p>A small dream.</p>
+  </SnippetPreview>
+</Preview>
+
+#### Maximum height [#maximum-height]
+
+Set a height limit to scroll the demo area while keeping its source controls below it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="snippet-preview-maximum-height-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="snippet-preview-maximum-height-3.jsx">
+  <SnippetPreview minHeight={0} maxHeight={160} code={'<ul style={{ display: "grid", gap: 16, margin: 0 }}><li>A preview.</li><li>Another preview.</li><li>One more layer.</li><li>Still dreaming.</li><li>Almost awake.</li><li>Back to the library.</li></ul>'}>
+    <ul style={{ display: "grid", gap: 16, margin: 0 }}>
+      <li>A preview.</li>
+      <li>Another preview.</li>
+      <li>One more layer.</li>
+      <li>Still dreaming.</li>
+      <li>Almost awake.</li>
+      <li>Back to the library.</li>
+    </ul>
+  </SnippetPreview>
+</Preview>
+
+#### Fixed stage [#fixed-stage]
+
+Use `sizing="stage"` to reserve a 21:9 showcase area with a minimum height of 240px.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="snippet-preview-fixed-stage-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="snippet-preview-fixed-stage-4.jsx">
+  <SnippetPreview sizing="stage" code="<p>A dream in widescreen.</p>">
+    <p>A dream in widescreen.</p>
+  </SnippetPreview>
+</Preview>
+
+### Source tabs [#source-tabs]
+
+Show how source tabs handle TSX and CSS values.
+
+#### TSX and CSS source [#single-line]
+
+Provide both source values to show TSX and CSS tabs. Each tab copies its complete source. An absent, empty or whitespace-only CSS value hides the CSS tab.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="snippet-preview-tsx-and-css-source-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="snippet-preview-tsx-and-css-source-5.jsx">
+  <SnippetPreview code={'<p style={{ margin: 0 }}>One more layer.</p>'} filename="layer.tsx" cssCode="p { margin: 0; }" cssFilename="layer.css">
+    <p style={{ margin: 0 }}>One more layer.</p>
+  </SnippetPreview>
+</Preview>
+
+#### Empty TSX source [#empty-source]
+
+An empty source still has a View Code disclosure. Copy is disabled when the source is expanded.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="snippet-preview-empty-tsx-source-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="snippet-preview-empty-tsx-source-6.jsx">
+  <SnippetPreview code="" filename="empty.tsx">
+    <p>A dream without a script.</p>
+  </SnippetPreview>
+</Preview>
+
+#### Long multi-file example [#long-source]
+
+Bound a long demo while disclosing its JSX and CSS source together.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="snippet-preview-long-multi-file-example-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="snippet-preview-long-multi-file-example-7.jsx">
+  <SnippetPreview minHeight={0} maxHeight={160} code={'<ul style={{ display: "grid", gap: 8, margin: 0 }}><li>Overview</li><li>Activity</li><li>Sources</li><li>Usage</li><li>Settings</li></ul>'} cssCode="ul { display: grid; gap: 8px; margin: 0; }" cssFilename="sections.css">
+    <ul style={{ display: "grid", gap: 8, margin: 0 }}><li>Overview</li><li>Activity</li><li>Sources</li><li>Usage</li><li>Settings</li></ul>
+  </SnippetPreview>
+</Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[
+  {"name":"code","type":"string","description":"TSX source value. Required; an empty string remains disclosable.","required":true},
+  {"name":"language","type":"string","description":"Source language and tab label. Defaults to tsx."},
+  {"name":"filename","type":"string","description":"Source filename. Defaults to Component plus the language extension; Component.tsx for tsx."},
+  {"name":"cssCode","type":"string","description":"Optional CSS source matching the preview. A CSS tab appears only when the source contains non-whitespace text."},
+  {"name":"sourceHref","type":"string","description":"Optional URL for the View example on GitHub action. Omit when the repository is private or unavailable."},
+  {"name":"assetsHref","type":"string","description":"Optional supporting-file download beside the source controls. Omit when the example needs no assets."},
+  {"name":"cssFilename","type":"string","description":"CSS source filename. Defaults to Component.css."},
+  {"name":"initialLines","type":"number","description":"Deprecated and ignored. Source is hidden until disclosure."},
+  {"name":"bleed","type":"boolean","description":"Expands the demo column. Defaults to false."},
+  {"name":"maxWidth","type":"\"default\" | \"wide\"","description":"Demo column width inside its stage. Defaults to default."},
+  {"name":"sizing","type":"\"content\" | \"stage\"","default":"content","description":"Content grows naturally within the height limits. Stage opts into a fixed 21:9 showcase aspect ratio."},
+  {"name":"minHeight","type":"CSSProperties[\"minHeight\"]","default":"240px","description":"Minimum demo area height. Numbers use pixels; CSS lengths are accepted."},
+  {"name":"maxHeight","type":"CSSProperties[\"maxHeight\"]","default":"none","description":"Maximum demo area height. Defaults to unlimited content growth. A finite limit scrolls the demo area; minHeight still takes precedence."},
+  {"name":"className","type":"string","description":"Class added to the LayerCard root."},
+  {"name":"children","type":"ReactNode","description":"Working example content rendered in the demo area.","required":true}
+]} caption="Snippet Preview properties" />

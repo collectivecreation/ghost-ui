@@ -1,0 +1,28 @@
+---
+title: AG-UI
+crumb: AG-UI
+lede: "Reuse the native AG-UI client for messages, shared state and event reduction."
+description: "Reuse the native AG-UI client for messages, shared state and event reduction."
+---
+
+import { CodeBlock } from "@web/docs/CodeBlock";
+
+## Connect an endpoint [#start]
+
+Install `@ag-ui/client@1.0.5` plus [Ghost's React view dependencies](/docs/ai#installation). Your server must expose AG-UI, not arbitrary SSE. Create one client and runtime per conversation owner; the application supplies endpoint authentication and thread identity.
+
+<CodeBlock language="tsx" filename="ag-ui-native-conversation.tsx" code={"import { useState } from \"react\";\nimport { HttpAgent } from \"@ag-ui/client\";\nimport { createAgUiRuntime } from \"@ghost-ui/core/chat-adapter-ag-ui\";\nimport { useChatRuntimeStore } from \"@ghost-ui/core/chat-runtime-react\";\nimport { Button } from \"@ghost-ui/core/components/button\";\nimport { Message, MessageBody } from \"@ghost-ui/core/components/message\";\nimport { MessageParts } from \"@ghost-ui/core/components/message-parts\";\nexport function AgUiConversation({ url, threadId }: { url: string; threadId: string }) {\n  const [owner] = useState(() => {\n    const client = new HttpAgent({ url, threadId });\n    return { client, store: createAgUiRuntime(client, { identity: { threadId, revision: 0 } }) };\n  });\n  const runtime = useChatRuntimeStore(owner.store);\n  const [error, setError] = useState<unknown>();\n  return <>\n    {runtime.messages.map(message => <Message key={message.id} actor={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}\n    <Button disabled={runtime.capabilities.send.support !== \"supported\" || !runtime.capabilities.send.available}\n      onClick={() => { setError(undefined); void Promise.resolve().then(() => runtime.controller.send({ text: \"Review the brief\", attachments: [] })).catch(setError); }}>Review</Button>\n    {runtime.capabilities.stop.support === \"supported\" && runtime.capabilities.stop.available &&\n      <Button onClick={() => { void Promise.resolve().then(() => runtime.controller.stop?.()).catch(setError); }}>Stop</Button>}\n    {(error || runtime.controller.error) ? <p role=\"alert\">The request could not complete.</p> : null}\n  </>;\n}\n"} />
+
+Mount with `key={threadId + ":" + revision}` when replacing its owner. `useState` intentionally creates the client once; changing props does not retarget it. Use a caller-created `HttpAgent` with `headers` or custom `fetch` when authentication needs application context.
+
+## Shared state and advanced runs [#state]
+
+The native client reconstructs messages and `client.state`; Ghost does not parse a second event stream or mirror that store. The bridge shares one native subscription across its subscribers and releases it when the last subscriber leaves. A native state notification also publishes a Ghost update, so read and validate `owner.client.state` alongside the runtime in an application panel.
+
+`createAgUiRuntime(client, { identity, run: native => native.runAgent({ forwardedProps, context, tools }) })` can customize a run using the actual client type. Schema validation, tool execution and access policy stay with the application. Use native `pendingInterrupts` and `runAgent({ resume })` for protocol-specific resumption; an interrupt is not automatically a boolean approval.
+
+## Boundaries and failures [#troubleshooting]
+
+Text send adds a native user message before running; if the run fails, that message remains native history for deliberate retry/reconciliation. Stop calls `abortRun`; it is a cancellation request. Ghost's generic retry/edit/tool approval are not guessed from AG-UI events. Use native commands or a deliberate application adapter when equivalent semantics exist.
+
+For protocol schemas, state events and tools see the [AG-UI client reference](https://docs.ag-ui.com/sdk/js/client). [Pydantic AI](/docs/ai-runtime-pydantic), [Agno](/docs/ai-runtime-agno) and [CrewAI](/docs/ai-runtime-crewai) can expose this same protocol.

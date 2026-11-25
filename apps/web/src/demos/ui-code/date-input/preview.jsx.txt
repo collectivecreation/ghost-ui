@@ -1,0 +1,12 @@
+// apps/web/src/demos/ui/date-input.tsx
+import * as React from "react";
+import { DateInput } from "@/components/ui/date-input";
+function DateInputPreviewDemo() {
+  const [value, setValue] = React.useState("2026-10-21");
+  return <DateInput label="Due date" name="due-date" value={value} onValueChange={setValue} referenceDate="2026-10-20" placeholder="DD/MM/YYYY or tomorrow" />;
+}
+var stdin_default = DateInputPreviewDemo;
+export {
+  DateInputPreviewDemo,
+  stdin_default as default
+};

@@ -1,0 +1,112 @@
+---
+title: "Alert dialog"
+lede: "Confirm a consequential action or cancel it."
+crumb: "Alert dialog"
+description: "Confirm a consequential action or cancel it."
+---
+
+import { PendingConfirmationDemo } from "@web/demos/ui/overlays-examples";
+
+import Demo, { MobileResponsivenessDemo } from "@web/demos/library/alert-dialog";
+import alertdialogSource from "@web/demos/library/alert-dialog.tsx?raw";
+
+import alertdialogCss from "@/components/ui/foundation.css?raw";
+
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { Table } from "@/components/ui/table";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/alert-dialog.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="alert-dialog-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="alert-dialog-preview-1.css">
+  <Demo />
+</Preview>
+
+## Design guidance [#design-guidance]
+
+Use Alert dialog when a consequential action needs a clear response before proceeding; use Dialog for general content or actions that do not need that confirmation framing. Give the popup a clear title and explain the consequence before the actions. Header, Core, and Footer share their structure and card spacing with Drawer. Use Core for a scrolling body.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Confirmation, Confirmation dialog.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="alert-dialog" />
+
+
+## Basic usage [#usage]
+
+<span id="purpose"></span>
+
+<span id="states"></span>
+
+<span id="accessibility"></span>
+
+<CodeBlock code={"import * as React from \"react\";\nimport { AlertDialog } from \"@/components/ui/alert-dialog\";\nimport { Button } from \"@/components/ui/button\";\n\nfunction DiscardDraft() {\n  const [discarded, setDiscarded] = React.useState(false);\n  return (\n    <>\n      <AlertDialog.Root>\n        <AlertDialog.Trigger render={<Button variant=\"outline\" />}>\n          Discard draft\n        </AlertDialog.Trigger>\n        <AlertDialog.Portal>\n          <AlertDialog.Backdrop />\n          <AlertDialog.Popup>\n            <AlertDialog.Header>\n              <AlertDialog.Title>Discard draft?</AlertDialog.Title>\n              <AlertDialog.Description>\n                Your changes will be lost.\n              </AlertDialog.Description>\n            </AlertDialog.Header>\n            <AlertDialog.Footer>\n              <AlertDialog.Close render={<Button variant=\"outline\" />}>\n                Cancel\n              </AlertDialog.Close>\n              <AlertDialog.Close\n                render={\n                  <Button\n                    variant=\"destructive\"\n                    onClick={() => setDiscarded(true)}\n                  />\n                }\n              >\n                Discard\n              </AlertDialog.Close>\n            </AlertDialog.Footer>\n          </AlertDialog.Popup>\n        </AlertDialog.Portal>\n      </AlertDialog.Root>\n      {discarded && <p role=\"status\">Draft discarded.</p>}\n    </>\n  );\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+`AlertDialog.Viewport` is an optional layout wrapper inside `AlertDialog.Portal`; place `AlertDialog.Popup` inside it when using a scrollable viewport.
+
+<Structure items={[{"id":"part-11","label":"AlertDialog.Root","code":true,"children":[{"id":"part-1","label":"AlertDialog.Trigger (optional)","code":true},{"id":"part-10","label":"AlertDialog.Portal","code":true,"children":[{"id":"part-2","label":"AlertDialog.Backdrop (optional)","code":true},{"id":"part-9","label":"AlertDialog.Popup","code":true,"children":[{"id":"part-5","label":"AlertDialog.Header (optional)","code":true,"children":[{"id":"part-3","label":"AlertDialog.Title","code":true},{"id":"part-4","label":"AlertDialog.Description (optional)","code":true}]},{"id":"part-6","label":"AlertDialog.Core (optional)","code":true},{"id":"part-8","label":"AlertDialog.Footer (optional)","code":true,"children":[{"id":"part-7","label":"AlertDialog.Close (optional)","code":true}]}]}]}]}]} label="Public parts" />
+
+`Root` owns open state. `Popup` needs a title or another accessible name. Trigger, layout regions and close actions are optional for caller-controlled compositions.
+
+## Examples [#examples]
+
+The Preview confirms or cancels a consequential action. The required title and explicit actions stay visible together; this example sets `initialFocus` to Cancel. Base UI otherwise chooses its default initial focus. For an operation that can fail, keep the alert open while it runs and report the result before offering another choice.
+
+<span id="responsive-confirmation" />
+
+### Mobile responsiveness [#mobile-responsiveness]
+
+The default presentation uses a bottom Drawer with a grip up to 639px and a centered alert dialog from 640px. The mobile surface keeps the `alertdialog` role. Outside presses cannot dismiss it. Escape, a swipe, `AlertDialog.Close`, and an imperative close dismiss without confirming the action. Keep the consequential action in its explicit button handler.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="alert-dialog-mobile-responsiveness-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="alert-dialog-mobile-responsiveness-2.css" exampleId="alert-dialog-default-mobile-presentation" exampleLabel="Default mobile confirmation"><MobileResponsivenessDemo /></Preview>
+
+Set `mobilePresentation="dialog"` to keep the centered alert dialog at every width:
+
+```tsx
+import { AlertDialog } from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+
+<AlertDialog.Root mobilePresentation="dialog">
+  <AlertDialog.Trigger render={<Button variant="outline" />}>Discard draft</AlertDialog.Trigger>
+  <AlertDialog.Portal>
+    <AlertDialog.Backdrop />
+    <AlertDialog.Popup>
+      <AlertDialog.Title>Discard draft?</AlertDialog.Title>
+      <AlertDialog.Close render={<Button variant="outline" />}>Cancel</AlertDialog.Close>
+    </AlertDialog.Popup>
+  </AlertDialog.Portal>
+</AlertDialog.Root>
+```
+
+
+### Pending and failed confirmation [#pending-failure]
+
+Keep the dialog open while the request runs or fails. Close it after success.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="alert-dialog-pending-and-failed-confirmation-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="alert-dialog-pending-and-failed-confirmation-3.jsx"><PendingConfirmationDemo /></Preview>
+
+## API reference [#api]
+
+Presentation is chosen after hydration and stays fixed until the open cycle ends, so resizing preserves content and focus. Type an explicitly annotated handler from the Ghost Root props to include mobile Drawer event reasons.
+
+<ApiTable caption="Responsive AlertDialog.Root property" rows={[{"name":"mobilePresentation","type":"'drawer' | 'dialog'","default":"'drawer'","description":"Uses a bottom Drawer with a grip up to 639px. Set to 'dialog' to keep the centered alert dialog at all widths."}]} />
+
+Header and Footer accept native `<header>` and `<footer>` props and refs. Core accepts native `<div>` props and refs. These parts add layout only. Compose the canonical Button and IconButton through Close’s `render` prop. Omit any region you do not need.
+
+
+For inherited behavior and additional part properties, see the Base UI [Alert dialog API](https://base-ui.com/react/components/alert-dialog#api-reference).
+
+<ApiTable caption="AlertDialog.Root properties" rows={[{"name":"onOpenChange","type":"(open: boolean, details: AlertDialog.Root.ChangeEventDetails | Drawer.Root.ChangeEventDetails) => void","description":"Receives the original event details for the current presentation, including mobile swipe. Call details.cancel() to reject the request; the caller updates controlled open state.","required":false},{"name":"actionsRef","type":"RefObject<AlertDialog.Root.Actions | null>","description":"A ref to imperative actions. `close()` closes the alert dialog. `unmount()` removes it; call this after any externally controlled closing animation finishes.","required":false},{"name":"handle","type":"AlertDialog.Handle<Payload> | Drawer.Handle<Payload>","description":"A handle to associate the Root with a trigger. Use the matching `AlertDialog.createHandle()` or `Drawer.createHandle()` method for the active presentation.","required":false},{"name":"children","type":"ReactNode | PayloadChildRenderFunction<Payload>","description":"The content of the dialog. This can be a regular React node or a render function that receives the `payload` of the active trigger.","required":false},{"name":"open","type":"boolean","description":"Whether the dialog is currently open.","required":false},{"name":"defaultOpen","default":"false","type":"boolean","description":"Whether the dialog is initially open.\n\nTo render a controlled dialog, use the `open` prop instead.","required":false},{"name":"onOpenChangeComplete","type":"((open: boolean) => void)","description":"Event handler called after any animations complete when the dialog is opened or closed.","required":false},{"name":"triggerId","type":"string | null","description":"ID of the trigger that the dialog is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled dialog.","required":false},{"name":"defaultTriggerId","type":"string | null","description":"ID of the trigger that the dialog is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open dialog.","required":false}]} />

@@ -1,0 +1,10 @@
+// apps/web/src/demos/ui/date-input.tsx
+import { DateInput } from "@/components/ui/date-input";
+function DateInputCustomParserDemo() {
+  return <DateInput label="Planning date" placeholder="DD/MM/YYYY or sprint end" parseDate={(text) => text.trim().toLowerCase() === "sprint end" ? "2026-10-30" : null} />;
+}
+var stdin_default = DateInputCustomParserDemo;
+export {
+  DateInputCustomParserDemo,
+  stdin_default as default
+};

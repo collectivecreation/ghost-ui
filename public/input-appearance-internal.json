@@ -1,0 +1,17 @@
+{
+  "name": "input-appearance-internal",
+  "type": "registry:lib",
+  "title": "Input appearance context (internal)",
+  "description": "Shared presentation for Input, Field, Label and custom input surfaces.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/internal/input-appearance.tsx",
+      "type": "registry:component",
+      "target": "@ui/internal/input-appearance.tsx",
+      "content": "\"use client\";\n\nimport { createContext } from \"react\";\n\nexport type InputSurfaceVariant = \"outline\" | \"subtle\";\n\n/** Explicit field presentation only; Base UI continues to own validation. */\nexport const InputAppearanceContext = createContext<{\n  variant?: InputSurfaceVariant;\n  disabled?: boolean;\n  invalid?: boolean;\n}>({});\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

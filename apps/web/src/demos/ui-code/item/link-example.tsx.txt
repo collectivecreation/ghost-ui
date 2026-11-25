@@ -1,0 +1,6 @@
+import { ArrowUpRight } from "lucide-react";
+import { Item } from "@/components/ui/item";
+import { Link } from "@/components/ui/link";
+import "./item-example.css";
+function LinkExample() { return <Item.Group role="list" aria-label="Item documentation">{[{ title: "Basic usage", href: "/components/item#usage" }, { title: "Item parts", href: "/components/item#structure" }].map(entry => <div key={entry.href} role="listitem"><Item.Root render={<Link href={entry.href} underline="hover" icon={false}/>}><Item.Content><Item.Title>{entry.title}</Item.Title></Item.Content><Item.Actions><ArrowUpRight aria-hidden="true"/></Item.Actions></Item.Root></div>)}</Item.Group>; }
+export default function Example() { return <LinkExample />; }

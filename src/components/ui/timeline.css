@@ -1,0 +1,93 @@
+.ui-timeline {
+  --ui-timeline-gap: var(--space-6);
+  --ui-timeline-marker: var(--space-6);
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: 20px;
+  color: var(--foreground);
+}
+.ui-timeline[data-density="compact"] { --ui-timeline-gap: var(--space-3); }
+.ui-timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ui-timeline-marker) minmax(0, 1fr) auto;
+  column-gap: var(--space-3);
+  align-items: start;
+  min-width: 0;
+  padding-block-end: var(--ui-timeline-gap);
+}
+.ui-timeline__item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--ui-timeline-marker) / 2 - 0.5px);
+  top: var(--ui-timeline-marker);
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+.ui-timeline__item:not([hidden]):not(:has(~ .ui-timeline__item:not([hidden]))) { padding-block-end: 0; }
+.ui-timeline__item:not([hidden]):not(:has(~ .ui-timeline__item:not([hidden])))::before { content: none; }
+.ui-timeline__item[hidden], .ui-timeline__indicator[hidden], .ui-timeline__content[hidden] { display: none; }
+.ui-timeline__indicator {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ui-timeline-marker);
+  height: var(--ui-timeline-marker);
+  color: var(--muted-foreground);
+}
+.ui-timeline__indicator > svg { width: var(--icon-size); height: var(--icon-size); stroke-width: var(--icon-stroke); flex-shrink: 0; }
+.ui-timeline__dot { width: var(--space-2); height: var(--space-2); border-radius: 50%; background: currentColor; }
+.ui-timeline__content {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding-block-start: 2px;
+  overflow-wrap: anywhere;
+}
+.ui-timeline__content > * { min-width: 0; max-width: 100%; }
+.ui-timeline__content > :where(p, h2, h3, h4) { margin: 0; font: inherit; }
+.ui-timeline__item:not(:has(> .ui-timeline__time:not([hidden]))) > .ui-timeline__content { grid-column-end: -1; }
+.ui-timeline__time {
+  grid-column: 3;
+  grid-row: 1;
+  max-width: 16ch;
+  padding-block-start: 2px;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+.ui-timeline[data-layout="rail"] > .ui-timeline__item { grid-template-columns: var(--space-16) var(--ui-timeline-marker) minmax(0, 1fr); }
+.ui-timeline[data-layout="rail"] > .ui-timeline__item::before { inset-inline-start: calc(var(--space-16) + var(--space-3) + var(--ui-timeline-marker) / 2 - 0.5px); }
+.ui-timeline[data-layout="rail"] > .ui-timeline__item > .ui-timeline__indicator { grid-column: 2; }
+.ui-timeline[data-layout="rail"] > .ui-timeline__item > .ui-timeline__content { grid-column: 3; }
+.ui-timeline[data-layout="rail"] > .ui-timeline__item > .ui-timeline__time { grid-column: 1; max-width: 100%; }
+
+@container (max-width: 440px) {
+  .ui-timeline[data-layout="rail"] > .ui-timeline__item { grid-template-columns: var(--ui-timeline-marker) minmax(0, 1fr); row-gap: 6px; }
+  .ui-timeline[data-layout="rail"] > .ui-timeline__item::before { inset-inline-start: calc(var(--ui-timeline-marker) / 2 - 0.5px); }
+  .ui-timeline[data-layout="rail"] > .ui-timeline__item > .ui-timeline__indicator { grid-column: 1; }
+  .ui-timeline[data-layout="rail"] > .ui-timeline__item > .ui-timeline__time { grid-column: 2; max-width: 100%; text-align: start; }
+  .ui-timeline[data-layout="rail"] > .ui-timeline__item:has(> .ui-timeline__time:not([hidden])) > .ui-timeline__content { grid-column: 2; grid-row: 2; padding-block-start: 0; }
+  .ui-timeline[data-layout="rail"] > .ui-timeline__item:not(:has(> .ui-timeline__time:not([hidden]))) > .ui-timeline__content { grid-column: 2; grid-row: 1; }
+}
+@media (forced-colors: active) {
+  .ui-timeline__item::before, .ui-timeline__dot { background: CanvasText; }
+}

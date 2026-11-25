@@ -1,0 +1,26 @@
+---
+title: Connect an AI SDK to Ghost UI
+crumb: SDK integrations
+lede: Wire your existing SDK to the views and check the states your application needs.
+description: Connect a native AI SDK hook to Ghost UI and verify message identity, tool results, cancellation and recovery.
+---
+
+## Keep the native hook [#hooks]
+
+Choose your SDK with [Choose an AI runtime](/docs/ai-runtimes). This page covers the next step: connecting it to your interface. Keep the SDK hook responsible for its messages and transport; feed its current output to the matching adapter. Avoid copying that output into a second message store just to render it.
+
+Start with the complete recipe for your integration. It identifies the checked version, imports, server bridge and limits. An adapter maps a contract; it does not supply credentials, persistence or tool execution.
+
+## Connect TanStack AI [#tanstack]
+
+Follow the [TanStack AI recipe](/docs/ai-runtime-tanstack) for its native `useChat`, `createTanStackAdapter` and `useChatAdapter` composition. The checked route uses v1 bound interrupts for approvals. Keep connection setup and typed tools with TanStack and your application. Pass the resulting messages and commands to the same Ghost views used for plain data.
+
+## Connect Vercel AI SDK [#vercel]
+
+Follow the [Vercel recipe](/docs/ai-runtime-vercel) for `useChat`, its transport, `createAiSdkAdapter` and `useChatAdapter`. Keep UI-message IDs and tool state intact. Tool approval and tool results are separate updates; the adapter cannot make an unavailable command work.
+
+## Verify the integration boundary [#bridges]
+
+Exercise the states your product exposes: an initial response, a partial stream, cancellation, a failed request and a retry. Switch threads while work is pending and check that a late result remains attached to its original conversation. For tools, inspect approval, execution and the reported result separately. Keep unknown capabilities explicit.
+
+[Adapters](/docs/ai-adapters) describes projection and command bindings. [Threads](/docs/ai-threads) covers identity and lifecycle. [Stability](/docs/ai-stability) records checked versions and limitations. The [runtime chooser](/docs/ai-runtimes) links the other native clients and protocol bridges; it owns that directory so this page does not repeat it.

@@ -1,0 +1,35 @@
+@import "../../../../../src/components/ui/tokens.css";
+
+.demo-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.demo-avatar-stack > * {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  margin-inline-start: calc(-1 * var(--space-2));
+  border: 2px solid var(--background);
+}
+
+.demo-avatar-stack > :first-child {
+  margin-inline-start: 0;
+}
+
+.demo-avatar-stack__more {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (forced-colors: active) {
+  .demo-avatar-stack > * { border-color: Canvas; }
+  .demo-avatar-stack__more { outline: 1px solid CanvasText; }
+}

@@ -1,0 +1,156 @@
+---
+title: "Command"
+lede: "Find an action or saved prompt, then choose what to do."
+crumb: "Command"
+description: "Find an action or saved prompt, then choose what to do."
+---
+
+import ResponsiveDemo from "@web/demos/library/command-responsive";
+import BasicDemo from "@web/demos/library/command-basic";
+import LayerDemo from "@web/demos/library/command-layer";
+import DetailDemo from "@web/demos/library/command-preview";
+import NestedDemo from "@web/demos/library/command-nested";
+import GroupsDemo from "@web/demos/library/command-groups";
+import ScrollableDemo from "@web/demos/library/command-scrollable";
+import EmptyDemo from "@web/demos/library/command-empty";
+import EmptyCollectionDemo from "@web/demos/library/command-empty-collection";
+import DisabledDemo from "@web/demos/library/command-disabled";
+import AsyncDemo from "@web/demos/library/command-async";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/command.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="command-preview-1.css" maxWidth="wide" exampleLabelHidden language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="command-preview-1.jsx"><BasicDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Command to find one action or saved prompt in a known set. Keep search text separate from the highlighted row. Arrow keys and pointer movement update the highlighted record; they do not run the action. Give each item an `onClick` callback that acts on that exact record. Base UI calls the same item callback for Enter.
+
+The caller owns records, filtering, action results, and any dialog state. Use an inline picker when search belongs to the current task. Use a dialog for temporary search. Keep disabled actions visible only when their context matters; disabled rows cannot be highlighted or activated.
+
+`Command.Dialog` opens as a bottom [Drawer](/components/drawer) with a grip below 640px and as a centered dialog on larger screens. Set `mobilePresentation="dialog"` to keep the dialog at every width. Inline surfaces stay embedded. The presentation stays fixed until the command closes, so resizing does not reset an active search.
+
+`Command.Shortcut` displays a hint. It does not install a keyboard handler. Add a scoped handler when the caller wants a key to run an action.
+
+Use split detail to compare results while keeping the list visible. Use a nested panel when choosing a result should open its content. Below 640px, both layouts show one panel at a time. Back returns to the saved search; Escape from detail goes back before closing the command.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Command palette, Command menu.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="command" />
+
+Installation includes Dialog and Drawer. Choose the mobile presentation through props after installation.
+
+The examples also compose [Button](/components/button), [Input Group](/components/input-group), [Kbd](/components/kbd), and [Loader](/components/loader). Add those components when copying their examples.
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { useState } from \"react\";\nimport { Command } from \"@/components/ui/command\";\n\nconst actions = [\"Meeting recap\", \"Weekly update\", \"Rewrite clearly\"];\n\nexport function PromptPicker() {\n  const [selected, setSelected] = useState(\"\");\n  return (\n    <Command.Inline>\n      <Command.Root items={actions}>\n        <Command.Search>\n          <Command.Input aria-label=\"Search prompts\" placeholder=\"Search prompts…\" />\n        </Command.Search>\n        <Command.List aria-label=\"Saved prompts\">\n          <Command.Collection>{(action) => (\n            <Command.Item key={action} value={action} onClick={() => setSelected(action)}>\n              <Command.ItemLabel>{action}</Command.ItemLabel>\n            </Command.Item>\n          )}</Command.Collection>\n          <Command.Empty>No prompts match your search.</Command.Empty>\n        </Command.List>\n      </Command.Root>\n      <Command.Footer role=\"status\">{selected ? `${selected} selected` : \"Choose a prompt\"}</Command.Footer>\n    </Command.Inline>\n  );\n}"} language="tsx" />
+
+`Command.Input` composes Autocomplete behavior with the canonical Input group control. Capture the record in its item callback so two records can have the same title without activating the wrong one. For caller filtering, pass the filtered records as `items` with `filter={null}`, or provide `filteredItems` while preserving the original flat or grouped shape.
+
+## Structures [#structure]
+
+`Command.ItemLabel` and `Command.Shortcut` belong inside `Command.Item`. `Command.Separator` separates list groups; `Command.Empty` reports an empty result inside `Command.List`.
+
+Command surfaces keep their height as results change. Long lists scroll inside the surface. Mobile drawers open at one snap point. Inside an empty list, `Command.Empty` and `Command.Status` center their content by default. Use `variant="row"` for compact feedback or `variant="panel"` for a centered icon, message, or loader.
+
+<Structure items={[{"id":"command-part-12","label":"Command.Inline (inline composition)","code":true,"children":[{"id":"command-part-10","label":"Command.Root","code":true,"children":[{"id":"command-part-3","label":"Command.Search","code":true,"children":[{"id":"command-part-1","label":"InputGroup.Addon (optional)","code":true},{"id":"command-part-2","label":"Command.Input","code":true}]},{"id":"command-part-8","label":"Command.List","code":true,"children":[{"id":"command-part-7","label":"Command.Group (optional)","code":true,"children":[{"id":"command-part-4","label":"Command.GroupLabel (optional)","code":true},{"id":"command-part-6","label":"Command.Collection","code":true,"children":[{"id":"command-part-5","label":"Command.Item","code":true}]}]}]},{"id":"command-part-9","label":"Command.Status (optional)","code":true}]},{"id":"command-part-11","label":"Command.Footer (optional)","code":true}]},{"id":"command-part-27","label":"Command.Dialog (dialog composition)","code":true,"children":[{"id":"command-part-13","label":"Command.Trigger","code":true},{"id":"command-part-26","label":"Command.Portal","code":true,"children":[{"id":"command-part-14","label":"Command.Backdrop (optional)","code":true},{"id":"command-part-25","label":"Command.Viewport","code":true,"children":[{"id":"command-part-24","label":"Command.Popup","code":true,"children":[{"id":"command-part-15","label":"Command.Title","code":true},{"id":"command-part-16","label":"Command.Description (optional)","code":true},{"id":"command-part-22","label":"Command.Root","code":true,"children":[{"id":"command-part-18","label":"Command.Search","code":true,"children":[{"id":"command-part-17","label":"Command.Input","code":true}]},{"id":"command-part-21","label":"Command.List","code":true,"children":[{"id":"command-part-20","label":"Command.Collection","code":true,"children":[{"id":"command-part-19","label":"Command.Item","code":true}]}]}]},{"id":"command-part-23","label":"Command.Close (optional)","code":true}]}]}]}]},{"id":"command-detail-root","label":"Command.Root (detail composition)","code":true,"children":[{"id":"command-part-39","label":"Command.Layout (split or nested detail)","code":true,"children":[{"id":"command-part-33","label":"Command.Panel","code":true,"children":[{"id":"command-part-29","label":"Command.Search","code":true,"children":[{"id":"command-part-28","label":"Command.Input","code":true}]},{"id":"command-part-31","label":"Command.Content","code":true,"children":[{"id":"command-part-30","label":"Command.List","code":true}]},{"id":"command-part-32","label":"Command.Footer","code":true}]},{"id":"command-part-38","label":"Command.Preview","code":true,"children":[{"id":"command-part-34","label":"Command.Back (page view)","code":true},{"id":"command-part-35","label":"Dialog.Header","code":true},{"id":"command-part-36","label":"Dialog.Core","code":true},{"id":"command-part-37","label":"Button (caller action)","code":true}]}]}]}]} label="Command structure" />
+
+For a plain palette, omit `Layout`, `Panel`, and `Preview`. Use `Group` and `GroupLabel` only when the list needs categories. Dialog adds its focus lifecycle around the same search/list composition.
+
+## Examples [#examples]
+
+Panels start open. Focus a panel, then press Escape or click outside to close it. Its trigger opens it again. Selecting a prompt shows its name in that trigger.
+
+### Layer surface [#layer-dialog]
+
+Use Layer when the palette needs an inset surface. It uses the same search and item spacing as the main preview.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} maxWidth="wide" exampleLabelHidden language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="command-layer-surface-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="command-layer-surface-2.css"><LayerDemo /></Preview>
+
+### Preview detail [#preview-detail]
+
+The search and navigation footer belong to the main panel. The detail panel owns its content and Use prompt action. On a wide surface, highlighting updates the adjacent detail. On a narrow surface, choose a result to open its detail page.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} maxWidth="wide" exampleLabelHidden language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="command-preview-detail-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="command-preview-detail-3.css"><DetailDemo /></Preview>
+
+### Nested panel [#nested-panel]
+
+Open the detail as a separate panel at every width. Back preserves the query and highlighted record. Use prompt confirms the current record and closes the command.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} maxWidth="wide" exampleLabelHidden language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="command-nested-panel-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="command-nested-panel-4.css"><NestedDemo /></Preview>
+
+### Groups and shortcut hints [#groups]
+
+Group related prompts and actions. Shortcut hints are visual only; the caller owns keyboard handling.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} maxWidth="wide" exampleLabelHidden language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="command-groups-and-shortcut-hints-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="command-groups-and-shortcut-hints-5.css"><GroupsDemo /></Preview>
+
+### Scrollable list [#scrollable]
+
+Keep a long collection in its own scroll region so search stays visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} maxWidth="wide" exampleLabelHidden language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="command-scrollable-list-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="command-scrollable-list-6.css"><ScrollableDemo /></Preview>
+
+### No results [#empty-results]
+
+The collection has records, but the current query filters them all out. Edit the search to restore matching prompts.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} maxWidth="wide" exampleLabelHidden language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="command-no-results-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="command-no-results-7.css"><EmptyDemo /></Preview>
+
+### Asynchronous search [#async-search]
+
+Keep `Command.Status` mounted and update its children while results load. Compose [Loader](/components/loader) beside the message; the status announces the text without moving focus. Set `aria-busy` on the list, and wait until search finishes before showing an empty state. The caller owns requests, cancellation and error feedback. This example filters saved prompts after a short delay.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} maxWidth="wide" exampleLabelHidden code={DOC_EXAMPLES["preview-8"].code} filename="command-asynchronous-search-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="command-asynchronous-search-8.css" language="jsx"><AsyncDemo /></Preview>
+
+### Empty collection [#empty-collection]
+
+Use this state when the caller has no prompt records yet. It differs from a query with no matches.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} maxWidth="wide" exampleLabelHidden language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="command-empty-collection-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="command-empty-collection-9.css"><EmptyCollectionDemo /></Preview>
+
+### Disabled action [#disabled-action]
+
+Show a disabled action when its context matters. It remains visible, is skipped by keyboard navigation, and cannot run.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} maxWidth="wide" exampleLabelHidden language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="command-disabled-action-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="command-disabled-action-10.css"><DisabledDemo /></Preview>
+
+<span id="responsive-dialog" />
+
+### Mobile responsiveness [#mobile-responsiveness]
+
+Open this palette to try the default mobile drawer. Use `mobilePresentation="dialog"` on `Command.Dialog` to retain a centered dialog, or `grip={false}` on `Command.Popup` to hide the drawer grip. Use `Command.Viewport` to customize positioning; the mobile popup supplies one when omitted. Drawer owns gestures and keyboard-aware positioning. The caller still owns open state and item actions.
+
+`Command.Dialog` already owns this responsive switch. Keep its current API when migrating; remove only a consumer wrapper that separately chooses Dialog and Drawer. Its presentation stays fixed while open, so resize does not reset the query or results.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} maxWidth="wide" exampleLabelHidden language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="command-mobile-responsiveness-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="command-mobile-responsiveness-11.css"><ResponsiveDemo /></Preview>
+
+## API reference [#api]
+
+`Command.Root` preserves Base UI's flat and grouped item inference. It renders no DOM. `value` and `defaultValue` are query strings, not selected record IDs. Root defaults are `inline={true}`, `open={true}`, `autoHighlight="always"`, `keepHighlight={true}`, and `submitOnItemClick={false}`. Explicit values override these defaults.
+
+`Command.Item` keeps Base UI item behavior and render/ref/state class support. Put the action on its `onClick`; do not infer a record from its display label. Arrow and pointer highlight events do not run the action. Native Enter uses the same item callback.
+
+For an embedded split or page layout, set `--available-height` to the space inside its host. The layout keeps its search, navigation, and action visible while the content scrolls. Without a host limit, it uses the viewport.
+
+<ApiTable caption="Command surfaces and layout parts" rows={[{"name":"Command.Inline","type":"div props + ref","default":"variant=basic","description":"Inline surface. Basic is 640px, Layer 600px, and split detail 880px, bounded by the parent. Supports native attributes,ref and render composition."},{"name":"Command.Popup","type":"Dialog.Popup props + ref","default":"variant=basic","description":"Dialog surface, or canonical Drawer.Popup on small screens. Drawer.Content wraps caller content; its grip sits outside that content. Command.Layout split expands the desktop surface to 880px. Supports grip=false to hide the drawer grip."},{"name":"Command.Layout","type":"div props + ref; mode / detailOpen / onDetailOpenChange","default":"legacy column; detailOpen=false","description":"Owns adaptive layout and focus navigation. Split mode shows adjacent detail at widths of 640px or more. Page mode shows one panel. Both use pages below 640px. Keep Panel and Preview as direct DOM children; fragments are supported. Legacy split=true maps to split."},{"name":"Command.Panel","type":"div props + ref","description":"Search, list, and footer column. Layer borders Content so its footer stays on the outer surface."},{"name":"Command.Back","type":"Button props + ref / render","default":"variant=ghost; type=button","description":"Requests onDetailOpenChange(false). Caller supplies its label and icon. Hidden in a wide split;visible in page detail. Uses the actual Button owner."},{"name":"Command.Content","type":"div props + ref","description":"Main list region. Search and Footer stay inside the same Panel. Use Dialog.Core for secondary detail content."},{"name":"Command.Preview","type":"section props + ref","description":"Secondary detail shell. Compose Back, Header, Core, and the action inside it. Hidden pages remain mounted to preserve state and stay outside the tab order and accessibility tree."},{"name":"Command.ItemLabel","type":"span props + ref","description":"Flexible label slot. Prevents trailing shortcuts from changing title sizing."},{"name":"Command.ItemDescription","type":"span props + ref","description":"Optional secondary text inside ItemLabel."},{"name":"Command.Shortcut","type":"div props + ref","description":"Trailing keyboard hint slot. It does not install a key handler."}]} />
+
+<ApiTable caption="Command behavior parts" rows={[{"name":"Command.Root","type":"Autocomplete.Root<Item>","default":"inline=true; open=true; autoHighlight=always; keepHighlight=true; submitOnItemClick=false","description":"Owns query, filtering, keyboard navigation, and highlight. Retains flat and grouped generic inference. value/defaultValue are query strings."},{"name":"Command.Input","type":"Autocomplete.Input props + HTMLInputElement ref","default":"canonical InputGroup control, compact row sizing","description":"One visible Autocomplete search input. The shared InputGroup owns the focus boundary around the input and its addons. Caller className, ref, render, and state className are preserved."},{"name":"Command.Search","type":"div props + ref","description":"Composes InputGroup.Root. Place caller-owned icons in InputGroup.Addon beside Command.Input; the entire group shares one focus boundary."},{"name":"Command.List / Group / GroupLabel / Collection","type":"Base UI Autocomplete parts","description":"Scrollable results, optional groups, labels, and flat or grouped item rendering."},{"name":"Command.Item","type":"Autocomplete.Item props + ref","description":"Activates the exact record through onClick, including native Enter. Disabled items stay visible and cannot highlight or activate."},{"name":"Command.Empty / Status","type":"Base UI Autocomplete parts","description":"Empty appears when the current result count is zero. Status is a styled, polite live region. Keep Status mounted and update its children for loading or error feedback; compose Loader when needed. The caller owns pending state and empty-state timing."},{"name":"Command.Separator","type":"canonical Separator props + ref","description":"Uses the shared Separator owner and styling."},{"name":"Command.Footer","type":"footer props + ref","description":"Composes Dialog.Footer and its shared background role. Place it inside the main Panel. Direct Button actions retain normal Button sizing and end alignment;secondary actions belong inside Preview."},{"name":"Command.Dialog / Trigger / Portal / Backdrop / Viewport / Title / Description / Close","type":"Dialog parts","description":"Adaptive dialog lifecycle and accessible naming. Command.Dialog defaults mobilePresentation to drawer below 640px; dialog keeps a centered dialog at every width. Drawer close callbacks can report reason=swipe. Add a visually hidden Title when the design has no visible heading."}]} />
+
+<ApiTable caption="Command.Root properties" rows={[{"name":"items","type":"readonly Item[] | readonly Group<Item>[]","description":"Records or grouped records shown by Autocomplete. Base UI generic inference is retained."},{"name":"filteredItems","type":"readonly Item[] | readonly Group<Item>[]","description":"Externally filtered records with the same flat or grouped shape as items."},{"name":"filter","type":"Autocomplete filter | null","default":"Base UI filter","description":"Use null when items are already filtered by the caller."},{"name":"value / defaultValue","type":"string","description":"Controlled or initial uncontrolled search query. These values are never selected item IDs."},{"name":"onValueChange","type":"(query, details) => void","description":"Observe query changes. Ignore item-press when maintaining caller search state."},{"name":"onItemHighlighted","type":"(item | undefined, details) => void","description":"Updates preview from arrow or pointer movement. It does not activate the record."},{"name":"itemToStringValue","type":"(item) => string","description":"Returns the display/search text for a record. Duplicate strings are allowed when keys and callbacks use record identity."},{"name":"inline / open","type":"boolean","default":"true / true","description":"The list is open inline inside the caller's surface by default."},{"name":"autoHighlight / keepHighlight","type":"boolean | 'always' / boolean","default":"always / true","description":"Base UI highlight behavior. Disabled records remain visible and are skipped."},{"name":"submitOnItemClick","type":"boolean","default":"false","description":"Command activation does not submit an owning outer form."}]} />
+
+<ApiTable caption="Command.Layout properties" rows={[{"name":"mode","type":"'split' | 'page'","description":"Preferred wide presentation. Both use one page below 640px. Overrides legacy split when supplied."},{"name":"detailOpen","type":"boolean","default":"false","description":"Caller-controlled detail page state. Wide split shows the preview without requiring this flag."},{"name":"onDetailOpenChange","type":"(open: boolean) => void","description":"Back or detail Escape requests false. Update detailOpen in the caller;item activation sets the record and opens it."},{"name":"split","type":"boolean","default":"false","description":"Compatibility shortcut for mode=split. Prefer mode for new compositions."}]} />
+
+<ApiTable caption="Command.Dialog and Command.Popup properties" rows={[{"name":"Command.Dialog.mobilePresentation","type":"'drawer' | 'dialog'","default":"drawer","description":"Selects the surface below 640px. At 640px and above, both use Dialog. Changes apply after the current open cycle closes."},{"name":"Command.Popup.grip","type":"boolean","default":"true","description":"Shows the canonical Drawer grip in the mobile drawer. Has no effect on a dialog."}]} />

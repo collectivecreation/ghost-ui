@@ -1,0 +1,212 @@
+---
+title: "Date picker"
+lede: "Select one date, a range, or multiple dates from a calendar."
+crumb: "Date picker"
+description: "Select one date, a range, or multiple dates from a calendar."
+---
+
+import BasicDemo from "@web/demos/ui/date-picker-basic";
+import RangeDemo from "@web/demos/ui/date-picker-range";
+import PresetsDemo, { DatePickerCompactPresetsDemo, DatePickerSidebarPresetsDemo } from "@web/demos/ui/date-picker-presets";
+import { DatePickerEmbeddedDemo, DatePickerPreviewDemo, DatePickerSingleMonthRangeDemo, DatePickerBoundsDemo, DatePickerDisabledDemo, DatePickerMultipleDemo, DatePickerLimitedRangeDemo, DatePickerLimitedMultipleDemo, DatePickerSingleTimeDemo, DatePickerRangeTimeDemo, DatePickerMultipleTimeDemo } from "@web/demos/ui/date-picker-variants";
+import datePickerCss from "@/components/ui/date-picker.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import { MonthDaysDemo } from "@web/demos/ui/calendar-input-variants";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/date-picker.json";
+import { DayOfMonthPicker } from "@/components/ui/date-picker";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="date-picker-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="date-picker-preview-1.css"><DatePickerPreviewDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Date picker when the calendar stays visible or when you compose your own overlay. Use [Date input](/components/date-input) for a typed field with a trailing calendar. Date picker owns calendar selection; Date input adds numeric masking and natural-language entry through the same calendar.
+
+Values are Gregorian ISO date-only strings. Single selection commits immediately by default. The Year popup keeps years chronological and opens at the displayed year; scroll up for earlier years or search for a distant year. Date bounds also constrain month/year choices and navigation. Range and multiple selection keep a draft until Apply; Cancel and Escape discard it. Each calendar has its own searchable Month and Year controls and Previous/Next buttons. Navigating one calendar leaves the other calendar and selected dates unchanged.
+
+Use `min` and `max` for the earliest and latest allowed dates. Use `minSelectedDates` and `maxSelectedDates` for the number of selected days. Range counts include both endpoints: 21–23 October is three days. Availability and booking policy stay with the caller.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Calendar.
+
+Here, “calendar” means the date-selection grid: choose one date, a range, or several dates. Use [Calendar](/components/calendar), also known as an event calendar, to display schedules and work with events.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="date-picker" />
+
+
+
+## Basic usage [#usage]
+
+```tsx
+import { DatePicker } from "@/components/ui/date-picker";
+
+export function DatePickerExample() {
+  return <DatePicker defaultValue="2026-10-21" />;
+}
+```
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="date-picker-basic-usage-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="date-picker-basic-usage-2.jsx"><BasicDemo /></Preview>
+
+## Structures [#structure]
+
+`DayOfMonthPicker` is a separate convenience picker for a numbered day. It does not add parts to `DatePicker`.
+
+`DatePicker` owns date selection. Its navigation comboboxes contain search inputs. The optional footer accepts caller-owned content below the grids. [Date input](/components/date-input#structure) composes this owner inside its popover. Calendar and Booking also reuse it.
+
+## Examples [#examples]
+
+### Selection [#selection]
+
+#### Recurring month days [#month-days]
+
+Use `DayOfMonthPicker` for recurring integer days 1–31. The grid fills its container while each date retains the standard cell size. Use `variant="bare"` for the grid alone or `variant="subtle"` for a quiet container with stronger hover feedback and solid selected dates. Its values are month-day numbers, not dates in a chosen month; values such as 29, 30, and 31 remain available even when a month has fewer days.
+
+```tsx
+import * as React from "react";
+import { DayOfMonthPicker } from "@/components/ui/date-picker";
+
+export function RecurringDays() {
+  const [days, setDays] = React.useState([1, 15, 31]);
+  return <DayOfMonthPicker variant="subtle" label="Days of the month" value={days} onValueChange={setDays} />;
+}
+```
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} code={DOC_EXAMPLES["preview-3"].code} filename="date-picker-recurring-month-days-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="date-picker-recurring-month-days-3.css" language="jsx"><MonthDaysDemo /></Preview>
+
+#### Range [#range]
+
+Select both endpoints, then apply the range. An incomplete range cannot be applied.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="date-picker-range-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="date-picker-range-4.jsx"><RangeDemo /></Preview>
+
+#### Multiple dates [#multiple]
+
+Select separate dates without filling the days between them. Select a date again to remove it, then apply the selection.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="date-picker-multiple-dates-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="date-picker-multiple-dates-5.jsx"><DatePickerMultipleDemo /></Preview>
+
+### Presets and layout [#presets-layout]
+
+#### Preset ranges [#presets]
+
+Choose a predefined range from the footer selector or select custom endpoints. The selector shows the actual dates and inclusive day count, beside Cancel and Apply. Presets share date bounds and selected-day limits. Custom range returns focus to the calendar and keeps the current draft.
+
+This example uses 21 October 2026 as its reference date. Last 7 days includes that date and the six days before it. This week, This month and This year use full calendar periods. Last 12 months is a rolling period; Last year is the previous calendar year. The caller supplies these ISO endpoints and can use explicit to-date labels for another policy.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="date-picker-preset-ranges-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="date-picker-preset-ranges-6.jsx" bleed><PresetsDemo /></Preview>
+
+#### Compact preset ranges [#presets-compact]
+
+Use one calendar with the same footer selector. Before selection it shows Select range. Cross-month ranges shorten the year and count, such as 28 Oct–3 Nov 26 · 7d. Containers below 320px also use the short year and count for same-month ranges. The full dates remain in the accessible name.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="date-picker-compact-preset-ranges-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="date-picker-compact-preset-ranges-7.jsx"><DatePickerCompactPresetsDemo /></Preview>
+
+#### Preset side panel [#presets-sidebar]
+
+Set `presetPlacement="sidebar"` to keep preset choices beside two calendars. The read-only date summary shares the footer row with Cancel and Apply. In a constrained layout, the side panel becomes the footer selector.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="date-picker-preset-side-panel-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="date-picker-preset-side-panel-8.jsx" bleed><DatePickerSidebarPresetsDemo /></Preview>
+
+#### One month [#one-month]
+
+Use one navigable month in a constrained layout. Narrow range calendars also expose one month without hiding the actions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="date-picker-one-month-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="date-picker-one-month-9.jsx"><DatePickerSingleMonthRangeDemo /></Preview>
+
+### Time composition [#time-composition]
+
+#### Time input [#time]
+
+Use [Time input](/components/time-input) below the grid in the same panel. Its clock trigger opens a styled hour/minute picker; the example keeps time in caller state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="date-picker-time-input-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="date-picker-time-input-10.jsx"><DatePickerSingleTimeDemo /></Preview>
+
+#### Range with time [#range-time]
+
+Use separate start and end time fields for a date range.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="date-picker-range-with-time-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="date-picker-range-with-time-11.jsx"><DatePickerRangeTimeDemo /></Preview>
+
+#### Multiple dates with time [#multiple-time]
+
+Share one time across several separate dates.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="date-picker-multiple-dates-with-time-12.css" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="date-picker-multiple-dates-with-time-12.jsx"><DatePickerMultipleTimeDemo /></Preview>
+
+The footer composes the reusable Time input and Time picker owners. Date picker does not convert date-only values into timestamps. The caller owns time validation, disabled state, and whether time edits apply or reset with the date selection. Date picker Apply and Cancel manage the date draft only.
+
+### Bounds and states [#bounds-states]
+
+#### Range selection limits [#range-limits]
+
+Choose three to seven days within 19–30 October. Both endpoints count. A short hover previews the minimum three-day span in that direction; selecting it uses the same endpoints. A span cannot cross the date bounds or maximum count. Apply stays unavailable until the range is complete.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="date-picker-range-selection-limits-13.css" language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="date-picker-range-selection-limits-13.jsx"><DatePickerLimitedRangeDemo /></Preview>
+
+#### Multiple selection limits [#multiple-limits]
+
+Choose two to four separate dates within 19–30 October. The summary states how many more dates are needed. At the maximum, selected dates remain available to remove. Removing below the minimum keeps a recoverable draft; it cannot be applied.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="date-picker-multiple-selection-limits-14.css" language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="date-picker-multiple-selection-limits-14.jsx"><DatePickerLimitedMultipleDemo /></Preview>
+
+#### Bounds and disabled dates [#bounds]
+
+Inclusive bounds and the caller's disabled-date predicate apply to pointer and keyboard selection.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="date-picker-bounds-and-disabled-dates-15.css" language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="date-picker-bounds-and-disabled-dates-15.jsx"><DatePickerBoundsDemo /></Preview>
+
+#### Disabled [#disabled]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="date-picker-disabled-16.css" language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="date-picker-disabled-16.jsx"><DatePickerDisabledDemo /></Preview>
+
+### Inside a popover [#embedded]
+
+Use `embedded` when an enclosing Popover or other surface provides the border and padding. The picker retains its calendar typography, controls and selection states; compose the existing Popover arrow and surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="date-picker-inside-a-popover-17.css" language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="date-picker-inside-a-popover-17.jsx"><DatePickerEmbeddedDemo /></Preview>
+
+## API reference [#api]
+
+An empty picker starts from the UTC date during server rendering, then resolves the browser-local date after hydration. Supplied date values keep their viewport; the today marker appears after hydration.
+
+<ApiTable caption="Date picker properties" rows={[
+{ name: "embedded", type: "boolean", default: "false", description: "Let an enclosing surface own border and padding. Calendar behavior and date-cell styling stay unchanged." },
+{ name: "mode", type: "single | range | multiple", default: "single", description: "One date, an inclusive range, or independent dates." },
+{ name: "value / defaultValue", type: "DatePickerValue", description: "Controlled or initial ISO date-only value: string, { start, end }, string[], or null. A range end may be null while incomplete. Multiple selections emit sorted unique ISO dates." },
+{ name: "onValueChange", type: "(value: DatePickerValue) => void", description: "Selection changes. Explicit mode keeps drafts private until Apply. When a minimum count is set, under-minimum edits stay private in immediate mode too. Without a minimum, immediate range mode retains its partial-range callback." },
+{ name: "commitMode", type: "immediate | explicit", description: "Immediate for single by default; explicit for range and multiple. With a minimum, only complete count-valid selections emit. The current under-minimum draft remains editable." },
+{ name: "numberOfMonths", type: "1 | 2", description: "Defaults to one for single and two for range. Narrow layouts show one navigable month." },
+{ name: "locale", type: "string", default: "en-GB", description: "Gregorian calendar labels. Does not change stored values." },
+{ name: "label", type: "string", description: "Accessible name for the calendar region." },
+{ name: "onValidityChange", type: "(valid: boolean) => void", description: "Current selection validity for an outer review form." },
+{ name: "min / max", type: "string", description: "Inclusive ISO date-only bounds." },
+{ name: "minSelectedDates / maxSelectedDates", type: "number", description: "Optional minimum/maximum selected-day counts for range and multiple. Non-negative safe integers; minimum cannot exceed maximum. A range counts both endpoints. Incomplete or invalid selections cannot Apply or submit hidden date values." },
+{ name: "presets", type: "readonly DatePickerPreset[]", description: "Optional range choices: { id, label, value: { start, end } }. Unique ids and caller-resolved ISO endpoints. Invalid or incompatible ranges are unavailable. The footer shows the resolved dates and inclusive count; exact matches show a checkmark in the choices." },
+{ name: "presetPlacement", type: "footer | sidebar", default: "footer", description: "Footer selector for preset ranges. Sidebar keeps choices beside two calendars when space allows, with a read-only footer summary. One calendar and constrained layouts use the footer selector." },
+{ name: "footer", type: "React.ReactNode", description: "Caller-owned content below the grids and before review actions, inside the same panel. Use TimeInput for time entry; caller owns its state and review policy." },
+{ name: "isDateDisabled", type: "(date: string) => boolean", description: "Caller-owned availability predicate." },
+{ name: "disabled / invalid", type: "boolean", default: "false", description: "Disable selection or expose external invalid state." },
+{ name: "name", type: "string", description: "Submit committed ISO values. Ranges use name-start and name-end. Multiple selections repeat name with one ISO value per date." },
+{ name: "className / ref", type: "string / React.Ref<HTMLDivElement>", description: "Root layout escape and root ref." }
+]} />
+
+<ApiTable caption="DayOfMonthPicker properties" rows={[
+{ name: "value / defaultValue", type: "readonly number[]", description: "Controlled or initial unique month-day integers from 1 through 31." },
+{ name: "onValueChange", type: "(value: number[]) => void", description: "Selected month-day integers in ascending order." },
+{ name: "variant", type: '"bare" | "subtle"', default: '"bare"', description: "Show a date-only selection grid, optionally on a subtle surface." },
+{ name: "label", type: "string", default: '"Days of the month"', description: "Accessible name for the numbered selection group." },
+{ name: "disabled / className", type: "boolean / string", description: "Disable all choices or style the root layout." },
+]} />
+
+Keyboard: arrows move by day or week, Home/End within a week, Page Up/Down by month, and Shift+Page Up/Down by year. Enter or Space selects. Each calendar has searchable Month and Year comboboxes. Escape closes an open navigation popup first; Escape in the calendar cancels an explicit date draft.
+
+Migration: field labels, formatting, `showInput`, and popup entry now belong to [Date input](/components/date-input). Locale, ISO and IFTA field examples are on that page. Preset ranges belong to this calendar owner. Calendar-only callers can use `DatePicker` directly.

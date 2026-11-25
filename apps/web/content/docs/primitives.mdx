@@ -1,0 +1,91 @@
+---
+title: Theme tokens
+lede: "Color, spacing, type and shape, shown in components."
+crumb: Theme tokens
+description: "Ghost UI semantic colors, typography, geometry and motion tokens, with live examples."
+---
+
+import ThemeExample, { BackgroundExample, SpacingExample, ShapeExample, TypeExample, StatesExample } from "@web/docs/theme-example";
+import projectTheme from "@web/docs/examples/project-theme.css?raw";
+
+Theme tokens control the shared colors, spacing, type and corners used by Ghost components. Start with the defaults, then change the semantic roles your product needs.
+
+## Palettes [#palette-scales]
+
+Neutral is the default. Change the palette to compare the same semantic roles.
+
+<ThemeExample />
+
+## Backgrounds [#backgrounds]
+
+Each background has a role. The specimen combines the page, quiet and grouped surfaces.
+
+<BackgroundExample />
+
+Cards and popovers retain separate semantic roles for host overrides. Keep foreground, boundary and focus colors readable in both themes.
+
+## Spacing [#spacing]
+
+Spacing tokens define recurring distances. The measurements below show how they relate in a form.
+
+<SpacingExample />
+
+## Radius and borders [#radius-borders]
+
+Use the radius scale for standalone shapes.
+
+<ShapeExample />
+
+Control radii use `--radius-control-*` to follow the control height. The default 32px control uses a 12px radius. See the [corner examples](/docs/skill/component-design#corners).
+
+## Type and motion [#type-motion]
+
+IBM Plex Sans uses regular 400 text throughout. Size, color and spacing establish hierarchy; monospace is reserved for code.
+
+<TypeExample />
+
+Use motion to explain a change. Keep keyboard actions immediate and respect reduced-motion preferences.
+
+## Focus and states [#focus-states]
+
+These states use the actual [Field](/components/field) component. Focus an input to inspect its native focus treatment.
+
+<StatesExample />
+
+## Semantic roles [#contract]
+
+Use a role that describes the job, so a host can change its theme without rewriting components.
+
+| Role | Purpose |
+| --- | --- |
+| `--background`, `--foreground` | Main surface and readable content |
+| `--card`, `--card-foreground` | Independently grouped content |
+| `--popover`, `--popover-foreground` | Overlay surface and content |
+| `--primary`, `--primary-foreground` | Main action |
+| `--secondary`, `--secondary-foreground` | Supporting surface or action |
+| `--muted`, `--muted-foreground` | Lower-priority content and surfaces |
+| `--accent`, `--accent-foreground` | Interactive emphasis |
+| `--destructive`, `--destructive-foreground` | Consequential destructive action |
+| `--border`, `--input`, `--ring` | Boundaries and visible focus |
+
+Raw `--color-{palette}-{step}` values feed the semantic map. Use them directly for deliberate data scales or palette specimens, not as a replacement for semantic roles in ordinary controls.
+
+## Shared primitives [#primitive-examples]
+
+Tokens supply values; components own layout and behavior. [UI architecture](/docs/ui-architecture) explains how tokens support components and compositions.
+
+## Main action color [#main-action-color]
+
+Override `--primary` together with its readable foreground and relevant hover and active roles. Keep page and supporting surfaces independent. A brand action color should not recolor every ordinary container.
+
+Load a scoped override after the defaults, then put `project-ui` on the root of the area that should use it:
+
+<CodeBlock language="css" filename="project-theme.css" code={projectTheme} />
+
+These values illustrate one action color; check contrast and focus in your actual light and dark themes. Put a theme-specific override under your application’s existing theme selector when the two modes need different values.
+
+## Host customization [#host-customization]
+
+Import generated tokens once before structural styles. Apply semantic overrides at the host scope that should own them. Keep component geometry and states with their owner; keep task-specific layout with the example or block. After changing shared values, inspect the identified consumers and relevant states rather than assuming a token name proves the result.
+
+The authored token definitions live in `design-system/tokens.css`. Registry and package consumers receive portable stylesheets. See [Styling](/docs/styling) for import order.

@@ -1,0 +1,4289 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ghost-ui",
+  "homepage": "https://ghost-ui.com",
+  "items": [
+    {
+      "name": "ghost-tokens",
+      "type": "registry:file",
+      "title": "Ghost UI tokens",
+      "description": "Canonical Ghost UI shadcn theme roles, neutral palettes, geometry, and status tokens. Install once before structural styles.",
+      "dependencies": [
+        "@fontsource/ibm-plex-sans",
+        "@fontsource/nothing-you-could-do",
+        "@fontsource/playwrite-ca"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tokens.css",
+          "type": "registry:file",
+          "target": "@ui/tokens.css"
+        }
+      ],
+      "registryDependencies": []
+    },
+    {
+      "name": "ghost-theme",
+      "type": "registry:theme",
+      "title": "Ghost Theme",
+      "description": "Optional shadcn role and radius preset. Install after ghost-tokens.",
+      "registryDependencies": [
+        "ghost-tokens"
+      ],
+      "files": []
+    },
+    {
+      "name": "ghost-typeset",
+      "type": "registry:style",
+      "title": "Ghost Typeset",
+      "description": "The portable shadcn-aligned prose contract for documentation and long-form content.",
+      "registryDependencies": [
+        "ghost-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/typeset.css",
+          "type": "registry:file",
+          "target": "@ui/typeset.css"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A Base UI button adapter with Ghost UI emphasis variants, sizes, shapes, icons, loading, and disabled states.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "utils",
+        "foundation",
+        "loader"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:component",
+          "target": "@ui/button.tsx"
+        },
+        {
+          "path": "src/components/ui/button.css",
+          "type": "registry:file",
+          "target": "@ui/button.css"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "A labelled group for closely related actions and split buttons.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "utils",
+        "button",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button-group.tsx",
+          "type": "registry:component",
+          "target": "@ui/button-group.tsx"
+        },
+        {
+          "path": "src/components/ui/button-group.css",
+          "type": "registry:file",
+          "target": "@ui/button-group.css"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Compact segmented, line, and ghost tabs with horizontal or vertical orientation.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "utils",
+        "shared-background",
+        "foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:component",
+          "target": "@ui/tabs.tsx"
+        },
+        {
+          "path": "src/components/ui/tabs.css",
+          "type": "registry:file",
+          "target": "@ui/tabs.css"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag input",
+      "description": "Tag input canonical source.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "combobox",
+        "tag-item"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tag-input.tsx",
+          "type": "registry:component",
+          "target": "@ui/tag-input.tsx"
+        },
+        {
+          "path": "src/components/ui/tag-input.css",
+          "type": "registry:file",
+          "target": "@ui/tag-input.css"
+        },
+        {
+          "path": "src/components/ui/internal/tag-input-policy.ts",
+          "type": "registry:component",
+          "target": "@ui/internal/tag-input-policy.ts"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A compact, accessible identity marker for a person or team.",
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar.tsx"
+        },
+        {
+          "path": "src/components/ui/member-types.ts",
+          "type": "registry:lib",
+          "target": "@ui/member-types.ts"
+        },
+        {
+          "path": "src/components/ui/internal/astroid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/internal/astroid.tsx"
+        },
+        {
+          "path": "src/components/ui/avatar-starters.ts",
+          "type": "registry:component",
+          "target": "@ui/avatar-starters.ts"
+        }
+      ],
+      "registryDependencies": [
+        "base-styled",
+        "utils",
+        "foundation",
+        "ghost-tokens"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "A message and optional action for an empty collection.",
+      "files": [
+        {
+          "path": "src/components/ui/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "@ui/empty-state.tsx"
+        },
+        {
+          "path": "src/components/ui/empty-state.css",
+          "type": "registry:ui",
+          "target": "@ui/empty-state.css"
+        }
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "utils",
+        "foundation"
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "A quiet inline notice with calm pastel tones, an optional icon, title, and actions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/banner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/banner.tsx"
+        },
+        {
+          "path": "src/components/ui/banner.css",
+          "type": "registry:ui",
+          "target": "@ui/banner.css"
+        }
+      ],
+      "registryDependencies": [
+        "button"
+      ]
+    },
+    {
+      "name": "layer-card",
+      "type": "registry:ui",
+      "title": "Layer Card",
+      "description": "A content card with a quiet inset body or explicit stacked regions.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/layer-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/layer-card.tsx"
+        },
+        {
+          "path": "src/components/ui/layer-card.css",
+          "type": "registry:ui",
+          "target": "@ui/layer-card.css"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "shared-background",
+      "type": "registry:ui",
+      "title": "Shared Background",
+      "description": "A gliding hover background for quiet lists with keyboard-focus parity and reduced-motion support.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/shared-background.tsx",
+          "type": "registry:component",
+          "target": "@ui/shared-background.tsx"
+        },
+        {
+          "path": "src/components/ui/shared-background.css",
+          "type": "registry:file",
+          "target": "@ui/shared-background.css"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "Native anchors with destination cues, reference tones, and compact inline chips.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/link.tsx",
+          "type": "registry:ui",
+          "target": "@ui/link.tsx"
+        },
+        {
+          "path": "src/components/ui/link.css",
+          "type": "registry:ui",
+          "target": "@ui/link.css"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "postcard",
+      "type": "registry:ui",
+      "title": "Postcard",
+      "description": "An interactive two-sided postcard with card-only, surfaced-default, and autoplay progress-background presets.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "tabs",
+        "progress",
+        "ghost-tokens",
+        "link",
+        "kbd",
+        "dialog"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/postcard.tsx",
+          "type": "registry:ui",
+          "target": "@ui/postcard.tsx"
+        },
+        {
+          "path": "src/components/ui/postcard.css",
+          "type": "registry:ui",
+          "target": "@ui/postcard.css"
+        },
+        {
+          "path": "src/components/ui/postcard-only.tsx",
+          "type": "registry:ui",
+          "target": "@ui/postcard-only.tsx"
+        },
+        {
+          "path": "src/components/ui/postcard-default.tsx",
+          "type": "registry:ui",
+          "target": "@ui/postcard-default.tsx"
+        },
+        {
+          "path": "src/components/ui/postcard-progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/postcard-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Arrange events across dated schedules and respond to invitations.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "dialog",
+        "empty-state",
+        "link",
+        "avatar",
+        "separator",
+        "select",
+        "date-picker",
+        "popover",
+        "drawer",
+        "shared-background",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar.tsx"
+        },
+        {
+          "path": "src/components/ui/calendar.types.ts",
+          "type": "registry:ui",
+          "target": "@ui/calendar.types.ts"
+        },
+        {
+          "path": "src/components/ui/calendar.utils.ts",
+          "type": "registry:ui",
+          "target": "@ui/calendar.utils.ts"
+        },
+        {
+          "path": "src/components/ui/calendar.css",
+          "type": "registry:style",
+          "target": "@ui/calendar.css"
+        },
+        {
+          "path": "src/components/ui/internal/astroid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/internal/astroid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Show users where they are and let them step back up the page hierarchy.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "link",
+        "button",
+        "dropdown-menu",
+        "input",
+        "input-group",
+        "shared-background",
+        "foundation",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumb.tsx"
+        },
+        {
+          "path": "src/components/ui/breadcrumb.css",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumb.css"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Native table parts and typed TanStack Table composition for sorting, filtering and pagination.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "shared-background",
+        "foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:component",
+          "target": "@ui/table.tsx"
+        },
+        {
+          "path": "src/components/ui/table.css",
+          "type": "registry:file",
+          "target": "@ui/table.css"
+        },
+        {
+          "path": "src/components/ui/table-resize-handle.tsx",
+          "type": "registry:component",
+          "target": "@ui/table-resize-handle.tsx"
+        },
+        {
+          "path": "src/components/ui/resize-grip.css",
+          "type": "registry:file",
+          "target": "@ui/resize-grip.css"
+        },
+        {
+          "path": "src/components/ui/resize-grip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resize-grip.tsx"
+        },
+        {
+          "path": "src/components/ui/frozen-surface.css",
+          "type": "registry:file",
+          "target": "@ui/frozen-surface.css"
+        },
+        {
+          "path": "src/components/ui/data-view.css",
+          "type": "registry:file",
+          "target": "@ui/data-view.css"
+        }
+      ],
+      "dependencies": [
+        "@tanstack/react-table"
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "An input that suggests options as you type.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "input-group",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/autocomplete.tsx",
+          "type": "registry:ui",
+          "target": "@ui/autocomplete.tsx"
+        },
+        {
+          "path": "src/components/ui/autocomplete.css",
+          "type": "registry:ui",
+          "target": "@ui/autocomplete.css"
+        },
+        {
+          "path": "src/components/ui/base-styled.tsx",
+          "type": "registry:ui",
+          "target": "@ui/base-styled.tsx"
+        },
+        {
+          "path": "src/components/ui/foundation.css",
+          "type": "registry:ui",
+          "target": "@ui/foundation.css"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "An input combined with a list of predefined items to select.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "input-group",
+        "tag-item"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        },
+        {
+          "path": "src/components/ui/combobox.css",
+          "type": "registry:ui",
+          "target": "@ui/combobox.css"
+        },
+        {
+          "path": "src/components/ui/base-styled.tsx",
+          "type": "registry:ui",
+          "target": "@ui/base-styled.tsx"
+        },
+        {
+          "path": "src/components/ui/foundation.css",
+          "type": "registry:ui",
+          "target": "@ui/foundation.css"
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        },
+        {
+          "path": "src/components/ui/button.css",
+          "type": "registry:ui",
+          "target": "@ui/button.css"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "An easily stylable checkbox component.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:component",
+          "target": "@ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "Checkbox Group",
+      "description": "Provides shared state to a series of checkboxes.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "shared-background",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox-group.tsx",
+          "type": "registry:component",
+          "target": "@ui/checkbox-group.tsx"
+        },
+        {
+          "path": "src/components/ui/checkbox-group.css",
+          "type": "registry:file",
+          "target": "@ui/checkbox-group.css"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Provides shared state to a series of radio buttons.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "shared-background",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/radio-group.tsx",
+          "type": "registry:component",
+          "target": "@ui/radio-group.tsx"
+        },
+        {
+          "path": "src/components/ui/radio-group.css",
+          "type": "registry:file",
+          "target": "@ui/radio-group.css"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A popup that opens on top of the entire page.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "drawer"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dialog.tsx"
+        },
+        {
+          "path": "src/components/ui/dialog.css",
+          "type": "registry:ui",
+          "target": "@ui/dialog.css"
+        },
+        {
+          "path": "src/components/ui/base-styled.tsx",
+          "type": "registry:ui",
+          "target": "@ui/base-styled.tsx"
+        },
+        {
+          "path": "src/components/ui/foundation.css",
+          "type": "registry:ui",
+          "target": "@ui/foundation.css"
+        },
+        {
+          "path": "src/components/ui/overlay-regions.tsx",
+          "type": "registry:component",
+          "target": "@ui/overlay-regions.tsx"
+        },
+        {
+          "path": "src/components/ui/overlay-regions.css",
+          "type": "registry:file",
+          "target": "@ui/overlay-regions.css"
+        },
+        {
+          "path": "src/components/ui/internal/responsive-overlay.tsx",
+          "type": "registry:component",
+          "target": "@ui/internal/responsive-overlay.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Drawer: styled Base UI composition.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drawer.tsx"
+        },
+        {
+          "path": "src/components/ui/drawer.css",
+          "type": "registry:ui",
+          "target": "@ui/drawer.css"
+        },
+        {
+          "path": "src/components/ui/base-styled.tsx",
+          "type": "registry:ui",
+          "target": "@ui/base-styled.tsx"
+        },
+        {
+          "path": "src/components/ui/foundation.css",
+          "type": "registry:ui",
+          "target": "@ui/foundation.css"
+        },
+        {
+          "path": "src/components/ui/overlay-regions.tsx",
+          "type": "registry:component",
+          "target": "@ui/overlay-regions.tsx"
+        },
+        {
+          "path": "src/components/ui/overlay-regions.css",
+          "type": "registry:file",
+          "target": "@ui/overlay-regions.css"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A compact label for status, count, or metadata.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "button",
+        "popover",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/badge.tsx"
+        },
+        {
+          "path": "src/components/ui/badge.css",
+          "type": "registry:ui",
+          "target": "@ui/badge.css"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Find and run an action with a searchable command list.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "input-group",
+        "kbd",
+        "separator",
+        "dialog",
+        "drawer",
+        "button",
+        "foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command.tsx"
+        },
+        {
+          "path": "src/components/ui/command.css",
+          "type": "registry:ui",
+          "target": "@ui/command.css"
+        },
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dialog.tsx"
+        },
+        {
+          "path": "src/components/ui/dialog.css",
+          "type": "registry:ui",
+          "target": "@ui/dialog.css"
+        },
+        {
+          "path": "src/components/ui/base-styled.tsx",
+          "type": "registry:ui",
+          "target": "@ui/base-styled.tsx"
+        }
+      ]
+    },
+    {
+      "name": "snippet",
+      "type": "registry:ui",
+      "title": "Snippet",
+      "description": "Read and copy complete code or text.",
+      "dependencies": [
+        "lucide-react",
+        "react-syntax-highlighter"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "scroll-area",
+        "tabs",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/snippet.tsx",
+          "type": "registry:component",
+          "target": "@ui/snippet.tsx"
+        },
+        {
+          "path": "src/components/ui/snippet.css",
+          "type": "registry:file",
+          "target": "@ui/snippet.css"
+        },
+        {
+          "path": "src/components/ui/snippet-copy.ts",
+          "type": "registry:component",
+          "target": "@ui/snippet-copy.ts"
+        },
+        {
+          "path": "src/components/ui/syntax-code.tsx",
+          "type": "registry:component",
+          "target": "@ui/syntax-code.tsx"
+        },
+        {
+          "path": "src/components/ui/syntax-code.css",
+          "type": "registry:file",
+          "target": "@ui/syntax-code.css"
+        },
+        {
+          "path": "src/components/ui/syntax-highlight.tsx",
+          "type": "registry:component",
+          "target": "@ui/syntax-highlight.tsx"
+        }
+      ],
+      "devDependencies": [
+        "@types/react-syntax-highlighter"
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "Inspect and navigate nested information.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "link",
+        "collapsible",
+        "button",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tree-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tree-view.tsx"
+        },
+        {
+          "path": "src/components/ui/tree-view.css",
+          "type": "registry:ui",
+          "target": "@ui/tree-view.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-spy",
+      "type": "registry:ui",
+      "title": "ScrollSpy",
+      "description": "Track the active section in a caller-owned scroll region.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/scroll-spy.ts",
+          "type": "registry:ui",
+          "target": "@ui/scroll-spy.ts"
+        }
+      ]
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:ui",
+      "title": "TableOfContents",
+      "description": "Navigate nested page headings.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "label",
+        "tooltip",
+        "collapsible",
+        "tree-view",
+        "popover",
+        "input-group",
+        "toggle",
+        "empty-state"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/base-styled.tsx",
+          "type": "registry:ui",
+          "target": "@ui/base-styled.tsx"
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        },
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "@ui/collapsible.tsx"
+        },
+        {
+          "path": "src/components/ui/foundation.css",
+          "type": "registry:ui",
+          "target": "@ui/foundation.css"
+        },
+        {
+          "path": "src/components/ui/progress.css",
+          "type": "registry:ui",
+          "target": "@ui/progress.css"
+        },
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/progress.tsx"
+        },
+        {
+          "path": "src/components/ui/select.css",
+          "type": "registry:ui",
+          "target": "@ui/select.css"
+        },
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select.tsx"
+        },
+        {
+          "path": "src/components/ui/table-of-contents.css",
+          "type": "registry:ui",
+          "target": "@ui/table-of-contents.css"
+        },
+        {
+          "path": "src/components/ui/table-of-contents.tsx",
+          "type": "registry:ui",
+          "target": "@ui/table-of-contents.tsx"
+        },
+        {
+          "path": "src/components/ui/tree-view.css",
+          "type": "registry:ui",
+          "target": "@ui/tree-view.css"
+        },
+        {
+          "path": "src/components/ui/tree-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tree-view.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:ui",
+          "target": "@lib/utils.ts"
+        },
+        {
+          "path": "src/components/ui/collapsible.css",
+          "type": "registry:file",
+          "target": "@ui/collapsible.css"
+        }
+      ]
+    },
+    {
+      "name": "foundation",
+      "type": "registry:style",
+      "title": "Foundation styles",
+      "description": "Shared styles for the foundational controls. Import foundation.css once after tokens.",
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/foundation.css",
+          "type": "registry:file",
+          "target": "@ui/foundation.css"
+        }
+      ]
+    },
+    {
+      "name": "base-styled",
+      "type": "registry:lib",
+      "title": "Base UI styling helper",
+      "description": "Preserve Base UI props and refs while adding owned classes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/base-styled.tsx",
+          "type": "registry:lib",
+          "target": "@ui/base-styled.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-model",
+      "type": "registry:lib",
+      "title": "Conversation data",
+      "description": "Provider-independent typed messages, parts, files and responses.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/chat-model.ts",
+          "type": "registry:lib",
+          "target": "@ui/chat-model.ts"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Show task completion as a bar, circle, clock or background.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "utils",
+        "base-styled",
+        "label",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:component",
+          "target": "@ui/progress.tsx"
+        },
+        {
+          "path": "src/components/ui/progress.css",
+          "type": "registry:file",
+          "target": "@ui/progress.css"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Separate adjacent content.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:component",
+          "target": "@ui/separator.tsx"
+        },
+        {
+          "path": "src/components/ui/separator.css",
+          "type": "registry:file",
+          "target": "@ui/separator.css"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Read one sender event and its supporting content.",
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "chat-model",
+        "toolbar",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message.tsx",
+          "type": "registry:component",
+          "target": "@ui/message.tsx"
+        },
+        {
+          "path": "src/components/ui/message.css",
+          "type": "registry:file",
+          "target": "@ui/message.css"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "Mark a note, boundary or status in a conversation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/marker.tsx",
+          "type": "registry:component",
+          "target": "@ui/marker.tsx"
+        },
+        {
+          "path": "src/components/ui/marker.css",
+          "type": "registry:file",
+          "target": "@ui/marker.css"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "Select and validate local files, then compose existing file views.",
+      "dependencies": [
+        "@base-ui/react",
+        "@react-aria/dnd"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/file-upload.tsx",
+          "type": "registry:component",
+          "target": "@ui/file-upload.tsx"
+        },
+        {
+          "path": "src/components/ui/file-upload.utils.ts",
+          "type": "registry:component",
+          "target": "@ui/file-upload.utils.ts"
+        },
+        {
+          "path": "src/components/ui/file-upload.css",
+          "type": "registry:file",
+          "target": "@ui/file-upload.css"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "Identify a file and use its available actions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "progress",
+        "chat-model",
+        "link",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/attachment.tsx",
+          "type": "registry:component",
+          "target": "@ui/attachment.tsx"
+        },
+        {
+          "path": "src/components/ui/attachment.css",
+          "type": "registry:file",
+          "target": "@ui/attachment.css"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "type": "registry:ui",
+      "title": "Composer",
+      "description": "Composer provides its canonical documented behavior.",
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "attachment",
+        "button",
+        "input-group",
+        "chat-model",
+        "chat-input-policy",
+        "layer-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/composer.tsx",
+          "type": "registry:component",
+          "target": "@ui/composer.tsx"
+        },
+        {
+          "path": "src/components/ui/composer.css",
+          "type": "registry:file",
+          "target": "@ui/composer.css"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "Utils provides its canonical documented behavior.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "InputGroup",
+      "description": "InputGroup provides its canonical documented behavior.",
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "input",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-group.tsx",
+          "type": "registry:component",
+          "target": "@ui/input-group.tsx"
+        },
+        {
+          "path": "src/components/ui/input-group.css",
+          "type": "registry:style",
+          "target": "@ui/input-group.css"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Input provides its canonical documented behavior.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "input-appearance-internal",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:component",
+          "target": "@ui/input.tsx"
+        },
+        {
+          "path": "src/components/ui/input.css",
+          "type": "registry:file",
+          "target": "@ui/input.css"
+        },
+        {
+          "path": "src/components/ui/validation-tooltip-internal.ts",
+          "type": "registry:component",
+          "target": "@ui/validation-tooltip-internal.ts"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Textarea provides its canonical documented behavior.",
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:component",
+          "target": "@ui/textarea.tsx"
+        },
+        {
+          "path": "src/components/ui/internal/textarea-control.tsx",
+          "type": "registry:component",
+          "target": "@ui/internal/textarea-control.tsx"
+        },
+        {
+          "path": "src/components/ui/textarea.css",
+          "type": "registry:file",
+          "target": "@ui/textarea.css"
+        },
+        {
+          "path": "src/components/ui/resize-grip.css",
+          "type": "registry:file",
+          "target": "@ui/resize-grip.css"
+        },
+        {
+          "path": "src/lib/use-native-resize.ts",
+          "type": "registry:lib",
+          "target": "@lib/use-native-resize.ts"
+        },
+        {
+          "path": "src/components/ui/validation-tooltip-internal.ts",
+          "type": "registry:component",
+          "target": "@ui/validation-tooltip-internal.ts"
+        }
+      ]
+    },
+    {
+      "name": "activity",
+      "type": "registry:ui",
+      "title": "Activity",
+      "description": "Activity provides its canonical documented behavior.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "collapsible",
+        "progress",
+        "chat-model",
+        "loader",
+        "shimmer",
+        "button",
+        "avatar"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/activity.tsx",
+          "type": "registry:component",
+          "target": "@ui/activity.tsx"
+        },
+        {
+          "path": "src/components/ui/activity.css",
+          "type": "registry:file",
+          "target": "@ui/activity.css"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Collapsible provides its canonical documented behavior.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "shared-background"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:component",
+          "target": "@ui/collapsible.tsx"
+        },
+        {
+          "path": "src/components/ui/collapsible.css",
+          "type": "registry:file",
+          "target": "@ui/collapsible.css"
+        }
+      ]
+    },
+    {
+      "name": "citation",
+      "type": "registry:ui",
+      "title": "Citation",
+      "description": "Citation provides its canonical documented behavior.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "popover",
+        "chat-model",
+        "link",
+        "button-group",
+        "drawer",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/citation.tsx",
+          "type": "registry:component",
+          "target": "@ui/citation.tsx"
+        },
+        {
+          "path": "src/components/ui/citation.css",
+          "type": "registry:file",
+          "target": "@ui/citation.css"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "An anchored panel with shared header, body and footer regions.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "button",
+        "drawer"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:component",
+          "target": "@ui/popover.tsx"
+        },
+        {
+          "path": "src/components/ui/popover.css",
+          "type": "registry:file",
+          "target": "@ui/popover.css"
+        },
+        {
+          "path": "src/components/ui/overlay-regions.tsx",
+          "type": "registry:component",
+          "target": "@ui/overlay-regions.tsx"
+        },
+        {
+          "path": "src/components/ui/overlay-regions.css",
+          "type": "registry:file",
+          "target": "@ui/overlay-regions.css"
+        },
+        {
+          "path": "src/components/ui/internal/popover-arrow.tsx",
+          "type": "registry:component",
+          "target": "@ui/internal/popover-arrow.tsx"
+        },
+        {
+          "path": "src/components/ui/internal/responsive-overlay.tsx",
+          "type": "registry:component",
+          "target": "@ui/internal/responsive-overlay.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Select provides its canonical documented behavior.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:component",
+          "target": "@ui/select.tsx"
+        },
+        {
+          "path": "src/components/ui/select.css",
+          "type": "registry:file",
+          "target": "@ui/select.css"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Coordinate a control, label, help, errors and field state.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "label",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:component",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "conversation",
+      "type": "registry:ui",
+      "title": "Conversation",
+      "description": "Conversation provides its canonical documented behavior.",
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "chat-model",
+        "message",
+        "message-scroller"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/conversation.tsx",
+          "type": "registry:component",
+          "target": "@ui/conversation.tsx"
+        },
+        {
+          "path": "src/components/ui/conversation.css",
+          "type": "registry:file",
+          "target": "@ui/conversation.css"
+        },
+        {
+          "path": "src/components/ui/conversation-grouping.ts",
+          "type": "registry:component",
+          "target": "@ui/conversation-grouping.ts"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "Questionnaire provides its canonical documented behavior.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "button-group",
+        "checkbox",
+        "checkbox-group",
+        "field",
+        "fieldset",
+        "input",
+        "progress",
+        "radio-group",
+        "textarea",
+        "chat-model",
+        "foundation",
+        "layer-card",
+        "composer"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/questionnaire.tsx",
+          "type": "registry:component",
+          "target": "@ui/questionnaire.tsx"
+        },
+        {
+          "path": "src/components/ui/questionnaire.css",
+          "type": "registry:file",
+          "target": "@ui/questionnaire.css"
+        },
+        {
+          "path": "src/components/ui/kbd.tsx",
+          "type": "registry:component",
+          "target": "@ui/kbd.tsx"
+        },
+        {
+          "path": "src/components/ui/kbd.css",
+          "type": "registry:file",
+          "target": "@ui/kbd.css"
+        }
+      ]
+    },
+    {
+      "name": "fieldset",
+      "type": "registry:ui",
+      "title": "Fieldset",
+      "description": "Fieldset provides its canonical documented behavior.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "field",
+        "input",
+        "select",
+        "button",
+        "input-group",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/fieldset.tsx",
+          "type": "registry:component",
+          "target": "@ui/fieldset.tsx"
+        },
+        {
+          "path": "src/components/ui/fieldset.css",
+          "type": "registry:file",
+          "target": "@ui/fieldset.css"
+        }
+      ]
+    },
+    {
+      "name": "tool",
+      "type": "registry:ui",
+      "title": "Tool",
+      "description": "Tool provides its canonical documented behavior.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "chat-model",
+        "activity",
+        "button",
+        "button-group",
+        "loader",
+        "card",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tool.tsx",
+          "type": "registry:component",
+          "target": "@ui/tool.tsx"
+        },
+        {
+          "path": "src/components/ui/tool.css",
+          "type": "registry:file",
+          "target": "@ui/tool.css"
+        },
+        {
+          "path": "src/components/ui/tool-approval.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tool-approval.tsx"
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:ui",
+      "title": "Markdown",
+      "description": "Markdown provides its canonical documented behavior.",
+      "dependencies": [
+        "react-markdown",
+        "remark-gfm"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "snippet",
+        "table",
+        "ghost-typeset",
+        "link"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/markdown.tsx",
+          "type": "registry:component",
+          "target": "@ui/markdown.tsx"
+        },
+        {
+          "path": "src/components/ui/markdown.css",
+          "type": "registry:file",
+          "target": "@ui/markdown.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "ScrollArea",
+      "description": "ScrollArea provides its canonical documented behavior.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scroll-area.tsx",
+          "type": "registry:component",
+          "target": "@ui/scroll-area.tsx"
+        },
+        {
+          "path": "src/components/ui/scroll-area.css",
+          "type": "registry:file",
+          "target": "@ui/scroll-area.css"
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:ui",
+      "title": "Chat",
+      "description": "Chat provides its canonical documented behavior.",
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "chat-input-policy"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chat.tsx",
+          "type": "registry:component",
+          "target": "@ui/chat.tsx",
+          "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Button } from \"./button\";\nimport { ChatInputPolicyContext } from \"./chat-input-policy\";\nimport \"./chat.css\";\n\nexport type ChatInputPolicy = \"allow\" | \"block\";\n\ninterface ChatPolicyContextValue {\n  inputPolicy: ChatInputPolicy;\n  pendingInput: boolean;\n  inputMessage: string;\n}\n\nconst ChatPolicyContext = React.createContext<ChatPolicyContextValue>({\n  inputPolicy: \"allow\",\n  pendingInput: false,\n  inputMessage: \"\",\n});\n\nexport function useChatPolicy(): ChatPolicyContextValue {\n  return React.useContext(ChatPolicyContext);\n}\n\nexport interface ChatProps extends React.ComponentPropsWithoutRef<\"section\"> {\n  label?: string;\n  inputPolicy?: ChatInputPolicy;\n  pendingInput?: boolean;\n  inputMessage?: string;\n  children?: React.ReactNode;\n}\n\nexport const Chat = React.forwardRef<HTMLElement, ChatProps>(function Chat(\n  {\n    label = \"Chat\",\n    inputPolicy = \"allow\",\n    pendingInput = false,\n    inputMessage = \"Answer the questions above to continue.\",\n    className,\n    children,\n    \"aria-label\": ariaLabel,\n    ...props\n  },\n  ref,\n) {\n  const isBlocked = inputPolicy === \"block\" && pendingInput;\n  const descriptionId = `${React.useId().replace(/:/g, \"\")}-input-policy`;\n  const policy = React.useMemo(\n    () => ({ inputPolicy, pendingInput, inputMessage }),\n    [inputMessage, inputPolicy, pendingInput],\n  );\n  return (\n    <ChatInputPolicyContext.Provider value={{ blocked: isBlocked, descriptionId: isBlocked ? descriptionId : undefined }}>\n      <ChatPolicyContext.Provider value={policy}>\n        <section\n          {...props}\n          ref={ref}\n          className={[\"ui-chat\", className].filter(Boolean).join(\" \")}\n          aria-label={ariaLabel ?? label}\n          data-input-policy={inputPolicy}\n          data-input-blocked={isBlocked ? \"true\" : undefined}\n        >\n          {isBlocked ? <p className=\"ui-chat-policy-message\" id={descriptionId}>{inputMessage}</p> : null}\n          {children}\n        </section>\n      </ChatPolicyContext.Provider>\n    </ChatInputPolicyContext.Provider>\n  );\n});\n\nexport interface ChatHeaderProps extends React.ComponentPropsWithoutRef<\"header\"> {\n  children?: React.ReactNode;\n}\n\nexport const ChatHeader = React.forwardRef<HTMLElement, ChatHeaderProps>(function ChatHeader(\n  { className, children, ...props },\n  ref,\n) {\n  return <header {...props} ref={ref} className={[\"ui-chat-header\", className].filter(Boolean).join(\" \")}>{children}</header>;\n});\n\nexport interface ChatContentProps extends React.ComponentPropsWithoutRef<\"div\"> {\n  children?: React.ReactNode;\n}\n\nexport const ChatContent = React.forwardRef<HTMLDivElement, ChatContentProps>(function ChatContent(\n  { className, children, ...props },\n  ref,\n) {\n  return <div {...props} ref={ref} className={[\"ui-chat-content\", className].filter(Boolean).join(\" \")}>{children}</div>;\n});\n\nexport interface ChatFooterProps extends React.ComponentPropsWithoutRef<\"footer\"> {\n  children?: React.ReactNode;\n}\n\nexport const ChatFooter = React.forwardRef<HTMLElement, ChatFooterProps>(function ChatFooter(\n  { className, children, ...props },\n  ref,\n) {\n  return <footer {...props} ref={ref} className={[\"ui-chat-footer\", className].filter(Boolean).join(\" \")}>{children}</footer>;\n});\n\nexport interface ChatStatusProps extends React.ComponentPropsWithoutRef<\"div\"> {\n  kind?: \"error\" | \"connection\" | \"info\";\n  message?: React.ReactNode;\n  onRetry?: () => void;\n  retryLabel?: string;\n  children?: React.ReactNode;\n}\n\nexport const ChatStatus = React.forwardRef<HTMLDivElement, ChatStatusProps>(function ChatStatus(\n  { kind = \"info\", message, onRetry, retryLabel = \"Retry\", className, children, ...props },\n  ref,\n) {\n  const content = children ?? message;\n  if (!content && !onRetry) return null;\n  return (\n    <div\n      {...props}\n      ref={ref}\n      className={[\"ui-chat-status\", `ui-chat-status--${kind}`, className].filter(Boolean).join(\" \")}\n      data-status-kind={kind}\n      role={kind === \"error\" ? \"alert\" : \"status\"}\n      aria-live={kind === \"error\" ? \"assertive\" : \"polite\"}\n    >\n      {content ? <span className=\"ui-chat-status__message\">{content}</span> : null}\n      {onRetry ? <Button type=\"button\" variant=\"ghost\" size=\"sm\" onClick={onRetry}>{retryLabel}</Button> : null}\n    </div>\n  );\n});\n\nChat.displayName = \"Chat\";\nChatHeader.displayName = \"ChatHeader\";\nChatContent.displayName = \"ChatContent\";\nChatFooter.displayName = \"ChatFooter\";\nChatStatus.displayName = \"ChatStatus\";\n"
+        },
+        {
+          "path": "src/components/ui/chat.css",
+          "type": "registry:file",
+          "target": "@ui/chat.css",
+          "content": "@import \"./tokens.css\";\n\n.ui-chat {\n  --ui-radius-inset: calc(max(var(--space-card-x), var(--space-card-y)) + 1px);\n  --ui-radius-outer: max(var(--radius-surface), calc(var(--radius-surface-inner) + var(--ui-radius-inset)));\n  display: flex;\n  flex-direction: column;\n  min-inline-size: 0;\n  min-block-size: 0;\n  max-inline-size: 100%;\n  max-block-size: 42rem;\n  max-block-size: min(42rem, 100vh);\n  max-block-size: min(42rem, 100svh);\n  max-block-size: min(42rem, max(0px, var(--available-height, 100svh)));\n  overflow: auto;\n  border: 1px solid var(--border);\n  border-radius: var(--ui-radius-outer);\n  background: var(--card);\n  color: var(--card-foreground);\n  font: var(--font-size-base)/var(--leading-copy) var(--font-sans);\n}\n\n.ui-chat-header,\n.ui-chat-footer {\n  display: flex;\n  flex: 0 0 auto;\n  min-inline-size: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--gap-list);\n  padding: var(--space-card-y) var(--space-card-x);\n}\n\n.ui-chat-header {\n  border-block-end: 1px solid var(--border);\n  color: var(--foreground);\n  font-size: var(--font-size-lg);\n  font-weight: var(--font-weight-regular);\n}\n.ui-chat-header :is(h1, h2, h3, h4, h5, h6, strong, b) { margin: 0; font: inherit; }\n.ui-chat-footer > :is(.ui-composer, .ui-questionnaire, .ui-composer-layer-card, .ui-file-upload) { flex: 1 1 100%; width: 100%; min-inline-size: 0; }\n\n.ui-chat-policy-message {\n  margin: 0;\n  padding: var(--space-control-y) var(--space-card-x);\n  border-block-end: 1px solid var(--border);\n  color: var(--muted-foreground);\n  font-size: var(--font-size-caption);\n}\n\n.ui-chat-content {\n  display: flex;\n  flex: 1 1 auto;\n  flex-direction: column;\n  min-inline-size: 0;\n  min-block-size: 0;\n  overflow: auto;\n  padding: var(--space-card-y) var(--space-card-x);\n}\n\n.ui-chat-content > .ui-conversation { flex: 1 1 auto; block-size: 100%; min-block-size: 0; }\n.ui-chat-content .ui-conversation-scroller { block-size: min(var(--conversation-height), 100%); max-block-size: 100%; }\n/* The scroller carries the same conversation padding around its floating controls. */\n.ui-chat-content:has(> .ui-message-scroller, > .ui-conversation .ui-message-scroller) { padding-inline: 0; }\n\n.ui-chat-status {\n  display: flex;\n  min-inline-size: 0;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--gap-list);\n  padding: var(--space-control-y) var(--space-card-x);\n  color: var(--muted-foreground);\n  font-size: var(--font-size-caption);\n}\n\n.ui-chat-status__message { min-inline-size: 0; overflow-wrap: anywhere; }\n.ui-chat-status--error { color: var(--color-danger-strong); }\n\n@media (max-width: 40rem) {\n  .ui-chat { --ui-radius-inset: calc(max(var(--space-3), var(--space-card-y)) + 1px); }\n  .ui-chat-header,\n  .ui-chat-footer,\n  .ui-chat-content { padding-inline: var(--space-3); }\n}\n"
+        }
+      ],
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+    },
+    {
+      "name": "chat-input-policy",
+      "type": "registry:lib",
+      "title": "ChatInputPolicy",
+      "description": "ChatInputPolicy provides its canonical documented behavior.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/chat-input-policy.tsx",
+          "type": "registry:lib",
+          "target": "@ui/chat-input-policy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-parts",
+      "type": "registry:lib",
+      "title": "MessageParts",
+      "description": "MessageParts provides its canonical documented behavior.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "activity",
+        "attachment",
+        "citation",
+        "chat-model",
+        "button",
+        "drawer",
+        "markdown",
+        "popover",
+        "questionnaire",
+        "tool",
+        "message"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message-parts.tsx",
+          "type": "registry:lib",
+          "target": "@ui/message-parts.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Show measured capacity as a bar or background behind caller-owned content.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "utils",
+        "base-styled",
+        "layer-card"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/meter.tsx",
+          "type": "registry:component",
+          "target": "@ui/meter.tsx"
+        },
+        {
+          "path": "src/components/ui/meter.css",
+          "type": "registry:file",
+          "target": "@ui/meter.css"
+        }
+      ]
+    },
+    {
+      "name": "chat-adapter-tanstack",
+      "type": "registry:lib",
+      "title": "TanStack chat adapter",
+      "description": "Pure normalization of supported message fixtures and caller capabilities. No transport runtime.",
+      "dependencies": [
+        "@tanstack/ai",
+        "@tanstack/ai-client",
+        "@tanstack/ai-react"
+      ],
+      "registryDependencies": [
+        "chat-model",
+        "chat-runtime"
+      ],
+      "files": [
+        {
+          "path": "src/lib/chat-adapters/tanstack.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-adapters/tanstack.ts"
+        },
+        {
+          "path": "src/lib/chat-adapters/shared.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-adapters/shared.ts"
+        }
+      ]
+    },
+    {
+      "name": "chat-adapter-ai-sdk",
+      "type": "registry:lib",
+      "title": "AI SDK chat adapter",
+      "description": "Pure normalization of supported message fixtures and caller capabilities. No transport runtime.",
+      "dependencies": [],
+      "registryDependencies": [
+        "chat-model",
+        "chat-runtime"
+      ],
+      "files": [
+        {
+          "path": "src/lib/chat-adapters/ai-sdk.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-adapters/ai-sdk.ts"
+        },
+        {
+          "path": "src/lib/chat-adapters/shared.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-adapters/shared.ts"
+        }
+      ]
+    },
+    {
+      "name": "snippet-copy",
+      "type": "registry:lib",
+      "title": "SnippetCopy",
+      "description": "SnippetCopy provides its canonical documented behavior.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/snippet-copy.ts",
+          "type": "registry:lib",
+          "target": "@ui/snippet-copy.ts"
+        }
+      ]
+    },
+    {
+      "name": "snippet-preview",
+      "type": "registry:ui",
+      "title": "Snippet Preview",
+      "description": "Inspect a rendered example and read or copy its source.",
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "layer-card",
+        "snippet"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/snippet-preview.tsx",
+          "type": "registry:component",
+          "target": "@ui/snippet-preview.tsx"
+        },
+        {
+          "path": "src/components/ui/snippet-preview.css",
+          "type": "registry:file",
+          "target": "@ui/snippet-preview.css"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Move between finite pages and jump without losing your place.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "input",
+        "link"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pagination.tsx"
+        },
+        {
+          "path": "src/components/ui/pagination.css",
+          "type": "registry:style",
+          "target": "@ui/pagination.css"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "DatePicker",
+      "description": "A compact calendar with independent month controls, single/range/multiple selection, date/count limits and optional footer content.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "combobox",
+        "select",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-picker.tsx"
+        },
+        {
+          "path": "src/components/ui/date-picker.css",
+          "type": "registry:style",
+          "target": "@ui/date-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "date-input",
+      "type": "registry:ui",
+      "title": "DateInput",
+      "description": "Masked numeric and natural-language date entry with a trailing DatePicker calendar.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "date-picker",
+        "button",
+        "field",
+        "input-group",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/date-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-input.tsx"
+        },
+        {
+          "path": "src/components/ui/date-input.css",
+          "type": "registry:style",
+          "target": "@ui/date-input.css"
+        },
+        {
+          "path": "src/components/ui/date-input.utils.ts",
+          "type": "registry:ui",
+          "target": "@ui/date-input.utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "data-grid",
+      "type": "registry:ui",
+      "title": "DataGrid",
+      "description": "TanStack Table data grid with cell navigation, validated editing and caller-owned data.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "@tanstack/react-table"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "input",
+        "dropdown-menu",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/data-grid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/data-grid.tsx"
+        },
+        {
+          "path": "src/components/ui/data-grid.css",
+          "type": "registry:style",
+          "target": "@ui/data-grid.css"
+        },
+        {
+          "path": "src/components/ui/data-grid.types.ts",
+          "type": "registry:component",
+          "target": "@ui/data-grid.types.ts"
+        },
+        {
+          "path": "src/components/ui/data-grid.utils.ts",
+          "type": "registry:component",
+          "target": "@ui/data-grid.utils.ts"
+        },
+        {
+          "path": "src/components/ui/use-data-grid-controller.ts",
+          "type": "registry:component",
+          "target": "@ui/use-data-grid-controller.ts"
+        },
+        {
+          "path": "src/components/ui/data-grid-resize.tsx",
+          "type": "registry:component",
+          "target": "@ui/data-grid-resize.tsx"
+        },
+        {
+          "path": "src/components/ui/data-grid-table.tsx",
+          "type": "registry:component",
+          "target": "@ui/data-grid-table.tsx"
+        },
+        {
+          "path": "src/components/ui/resize-grip.css",
+          "type": "registry:file",
+          "target": "@ui/resize-grip.css"
+        },
+        {
+          "path": "src/components/ui/resize-grip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resize-grip.tsx"
+        },
+        {
+          "path": "src/components/ui/frozen-surface.css",
+          "type": "registry:file",
+          "target": "@ui/frozen-surface.css"
+        },
+        {
+          "path": "src/components/ui/data-view.css",
+          "type": "registry:file",
+          "target": "@ui/data-view.css"
+        },
+        {
+          "path": "src/components/ui/internal/astroid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/internal/astroid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Show a key or shortcut hint beside a caller-owned action.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kbd.tsx",
+          "type": "registry:component",
+          "target": "@ui/kbd.tsx"
+        },
+        {
+          "path": "src/components/ui/kbd.css",
+          "type": "registry:file",
+          "target": "@ui/kbd.css"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Accessible slider input.",
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:component",
+          "target": "@ui/slider.tsx"
+        },
+        {
+          "path": "src/components/ui/slider.css",
+          "type": "registry:file",
+          "target": "@ui/slider.css"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "button",
+        "label",
+        "input"
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Accessible rating input.",
+      "files": [
+        {
+          "path": "src/components/ui/rating.tsx",
+          "type": "registry:component",
+          "target": "@ui/rating.tsx"
+        },
+        {
+          "path": "src/components/ui/rating.css",
+          "type": "registry:file",
+          "target": "@ui/rating.css"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "radio-group",
+        "base-styled",
+        "tooltip"
+      ]
+    },
+    {
+      "name": "choice-matrix",
+      "type": "registry:ui",
+      "title": "ChoiceMatrix",
+      "description": "Accessible choice matrix input.",
+      "files": [
+        {
+          "path": "src/components/ui/choice-matrix.tsx",
+          "type": "registry:component",
+          "target": "@ui/choice-matrix.tsx"
+        },
+        {
+          "path": "src/components/ui/choice-matrix.css",
+          "type": "registry:file",
+          "target": "@ui/choice-matrix.css"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "radio-group",
+        "checkbox",
+        "checkbox-group"
+      ]
+    },
+    {
+      "name": "signature",
+      "type": "registry:ui",
+      "title": "Signature",
+      "description": "Accessible signature input.",
+      "files": [
+        {
+          "path": "src/components/ui/signature.tsx",
+          "type": "registry:component",
+          "target": "@ui/signature.tsx"
+        },
+        {
+          "path": "src/components/ui/signature.css",
+          "type": "registry:file",
+          "target": "@ui/signature.css"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "tabs",
+        "input",
+        "button",
+        "field",
+        "chat-model"
+      ]
+    },
+    {
+      "name": "ranking-field",
+      "type": "registry:ui",
+      "title": "RankingField",
+      "description": "Accessible ranking field input.",
+      "files": [
+        {
+          "path": "src/components/ui/ranking-field.tsx",
+          "type": "registry:component",
+          "target": "@ui/ranking-field.tsx"
+        },
+        {
+          "path": "src/components/ui/ranking-field.css",
+          "type": "registry:file",
+          "target": "@ui/ranking-field.css"
+        },
+        {
+          "path": "src/components/ui/internal/drag-drop.tsx",
+          "type": "registry:component",
+          "target": "@ui/internal/drag-drop.tsx"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "@react-aria/dnd"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "button",
+        "input",
+        "button-group"
+      ]
+    },
+    {
+      "name": "fill-in-the-blank",
+      "type": "registry:ui",
+      "title": "FillInTheBlank",
+      "description": "Accessible fill in the blank input.",
+      "files": [
+        {
+          "path": "src/components/ui/fill-in-the-blank.tsx",
+          "type": "registry:component",
+          "target": "@ui/fill-in-the-blank.tsx"
+        },
+        {
+          "path": "src/components/ui/fill-in-the-blank.css",
+          "type": "registry:file",
+          "target": "@ui/fill-in-the-blank.css"
+        },
+        {
+          "path": "src/components/ui/internal/drag-drop.tsx",
+          "type": "registry:component",
+          "target": "@ui/internal/drag-drop.tsx"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "@react-aria/dnd"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "input",
+        "select",
+        "button",
+        "separator",
+        "kbd",
+        "tooltip",
+        "scroll-area"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A composable action menu with checkbox and single-choice items, submenus, and shared triggers.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "link",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:component",
+          "target": "@ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "src/components/ui/dropdown-menu.css",
+          "type": "registry:file",
+          "target": "@ui/dropdown-menu.css"
+        },
+        {
+          "path": "src/components/ui/popover.css",
+          "type": "registry:file",
+          "target": "@ui/popover.css"
+        },
+        {
+          "path": "src/components/ui/internal/popover-arrow.tsx",
+          "type": "registry:component",
+          "target": "@ui/internal/popover-arrow.tsx"
+        },
+        {
+          "path": "src/components/ui/link-part.tsx",
+          "type": "registry:lib",
+          "target": "@ui/link-part.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Context menu: styled Base UI composition.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-menu.tsx"
+        },
+        {
+          "path": "src/components/ui/context-menu.css",
+          "type": "registry:ui",
+          "target": "@ui/context-menu.css"
+        },
+        {
+          "path": "src/components/ui/base-styled.tsx",
+          "type": "registry:ui",
+          "target": "@ui/base-styled.tsx"
+        },
+        {
+          "path": "src/components/ui/foundation.css",
+          "type": "registry:ui",
+          "target": "@ui/foundation.css"
+        },
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "src/components/ui/dropdown-menu.css",
+          "type": "registry:ui",
+          "target": "@ui/dropdown-menu.css"
+        },
+        {
+          "path": "src/components/ui/link-part.tsx",
+          "type": "registry:ui",
+          "target": "@ui/link-part.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "Menubar: styled Base UI composition.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "dropdown-menu",
+        "button",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar.tsx"
+        },
+        {
+          "path": "src/components/ui/menubar.css",
+          "type": "registry:ui",
+          "target": "@ui/menubar.css"
+        },
+        {
+          "path": "src/components/ui/base-styled.tsx",
+          "type": "registry:ui",
+          "target": "@ui/base-styled.tsx"
+        },
+        {
+          "path": "src/components/ui/foundation.css",
+          "type": "registry:ui",
+          "target": "@ui/foundation.css"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Navigation menu: styled Base UI composition.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "link",
+        "popover",
+        "shared-background"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.tsx"
+        },
+        {
+          "path": "src/components/ui/navigation-menu.css",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.css"
+        },
+        {
+          "path": "src/components/ui/base-styled.tsx",
+          "type": "registry:ui",
+          "target": "@ui/base-styled.tsx"
+        },
+        {
+          "path": "src/components/ui/foundation.css",
+          "type": "registry:ui",
+          "target": "@ui/foundation.css"
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        },
+        {
+          "path": "src/components/ui/button.css",
+          "type": "registry:ui",
+          "target": "@ui/button.css"
+        },
+        {
+          "path": "src/components/ui/link-part.tsx",
+          "type": "registry:ui",
+          "target": "@ui/link-part.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Toast: styled Base UI composition.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast.tsx"
+        },
+        {
+          "path": "src/components/ui/toast.css",
+          "type": "registry:ui",
+          "target": "@ui/toast.css"
+        },
+        {
+          "path": "src/components/ui/base-styled.tsx",
+          "type": "registry:ui",
+          "target": "@ui/base-styled.tsx"
+        },
+        {
+          "path": "src/components/ui/foundation.css",
+          "type": "registry:ui",
+          "target": "@ui/foundation.css"
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        },
+        {
+          "path": "src/components/ui/button.css",
+          "type": "registry:ui",
+          "target": "@ui/button.css"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A brief, anchored hint with an arrow.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "button",
+        "base-styled"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:component",
+          "target": "@ui/tooltip.tsx"
+        },
+        {
+          "path": "src/components/ui/tooltip.css",
+          "type": "registry:file",
+          "target": "@ui/tooltip.css"
+        },
+        {
+          "path": "src/components/ui/validation-tooltip-internal.ts",
+          "type": "registry:component",
+          "target": "@ui/validation-tooltip-internal.ts"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A persistent on/off choice.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle.tsx",
+          "type": "registry:component",
+          "target": "@ui/toggle.tsx"
+        },
+        {
+          "path": "src/components/ui/toggle.css",
+          "type": "registry:file",
+          "target": "@ui/toggle.css"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Related single or multiple toggle choices.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "type": "registry:component",
+          "target": "@ui/toggle-group.tsx"
+        },
+        {
+          "path": "src/components/ui/toggle-group.css",
+          "type": "registry:file",
+          "target": "@ui/toggle-group.css"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Related controls with shared keyboard navigation.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "button",
+        "input",
+        "link",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toolbar.tsx",
+          "type": "registry:component",
+          "target": "@ui/toolbar.tsx"
+        },
+        {
+          "path": "src/components/ui/toolbar.css",
+          "type": "registry:file",
+          "target": "@ui/toolbar.css"
+        },
+        {
+          "path": "src/components/ui/link-part.tsx",
+          "type": "registry:component",
+          "target": "@ui/link-part.tsx"
+        }
+      ]
+    },
+    {
+      "name": "todo-list",
+      "type": "registry:ui",
+      "title": "Todo List",
+      "description": "A caller-owned plan or queue rendered as one Activity tree.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "collapsible",
+        "progress",
+        "activity"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/todo-list.tsx",
+          "type": "registry:component",
+          "target": "@ui/todo-list.tsx"
+        },
+        {
+          "path": "src/components/ui/todo-list.css",
+          "type": "registry:file",
+          "target": "@ui/todo-list.css"
+        },
+        {
+          "path": "src/components/ui/agent-todo-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/agent-todo-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "A provider-neutral transcript viewport with stable rows and reading-intent preservation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "preview-card",
+        "drawer",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message-scroller.tsx",
+          "type": "registry:component",
+          "target": "@ui/message-scroller.tsx",
+          "content": "\"use client\";\n\nimport {\n  createContext,\n  forwardRef,\n  useCallback,\n  useContext,\n  useEffect,\n  useId,\n  useLayoutEffect,\n  useMemo,\n  useRef,\n  useState,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n  type RefObject,\n} from \"react\";\nimport { Search, X } from \"lucide-react\";\nimport { Button, IconButton } from \"./button\";\nimport { Drawer } from \"./drawer\";\nimport { InputGroup } from \"./input-group\";\nimport { useResponsiveOverlay } from \"./internal/responsive-overlay\";\nimport { PreviewCard } from \"./preview-card\";\nimport \"./message-scroller.css\";\n\nexport const CONVERSATION_EDGE_TOLERANCE = 48;\n\nexport interface MessageScrollerHandle {\n  viewportRef: RefObject<HTMLDivElement | null>;\n  contentRef: RefObject<HTMLDivElement | null>;\n  isAway: boolean;\n  isAtStart: boolean;\n  scrollToLatest: () => void;\n  scrollToStart: () => void;\n  scrollToItem: (id: string) => void;\n}\n\nexport interface MessageScrollerOptions {\n  follow: \"when-at-end\" | \"never\";\n  initialPosition: \"start\" | \"end\" | \"last-anchor\";\n  resetKey?: string;\n  previousItemPeek?: number;\n}\n\ninterface StableAnchor {\n  id: string;\n  offset: number;\n}\n\nfunction rows(viewport: HTMLDivElement): HTMLElement[] {\n  return Array.from(\n    viewport.querySelectorAll<HTMLElement>(\"[data-conversation-item-id]\"),\n  );\n}\n\nfunction rowById(viewport: HTMLDivElement, id: string): HTMLElement | null {\n  return (\n    rows(viewport).find((row) => row.dataset.conversationItemId === id) ?? null\n  );\n}\n\nfunction isAtEnd(viewport: HTMLDivElement): boolean {\n  return (\n    viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <=\n    CONVERSATION_EDGE_TOLERANCE\n  );\n}\n\nfunction firstVisible(viewport: HTMLDivElement): StableAnchor | null {\n  const viewportTop = viewport.getBoundingClientRect().top;\n  const candidate = rows(viewport).find(\n    (row) => row.getBoundingClientRect().bottom > viewportTop,\n  );\n  if (!candidate) return null;\n  return {\n    id: candidate.dataset.conversationItemId ?? \"\",\n    offset: candidate.getBoundingClientRect().top - viewportTop,\n  };\n}\n\nfunction anchorOffset(\n  viewport: HTMLDivElement,\n  anchor: StableAnchor,\n): number | null {\n  const row = rowById(viewport, anchor.id);\n  if (!row) return null;\n  return row.getBoundingClientRect().top - viewport.getBoundingClientRect().top;\n}\n\nfunction setScrollTop(viewport: HTMLDivElement, top: number) {\n  viewport.scrollTo?.({ top, behavior: \"auto\" });\n  viewport.scrollTop = top;\n}\n\nfunction isInteractiveElement(element: HTMLElement): boolean {\n  return element.matches(\n    'button, a, input, textarea, select, summary, [contenteditable=\"true\"], [role=\"button\"], [tabindex]:not([tabindex=\"-1\"])',\n  );\n}\n\nfunction hasLiveReadingIntent(\n  viewport: HTMLDivElement,\n  manualIntent: boolean,\n): boolean {\n  const selection = viewport.ownerDocument.defaultView?.getSelection?.();\n  if (\n    selection &&\n    !selection.isCollapsed &&\n    selection.anchorNode &&\n    viewport.contains(selection.anchorNode)\n  )\n    return true;\n\n  const active = viewport.ownerDocument.activeElement;\n  if (\n    active instanceof HTMLElement &&\n    active !== viewport &&\n    viewport.contains(active) &&\n    isInteractiveElement(active)\n  )\n    return true;\n  return manualIntent;\n}\n\n/** Ghost-owned transcript mechanics. It has no transport or rendering dependency. */\nexport function useMessageScroller(\n  options: MessageScrollerOptions,\n): MessageScrollerHandle {\n  const viewportRef = useRef<HTMLDivElement | null>(null);\n  const contentRef = useRef<HTMLDivElement | null>(null);\n  const followRef = useRef(options.follow === \"when-at-end\");\n  const readingIntentRef = useRef(false);\n  const directJumpRef = useRef(false);\n  const anchorRef = useRef<StableAnchor | null>(null);\n  const activeTurnAnchorRef = useRef<string | null>(null);\n  const knownTurnAnchorsRef = useRef<Set<string>>(new Set());\n  const previousRowIdsRef = useRef<Set<string>>(new Set());\n  const previousScrollHeightRef = useRef<number | null>(null);\n  const openingPendingRef = useRef(true);\n  const rafRef = useRef<number | null>(null);\n  const touchStartRef = useRef<number | null>(null);\n  const [isAway, setIsAway] = useState(false);\n  const [isAtStart, setIsAtStart] = useState(true);\n\n  const updateAway = useCallback(() => {\n    const viewport = viewportRef.current;\n    if (!viewport) return;\n    setIsAway(\n      viewport.scrollHeight > viewport.clientHeight && !isAtEnd(viewport),\n    );\n    setIsAtStart(\n      viewport.scrollTop <= CONVERSATION_EDGE_TOLERANCE ||\n        viewport.scrollHeight <= viewport.clientHeight,\n    );\n  }, []);\n\n  const clearAnchorSpace = useCallback(() => {\n    contentRef.current?.style.removeProperty(\"--conversation-anchor-space\");\n  }, []);\n\n  const setAnchorSpace = useCallback((space: number) => {\n    const content = contentRef.current;\n    if (!content) return;\n    content.style.setProperty(\n      \"--conversation-anchor-space\",\n      `${Math.max(0, Math.ceil(space))}px`,\n    );\n  }, []);\n\n  const clearTurnPin = useCallback(() => {\n    activeTurnAnchorRef.current = null;\n    clearAnchorSpace();\n  }, [clearAnchorSpace]);\n\n  const scrollToLatest = useCallback(() => {\n    const viewport = viewportRef.current;\n    if (!viewport) return;\n    clearTurnPin();\n    directJumpRef.current = false;\n    // An explicit latest command is the reader opting back into the live edge.\n    readingIntentRef.current = false;\n    followRef.current = options.follow === \"when-at-end\";\n    setScrollTop(\n      viewport,\n      Math.max(0, viewport.scrollHeight - viewport.clientHeight),\n    );\n    updateAway();\n    anchorRef.current = firstVisible(viewport);\n  }, [clearTurnPin, options.follow, updateAway]);\n\n  const scrollToStart = useCallback(() => {\n    const viewport = viewportRef.current;\n    if (!viewport) return;\n    clearTurnPin();\n    directJumpRef.current = true;\n    readingIntentRef.current = true;\n    followRef.current = false;\n    setScrollTop(viewport, 0);\n    updateAway();\n    anchorRef.current = firstVisible(viewport);\n  }, [clearTurnPin, updateAway]);\n\n  const scrollToItem = useCallback(\n    (id: string) => {\n      const viewport = viewportRef.current;\n      const row = viewport ? rowById(viewport, id) : null;\n      if (!viewport || !row) return;\n      clearTurnPin();\n      directJumpRef.current = true;\n      readingIntentRef.current = true;\n      followRef.current = false;\n      setScrollTop(\n        viewport,\n        Math.max(\n          0,\n          viewport.scrollTop +\n            row.getBoundingClientRect().top -\n            viewport.getBoundingClientRect().top,\n        ),\n      );\n      updateAway();\n      anchorRef.current = firstVisible(viewport);\n    },\n    [clearTurnPin, updateAway],\n  );\n\n  const openTranscript = useCallback(\n    (itemRows: HTMLElement[]) => {\n      const viewport = viewportRef.current;\n      if (!viewport || !itemRows.length) return;\n      clearTurnPin();\n      const anchors = itemRows.filter(\n        (row) => row.dataset.conversationItemAnchor === \"true\",\n      );\n      knownTurnAnchorsRef.current = new Set(\n        anchors.map((row) => row.dataset.conversationItemId ?? \"\"),\n      );\n      previousRowIdsRef.current = new Set(\n        itemRows.map((row) => row.dataset.conversationItemId ?? \"\"),\n      );\n      setScrollTop(\n        viewport,\n        options.initialPosition === \"start\"\n          ? 0\n          : Math.max(0, viewport.scrollHeight - viewport.clientHeight),\n      );\n      if (options.initialPosition === \"last-anchor\") {\n        const lastAnchor = anchors.at(-1);\n        if (lastAnchor)\n          setScrollTop(\n            viewport,\n            Math.max(\n              0,\n              viewport.scrollTop +\n                lastAnchor.getBoundingClientRect().top -\n                viewport.getBoundingClientRect().top,\n            ),\n          );\n      }\n      openingPendingRef.current = false;\n      directJumpRef.current = false;\n      followRef.current = options.follow === \"when-at-end\" && isAtEnd(viewport);\n      readingIntentRef.current = false;\n      anchorRef.current = firstVisible(viewport);\n      updateAway();\n    },\n    [clearTurnPin, options.initialPosition, options.follow, updateAway],\n  );\n\n  const handleChanges = useCallback(() => {\n    const viewport = viewportRef.current;\n    if (!viewport) return;\n    const itemRows = rows(viewport);\n    const currentRowIds = new Set(\n      itemRows\n        .map((row) => row.dataset.conversationItemId ?? \"\")\n        .filter(Boolean),\n    );\n    const previousRows = previousRowIdsRef.current;\n    const scrollHeight = viewport.scrollHeight;\n    const shrank =\n      previousScrollHeightRef.current !== null &&\n      scrollHeight < previousScrollHeightRef.current;\n    previousScrollHeightRef.current = scrollHeight;\n    if (!itemRows.length) {\n      openingPendingRef.current = true;\n      anchorRef.current = null;\n      activeTurnAnchorRef.current = null;\n      knownTurnAnchorsRef.current.clear();\n      previousRowIdsRef.current = currentRowIds;\n      clearAnchorSpace();\n      setScrollTop(viewport, 0);\n      followRef.current = options.follow === \"when-at-end\";\n      updateAway();\n      return;\n    }\n\n    if (openingPendingRef.current) {\n      openTranscript(itemRows);\n      return;\n    }\n\n    const explicitAnchors = itemRows\n      .filter((row) => row.dataset.conversationItemAnchor === \"true\")\n      .map((row) => row.dataset.conversationItemId ?? \"\")\n      .filter(Boolean);\n    const currentAnchorIds = new Set(explicitAnchors);\n    for (const knownId of knownTurnAnchorsRef.current) {\n      if (!currentAnchorIds.has(knownId))\n        knownTurnAnchorsRef.current.delete(knownId);\n    }\n\n    if (\n      activeTurnAnchorRef.current &&\n      (!currentAnchorIds.has(activeTurnAnchorRef.current) || shrank)\n    ) {\n      clearTurnPin();\n    }\n\n    const firstExistingIndex = itemRows.findIndex((row) =>\n      previousRows.has(row.dataset.conversationItemId ?? \"\"),\n    );\n    const newAnchorIds = explicitAnchors.filter(\n      (id) => !knownTurnAnchorsRef.current.has(id),\n    );\n    const newTurnAnchorIds = newAnchorIds.filter((id) => {\n      const rowIndex = itemRows.findIndex(\n        (row) => row.dataset.conversationItemId === id,\n      );\n      // An anchor introduced before the prior transcript is history, not a new turn.\n      return (\n        !previousRows.size ||\n        firstExistingIndex < 0 ||\n        rowIndex >= firstExistingIndex\n      );\n    });\n    explicitAnchors.forEach((id) => knownTurnAnchorsRef.current.add(id));\n    const explicitAnchorId = newTurnAnchorIds.at(-1) ?? null;\n\n    if (explicitAnchorId) {\n      activeTurnAnchorRef.current = explicitAnchorId;\n      clearAnchorSpace();\n      const row = rowById(viewport, explicitAnchorId);\n      if (row) {\n        const viewportRect = viewport.getBoundingClientRect();\n        const rowTop = row.getBoundingClientRect().top - viewportRect.top;\n        // The viewport's scrollHeight is at least clientHeight. Use the real\n        // transcript height so short turns receive enough space to reach top.\n        const contentHeight =\n          contentRef.current?.scrollHeight ?? viewport.scrollHeight;\n        const targetTop = Math.max(\n          0,\n          viewport.scrollTop +\n            rowTop -\n            Math.max(0, options.previousItemPeek ?? 0),\n        );\n        setAnchorSpace(targetTop + viewport.clientHeight - contentHeight);\n        setScrollTop(viewport, targetTop);\n      }\n    } else if (activeTurnAnchorRef.current && anchorRef.current) {\n      const nextOffset = anchorOffset(viewport, anchorRef.current);\n      if (nextOffset !== null)\n        setScrollTop(\n          viewport,\n          viewport.scrollTop + nextOffset - anchorRef.current.offset,\n        );\n    } else if (\n      options.follow === \"when-at-end\" &&\n      followRef.current &&\n      !readingIntentRef.current\n    ) {\n      scrollToLatest();\n    } else if (anchorRef.current) {\n      const nextOffset = anchorOffset(viewport, anchorRef.current);\n      if (nextOffset !== null) {\n        setScrollTop(\n          viewport,\n          viewport.scrollTop + nextOffset - anchorRef.current.offset,\n        );\n      }\n    }\n\n    anchorRef.current = firstVisible(viewport);\n    previousRowIdsRef.current = currentRowIds;\n    updateAway();\n  }, [\n    clearAnchorSpace,\n    clearTurnPin,\n    options.follow,\n    options.previousItemPeek,\n    openTranscript,\n    scrollToLatest,\n    setAnchorSpace,\n    updateAway,\n  ]);\n\n  useLayoutEffect(() => {\n    const viewport = viewportRef.current;\n    if (!viewport) return;\n    clearTurnPin();\n    knownTurnAnchorsRef.current.clear();\n    previousRowIdsRef.current.clear();\n    previousScrollHeightRef.current = null;\n    openingPendingRef.current = true;\n    openTranscript(rows(viewport));\n  }, [clearTurnPin, openTranscript, options.resetKey]);\n\n  useEffect(() => {\n    const viewport = viewportRef.current;\n    const content = contentRef.current;\n    if (!viewport || !content) return;\n\n    const schedule = () => {\n      if (rafRef.current !== null) return;\n      const run = () => {\n        rafRef.current = null;\n        handleChanges();\n      };\n      if (typeof window.requestAnimationFrame === \"function\")\n        rafRef.current = window.requestAnimationFrame(run);\n      else run();\n    };\n\n    const onScroll = () => {\n      const atEnd = isAtEnd(viewport);\n      const liveIntent = hasLiveReadingIntent(viewport, false);\n      if (atEnd && !liveIntent && !directJumpRef.current) {\n        readingIntentRef.current = false;\n        followRef.current = options.follow === \"when-at-end\";\n      } else if (!atEnd) followRef.current = false;\n      anchorRef.current = firstVisible(viewport);\n      updateAway();\n    };\n    const onWheel = (event: WheelEvent) => {\n      if (event.defaultPrevented) return;\n      directJumpRef.current = false;\n      if (event.deltaY < 0) readingIntentRef.current = true;\n      else if (\n        event.deltaY > 0 &&\n        isAtEnd(viewport) &&\n        !hasLiveReadingIntent(viewport, false)\n      )\n        readingIntentRef.current = false;\n    };\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.defaultPrevented) return;\n      if ([\"PageUp\", \"PageDown\", \"Home\", \"End\", \"ArrowUp\", \"ArrowDown\"].includes(event.key)) directJumpRef.current = false;\n      if (\n        event.key === \"PageUp\" ||\n        event.key === \"Home\" ||\n        event.key === \"ArrowUp\"\n      )\n        readingIntentRef.current = true;\n    };\n    const onTouchStart = (event: TouchEvent) => {\n      touchStartRef.current = event.touches[0]?.clientY ?? null;\n    };\n    const onTouchMove = (event: TouchEvent) => {\n      if (event.defaultPrevented) return;\n      directJumpRef.current = false;\n      const start = touchStartRef.current;\n      const current = event.touches[0]?.clientY;\n      if (start !== null && current !== undefined && current > start)\n        readingIntentRef.current = true;\n    };\n    const onFocusIn = (event: FocusEvent) => {\n      const target = event.target;\n      if (\n        target instanceof HTMLElement &&\n        target !== viewport &&\n        viewport.contains(target) &&\n        isInteractiveElement(target)\n      )\n        readingIntentRef.current = true;\n    };\n    const onSelectionChange = () => {\n      const selection = window.getSelection?.();\n      if (\n        selection &&\n        !selection.isCollapsed &&\n        selection.anchorNode &&\n        viewport.contains(selection.anchorNode)\n      )\n        readingIntentRef.current = true;\n    };\n\n    const mutationObserver =\n      typeof MutationObserver !== \"undefined\"\n        ? new MutationObserver(schedule)\n        : null;\n    mutationObserver?.observe(content, {\n      childList: true,\n      subtree: true,\n      characterData: true,\n      attributes: true,\n      attributeFilter: [\n        \"data-conversation-item-anchor\",\n        \"data-conversation-item-id\",\n      ],\n    });\n\n    const resizeObserver =\n      typeof ResizeObserver !== \"undefined\"\n        ? new ResizeObserver(schedule)\n        : null;\n    resizeObserver?.observe(content);\n    // CSS, host resizing and layout can change the viewport without changing\n    // transcript height. Apply follow/anchor rules to those changes as well.\n    resizeObserver?.observe(viewport);\n\n    viewport.addEventListener(\"scroll\", onScroll, { passive: true });\n    viewport.addEventListener(\"wheel\", onWheel, { passive: true });\n    viewport.addEventListener(\"keydown\", onKeyDown);\n    viewport.addEventListener(\"touchstart\", onTouchStart, { passive: true });\n    viewport.addEventListener(\"touchmove\", onTouchMove, { passive: true });\n    viewport.addEventListener(\"focusin\", onFocusIn);\n    document.addEventListener(\"selectionchange\", onSelectionChange);\n    schedule();\n\n    return () => {\n      mutationObserver?.disconnect();\n      resizeObserver?.disconnect();\n      viewport.removeEventListener(\"scroll\", onScroll);\n      viewport.removeEventListener(\"wheel\", onWheel);\n      viewport.removeEventListener(\"keydown\", onKeyDown);\n      viewport.removeEventListener(\"touchstart\", onTouchStart);\n      viewport.removeEventListener(\"touchmove\", onTouchMove);\n      viewport.removeEventListener(\"focusin\", onFocusIn);\n      document.removeEventListener(\"selectionchange\", onSelectionChange);\n      if (\n        rafRef.current !== null &&\n        typeof window.cancelAnimationFrame === \"function\"\n      )\n        window.cancelAnimationFrame(rafRef.current);\n      rafRef.current = null;\n    };\n  }, [handleChanges, options.follow, updateAway]);\n\n  return useMemo(\n    () => ({\n      viewportRef,\n      contentRef,\n      isAway,\n      isAtStart,\n      scrollToLatest,\n      scrollToStart,\n      scrollToItem,\n    }),\n    [isAway, isAtStart, scrollToLatest, scrollToStart, scrollToItem],\n  );\n}\n\nexport type MessageScrollerPosition = \"start\" | \"end\" | \"last-anchor\";\n\nexport interface MessageScrollerProviderProps {\n  children?: ReactNode;\n  autoScroll?: boolean;\n  defaultScrollPosition?: MessageScrollerPosition;\n  resetKey?: string;\n  scrollPreviousItemPeek?: number;\n}\n\nconst MessageScrollerContext = createContext<MessageScrollerHandle | null>(\n  null,\n);\n\nexport function MessageScrollerProvider({\n  children,\n  autoScroll = false,\n  defaultScrollPosition = \"end\",\n  resetKey,\n  scrollPreviousItemPeek = 64,\n}: MessageScrollerProviderProps) {\n  const scroller = useMessageScroller({\n    follow: autoScroll ? \"when-at-end\" : \"never\",\n    initialPosition: defaultScrollPosition,\n    resetKey,\n    previousItemPeek: scrollPreviousItemPeek,\n  });\n  return (\n    <MessageScrollerContext.Provider value={scroller}>\n      {children}\n    </MessageScrollerContext.Provider>\n  );\n}\n\nfunction useScrollerContext() {\n  const scroller = useContext(MessageScrollerContext);\n  if (!scroller)\n    throw new Error(\n      \"Message Scroller parts must be inside MessageScrollerProvider.\",\n    );\n  return scroller;\n}\n\nexport interface MessageScrollerProps extends ComponentPropsWithoutRef<\"div\"> {\n  children?: ReactNode;\n}\n\nexport const MessageScroller = forwardRef<HTMLDivElement, MessageScrollerProps>(\n  function MessageScroller({ className, children, ...props }, ref) {\n    return (\n      <div\n        ref={ref}\n        className={[\"ui-message-scroller\", className].filter(Boolean).join(\" \")}\n        data-slot=\"message-scroller\"\n        {...props}\n      >\n        {children}\n      </div>\n    );\n  },\n);\n\nexport interface MessageScrollerViewportProps extends ComponentPropsWithoutRef<\"div\"> {\n  label?: string;\n  children?: ReactNode;\n}\n\nexport const MessageScrollerViewport = forwardRef<\n  HTMLDivElement,\n  MessageScrollerViewportProps\n>(function MessageScrollerViewport(\n  {\n    className,\n    children,\n    label = \"Conversation messages\",\n    role = \"region\",\n    tabIndex = 0,\n    ...props\n  },\n  ref,\n) {\n  const scroller = useScrollerContext();\n  const viewportRef = useCallback(\n    (node: HTMLDivElement | null) => {\n      scroller.viewportRef.current = node;\n      if (typeof ref === \"function\") ref(node);\n      else if (ref) ref.current = node;\n    },\n    [ref, scroller.viewportRef],\n  );\n  return (\n    <div\n      ref={viewportRef}\n      className={[\"ui-message-scroller-viewport\", className]\n        .filter(Boolean)\n        .join(\" \")}\n      data-slot=\"message-scroller-viewport\"\n      role={role}\n      aria-label={label}\n      aria-live=\"off\"\n      tabIndex={tabIndex}\n      {...props}\n    >\n      {children}\n    </div>\n  );\n});\n\nexport interface MessageScrollerContentProps extends ComponentPropsWithoutRef<\"div\"> {\n  children?: ReactNode;\n}\n\nexport const MessageScrollerContent = forwardRef<\n  HTMLDivElement,\n  MessageScrollerContentProps\n>(function MessageScrollerContent({ className, children, ...props }, ref) {\n  const scroller = useScrollerContext();\n  const contentRef = useCallback(\n    (node: HTMLDivElement | null) => {\n      scroller.contentRef.current = node;\n      if (typeof ref === \"function\") ref(node);\n      else if (ref) ref.current = node;\n    },\n    [ref, scroller.contentRef],\n  );\n  return (\n    <div\n      ref={contentRef}\n      className={[\"ui-message-scroller-content\", className]\n        .filter(Boolean)\n        .join(\" \")}\n      data-slot=\"message-scroller-content\"\n      data-conversation-content=\"true\"\n      {...props}\n    >\n      {children}\n    </div>\n  );\n});\n\nexport interface MessageScrollerItemProps extends ComponentPropsWithoutRef<\"div\"> {\n  messageId: string;\n  scrollAnchor?: boolean;\n  children?: ReactNode;\n}\n\nexport const MessageScrollerItem = forwardRef<\n  HTMLDivElement,\n  MessageScrollerItemProps\n>(function MessageScrollerItem(\n  { messageId, scrollAnchor = false, id, className, children, tabIndex = -1, ...props },\n  ref,\n) {\n  const generatedId = useId();\n  return (\n    <div\n      ref={ref}\n      id={id ?? `message-${generatedId}`}\n      tabIndex={tabIndex}\n      className={[\"ui-message-scroller-item\", className]\n        .filter(Boolean)\n        .join(\" \")}\n      data-slot=\"message-scroller-item\"\n      data-message-scroller-item-id={messageId}\n      data-conversation-item-id={messageId}\n      data-conversation-item-anchor={scrollAnchor ? \"true\" : undefined}\n      {...props}\n    >\n      {children}\n    </div>\n  );\n});\n\nexport interface MessageScrollerNavigationItem {\n  messageId: string;\n  prompt: string;\n  reply?: string;\n  metadata?: ReactNode;\n}\n\nexport interface MessageScrollerNavigationProps extends Omit<ComponentPropsWithoutRef<\"nav\">, \"children\"> {\n  items: readonly MessageScrollerNavigationItem[];\n}\n\n/** Optional turn index. The caller supplies excerpts; the scroller owns movement. */\nexport const MessageScrollerNavigation = forwardRef<HTMLElement, MessageScrollerNavigationProps>(\n  function MessageScrollerNavigation({ items, className, onKeyDown, onBlur, onFocus, onPointerLeave, \"aria-label\": label = \"Conversation turns\", ...props }, ref) {\n    const scroller = useScrollerContext();\n    const listRef = useRef<HTMLDivElement | null>(null);\n    const pendingFocus = useRef<string | null>(null);\n    const touchExpand = useRef(false);\n    const actionsRef = useRef<NonNullable<ComponentPropsWithoutRef<typeof PreviewCard.Root>[\"actionsRef\"]>[\"current\"]>(null);\n    const [open, setOpen] = useState(false);\n    const [drawerOpen, setDrawerOpen] = useState(false);\n    const [searchVisible, setSearchVisible] = useState(false);\n    const [query, setQuery] = useState(\"\");\n    const searchId = useId();\n    const searchToggleRef = useRef<HTMLButtonElement>(null);\n    const selectedTurn = useRef<string | null>(null);\n    const presentation = useResponsiveOverlay(drawerOpen, false, true);\n    const [focusedId, setFocusedId] = useState<string | null>(null);\n    const [hoveredId, setHoveredId] = useState<string | null>(null);\n    const [hoverWithin, setHoverWithin] = useState(false);\n    const [focusWithin, setFocusWithin] = useState(false);\n    const [targets, setTargets] = useState(new Map<string, string>());\n    const turns = useMemo(() => {\n      const seen = new Set<string>();\n      return items.filter(({ messageId }) => {\n        if (!messageId || seen.has(messageId)) return false;\n        seen.add(messageId);\n        return true;\n      });\n    }, [items]);\n    const ids = JSON.stringify(turns.map((turn) => turn.messageId));\n    const expanded = hoverWithin || focusWithin || open;\n    const start = expanded ? 0 : Math.max(0, turns.length - 7);\n    const visible = turns.slice(start);\n\n\n    useEffect(() => {\n      const viewport = scroller.viewportRef.current;\n      const content = scroller.contentRef.current;\n      if (!viewport || !content) return;\n      const turnIds = new Set<string>(JSON.parse(ids));\n      const update = () => {\n        const next = new Map(rows(viewport).filter((row) => turnIds.has(row.dataset.conversationItemId ?? \"\")).map((row) => [row.dataset.conversationItemId!, row.id]));\n        setTargets((current) => current.size === next.size && [...next].every(([id, target]) => current.get(id) === target) ? current : next);\n      };\n      const mutation = new MutationObserver(update);\n      mutation.observe(content, { childList: true, subtree: true, attributes: true, attributeFilter: [\"id\", \"data-conversation-item-id\"] });\n      update();\n      return () => mutation.disconnect();\n    }, [ids, scroller.viewportRef, scroller.contentRef]);\n\n    useLayoutEffect(() => {\n      const list = listRef.current;\n      if (expanded && list) list.scrollTop = list.scrollHeight;\n    }, [expanded]);\n\n    useLayoutEffect(() => {\n      if (!pendingFocus.current) return;\n      const list = listRef.current;\n      const link = Array.from(list?.querySelectorAll<HTMLAnchorElement>(\"[data-turn-id]\") ?? []).find((element) => element.dataset.turnId === pendingFocus.current);\n      if (link && list) {\n        pendingFocus.current = null;\n        link.focus({ preventScroll: true });\n        if (link.offsetTop < list.scrollTop) list.scrollTop = link.offsetTop;\n        else if (link.offsetTop + link.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = link.offsetTop + link.offsetHeight - list.clientHeight;\n      }\n    }, [expanded, focusedId, ids]);\n\n    if (!turns.length) return null;\n    const tabStop = visible.find((turn) => turn.messageId === focusedId && targets.has(turn.messageId))?.messageId ?? visible.find((turn) => targets.has(turn.messageId))?.messageId;\n    const filteredTurns = turns.filter(turn => `${turn.prompt} ${turn.reply ?? \"\"}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));\n    const mobileNavigator = presentation.mobile ? <Drawer.Root search open={drawerOpen}\n      onOpenChange={(next, details) => {\n        if (details.isCanceled) return;\n        setDrawerOpen(next);\n        presentation.onOpenChange(next);\n        if (next) { selectedTurn.current = null; setSearchVisible(false); setQuery(\"\"); }\n      }}\n      onOpenChangeComplete={(next) => {\n        presentation.onOpenChangeComplete(next);\n        if (!next && selectedTurn.current) {\n          const id = selectedTurn.current;\n          selectedTurn.current = null;\n          const viewport = scroller.viewportRef.current;\n          const row = viewport ? rowById(viewport, id) : null;\n          if (row) { scroller.scrollToItem(id); row.focus({ preventScroll: true }); }\n        }\n      }}>\n      <Drawer.Trigger render={<Button variant=\"ghost\" className=\"ui-message-scroller-navigation-trigger\" aria-label={label} />}>\n        <span aria-hidden=\"true\" className=\"ui-message-scroller-navigation-bars\">\n          {turns.slice(-7).map(turn => <span key={turn.messageId} className=\"ui-message-scroller-navigation-mark\" />)}\n        </span>\n      </Drawer.Trigger>\n      <Drawer.Portal>\n        <Drawer.Backdrop />\n        <Drawer.VirtualKeyboardProvider>\n          <Drawer.Viewport><Drawer.Popup className=\"ui-message-scroller-turn-drawer\" finalFocus={selectedTurn.current ? false : undefined}>\n            <Drawer.Content>\n              <Drawer.Header>\n                <div className=\"ui-message-scroller-turn-toolbar\">\n                  <Drawer.Title>{label}</Drawer.Title>\n                  <IconButton ref={searchToggleRef} variant=\"ghost\" size=\"icon-sm\" icon={<Search />} aria-label=\"Search conversation turns\" aria-expanded={searchVisible} aria-controls={searchVisible ? searchId : undefined}\n                    onClick={() => { setSearchVisible(!searchVisible); setQuery(\"\"); }} />\n                  <Drawer.Close render={<IconButton variant=\"ghost\" size=\"icon-sm\" icon={<X />} aria-label=\"Close conversation turns\" />} />\n                </div>\n                {searchVisible && <InputGroup.Root controlSize=\"sm\" variant=\"subtle\">\n                  <InputGroup.Addon><Search aria-hidden=\"true\" /></InputGroup.Addon>\n                  <InputGroup.Control id={searchId} autoFocus aria-label=\"Filter conversation turns\" placeholder=\"Search turns…\" value={query} onChange={event => setQuery(event.target.value)} />\n                  <InputGroup.Addon><IconButton variant=\"ghost\" size=\"icon-sm\" icon={<X />} aria-label=\"Close search\"\n                    onClick={() => { setSearchVisible(false); setQuery(\"\"); searchToggleRef.current?.focus(); }} /></InputGroup.Addon>\n                </InputGroup.Root>}\n              </Drawer.Header>\n              <Drawer.Core>\n                {filteredTurns.map(turn => {\n                  const index = turns.indexOf(turn);\n                  return <Button key={turn.messageId} variant=\"ghost\" className=\"ui-message-scroller-turn-row\" disabled={!targets.has(turn.messageId)} onClick={() => { selectedTurn.current = turn.messageId; setDrawerOpen(false); }}>\n                    <span className=\"ui-message-scroller-turn-number\" aria-hidden=\"true\">{index + 1}</span>\n                    <span className=\"ui-message-scroller-turn-text\"><span>{turn.prompt.trim() || `Turn ${index + 1}`}</span>{turn.reply && <span className=\"ui-message-scroller-navigation-reply\">{turn.reply}</span>}</span>\n                  </Button>;\n                })}\n                {!filteredTurns.length && <p role=\"status\">No turns found.</p>}\n              </Drawer.Core>\n            </Drawer.Content>\n          </Drawer.Popup></Drawer.Viewport>\n        </Drawer.VirtualKeyboardProvider>\n      </Drawer.Portal>\n    </Drawer.Root> : null;\n    return (\n      <nav {...props} ref={ref} aria-label={label} className={[\"ui-message-scroller-navigation\", className].filter(Boolean).join(\" \")} data-slot=\"message-scroller-navigation\" data-expanded={expanded || undefined}\n        onPointerEnter={(event) => { props.onPointerEnter?.(event); if (event.pointerType === \"mouse\") setHoverWithin(true); }}\n        onPointerLeave={(event) => { onPointerLeave?.(event); setHoveredId(null); setHoverWithin(false); }}\n        onFocus={(event) => { onFocus?.(event); setFocusWithin(true); }}\n        onBlur={(event) => {\n          onBlur?.(event);\n          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) { setFocusedId(null); setFocusWithin(false); }\n        }}\n        onKeyDown={(event) => {\n          onKeyDown?.(event);\n          if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;\n          const id = (event.target as HTMLElement).dataset.turnId;\n          if (!id) return;\n          const available = turns.filter((turn) => targets.has(turn.messageId));\n          const index = available.findIndex((turn) => turn.messageId === id);\n          const next = event.key === \"Home\" ? 0 : event.key === \"End\" ? available.length - 1 : event.key === \"ArrowDown\" ? Math.min(index + 1, available.length - 1) : event.key === \"ArrowUp\" ? Math.max(index - 1, 0) : -1;\n          if (next < 0) return;\n          event.preventDefault();\n          const turn = available[next];\n          if (!turn) return;\n          pendingFocus.current = turn.messageId;\n          setFocusedId(turn.messageId);\n          setHoveredId(null);\n        }}>\n        {presentation.mobile ? mobileNavigator : <PreviewCard.Root<string> actionsRef={actionsRef} onOpenChange={setOpen}>\n          {({ payload }) => {\n            const preview = turns.find((turn) => turn.messageId === payload && targets.has(turn.messageId));\n            const emphasized = hoveredId ?? focusedId ?? (open ? payload : null);\n            const emphasisIndex = emphasized == null ? -1 : turns.findIndex((turn) => turn.messageId === emphasized);\n            return <>\n              <div ref={listRef} className=\"ui-message-scroller-navigation-list\">\n                {visible.map((turn, localIndex) => {\n                  const index = start + localIndex;\n                  const target = targets.get(turn.messageId);\n                  const prompt = turn.prompt.trim() || `Turn ${index + 1}`;\n                  const distance = emphasisIndex < 0 ? undefined : Math.abs(index - emphasisIndex);\n                  return <PreviewCard.Trigger key={turn.messageId} payload={turn.messageId} href={target ? `#${encodeURIComponent(target)}` : undefined}\n                    delay={open ? 0 : 300} closeDelay={100} className=\"ui-message-scroller-navigation-link\"\n                    data-turn-id={turn.messageId} data-distance={distance != null && distance < 3 ? distance : undefined} aria-label={`Turn ${index + 1}: ${prompt}`}\n                    aria-disabled={!target || undefined} tabIndex={target && turn.messageId === tabStop ? 0 : -1}\n                    onPointerEnter={(event) => { if (event.pointerType === \"mouse\") setHoveredId(turn.messageId); }}\n                    onPointerDown={(event) => { touchExpand.current = event.pointerType === \"touch\" && !expanded; }}\n                    onFocus={(event) => { setFocusedId(turn.messageId); if (event.currentTarget.matches(\":focus-visible\")) setHoveredId(null); }}\n                    onClick={(event) => {\n                      if (!target) { event.preventDefault(); return; }\n                      if (touchExpand.current) { touchExpand.current = false; event.preventDefault(); event.currentTarget.focus({ preventScroll: true }); return; }\n                      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;\n                      event.preventDefault();\n                      const row = scroller.viewportRef.current ? rowById(scroller.viewportRef.current, turn.messageId) : null;\n                      if (!row) return;\n                      scroller.scrollToItem(turn.messageId);\n                      actionsRef.current?.close();\n                      setHoveredId(null);\n                      row.focus({ preventScroll: true });\n                    }}><span aria-hidden=\"true\" className=\"ui-message-scroller-navigation-mark\" /></PreviewCard.Trigger>;\n                })}\n              </div>\n              {preview && <PreviewCard.Portal>\n                <PreviewCard.Positioner side=\"inline-start\" sideOffset={8} collisionPadding={12}>\n                  <PreviewCard.Popup className=\"ui-message-scroller-navigation-preview\">\n                    <PreviewCard.Arrow />\n                    <div className=\"ui-message-scroller-navigation-excerpt\">\n                      <div className=\"ui-message-scroller-navigation-prompt\">{preview.prompt.trim() || `Turn ${turns.indexOf(preview) + 1}`}</div>\n                      {preview.reply && <div className=\"ui-message-scroller-navigation-reply\">{preview.reply}</div>}\n                      {preview.metadata != null && <div className=\"ui-message-scroller-navigation-meta\">{preview.metadata}</div>}\n                    </div>\n                  </PreviewCard.Popup>\n                </PreviewCard.Positioner>\n              </PreviewCard.Portal>}\n            </>;\n          }}\n        </PreviewCard.Root>}\n      </nav>\n    );\n  },\n);\n\nexport interface MessageScrollerControls {\n  jumpToLatest: () => void;\n  jumpToStart: () => void;\n  jumpToMessage: (messageId: string) => void;\n  isAway: boolean;\n  isAtStart: boolean;\n}\n\nexport function useMessageScrollerControls(): MessageScrollerControls {\n  const scroller = useScrollerContext();\n  return useMemo(\n    () => ({\n      jumpToLatest: scroller.scrollToLatest,\n      jumpToStart: scroller.scrollToStart,\n      jumpToMessage: scroller.scrollToItem,\n      isAway: scroller.isAway,\n      isAtStart: scroller.isAtStart,\n    }),\n    [scroller],\n  );\n}\n\nexport interface MessageScrollerButtonProps extends Omit<\n  ComponentPropsWithoutRef<typeof Button>,\n  \"size\"\n> {\n  dataSlot?: string;\n  direction?: \"start\" | \"end\";\n  size?:\n    | \"xs\"\n    | \"sm\"\n    | \"base\"\n    | \"lg\"\n    | \"touch\"\n    | \"icon\"\n    | \"icon-xs\"\n    | \"icon-sm\"\n    | \"icon-lg\";\n}\n\nexport const MessageScrollerButton = forwardRef<\n  HTMLButtonElement,\n  MessageScrollerButtonProps\n>(function MessageScrollerButton(\n  {\n    direction = \"end\",\n    dataSlot = \"message-scroller-button\",\n    className,\n    children,\n    onClick,\n    onFocus,\n    size = \"icon-sm\",\n    variant = \"glass\",\n    style,\n    tabIndex,\n    disabled,\n    ...props\n  },\n  ref,\n) {\n  const scroller = useScrollerContext();\n  const active = direction === \"end\" ? scroller.isAway : !scroller.isAtStart;\n  const wasFocused = useRef(false);\n  const elementRef = useRef<HTMLButtonElement | null>(null);\n  const buttonRef = useCallback(\n    (node: HTMLButtonElement | null) => {\n      elementRef.current = node;\n      if (typeof ref === \"function\") ref(node);\n      else if (ref) ref.current = node;\n    },\n    [ref],\n  );\n  useLayoutEffect(\n    () => () => {\n      if (\n        active &&\n        elementRef.current?.ownerDocument.activeElement === elementRef.current\n      )\n        wasFocused.current = true;\n    },\n    [active],\n  );\n  useLayoutEffect(() => {\n    if (!active && wasFocused.current) {\n      scroller.viewportRef.current?.focus({ preventScroll: true });\n      wasFocused.current = false;\n    }\n  }, [active, scroller.viewportRef]);\n  return (\n    <Button\n      ref={buttonRef}\n      type=\"button\"\n      {...props}\n      className={[\"ui-message-scroller-button\", className]\n        .filter(Boolean)\n        .join(\" \")}\n      data-slot={dataSlot}\n      data-direction={direction}\n      aria-label={props[\"aria-label\"] ?? (direction === \"end\" ? \"Jump to latest message\" : \"Jump to first message\")}\n      aria-hidden={!active || undefined}\n      tabIndex={active ? tabIndex : -1}\n      disabled={!active || disabled}\n      size={size as ComponentPropsWithoutRef<typeof Button>[\"size\"]}\n      variant={variant}\n      style={variant === \"outline\" ? { background: \"var(--background)\", ...style } : style}\n      onFocus={(event) => {\n        if (active) wasFocused.current = true;\n        onFocus?.(event);\n      }}\n      onBlur={(event) => {\n        if (active) wasFocused.current = false;\n        props.onBlur?.(event);\n      }}\n      onClick={(event) => {\n        onClick?.(event);\n        if (!event.defaultPrevented) {\n          if (direction === \"end\") scroller.scrollToLatest();\n          else scroller.scrollToStart();\n        }\n      }}\n    >\n      {children ?? (\n        <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\n          <path\n            d={\n              direction === \"end\"\n                ? \"M8 2v12m-5-5 5 5 5-5\"\n                : \"M8 14V2m-5 5 5-5 5 5\"\n            }\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"1.5\"\n            strokeLinecap=\"round\"\n            strokeLinejoin=\"round\"\n          />\n        </svg>\n      )}\n    </Button>\n  );\n});\n"
+        },
+        {
+          "path": "src/components/ui/message-scroller.css",
+          "type": "registry:file",
+          "target": "@ui/message-scroller.css",
+          "content": "@import \"./tokens.css\";\n\n.ui-message-scroller {\n  --ui-message-scroller-padding-inline: var(--space-card-x);\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  inline-size: 100%;\n  block-size: 100%;\n  min-inline-size: 0;\n  min-block-size: 0;\n  overflow: hidden;\n  color: var(--foreground);\n  font-family: var(--font-sans);\n  font-size: var(--font-size-base);\n  line-height: var(--leading-copy);\n}\n\n.ui-message-scroller-viewport {\n  flex: 1 1 auto;\n  min-inline-size: 0;\n  min-block-size: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  overflow-anchor: none;\n}\n\n.ui-message-scroller-viewport:focus-visible {\n  outline: var(--ui-message-scroller-focus-outline, var(--focus-border-width) solid var(--ring));\n  outline-offset: var(--focus-outline-offset);\n}\n\n.ui-message-scroller-content {\n  --conversation-anchor-space: 0px;\n  display: grid;\n  align-content: start;\n  gap: var(--gap-list);\n  min-inline-size: 0;\n  min-block-size: 100%;\n  padding-block: var(--space-3) calc(var(--conversation-edge, var(--space-3)) + var(--conversation-anchor-space));\n  padding-inline: calc(var(--ui-message-scroller-padding-inline) + var(--space-1));\n  overflow-wrap: anywhere;\n  overflow-anchor: none;\n}\n\n.ui-message-scroller-item {\n  flex: 0 0 auto;\n  min-inline-size: 0;\n  overflow-anchor: none;\n}\n\n.ui-message-scroller-item > .ui-message {\n  margin-block-end: 0;\n}\n\n.ui-message-scroller-button {\n  position: absolute;\n  inset-block-end: var(--space-3);\n  z-index: 1;\n  border-radius: var(--radius-pill);\n}\n\n.ui-message-scroller-button[data-direction] { inset-inline-end: var(--space-3); }\n.ui-message-scroller-button.ui-button--glass { border-color: light-dark(var(--palette-200), var(--palette-900)); }\n\n/* Floating controls keep their position while the shared Button changes paint. */\n.ui-message-scroller-button.ui-button:active:not(:disabled):not([data-disabled]) {\n  transform: none;\n}\n\n.ui-message-scroller-button[aria-hidden=\"true\"] {\n  visibility: hidden;\n  pointer-events: none;\n}\n\n.ui-message-scroller-button[data-direction=\"start\"] {\n  inset-block: var(--space-3) auto;\n}\n\n.ui-message-scroller-button svg {\n  inline-size: var(--icon-size);\n  block-size: var(--icon-size);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ui-message-scroller-viewport {\n    scroll-behavior: auto;\n  }\n}\n\n.ui-message-scroller-navigation {\n  --ui-message-scroller-navigation-step: 8px;\n  --ui-message-scroller-mark-max: min(var(--space-6), var(--ui-message-scroller-padding-inline));\n  position: absolute;\n  inset-inline-end: 0;\n  inset-block: var(--space-12);\n  z-index: 1;\n  inline-size: calc(var(--ui-message-scroller-padding-inline) + var(--space-1));\n  min-block-size: 0;\n  pointer-events: none;\n}\n\n.ui-message-scroller-navigation-list {\n  position: absolute;\n  inset-block-end: max(0px, calc(50% - 3.5 * var(--ui-message-scroller-navigation-step)));\n  inline-size: 100%;\n  max-block-size: calc(100% - max(0px, calc(50% - 3.5 * var(--ui-message-scroller-navigation-step))));\n  overflow: auto;\n  overscroll-behavior: contain;\n  scrollbar-width: none;\n  pointer-events: auto;\n}\n.ui-message-scroller-navigation-list::-webkit-scrollbar { display: none; }\n\n.ui-message-scroller-navigation-link.ui-link {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  box-sizing: border-box;\n  inline-size: 100%;\n  block-size: var(--ui-message-scroller-navigation-step);\n  padding-inline: 2px;\n  border-radius: var(--radius-sm);\n  text-decoration: none;\n}\n.ui-message-scroller-navigation-link.ui-link:focus-visible { outline: none; }\n\n.ui-message-scroller-navigation-mark {\n  display: block;\n  flex: none;\n  inline-size: var(--ui-message-scroller-mark-max);\n  block-size: 1px;\n  border-radius: var(--radius-pill);\n  background: var(--palette-300);\n  --ui-message-scroller-mark-inset: max(0px, calc(var(--ui-message-scroller-mark-max) - var(--space-2)));\n  clip-path: inset(0 0 0 var(--ui-message-scroller-mark-inset) round 999px);\n}\n:dir(rtl) .ui-message-scroller-navigation-mark { clip-path: inset(0 var(--ui-message-scroller-mark-inset) 0 0 round 999px); }\n.ui-message-scroller-navigation-link[data-distance=\"0\"] .ui-message-scroller-navigation-mark {\n  --ui-message-scroller-mark-inset: 0px;\n  background: var(--muted-foreground);\n}\n.ui-message-scroller-navigation-link[data-distance=\"1\"] .ui-message-scroller-navigation-mark { --ui-message-scroller-mark-inset: max(0px, calc((var(--ui-message-scroller-mark-max) - var(--space-2)) / 3)); }\n.ui-message-scroller-navigation-link[data-distance=\"2\"] .ui-message-scroller-navigation-mark { --ui-message-scroller-mark-inset: max(0px, calc((var(--ui-message-scroller-mark-max) - var(--space-2)) * 2 / 3)); }\n.ui-message-scroller-navigation-link[aria-disabled] { opacity: .4; }\n\n.ui-message-scroller-navigation-preview.ui-preview {\n  max-inline-size: min(320px, var(--available-width));\n  transition: none;\n}\n.ui-message-scroller-navigation-excerpt {\n  display: grid;\n  gap: var(--space-2);\n  min-inline-size: 0;\n  overflow: hidden;\n}\n.ui-message-scroller-navigation-prompt {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.ui-message-scroller-navigation-reply {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 3;\n  overflow: hidden;\n  overflow-wrap: anywhere;\n  color: var(--muted-foreground);\n}\n.ui-message-scroller-navigation-meta {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-caption);\n  overflow-wrap: anywhere;\n}\n@media (hover: hover) and (pointer: fine) {\n  /* A clipped capsule keeps round ends without scaling its radius or moving layout. */\n  .ui-message-scroller-navigation-mark { transition: clip-path var(--motion-short) var(--ease-standard); }\n  .ui-message-scroller-navigation:has(.ui-message-scroller-navigation-link:focus-visible) .ui-message-scroller-navigation-mark { transition: none; }\n}\n@media (max-width: 40rem) {\n  .ui-message-scroller { --ui-message-scroller-padding-inline: var(--space-3); }\n  .ui-message-scroller-navigation {\n    --ui-message-scroller-navigation-step: 16px;\n    --ui-message-scroller-mark-max: min(var(--space-8), var(--ui-message-scroller-padding-inline));\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ui-message-scroller-navigation-mark { transition: none; }\n}\n\n.ui-message-scroller-navigation-trigger.ui-button {\n  position: absolute;\n  inset-inline-end: 0;\n  inset-block-end: max(0px, calc(50% - 3.5 * var(--ui-message-scroller-navigation-step)));\n  min-inline-size: 44px;\n  min-block-size: 44px;\n  block-size: auto;\n  padding: var(--space-2) 2px;\n  pointer-events: auto;\n}\n.ui-message-scroller-navigation-bars { display: grid; gap: 15px; justify-items: end; inline-size: 100%; }\n.ui-message-scroller-turn-toolbar { display: flex; align-items: center; gap: var(--space-1); }\n.ui-message-scroller-turn-toolbar .ui-title { flex: 1; }\n.ui-message-scroller-turn-row.ui-button { inline-size: 100%; min-block-size: 44px; block-size: auto; justify-content: start; align-items: start; padding: var(--space-3); white-space: normal; text-align: start; }\n.ui-message-scroller-turn-number { color: var(--muted-foreground); min-inline-size: 2ch; }\n.ui-message-scroller-turn-text { display: grid; gap: var(--space-1); min-inline-size: 0; overflow-wrap: anywhere; }\n"
+        },
+        {
+          "path": "src/components/ui/internal/responsive-overlay.tsx",
+          "type": "registry:component",
+          "target": "@ui/internal/responsive-overlay.tsx",
+          "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport type MobilePresentation = \"drawer\" | \"dialog\" | \"popover\";\n\nexport function useResponsiveOverlay(\n  openProp: boolean | undefined,\n  defaultOpen: boolean | undefined,\n  drawerMode: boolean,\n) {\n  const [mobile, setMobile] = React.useState(false);\n  const openCycle = React.useRef(false);\n  const initialized = React.useRef(false);\n  const closeFrame = React.useRef<number | undefined>(undefined);\n  const restoredFocus = React.useRef<Element | null>(null);\n  const cancelCloseFrame = () => {\n    if (closeFrame.current !== undefined) cancelAnimationFrame(closeFrame.current);\n    closeFrame.current = undefined;\n  };\n  React.useEffect(() => cancelCloseFrame, []);\n  React.useLayoutEffect(() => {\n    const previous = restoredFocus.current;\n    restoredFocus.current = null;\n    if (previous?.id && !previous.isConnected && document.activeElement === document.body) {\n      document.getElementById(previous.id)?.focus({ preventScroll: true });\n    }\n  }, [mobile]);\n  const refresh = React.useCallback(() => {\n    setMobile(drawerMode && window.matchMedia?.(\"(max-width: 639px)\").matches === true);\n  }, [drawerMode]);\n\n  React.useLayoutEffect(() => {\n    const media = window.matchMedia?.(\"(max-width: 639px)\");\n    if (!initialized.current) {\n      refresh();\n      initialized.current = true;\n      if (openProp === true || defaultOpen === true) openCycle.current = true;\n    } else if (!openCycle.current) {\n      refresh();\n    }\n    const update = () => { if (!openCycle.current) refresh(); };\n    media?.addEventListener(\"change\", update);\n    return () => media?.removeEventListener(\"change\", update);\n  }, [defaultOpen, openProp, refresh]);\n\n  React.useLayoutEffect(() => {\n    if (openProp === true) { cancelCloseFrame(); openCycle.current = true; }\n  }, [openProp]);\n\n  return {\n    mobile,\n    onOpenChange(open: boolean, canceled = false) { if (open && !canceled) { cancelCloseFrame(); openCycle.current = true; } },\n    onOpenChangeComplete(open: boolean) {\n      if (!open) {\n        cancelCloseFrame();\n        // Let Base UI finish return-focus before replacing the closed owner.\n        closeFrame.current = requestAnimationFrame(() => {\n          closeFrame.current = undefined;\n          restoredFocus.current = document.activeElement;\n          openCycle.current = false;\n          refresh();\n        });\n      }\n    },\n  };\n}\n\nexport const ResponsiveOverlayContext = React.createContext(false);\nexport const ResponsiveOverlayViewportContext = React.createContext(false);\nexport const ResponsiveOverlayModalContext = React.createContext(true);\n\nexport function responsivePart<C extends React.ElementType>(desktop: C, drawer: C): C {\n  const Part = React.forwardRef<unknown, Record<string, unknown>>(function ResponsivePart(props, ref) {\n    const Component = React.useContext(ResponsiveOverlayContext) ? drawer : desktop;\n    return React.createElement(Component as React.ElementType, {...props, ref});\n  });\n  return Part as unknown as C;\n}\n"
+        }
+      ],
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Typed TanStack chart host with inherited Ghost UI paint.",
+      "files": [
+        {
+          "path": "src/components/ui/chart.tsx",
+          "type": "registry:component",
+          "target": "@ui/chart.tsx"
+        },
+        {
+          "path": "src/components/ui/chart.css",
+          "type": "registry:file",
+          "target": "@ui/chart.css"
+        },
+        {
+          "path": "src/components/ui/internal/chart-mark.ts",
+          "type": "registry:component",
+          "target": "@ui/internal/chart-mark.ts"
+        },
+        {
+          "path": "src/components/ui/internal/chart-emphasis.ts",
+          "type": "registry:component",
+          "target": "@ui/internal/chart-emphasis.ts"
+        },
+        {
+          "path": "src/components/ui/internal/chart-tooltip.ts",
+          "type": "registry:component",
+          "target": "@ui/internal/chart-tooltip.ts"
+        },
+        {
+          "path": "src/components/ui/internal/chart-label-contrast.ts",
+          "type": "registry:component",
+          "target": "@ui/internal/chart-label-contrast.ts"
+        },
+        {
+          "path": "src/components/ui/internal/popover-arrow.tsx",
+          "type": "registry:component",
+          "target": "@ui/internal/popover-arrow.tsx"
+        },
+        {
+          "path": "src/components/ui/chart-toolbar.tsx",
+          "type": "registry:component",
+          "target": "@ui/chart-toolbar.tsx"
+        }
+      ],
+      "dependencies": [
+        "@tanstack/charts",
+        "@tanstack/react-charts"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "utils",
+        "tabs",
+        "button",
+        "button-group",
+        "tooltip"
+      ]
+    },
+    {
+      "name": "message-sender",
+      "type": "registry:ui",
+      "title": "Message sender",
+      "description": "Caller-owned human and agent identity composed from Avatar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "ghost-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message-sender.tsx",
+          "type": "registry:component",
+          "target": "@ui/message-sender.tsx"
+        },
+        {
+          "path": "src/components/ui/message-sender.css",
+          "type": "registry:file",
+          "target": "@ui/message-sender.css"
+        }
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:ui",
+      "title": "Message Actions",
+      "description": "Actions, editing and receipts for one message.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "button-group",
+        "context-menu",
+        "composer",
+        "popover",
+        "chat-model",
+        "ghost-tokens",
+        "message",
+        "toolbar",
+        "toggle",
+        "avatar",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message-actions.tsx",
+          "type": "registry:component",
+          "target": "@ui/message-actions.tsx"
+        },
+        {
+          "path": "src/components/ui/message-actions.css",
+          "type": "registry:file",
+          "target": "@ui/message-actions.css"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Compose related content in a quiet surface.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card.tsx"
+        },
+        {
+          "path": "src/components/ui/card.css",
+          "type": "registry:ui",
+          "target": "@ui/card.css"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "Arrange a source or resource in aligned rows.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/item.tsx",
+          "type": "registry:ui",
+          "target": "@ui/item.tsx"
+        },
+        {
+          "path": "src/components/ui/item.css",
+          "type": "registry:ui",
+          "target": "@ui/item.css"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "AspectRatio",
+      "description": "Reserve media geometry with a native CSS ratio.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/aspect-ratio.tsx",
+          "type": "registry:ui",
+          "target": "@ui/aspect-ratio.tsx"
+        },
+        {
+          "path": "src/components/ui/aspect-ratio.css",
+          "type": "registry:ui",
+          "target": "@ui/aspect-ratio.css"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Associate a visible name with a native form control.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "input-appearance-internal",
+        "foundation"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/label.tsx"
+        },
+        {
+          "path": "src/components/ui/label.css",
+          "type": "registry:ui",
+          "target": "@ui/label.css"
+        },
+        {
+          "path": "src/components/ui/internal/label-presentation.ts",
+          "type": "registry:ui",
+          "target": "@ui/internal/label-presentation.ts"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Reserve stable geometry while content loads.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.tsx"
+        },
+        {
+          "path": "src/components/ui/skeleton.css",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.css"
+        }
+      ]
+    },
+    {
+      "name": "loader",
+      "type": "registry:ui",
+      "title": "Loader",
+      "description": "Show indeterminate activity beside task feedback.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/loader.tsx",
+          "type": "registry:ui",
+          "target": "@ui/loader.tsx"
+        },
+        {
+          "path": "src/components/ui/loader.css",
+          "type": "registry:ui",
+          "target": "@ui/loader.css"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Review content with accessible slide navigation.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "utils"
+      ],
+      "dependencies": [
+        "embla-carousel-react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        },
+        {
+          "path": "src/components/ui/carousel.css",
+          "type": "registry:ui",
+          "target": "@ui/carousel.css"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Resize adjacent workspace panels.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "utils",
+        "foundation"
+      ],
+      "dependencies": [
+        "react-resizable-panels"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/resizable.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resizable.tsx"
+        },
+        {
+          "path": "src/components/ui/resizable.css",
+          "type": "registry:ui",
+          "target": "@ui/resizable.css"
+        },
+        {
+          "path": "src/components/ui/resize-grip.css",
+          "type": "registry:file",
+          "target": "@ui/resize-grip.css"
+        },
+        {
+          "path": "src/components/ui/resize-grip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resize-grip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shimmer",
+      "type": "registry:ui",
+      "title": "Shimmer",
+      "description": "A readable text sweep for observable work.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/shimmer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/shimmer.tsx"
+        },
+        {
+          "path": "src/components/ui/shimmer.css",
+          "type": "registry:file",
+          "target": "@ui/shimmer.css"
+        }
+      ]
+    },
+    {
+      "name": "selection-group-internal",
+      "type": "registry:lib",
+      "title": "Selection group internals",
+      "description": "Selection group internals canonical source.",
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "radio-group",
+        "checkbox-group",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/internal/selection-group.tsx",
+          "type": "registry:component",
+          "target": "@ui/internal/selection-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "choice-group",
+      "type": "registry:ui",
+      "title": "Choice group",
+      "description": "Choice group canonical source.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "selection-group-internal",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/choice-group.tsx",
+          "type": "registry:component",
+          "target": "@ui/choice-group.tsx"
+        },
+        {
+          "path": "src/components/ui/choice-group.css",
+          "type": "registry:file",
+          "target": "@ui/choice-group.css"
+        }
+      ]
+    },
+    {
+      "name": "tag-item",
+      "type": "registry:ui",
+      "title": "Tag item",
+      "description": "Select or remove short values with shared tag parts, filled or outline styles and custom entry.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "input-group",
+        "selection-group-internal"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tag-item.tsx",
+          "type": "registry:component",
+          "target": "@ui/tag-item.tsx"
+        },
+        {
+          "path": "src/components/ui/tag-item.css",
+          "type": "registry:file",
+          "target": "@ui/tag-item.css"
+        }
+      ]
+    },
+    {
+      "name": "tag-group",
+      "type": "registry:ui",
+      "title": "Tag group",
+      "description": "Tag group canonical source.",
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "selection-group-internal",
+        "tag-item"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tag-group.tsx",
+          "type": "registry:component",
+          "target": "@ui/tag-group.tsx"
+        },
+        {
+          "path": "src/components/ui/tag-group.css",
+          "type": "registry:file",
+          "target": "@ui/tag-group.css"
+        }
+      ]
+    },
+    {
+      "name": "input-appearance-internal",
+      "type": "registry:lib",
+      "title": "Input appearance context (internal)",
+      "description": "Shared presentation for Input, Field, Label and custom input surfaces.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/internal/input-appearance.tsx",
+          "type": "registry:component",
+          "target": "@ui/internal/input-appearance.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-icon-picker-core",
+      "type": "registry:lib",
+      "title": "Emoji Icon Picker core",
+      "description": "Emoji Icon Picker core. Canonical Emoji Icon Picker owner.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/emoji-icon-picker.ts",
+          "type": "registry:lib",
+          "target": "@lib/emoji-icon-picker.ts"
+        },
+        {
+          "path": "src/lib/emoji-icon-picker-defaults.ts",
+          "type": "registry:lib",
+          "target": "@lib/emoji-icon-picker-defaults.ts"
+        }
+      ]
+    },
+    {
+      "name": "emoji-icon-picker-react",
+      "type": "registry:lib",
+      "title": "Emoji Icon Picker React state",
+      "description": "Emoji Icon Picker React state. Canonical Emoji Icon Picker owner.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "emoji-icon-picker-core"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/emoji-icon-picker-state.tsx",
+          "type": "registry:ui",
+          "target": "@ui/emoji-icon-picker-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-icon-picker-adapters",
+      "type": "registry:lib",
+      "title": "Emoji Icon Picker data adapters",
+      "description": "Emoji Icon Picker data adapters. Canonical Emoji Icon Picker owner.",
+      "dependencies": [],
+      "registryDependencies": [
+        "emoji-icon-picker-core"
+      ],
+      "files": [
+        {
+          "path": "src/lib/emoji-icon-picker-adapters.ts",
+          "type": "registry:lib",
+          "target": "@lib/emoji-icon-picker-adapters.ts"
+        }
+      ]
+    },
+    {
+      "name": "emoji-icon-picker-accent",
+      "type": "registry:lib",
+      "title": "Emoji Icon Picker accent sampling",
+      "description": "Emoji Icon Picker accent sampling. Canonical Emoji Icon Picker owner.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/emoji-icon-picker-accent.ts",
+          "type": "registry:lib",
+          "target": "@lib/emoji-icon-picker-accent.ts"
+        }
+      ]
+    },
+    {
+      "name": "emoji-icon-picker-data",
+      "type": "registry:lib",
+      "title": "Emoji Icon Picker full data",
+      "description": "Emoji Icon Picker full data. Canonical Emoji Icon Picker owner.",
+      "dependencies": [
+        "emojibase-data"
+      ],
+      "registryDependencies": [
+        "emoji-icon-picker-core",
+        "emoji-icon-picker-adapters"
+      ],
+      "files": [
+        {
+          "path": "src/lib/emoji-icon-picker-data.ts",
+          "type": "registry:lib",
+          "target": "@lib/emoji-icon-picker-data.ts"
+        }
+      ]
+    },
+    {
+      "name": "emoji-icon-picker-provider",
+      "type": "registry:lib",
+      "title": "Emoji Icon Picker static provider",
+      "description": "Provider-neutral static React icon catalog and renderer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "emoji-icon-picker-core"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/emoji-icon-picker-provider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/emoji-icon-picker-provider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-icon-picker-lucide",
+      "type": "registry:lib",
+      "title": "Emoji Icon Picker Lucide provider",
+      "description": "Emoji Icon Picker Lucide provider. Canonical Emoji Icon Picker owner.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "emoji-icon-picker-provider"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/emoji-icon-picker-lucide.tsx",
+          "type": "registry:ui",
+          "target": "@ui/emoji-icon-picker-lucide.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-icon-picker",
+      "type": "registry:ui",
+      "title": "Emoji Icon Picker",
+      "description": "Emoji Icon Picker. Canonical Emoji Icon Picker owner.",
+      "dependencies": [
+        "lucide-react",
+        "@tanstack/react-virtual"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "emoji-icon-picker-core",
+        "emoji-icon-picker-react",
+        "emoji-icon-picker-accent",
+        "combobox",
+        "input",
+        "input-group",
+        "button",
+        "tabs",
+        "select",
+        "kbd",
+        "dropdown-menu",
+        "popover",
+        "skeleton",
+        "empty-state",
+        "tooltip",
+        "drawer"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/emoji-icon-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/emoji-icon-picker.tsx"
+        },
+        {
+          "path": "src/components/ui/emoji-icon-picker.css",
+          "type": "registry:style",
+          "target": "@ui/emoji-icon-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio Player",
+      "description": "Composable audio player powered by WaveSurfer and canonical Ghost controls.",
+      "dependencies": [
+        "wavesurfer.js",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "slider",
+        "select",
+        "loader"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/audio-player.tsx",
+          "type": "registry:ui",
+          "target": "@ui/audio-player.tsx"
+        },
+        {
+          "path": "src/components/ui/audio-player.css",
+          "type": "registry:style",
+          "target": "@ui/audio-player.css"
+        }
+      ]
+    },
+    {
+      "name": "audio-recorder",
+      "type": "registry:ui",
+      "title": "Audio Recorder",
+      "description": "Composable audio recorder powered by WaveSurfer and canonical Ghost controls.",
+      "dependencies": [
+        "wavesurfer.js",
+        "lucide-react",
+        "@fix-webm-duration/fix@1.0.1",
+        "@fix-webm-duration/parser@1.0.1"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "loader",
+        "audio-player"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/audio-recorder.tsx",
+          "type": "registry:ui",
+          "target": "@ui/audio-recorder.tsx"
+        },
+        {
+          "path": "src/components/ui/audio-recorder.css",
+          "type": "registry:style",
+          "target": "@ui/audio-recorder.css"
+        }
+      ]
+    },
+    {
+      "name": "time-input",
+      "type": "registry:ui",
+      "title": "TimeInput",
+      "description": "A time input with centered selection wheels, optional AM/PM and seconds.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "field",
+        "input-group",
+        "popover",
+        "time-picker"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/time-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/time-input.tsx"
+        },
+        {
+          "path": "src/components/ui/time-input.css",
+          "type": "registry:style",
+          "target": "@ui/time-input.css"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "TimePicker",
+      "description": "Centered time selection wheels with optional AM/PM and seconds.",
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/time-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/time-picker.tsx"
+        },
+        {
+          "path": "src/components/ui/time-picker.css",
+          "type": "registry:style",
+          "target": "@ui/time-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "voice-indicator",
+      "type": "registry:ui",
+      "title": "Voice indicator",
+      "description": "Flowing Liquid Glass voice state with caller-supplied input and output levels.",
+      "dependencies": [
+        "@react-three/fiber",
+        "three"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/voice-indicator.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ui/voice-indicator-liquid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ui/voice-indicator.css",
+          "type": "registry:file"
+        }
+      ],
+      "devDependencies": [
+        "@types/three"
+      ]
+    },
+    {
+      "name": "transcript",
+      "type": "registry:ui",
+      "title": "Transcript",
+      "description": "Caller-owned live and recorded speech text, draft tails and supplied timing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "message-sender",
+        "loader"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/transcript.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/ui/transcript.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Reveal related sections with shared disclosure styling.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "collapsible",
+        "shared-background"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "type": "registry:component",
+          "target": "@ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "Request a consequential decision in a modal dialog.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "dialog"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:component",
+          "target": "@ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Compose validated native form fields.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/form.tsx",
+          "type": "registry:component",
+          "target": "@ui/form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number field",
+      "description": "Edit a numeric value with scrubbing and steppers.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/number-field.tsx",
+          "type": "registry:component",
+          "target": "@ui/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Toggle an immediate setting.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "tooltip",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:component",
+          "target": "@ui/switch.tsx"
+        },
+        {
+          "path": "src/components/ui/switch.css",
+          "type": "registry:component",
+          "target": "@ui/switch.css"
+        }
+      ]
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTP field",
+      "description": "OTP field with canonical Ghost styling and Base UI behavior.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/otp-field.tsx",
+          "type": "registry:component",
+          "target": "@ui/otp-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "Preview card",
+      "description": "Preview card with canonical Ghost styling and Base UI behavior.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "base-styled",
+        "link",
+        "popover",
+        "shared-background"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/preview-card.tsx",
+          "type": "registry:component",
+          "target": "@ui/preview-card.tsx"
+        },
+        {
+          "path": "src/components/ui/preview-card.css",
+          "type": "registry:file",
+          "target": "@ui/preview-card.css"
+        },
+        {
+          "path": "src/components/ui/link-part.tsx",
+          "type": "registry:component",
+          "target": "@ui/link-part.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-runtime",
+      "type": "registry:lib",
+      "title": "Chat runtime contracts and store bridge",
+      "description": "Neutral conversation state and guarded commands.",
+      "dependencies": [],
+      "registryDependencies": [
+        "chat-model"
+      ],
+      "files": [
+        {
+          "path": "src/lib/chat-runtime.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-runtime.ts"
+        }
+      ]
+    },
+    {
+      "name": "chat-runtime-react",
+      "type": "registry:lib",
+      "title": "Chat runtime React bindings",
+      "description": "Optional React snapshot,context and external-store bindings.",
+      "dependencies": [],
+      "registryDependencies": [
+        "chat-runtime"
+      ],
+      "files": [
+        {
+          "path": "src/lib/chat-runtime-react.tsx",
+          "type": "registry:lib",
+          "target": "@lib/chat-runtime-react.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-normalizers",
+      "type": "registry:lib",
+      "title": "Native chat format projections",
+      "description": "Native chat format projections. No native SDK runtime dependency.",
+      "dependencies": [],
+      "registryDependencies": [
+        "chat-model",
+        "chat-runtime"
+      ],
+      "files": [
+        {
+          "path": "src/lib/chat-adapters/normalize.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-adapters/normalize.ts"
+        },
+        {
+          "path": "src/lib/chat-adapters/shared.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-adapters/shared.ts"
+        }
+      ]
+    },
+    {
+      "name": "chat-adapter-ag-ui",
+      "type": "registry:lib",
+      "title": "AG-UI native client bridge",
+      "description": "AG-UI native client bridge. No native SDK runtime dependency.",
+      "dependencies": [],
+      "registryDependencies": [
+        "chat-model",
+        "chat-runtime",
+        "chat-normalizers"
+      ],
+      "files": [
+        {
+          "path": "src/lib/chat-adapters/ag-ui.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-adapters/ag-ui.ts"
+        },
+        {
+          "path": "src/lib/chat-adapters/shared.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-adapters/shared.ts"
+        }
+      ]
+    },
+    {
+      "name": "chat-adapter-langchain",
+      "type": "registry:lib",
+      "title": "LangChain hook adapter",
+      "description": "LangChain hook adapter. No native SDK runtime dependency.",
+      "dependencies": [],
+      "registryDependencies": [
+        "chat-model",
+        "chat-runtime",
+        "chat-normalizers"
+      ],
+      "files": [
+        {
+          "path": "src/lib/chat-adapters/langchain.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-adapters/langchain.ts"
+        },
+        {
+          "path": "src/lib/chat-adapters/shared.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-adapters/shared.ts"
+        }
+      ]
+    },
+    {
+      "name": "chat-adapter-eve",
+      "type": "registry:lib",
+      "title": "Eve session hook adapter",
+      "description": "Eve session hook adapter. No native SDK runtime dependency.",
+      "dependencies": [],
+      "registryDependencies": [
+        "chat-model",
+        "chat-runtime",
+        "chat-normalizers"
+      ],
+      "files": [
+        {
+          "path": "src/lib/chat-adapters/eve.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-adapters/eve.ts"
+        },
+        {
+          "path": "src/lib/chat-adapters/shared.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-adapters/shared.ts"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Keep navigation beside a working area with caller-owned visibility and routes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "link",
+        "collapsible",
+        "toggle",
+        "drawer",
+        "resizable"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sidebar.tsx",
+          "type": "registry:component",
+          "target": "@ui/sidebar.tsx"
+        },
+        {
+          "path": "src/components/ui/sidebar.css",
+          "type": "registry:file",
+          "target": "@ui/sidebar.css"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Show position and explicit status through named form steps.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "button",
+        "link"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/stepper.tsx",
+          "type": "registry:component",
+          "target": "@ui/stepper.tsx"
+        },
+        {
+          "path": "src/components/ui/stepper.css",
+          "type": "registry:file",
+          "target": "@ui/stepper.css"
+        }
+      ]
+    },
+    {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban",
+      "description": "Controlled Kanban parts with explicit item and column move requests.",
+      "files": [
+        {
+          "path": "src/components/ui/kanban.tsx",
+          "type": "registry:component",
+          "target": "@ui/kanban.tsx"
+        },
+        {
+          "path": "src/components/ui/kanban-model.ts",
+          "type": "registry:component",
+          "target": "@ui/kanban-model.ts"
+        },
+        {
+          "path": "src/components/ui/kanban.css",
+          "type": "registry:file",
+          "target": "@ui/kanban.css"
+        },
+        {
+          "path": "src/components/ui/internal/drag-drop.tsx",
+          "type": "registry:component",
+          "target": "@ui/internal/drag-drop.tsx"
+        }
+      ],
+      "dependencies": [
+        "@react-aria/dnd",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Show caller-ordered events with native times and custom content.",
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/timeline.tsx",
+          "type": "registry:component",
+          "target": "@ui/timeline.tsx"
+        },
+        {
+          "path": "src/components/ui/timeline.css",
+          "type": "registry:file",
+          "target": "@ui/timeline.css"
+        }
+      ]
+    },
+    {
+      "name": "diagram",
+      "type": "registry:ui",
+      "title": "Diagram",
+      "description": "Read and edit explicit hierarchies with multiple roots and shared children.",
+      "files": [
+        {
+          "path": "src/components/ui/graph-types.ts",
+          "type": "registry:component",
+          "target": "@ui/graph-types.ts"
+        },
+        {
+          "path": "src/components/ui/graph-model.ts",
+          "type": "registry:component",
+          "target": "@ui/graph-model.ts"
+        },
+        {
+          "path": "src/components/ui/graph-id.ts",
+          "type": "registry:component",
+          "target": "@ui/graph-id.ts"
+        },
+        {
+          "path": "src/components/ui/node-card.tsx",
+          "type": "registry:component",
+          "target": "@ui/node-card.tsx"
+        },
+        {
+          "path": "src/components/ui/graph-surface-internal.tsx",
+          "type": "registry:component",
+          "target": "@ui/graph-surface-internal.tsx"
+        },
+        {
+          "path": "src/components/ui/graph.css",
+          "type": "registry:file",
+          "target": "@ui/graph.css"
+        },
+        {
+          "path": "src/components/ui/diagram.tsx",
+          "type": "registry:component",
+          "target": "@ui/diagram.tsx"
+        },
+        {
+          "path": "src/components/ui/diagram-layout.ts",
+          "type": "registry:component",
+          "target": "@ui/diagram-layout.ts"
+        },
+        {
+          "path": "src/components/ui/node-card.css",
+          "type": "registry:file",
+          "target": "@ui/node-card.css"
+        },
+        {
+          "path": "src/components/ui/graph-connectors.ts",
+          "type": "registry:component",
+          "target": "@ui/graph-connectors.ts"
+        },
+        {
+          "path": "src/components/ui/graph-view-types.ts",
+          "type": "registry:component",
+          "target": "@ui/graph-view-types.ts"
+        },
+        {
+          "path": "src/components/ui/graph-anchors.ts",
+          "type": "registry:component",
+          "target": "@ui/graph-anchors.ts"
+        },
+        {
+          "path": "src/components/ui/node-port.tsx",
+          "type": "registry:component",
+          "target": "@ui/node-port.tsx"
+        },
+        {
+          "path": "src/components/ui/node-port.css",
+          "type": "registry:file",
+          "target": "@ui/node-port.css"
+        },
+        {
+          "path": "src/components/ui/edge-path.tsx",
+          "type": "registry:component",
+          "target": "@ui/edge-path.tsx"
+        },
+        {
+          "path": "src/components/ui/node-path.tsx",
+          "type": "registry:component",
+          "target": "@ui/node-path.tsx"
+        },
+        {
+          "path": "src/components/ui/edge-path.css",
+          "type": "registry:file",
+          "target": "@ui/edge-path.css"
+        }
+      ],
+      "dependencies": [
+        "@dagrejs/dagre",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "card",
+        "empty-state",
+        "button",
+        "dropdown-menu",
+        "tooltip",
+        "popover",
+        "input",
+        "field",
+        "select",
+        "utils",
+        "alert-dialog",
+        "button-group",
+        "avatar",
+        "layer-card",
+        "drawer",
+        "node-port",
+        "number-field"
+      ]
+    },
+    {
+      "name": "graph-viewport",
+      "type": "registry:ui",
+      "title": "Graph Viewport",
+      "description": "Optional canvas renderer for Diagram and Node Canvas. Installs React Flow with pan, zoom and fit controls.",
+      "files": [
+        {
+          "path": "src/components/ui/graph-viewport.tsx",
+          "type": "registry:component",
+          "target": "@ui/graph-viewport.tsx"
+        },
+        {
+          "path": "src/components/ui/graph-viewport.css",
+          "type": "registry:file",
+          "target": "@ui/graph-viewport.css"
+        }
+      ],
+      "dependencies": [
+        "@xyflow/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "diagram",
+        "node-canvas"
+      ]
+    },
+    {
+      "name": "node-canvas",
+      "type": "registry:ui",
+      "title": "Node Canvas",
+      "description": "A thin React Flow viewport and view controls for caller-owned nodes and edges.",
+      "files": [
+        {
+          "path": "src/components/ui/node-canvas.tsx",
+          "type": "registry:component",
+          "target": "@ui/node-canvas.tsx"
+        },
+        {
+          "path": "src/components/ui/node-canvas.css",
+          "type": "registry:file",
+          "target": "@ui/node-canvas.css"
+        }
+      ],
+      "dependencies": [
+        "@xyflow/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "button",
+        "tooltip",
+        "button-group"
+      ]
+    },
+    {
+      "name": "node-card",
+      "type": "registry:ui",
+      "title": "Graph Node",
+      "description": "A Card-backed node shell with header, content and footer parts.",
+      "files": [
+        {
+          "path": "src/components/ui/node-card.tsx",
+          "type": "registry:component",
+          "target": "@ui/node-card.tsx"
+        },
+        {
+          "path": "src/components/ui/node-card.css",
+          "type": "registry:file",
+          "target": "@ui/node-card.css"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "card",
+        "base-styled"
+      ]
+    },
+    {
+      "name": "node-port",
+      "type": "registry:ui",
+      "title": "Node Port",
+      "description": "Typed row or centered side ports with caller-owned connection state and actions.",
+      "files": [
+        {
+          "path": "src/components/ui/node-port.tsx",
+          "type": "registry:component",
+          "target": "@ui/node-port.tsx"
+        },
+        {
+          "path": "src/components/ui/node-port.css",
+          "type": "registry:file",
+          "target": "@ui/node-port.css"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation",
+        "badge",
+        "tooltip"
+      ]
+    },
+    {
+      "name": "node-path",
+      "type": "registry:ui",
+      "title": "Node Path",
+      "description": "An SVG connection path with explicit line, selection and execution appearance.",
+      "files": [
+        {
+          "path": "src/components/ui/node-path.tsx",
+          "type": "registry:component",
+          "target": "@ui/node-path.tsx"
+        },
+        {
+          "path": "src/components/ui/edge-path.css",
+          "type": "registry:file",
+          "target": "@ui/edge-path.css"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ]
+    },
+    {
+      "name": "edge-path",
+      "type": "registry:ui",
+      "title": "Graph Edge Path",
+      "description": "An SVG connection path with explicit line, selection and execution appearance.",
+      "files": [
+        {
+          "path": "src/components/ui/edge-path.tsx",
+          "type": "registry:component",
+          "target": "@ui/edge-path.tsx"
+        },
+        {
+          "path": "src/components/ui/node-path.tsx",
+          "type": "registry:component",
+          "target": "@ui/node-path.tsx"
+        },
+        {
+          "path": "src/components/ui/edge-path.css",
+          "type": "registry:file",
+          "target": "@ui/edge-path.css"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "ghost-tokens",
+        "foundation"
+      ]
+    },
+    {
+      "name": "graph-model",
+      "type": "registry:lib",
+      "title": "Graph Model",
+      "description": "Validate and edit graph facts without React or a renderer.",
+      "files": [
+        {
+          "path": "src/components/ui/graph-model.ts",
+          "type": "registry:component",
+          "target": "@ui/graph-model.ts"
+        },
+        {
+          "path": "src/components/ui/graph-types.ts",
+          "type": "registry:component",
+          "target": "@ui/graph-types.ts"
+        },
+        {
+          "path": "src/components/ui/graph-anchors.ts",
+          "type": "registry:component",
+          "target": "@ui/graph-anchors.ts"
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}

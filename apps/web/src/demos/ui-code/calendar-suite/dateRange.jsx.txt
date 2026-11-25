@@ -1,0 +1,12 @@
+// apps/web/src/demos/ui/date-picker-range.tsx
+import { useState } from "react";
+import { DatePicker } from "@/components/ui/date-picker";
+function Demo() {
+  const [value, setValue] = useState({ start: "2026-10-21", end: "2026-11-05" });
+  return <DatePicker name="review-period" mode="range" value={value} onValueChange={(next) => {
+    if (next && typeof next === "object" && !Array.isArray(next)) setValue(next);
+  }} />;
+}
+export {
+  Demo as default
+};

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "type",
+    "title": "Use one type system",
+    "rule": "Use IBM Plex Sans and current type tokens. Interface text, including headings and controls, uses regular 400. Use readable color, size and spacing for hierarchy. Reserve monospace for code. Do not change global type tokens during an unrelated component correction.",
+    "good": "<Message actor=\"assistant\"><MessageBody>Update <code>settings.json</code> to continue.</MessageBody></Message>",
+    "avoid": "<p style={{ fontFamily: \"monospace\", fontSize: 18, fontWeight: 700 }}>Update settings.json to continue.</p>\n<h2 className=\"font-bold\">Recent activity</h2>",
+    "check": "Read the whole composition at actual size; confirm readable hierarchy and contrast and regular 400 text in actual headings, controls and composed owners."
+  },
+  {
+    "id": "sentence-case",
+    "title": "Write headings in sentence case",
+    "rule": "Write headings and actions as readable sentences. Keep proper product names intact. Remove uppercase category labels that repeat the heading.",
+    "good": "<h2>Recent activity</h2>",
+    "avoid": "<small>ACTIVITY</small><h2>Recent Activity</h2>",
+    "check": "Heading gives the subject once; no decorative eyebrow."
+  },
+  {
+    "id": "grouping",
+    "title": "Keep related content close",
+    "rule": "Give a heading and its explanation 4–8px separation. Leave 16–24px before the next group or action. Account for the line box: equal numerical padding can look vertically heavy.",
+    "good": ".intro { display: grid; gap: var(--space-1); }\n.actions { margin-top: var(--space-5); }",
+    "avoid": ".section { display: grid; gap: 20px; } /* same gap between every item */",
+    "check": "Compare the heading-to-copy gap with the gap to the next task."
+  },
+  {
+    "id": "surfaces",
+    "title": "Give every boundary a purpose",
+    "rule": "Let text and rows sit on the host surface. Add a border for a field, choice, overlay, or independently grouped content. Do not stack cards around ordinary prose. Reserve elevation for a real overlay or a referenced layered component.",
+    "good": "<section><h3>Response</h3><Message actor=\"assistant\"><MessageBody>Your draft is ready.</MessageBody></Message></section>",
+    "avoid": "<div className=\"card\"><div className=\"card\"><Message actor=\"assistant\"><MessageBody>Your draft is ready.</MessageBody></Message></div></div>",
+    "check": "Name what each boundary communicates; remove any duplicate answer."
+  },
+  {
+    "id": "corners",
+    "title": "Keep nearby corners concentric",
+    "rule": "Use the shared ui-radius-container / ui-radius-inset recipe in design-system/tokens.css for adjacent nested surfaces. Supply the actual padding plus border as ui-radius-inset; do not create a second component formula. Independent content keeps its own shape.",
+    "good": ".ui-radius-container.inset-panel { --ui-radius-inset: calc(var(--space-2) + 1px); padding: var(--space-2); border: 1px solid var(--border); }\n/* Add ui-radius-inset to the adjacent child surface. */",
+    "avoid": ".outer, .inner { border-radius: 12px; }\n.outer { padding: 4px; }",
+    "check": "At rendered size, inner radius equals outer radius minus the actual inset. Verify the shared theme roles change both surfaces together."
+  },
+  {
+    "id": "icons",
+    "title": "Align icons to the first text line",
+    "rule": "Use the shared glyph family, size and stroke tokens. Align a content icon with the first text line and prevent it shrinking. Do not change Button icon geometry to style a content row.",
+    "good": ".row { display: flex; align-items: flex-start; gap: var(--space-2); }\n.icon { display: flex; align-items: center; flex: none; }",
+    "avoid": ".row { display: flex; align-items: center; }\n.icon { width: 24px; }",
+    "check": "Use a three-line label; icon stays aligned with line one."
+  },
+  {
+    "id": "hover",
+    "title": "Make control feedback immediate",
+    "rule": "Hover color and surface changes on ordinary buttons, tabs, and rows should be immediate. Animate meaningful movement or disclosure, not the time it takes a button to respond. Use reduced-motion alternatives.",
+    "good": "<Button variant=\"ghost\" onClick={save}>Save</Button>",
+    "avoid": ".action { transition: all 300ms ease; }",
+    "check": "Hover, press, and release quickly; the visual state follows the pointer."
+  },
+  {
+    "id": "composer",
+    "title": "Treat the composer as one field",
+    "rule": "Compose draft, files, model selection, and send inside the canonical Composer field. Field owns a visible label; Composer does not own its field label. Keep keyboard focus on toolbar controls. Submit and stop actions expose their real state.",
+    "good": "<Composer attachments={files} onSubmit={send}>\n  <ComposerInput aria-label=\"Message\" />\n  <ComposerToolbar>{controls}<ComposerAttachments /><ComposerSubmit /></ComposerToolbar>\n</Composer>",
+    "avoid": "<>{controls}<Composer onSubmit={send} />{files}</>",
+    "check": "Tab through the complete field; change model, add/remove a file, reject a send, and confirm the draft survives."
+  },
+  {
+    "id": "spotlight",
+    "title": "Give each component its own spotlight",
+    "rule": "In a component preview, render the subject as a working component and reduce optional surroundings to static, aria-hidden skeletons. Keep real result and error feedback visible. Full block previews demonstrate the complete task.",
+    "good": "<div aria-hidden=\"true\" className=\"context-lines\" />\n<Activity status=\"active\"><ActivitySummary>Review the changes</ActivitySummary></Activity>",
+    "avoid": "<><header>Investigation · connected · thread 4815</header><Activity status=\"active\" /><input placeholder=\"Unrelated composer\" /></>",
+    "check": "Only the subject and its meaningful state controls compete for attention."
+  },
+  {
+    "id": "state",
+    "title": "Show the state the data supports",
+    "rule": "Loading is not a percentage, approval is not execution, and unknown totals are not zero. Progress Clock shows completed value / target; a zero target is empty and a positive completed target has a checkmark. Keep partial results after errors or stopping.",
+    "good": "<ProgressClock value={0} max={0} label=\"Tasks complete\" />\n<ProgressClock value={8} max={8} label=\"Tasks complete\" />",
+    "avoid": "<span>100% complete</span> /* derived from no tasks */",
+    "check": "Test zero total, complete, unknown, out-of-range, and error with partial output."
+  },
+  {
+    "id": "focus",
+    "title": "Keep quiet controls reachable",
+    "rule": "Use visible focus, an accessible name, and a clear disabled state. Make touch targets at least 44px where possible; compact desktop controls can use 32–36px. Inert labels are not controls and need no touch padding.",
+    "good": "<IconButton aria-label=\"Save\" icon={<Save />} onClick={save} />",
+    "avoid": ".icon-action:focus { outline: none; }\n.badge { min-height: 44px; }",
+    "check": "Keyboard names and order are meaningful; actual touch targets do not overlap."
+  },
+  {
+    "id": "disclosure",
+    "title": "Preserve content and focus during transitions",
+    "rule": "Keep dialog roots mounted and drive visibility through their open state. Use Base UI disclosure dimensions so closing does not squeeze text into new line breaks. Separate sticky controls from scrolling content with a quiet edge; restore focus after dismissal.",
+    "good": "<Dialog.Root open={open} onOpenChange={setOpen}>{dialog}</Dialog.Root>",
+    "avoid": "{open && <Dialog.Root open>{dialog}</Dialog.Root>}",
+    "check": "Open with keyboard, close with Escape, verify focus return and stable content during motion."
+  },
+  {
+    "id": "one-owner",
+    "title": "Give each UI job one source owner",
+    "rule": "Search canonical source, demos, registry, and docs before adding a control or surface. Compose the existing owner. Do not copy its ui-* class onto unrelated markup.",
+    "good": "<Button onClick={save}>Save</Button>",
+    "avoid": "<div className=\"ui-button\" onClick={save}>Save</div>",
+    "check": "The live docs route and installed source use the same canonical component and behavior."
+  },
+  {
+    "id": "honest-variants",
+    "title": "Document each working variant",
+    "rule": "Show meaningful caller decisions with working previews and matching source. Group ordinary values such as sizes into one comparison; use a separate example for distinct behavior. The API enumerates all supported values. Avoid a Cartesian product of configurations and keep unbuilt examples explicit.",
+    "good": "## Disabled\n<Preview><Button disabled>Save</Button></Preview>",
+    "avoid": "Variants: default, disabled, loading. /* no previews */",
+    "check": "Activate the changed examples in the project's approved browser and observe their claimed results; reuse valid unchanged evidence."
+  },
+  {
+    "id": "installed-parity",
+    "title": "Make source and installed output agree",
+    "rule": "Own geometry and interaction CSS in canonical component source and tokens. A docs adapter only displays it. Verify registry/package output in a neutral host.",
+    "good": "<Dialog.Popup>...</Dialog.Popup> /* canonical source owns its surface */",
+    "avoid": ".docs-preview .ui-dialog { border-radius: 12px; }",
+    "check": "For changed delivery, inspect the actual public entry and transitive styles in a neutral installed host. Check themes or widths only when the changed contract creates that risk."
+  },
+  {
+    "id": "task-relevance",
+    "title": "Show only what the current task needs",
+    "rule": "Start with one believable daily task and its smallest resting composition. Justify every visible element by a needed subject, decision, action or exception. Do not repeat ordinary success through status text, icons and outputs. Keep accessible names and true pending/error feedback. Compare the exact pinned reference before exhaustive state testing.",
+    "good": "A chat model Select shows its lab mark, selected name and disclosure. A completed Attachment shows media, filename and human file metadata.",
+    "avoid": "A model picker adds a label, description and duplicate selected-value output. A completed file adds Ready, a checkmark and a separate open glyph.",
+    "check": "Record independent passing judgments for task realism, necessary information, hierarchy, composition fit and reference comparison, each with a concrete live observation and artifact."
+  }
+]

@@ -1,0 +1,42 @@
+---
+title: Principles
+lede: "Focused owners, quiet defaults and examples that earn a reader’s trust."
+crumb: Principles
+description: "The product and engineering decisions behind Ghost UI components."
+---
+
+## Begin with the task [#job]
+
+A component needs a reusable job, not a new name for a business scenario. Describe what the caller needs to do, find the existing owner and compose it before adding another public API. A more complex component is not automatically a better one. See [UI architecture](/docs/ui-architecture).
+
+## Make calmness useful [#appearance]
+
+Use regular text, headings no heavier than medium by default, readable color and deliberate spacing. Keep ordinary states quiet; give the important action or exception enough emphasis to do its job. Subtle does not mean low contrast, hidden focus or cramped controls.
+
+Corners follow the component's geometry and shared scale. Related hover feedback can move as one surface without becoming permanent selection. Motion should explain continuity and respect reduced motion. The [Component design guide](/docs/skill/component-design) demonstrates these choices with recommended and avoid examples.
+
+## Keep ownership clear [#ownership]
+
+The theme owns shared visual meaning. The component owns its structure, supported presentation and interaction states. The example owns task layout and local data. Blocks own product workflow and policy. Do not repair a shared control inside demo CSS. See [Styling](/docs/styling).
+
+Use native semantics and familiar attributes. Expose useful parts and deliberate escape routes, with convenience compositions built from the same owners. Keep controlled values, callbacks and side effects understandable. Stable APIs matter more than cosmetic consistency with another library.
+
+## Let the host decide [#state]
+
+Keep content, identity, order, transport, persistence and authorization with the caller. A UI choice does not prove a server write succeeded. Approval is different from execution; pending work is different from success; unknown completion is different from zero.
+
+AI views use SDK-free contracts with optional adapters. Runtime independence does not make React UI framework-independent. Choose a focused integration rather than forcing an application into a new engine.
+
+## Teach through the result [#examples]
+
+A component preview shows one recognizable task. A configuration example teaches one useful choice; a block can demonstrate the whole workflow. Copyable code should reproduce the displayed result with the documented dependencies. Remove redundant captions and fake controls while preserving accessible names and necessary status or recovery feedback.
+
+Use the [documentation standard](/docs/skill/technical-writing) to separate selection guidance, basic usage, public anatomy and exact API reference. Keep examples meaningful rather than generating every possible prop combination.
+
+## Prove the change [#verification]
+
+Check the behavior your change affects. For a save action, verify pending, failure and retry. For a selection control, use the keyboard and confirm the chosen value reaches its caller. For a shared token change, inspect the components that consume it in your actual light/dark themes.
+
+Typecheck copyable code and test the installed files before sharing them. A successful build is useful evidence; completing the intended task is the result. The [extension guide](/docs/extending#verify) applies these checks to a concrete composition.
+
+These choices align with the [TanStack product tenets](https://tanstack.com/tenets): focused, composable contracts, optional integrations, explicit state, stable APIs and practical production use. They do not establish performance or accessibility superiority without evidence.

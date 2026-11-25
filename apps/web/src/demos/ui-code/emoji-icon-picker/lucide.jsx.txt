@@ -1,0 +1,156 @@
+// apps/web/src/demos/ui/emoji-icon-picker.tsx
+import * as React from "react";
+import { Brain, Bot, Sparkles, BookOpen, Folder, MessageSquare, Smile, Shapes, Palette, Check, SmilePlus as FaceSlightlySmilingPlus } from "lucide-react";
+import { EmojiIconPicker, useEmojiIconPickerContext } from "@/components/ui/emoji-icon-picker";
+import { createLucideEmojiIconProvider } from "@/components/ui/emoji-icon-picker-lucide";
+import { Button, IconButton } from "@/components/ui/button";
+import { DropdownMenu } from "@/components/ui/dropdown-menu";
+var orbit = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="10" fill="#8C78EA"/><path d="M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="white"/></svg>'
+);
+var rows = [
+  ["\u{1F50E}", "Magnifying glass", "frequent", "mag", "#8aaab7"],
+  ["\u{1F9E0}", "Brain", "frequent", "brain", "#d879a6"],
+  ["\u2728", "Sparkles", "frequent", "sparkles", "#e5b832"],
+  ["\u{1F916}", "Robot", "frequent", "robot", "#6aa3bb"],
+  ["\u{1F4DA}", "Books", "frequent", "books", "#4caa75"],
+  ["\u{1F4A1}", "Light bulb", "frequent", "bulb", "#e9bd38"],
+  ["\u{1F52C}", "Microscope", "frequent", "microscope", "#6c9cac"],
+  ["\u{1F680}", "Rocket", "frequent", "rocket", "#ec6f50"],
+  ["\u{1F600}", "Grinning face", "smileys", "grinning"],
+  ["\u{1F60A}", "Smiling face", "smileys", "blush"],
+  ["\u{1F602}", "Tears of joy", "smileys", "joy"],
+  ["\u{1F979}", "Holding back tears", "smileys", "holding_back_tears"],
+  ["\u{1F60D}", "Heart eyes", "smileys", "heart_eyes"],
+  ["\u{1F914}", "Thinking face", "smileys", "thinking"],
+  ["\u{1F60E}", "Sunglasses", "smileys", "sunglasses"],
+  ["\u{1F973}", "Partying face", "smileys", "partying_face"],
+  ["\u{1F917}", "Hugging face", "smileys", "hugs"],
+  ["\u{1F60C}", "Relieved face", "smileys", "relieved"],
+  ["\u{1F929}", "Star eyes", "smileys", "star_struck"],
+  ["\u{1F605}", "Grinning with sweat", "smileys", "sweat_smile"],
+  ["\u{1F44B}", "Waving hand", "smileys", "wave"],
+  ["\u{1F44D}", "Thumbs up", "smileys", "+1"],
+  ["\u{1F64F}", "Folded hands", "smileys", "pray"],
+  ["\u{1F4AA}", "Flexed biceps", "smileys", "muscle"],
+  ["\u{1F3A8}", "Artist palette", "objects", "art"],
+  ["\u{1F4DD}", "Memo", "objects", "memo"],
+  ["\u{1F310}", "Globe", "objects", "globe_with_meridians"],
+  ["\u{1F4CA}", "Bar chart", "objects", "bar_chart"],
+  ["\u{1F4AC}", "Speech balloon", "objects", "speech_balloon"],
+  ["\u2B50", "Star", "objects", "star"],
+  ["\u{1F3AF}", "Direct hit", "objects", "dart"],
+  ["\u2764\uFE0F", "Red heart", "reactions", "heart", "#e75b52"],
+  ["\u{1F389}", "Party popper", "reactions", "tada", "#e5b832"],
+  ["\u{1F440}", "Eyes", "reactions", "eyes"]
+];
+var demoItems = rows.map((row) => ({
+  id: row[3],
+  label: row[1],
+  content: { type: "emoji", text: row[0] },
+  category: row[2],
+  shortcodes: [row[3]],
+  keywords: [
+    row[1],
+    row[3].replaceAll("_", " "),
+    ...row[3] === "microscope" ? ["science", "research"] : []
+  ],
+  accent: row.length > 4 ? row[4] : row[2] === "smileys" ? "#e7b52b" : void 0,
+  ...["wave", "+1", "pray", "muscle"].includes(row[3]) ? {
+    variants: ["\u{1F3FB}", "\u{1F3FC}", "\u{1F3FD}", "\u{1F3FE}", "\u{1F3FF}"].map((modifier, index) => ({
+      id: `tone-${index + 1}`,
+      tone: index + 1,
+      content: { type: "emoji", text: row[0] + modifier }
+    }))
+  } : {}
+}));
+var workspaceItems = [
+  ...demoItems.filter(
+    (item) => item.category === "frequent" || item.category === "smileys"
+  ),
+  {
+    id: "orbit",
+    label: "Orbit",
+    content: { type: "image", src: orbit },
+    category: "objects",
+    categories: ["custom"],
+    shortcodes: ["orbit"],
+    accent: "#8c78ea"
+  },
+  ...demoItems.filter((item) => item.category === "objects")
+];
+var demoCategories = [
+  { id: "frequent", label: "Frequently used" },
+  { id: "smileys", label: "Smileys & people" },
+  { id: "objects", label: "Workspace" },
+  { id: "custom", label: "Custom" },
+  { id: "reactions", label: "Reactions" }
+];
+var tabLabels = {
+  smileys: <Smile aria-hidden="true" />,
+  objects: <Shapes aria-hidden="true" />,
+  custom: <Sparkles aria-hidden="true" />
+};
+var initial = { id: "mag" };
+function exactSelection(value, item) {
+  return value && item?.variantId ? { id: value.id, variantId: item.variantId } : value;
+}
+function Example({ name, children, className }) {
+  return <div className={["web-emoji-icon-picker-example", className].filter(Boolean).join(" ")} data-emoji-icon-case={name}>{children}</div>;
+}
+function CompleteParts({ onRetry, searchPlacement = "top" } = {}) {
+  const search = <EmojiIconPicker.Search><EmojiIconPicker.SkinTone /></EmojiIconPicker.Search>;
+  const tabs = <EmojiIconPicker.Tabs categoryIds={["smileys", "objects", "custom"]} renderLabel={(group) => ({ smileys: "Smileys", objects: "Objects", custom: "Custom" })[group.id] ?? group.label} />;
+  const grid = <EmojiIconPicker.CategoryPanel><EmojiIconPicker.Grid labels onRetry={onRetry} /></EmojiIconPicker.CategoryPanel>;
+  return searchPlacement === "bottom" ? <><EmojiIconPicker.Preview />{grid}{tabs}{search}</> : <>{search}{tabs}{grid}<EmojiIconPicker.Preview /></>;
+}
+function Choice({ item, renderIcon }) {
+  if (!item) return <FaceSlightlySmilingPlus aria-hidden="true" />;
+  const content = item.content;
+  return content.type === "emoji" ? <>{content.text}</> : content.type === "image" ? <img src={content.src} alt="" width="22" height="22" /> : <>{renderIcon?.(content, item)}</>;
+}
+function PageIdentity({ onToggle, expanded, renderIcon }) {
+  const state = useEmojiIconPickerContext();
+  return <div className="web-emoji-icon-picker-page">
+    <IconButton variant="ghost" size="icon" className="web-emoji-icon-picker-page-icon" aria-label="Change page icon" aria-expanded={expanded} disabled={state.disabled} onClick={onToggle} icon={<Choice item={state.selected} renderIcon={renderIcon} />} />
+  </div>;
+}
+function Inline({ name, children, value: startingValue, ...options }) {
+  const [value, setValue] = React.useState(startingValue === void 0 ? initial : startingValue);
+  const [expanded, setExpanded] = React.useState(true);
+  return <Example name={name}>
+    <EmojiIconPicker.Root items={workspaceItems} categories={demoCategories} {...options} value={value} onValueChange={(next, item) => setValue(exactSelection(next, item))} inline closeOnSelect={false}>
+      <PageIdentity expanded={expanded} onToggle={() => setExpanded((current) => !current)} renderIcon={options.renderIcon} />
+      {expanded && <EmojiIconPicker.Panel>{children ?? <CompleteParts />}</EmojiIconPicker.Panel>}
+    </EmojiIconPicker.Root>
+  </Example>;
+}
+var colors = [{ value: "currentColor", label: "Theme" }, { value: "#2563eb", label: "Blue" }, { value: "#7c3aed", label: "Violet" }, { value: "#c2410c", label: "Orange" }, { value: "#15803d", label: "Green" }];
+function IconColor({ value, onChange }) {
+  return <DropdownMenu.Root><DropdownMenu.Trigger aria-label="Icon color" render={<IconButton variant="ghost" size="icon-sm" aria-label="Icon color" icon={<Palette style={{ color: value }} />} />} />
+    <DropdownMenu.Portal><DropdownMenu.Positioner align="end"><DropdownMenu.Popup><DropdownMenu.RadioGroup value={value} onValueChange={onChange}>
+      {colors.map((color) => <DropdownMenu.RadioItem key={color.value} value={color.value} closeOnClick><span className="ui-menu-item-icon web-emoji-icon-picker-color" style={{ backgroundColor: color.value }} aria-hidden="true" /><span>{color.label}</span><DropdownMenu.RadioItemIndicator><Check aria-hidden="true" /></DropdownMenu.RadioItemIndicator></DropdownMenu.RadioItem>)}
+    </DropdownMenu.RadioGroup></DropdownMenu.Popup></DropdownMenu.Positioner></DropdownMenu.Portal>
+  </DropdownMenu.Root>;
+}
+function ProviderExample({ name, provider }) {
+  const [color, setColor] = React.useState("currentColor");
+  return <Inline name={name} items={provider.items} categories={[{ id: "ai", label: "AI" }, { id: "workspace", label: "Workspace" }]} value={{ id: provider.items[0].id }} renderIcon={(content) => provider.renderIcon(content, { color, size: 20 })}>
+    <EmojiIconPicker.Search placeholder="Search icons…"><IconColor value={color} onChange={setColor} /></EmojiIconPicker.Search>
+    <EmojiIconPicker.Tabs categoryIds={["ai", "workspace"]} /><EmojiIconPicker.CategoryPanel><EmojiIconPicker.Grid labels /></EmojiIconPicker.CategoryPanel><EmojiIconPicker.Preview />
+  </Inline>;
+}
+var lucide = /* @__PURE__ */ createLucideEmojiIconProvider([
+  { name: "brain", label: "Brain", icon: Brain, categories: ["ai"], tags: ["mind", "research"] },
+  { name: "bot", label: "Robot", icon: Bot, categories: ["ai"] },
+  { name: "sparkles", label: "Sparkles", icon: Sparkles, categories: ["ai"] },
+  { name: "folder", label: "Folder", icon: Folder, categories: ["workspace"] },
+  { name: "book", label: "Book", icon: BookOpen, categories: ["workspace"] },
+  { name: "message", label: "Message", icon: MessageSquare, categories: ["workspace"] }
+]);
+function LucideIconsDemo() {
+  return <ProviderExample name="lucide" provider={{ ...lucide, renderIcon: (content, props) => lucide.renderIcon(content, { ...props, strokeWidth: 1.5 }) }} />;
+}
+export {
+  LucideIconsDemo as default
+};

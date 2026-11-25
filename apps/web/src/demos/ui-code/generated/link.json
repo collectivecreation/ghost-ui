@@ -1,0 +1,202 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/link.mdx#L20",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-4)\",\n      }}\n    >\n      <p className=\"navigation-feedback-prose\">\n        {\"The summary draws on the \"}\n        <Link href={\"/components/preview-card#research-brief\"}>\n          research brief\n        </Link>\n        {\" and the \"}\n        <Link href={\"https://base-ui.com/react/overview/quick-start\"}>\n          Base UI guide\n        </Link>\n        .\n      </p>\n      <References />\n    </div>\n  );\n}\n\nfunction References({ compact = true }) {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Ask \"}\n      <Link\n        href=\"mailto:jules@example.com\"\n        variant={\"subtle\"}\n        tone=\"mention\"\n        icon={false}\n        underline=\"hover\"\n      >\n        @Jules\n      </Link>\n      {\" to review\"}{\" \"}\n      <Link\n        href=\"#topic-links\"\n        variant={\"subtle\"}\n        tone=\"topic\"\n        icon={false}\n        underline=\"hover\"\n      >\n        #research\n      </Link>\n      {\" using\"}{\" \"}\n      <Link\n        href=\"#skill-links\"\n        variant={\"subtle\"}\n        tone=\"skill\"\n        icon={false}\n        underline=\"hover\"\n      >\n        $coresearch\n      </Link>\n      .\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-preview-1.jsx",
+    "cssFilename": "link-preview-1.css"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/link.mdx#L39",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Open the \"}\n      <Link href={\"/components/preview-card#research-brief\"}>\n        research brief\n      </Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-basic-usage-2.jsx",
+    "cssFilename": "link-basic-usage-2.css"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/link.mdx#L55",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Open the \"}\n      <Link href={\"/components/preview-card#research-brief\"}>\n        research brief\n      </Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-internal-page-3.jsx",
+    "cssFilename": "link-internal-page-3.css"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/link.mdx#L61",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Jump to the \"}\n      <Link href=\"#api\">API reference</Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-heading-destination-4.jsx",
+    "cssFilename": "link-heading-destination-4.css"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/link.mdx#L67",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Read the \"}\n      <Link href={\"https://base-ui.com/react/overview/quick-start\"}>\n        Base UI guide\n      </Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-external-destination-5.jsx",
+    "cssFilename": "link-external-destination-5.css"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/link.mdx#L73",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Read the \"}\n      <Link\n        href={\"https://base-ui.com/react/overview/quick-start\"}\n        target=\"_blank\"\n        rel=\"noreferrer\"\n      >\n        Base UI guide<span className=\"sr-only\">{\" (opens in a new tab)\"}</span>\n      </Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-new-tab-6.jsx",
+    "cssFilename": "link-new-tab-6.css"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/link.mdx#L77",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Contact \"}\n      <Link href=\"mailto:jules@example.com\">Jules by email</Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-email-7.jsx",
+    "cssFilename": "link-email-7.css"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/link.mdx#L81",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Send a \"}\n      <Link href=\"sms:+15555550100\">text message</Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-sms-8.jsx",
+    "cssFilename": "link-sms-8.css"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/link.mdx#L85",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Call \"}\n      <Link href=\"tel:+15555550100\">Jules</Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-phone-9.jsx",
+    "cssFilename": "link-phone-9.css"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/link.mdx#L91",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Open the \"}\n      <Link href={\"/components/preview-card#research-brief\"} kind=\"internal\">\n        research brief\n      </Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-explicit-destination-kind-10.jsx",
+    "cssFilename": "link-explicit-destination-kind-10.css"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/link.mdx#L99",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Ask \"}\n      <Link\n        href=\"mailto:jules@example.com\"\n        tone=\"mention\"\n        icon={false}\n        underline=\"hover\"\n      >\n        @Jules\n      </Link>\n      {\" to review the findings.\"}\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-mentions-11.jsx",
+    "cssFilename": "link-mentions-11.css"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/link.mdx#L105",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Follow \"}\n      <Link href=\"#topic-links\" tone=\"topic\" icon={false} underline=\"hover\">\n        #research\n      </Link>\n      {\" for source updates.\"}\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-topics-12.jsx",
+    "cssFilename": "link-topics-12.css"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/link.mdx#L111",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Run \"}\n      <Link href=\"#skill-links\" tone=\"skill\" icon={false} underline=\"hover\">\n        $coresearch\n      </Link>\n      {\" before writing the specification.\"}\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-skills-13.jsx",
+    "cssFilename": "link-skills-13.css"
+  },
+  "preview-14": {
+    "sourcePath": "apps/web/content/components/link.mdx#L117",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Ask \"}\n      <Link\n        href=\"mailto:jules@example.com\"\n        variant={\"subtle\"}\n        tone=\"mention\"\n        icon={false}\n        underline=\"hover\"\n      >\n        @Jules\n      </Link>\n      {\" to review\"}{\" \"}\n      <Link\n        href=\"#topic-links\"\n        variant={\"subtle\"}\n        tone=\"topic\"\n        icon={false}\n        underline=\"hover\"\n      >\n        #research\n      </Link>\n      {\" using\"}{\" \"}\n      <Link\n        href=\"#skill-links\"\n        variant={\"subtle\"}\n        tone=\"skill\"\n        icon={false}\n        underline=\"hover\"\n      >\n        $coresearch\n      </Link>\n      .\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-compact-references-14.jsx",
+    "cssFilename": "link-compact-references-14.css"
+  },
+  "preview-15": {
+    "sourcePath": "apps/web/content/components/link.mdx#L123",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Ask \"}\n      <Link\n        href=\"mailto:jules@example.com\"\n        variant={\"default\"}\n        tone=\"mention\"\n        icon={false}\n        underline=\"hover\"\n      >\n        @Jules\n      </Link>\n      {\" to review\"}{\" \"}\n      <Link\n        href=\"#topic-links\"\n        variant={\"default\"}\n        tone=\"topic\"\n        icon={false}\n        underline=\"hover\"\n      >\n        #research\n      </Link>\n      {\" using\"}{\" \"}\n      <Link\n        href=\"#skill-links\"\n        variant={\"default\"}\n        tone=\"skill\"\n        icon={false}\n        underline=\"hover\"\n      >\n        $coresearch\n      </Link>\n      .\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-text-references-15.jsx",
+    "cssFilename": "link-text-references-15.css"
+  },
+  "preview-16": {
+    "sourcePath": "apps/web/content/components/link.mdx#L129",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Read the \"}\n      <Link\n        href={\"/components/preview-card#research-brief\"}\n        underline=\"always\"\n        icon={false}\n      >\n        research brief\n      </Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-always-underlined-16.jsx",
+    "cssFilename": "link-always-underlined-16.css"
+  },
+  "preview-17": {
+    "sourcePath": "apps/web/content/components/link.mdx#L133",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Open the \"}\n      <Link\n        href={\"/components/preview-card#research-brief\"}\n        underline=\"hover\"\n        icon={false}\n      >\n        research brief\n      </Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-underline-on-hover-17.jsx",
+    "cssFilename": "link-underline-on-hover-17.css"
+  },
+  "preview-18": {
+    "sourcePath": "apps/web/content/components/link.mdx#L137",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"See the \"}\n      <Link\n        href={\"/components/preview-card#research-brief\"}\n        underline=\"none\"\n        icon={false}\n      >\n        research brief\n      </Link>\n      {\" for context.\"}\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-no-underline-18.jsx",
+    "cssFilename": "link-no-underline-18.css"
+  },
+  "preview-19": {
+    "sourcePath": "apps/web/content/components/link.mdx#L143",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Open the \"}\n      <Link href={\"/components/preview-card#research-brief\"}>\n        research brief\n      </Link>\n      {\" or read the \"}\n      <Link\n        href={\"https://base-ui.com/react/overview/quick-start\"}\n        iconPlacement=\"top\"\n      >\n        Base UI guide\n      </Link>\n      .\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-floating-icon-placement-19.jsx",
+    "cssFilename": "link-floating-icon-placement-19.css"
+  },
+  "preview-20": {
+    "sourcePath": "apps/web/content/components/link.mdx#L149",
+    "assetsHref": "",
+    "code": "import { FileText } from \"lucide-react\";\nimport { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Read the \"}\n      <Link\n        href={\"/components/preview-card#research-brief\"}\n        icon={<FileText />}\n      >\n        research brief\n      </Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-custom-icon-20.jsx",
+    "cssFilename": "link-custom-icon-20.css"
+  },
+  "preview-21": {
+    "sourcePath": "apps/web/content/components/link.mdx#L155",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Read the \"}\n      <Link\n        href={\"/components/preview-card#research-brief\"}\n        render={(props) => <a {...props} data-research-source=\"brief\" />}\n      >\n        research brief\n      </Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-custom-renderer-21.jsx",
+    "cssFilename": "link-custom-renderer-21.css"
+  },
+  "preview-22": {
+    "sourcePath": "apps/web/content/components/link.mdx#L163",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"The \"}\n      <Link href={\"/components/preview-card#research-brief\"} disabled>\n        research brief\n      </Link>\n      {\" is unavailable.\"}\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-unavailable-22.jsx",
+    "cssFilename": "link-unavailable-22.css"
+  },
+  "preview-23": {
+    "sourcePath": "apps/web/content/components/link.mdx#L167",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Read the \"}\n      <Link href=\"/docs/installation\">\n        workspace integration and deployment guide\n      </Link>\n      {\" before you publish.\"}\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-long-text-23.jsx",
+    "cssFilename": "link-long-text-23.css"
+  },
+  "preview-24": {
+    "sourcePath": "apps/web/content/components/link.mdx#L171",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Open the \"}\n      <Link href={\"/components/preview-card#research-brief\"}>\n        research brief\n      </Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-hover-and-focus-24.jsx",
+    "cssFilename": "link-hover-and-focus-24.css"
+  },
+  "preview-25": {
+    "sourcePath": "apps/web/content/components/link.mdx#L172",
+    "assetsHref": "",
+    "code": "import { Link } from \"@/components/ui/link\";\n\nexport default function Example() {\n  return (\n    <p className=\"navigation-feedback-prose\">\n      {\"Open the \"}\n      <Link href={\"/components/preview-card#research-brief\"}>\n        research brief\n      </Link>\n    </p>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/navigation-feedback-examples.css */\n.navigation-feedback-prose {\n  max-width: 44rem;\n  margin: 0;\n  font: 400 14px/22px var(--font-sans);\n  color: var(--foreground);\n}\n.navigation-feedback-prose svg {\n  display: inline-block;\n  vertical-align: -2px;\n  margin-inline-start: 2px;\n}\n",
+    "filename": "link-hover-and-focus-25.jsx",
+    "cssFilename": "link-hover-and-focus-25.css"
+  }
+}

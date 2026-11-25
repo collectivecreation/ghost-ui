@@ -1,0 +1,18 @@
+// apps/web/src/demos/ui/date-picker-variants.tsx
+import * as React from "react";
+import { DatePicker as DatePicker2 } from "@/components/ui/date-picker";
+import { TimeInput } from "@/components/ui/time-input";
+
+// apps/web/src/demos/ui/date-picker-presets.tsx
+import { DatePicker } from "@/components/ui/date-picker";
+
+// apps/web/src/demos/ui/date-picker-variants.tsx
+function DatePickerMultipleDemo() {
+  const [dates, setDates] = React.useState(["2026-10-21", "2026-10-24", "2026-10-28"]);
+  return <DatePicker2 mode="multiple" name="session-dates" value={dates} onValueChange={(next) => {
+    if (Array.isArray(next)) setDates(next);
+  }} />;
+}
+export {
+  DatePickerMultipleDemo as default
+};

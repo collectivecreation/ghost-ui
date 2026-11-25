@@ -1,0 +1,153 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L22",
+    "assetsHref": "",
+    "code": "import { createLucideIcon } from \"lucide-react\";\nimport { Badge } from \"@/components/ui/badge\";\nimport { Card } from \"@/components/ui/card\";\nimport { Skeleton } from \"@/components/ui/skeleton\";\n\nexport default function Example() {\n  return (\n    <div className=\"badge-preview\">\n      <div className=\"badge-labels\">\n        <Badge size=\"lg\">Product research</Badge>\n        <Badge size=\"lg\" tone=\"success\">\n          Published\n        </Badge>\n      </div>\n      <Card.Root variant=\"outline\" className=\"badge-content\">\n        <Badge size=\"lg\" leading={<Astroid />}>\n          AI-generated content\n        </Badge>\n        <div className=\"badge-placeholder-copy\">\n          <Skeleton animation=\"none\" />\n          <Skeleton\n            animation=\"none\"\n            style={{\n              width: \"82%\",\n            }}\n          />\n        </div>\n      </Card.Root>\n    </div>\n  );\n}\n\nvar Astroid = /* @__PURE__ */ createLucideIcon(\"Astroid\", [\n  [\n    \"path\",\n    {\n      d: \"M12.983 21.186a1 1 0 0 1-1.966 0 10 10 0 0 0-8.203-8.203 1 1 0 0 1 0-1.966 10 10 0 0 0 8.203-8.203 1 1 0 0 1 1.966 0 10 10 0 0 0 8.203 8.203 1 1 0 0 1 0 1.966 10 10 0 0 0-8.203 8.203\",\n      key: \"astroid\",\n    },\n  ],\n]);\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "/* apps/web/src/demos/library/badge-examples.css */\n.badge-preview {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: var(--space-6);\n  width: 300px;\n  max-width: 100%;\n}\n.badge-labels {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: var(--space-4);\n}\n.badge-content {\n  --ui-radius-outer: var(--radius-surface);\n  width: 100%;\n}\n.badge-content > .ui-badge {\n  align-self: flex-start;\n}\n.badge-placeholder-copy {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n",
+    "filename": "badge-preview-1.jsx",
+    "cssFilename": "badge-preview-1.css"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L52",
+    "assetsHref": "",
+    "code": "import { Badge } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return <Badge>Draft</Badge>;\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "",
+    "filename": "badge-badge-label-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L58",
+    "assetsHref": "/example-source/assets/badge-single-object-3.zip",
+    "code": "import { ShieldCheck } from \"lucide-react\";\nimport { Badge } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return (\n    <div className=\"badge-example-row\">\n      <Badge kind=\"object\" label=\"Workspace only\">\n        <ShieldCheck />\n      </Badge>\n      <Badge kind=\"object\" label=\"Research summary\">\n        R\n      </Badge>\n      <Badge kind=\"object\" label=\"Low Tide at Pourville\">\n        <img src=\"/examples/item/low-tide.jpg\" alt=\"\" />\n      </Badge>\n    </div>\n  );\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "/* apps/web/src/demos/library/badge-examples.css */\n.badge-example-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: flex-start;\n  gap: 16px;\n}\n",
+    "filename": "badge-single-object-3.jsx",
+    "cssFilename": "badge-single-object-3.css",
+    "assets": [
+      "examples/item/README.txt",
+      "examples/item/low-tide.jpg"
+    ]
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L64",
+    "assetsHref": "",
+    "code": "import { Badge } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return (\n    <div className=\"badge-example-row\">\n      <Badge kind=\"counter\" label=\"No unread messages\">\n        0\n      </Badge>\n      <Badge kind=\"counter\" label=\"4 sources\">\n        4\n      </Badge>\n      <Badge kind=\"counter\" label=\"12 sources\">\n        12\n      </Badge>\n      <Badge kind=\"counter\" label=\"More than 99 unread messages\">\n        99+\n      </Badge>\n    </div>\n  );\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "/* apps/web/src/demos/library/badge-examples.css */\n.badge-example-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: flex-start;\n  gap: 16px;\n}\n",
+    "filename": "badge-counter-only-4.jsx",
+    "cssFilename": "badge-counter-only-4.css"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L70",
+    "assetsHref": "",
+    "code": "import { Badge } from \"@/components/ui/badge\";\nimport { Button } from \"@/components/ui/button\";\n\nexport default function Example() {\n  return (\n    <div className=\"badge-example-row\">\n      <Badge kind=\"annotation\" label=\"Annotation 1\">\n        1\n      </Badge>\n      <Badge\n        kind=\"annotation\"\n        render={<Button variant=\"ghost\" size=\"xs\" />}\n        aria-label=\"Inspect annotation 2\"\n      >\n        2\n      </Badge>\n    </div>\n  );\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "/* apps/web/src/demos/library/badge-examples.css */\n.badge-example-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: flex-start;\n  gap: 16px;\n}\n",
+    "filename": "badge-annotation-marker-5.jsx",
+    "cssFilename": "badge-annotation-marker-5.css"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L78",
+    "assetsHref": "",
+    "code": "import { Check } from \"lucide-react\";\nimport { Badge } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return (\n    <div className=\"badge-example-row\">\n      <Badge leading={<Check />}>Saved</Badge>\n      <Badge tone=\"success\" dot>\n        Ready\n      </Badge>\n    </div>\n  );\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "/* apps/web/src/demos/library/badge-examples.css */\n.badge-example-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: flex-start;\n  gap: 16px;\n}\n",
+    "filename": "badge-with-leading-element-6.jsx",
+    "cssFilename": "badge-with-leading-element-6.css"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L82",
+    "assetsHref": "",
+    "code": "import { Check } from \"lucide-react\";\nimport { Badge } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return <Badge trailing={<Check />}>Synced</Badge>;\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "",
+    "filename": "badge-with-trailing-element-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L86",
+    "assetsHref": "",
+    "code": "import { Check, ShieldCheck } from \"lucide-react\";\nimport { Badge } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return (\n    <Badge leading={<ShieldCheck />} trailing={<Check />}>\n      Verified source\n    </Badge>\n  );\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "",
+    "filename": "badge-with-both-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L92",
+    "assetsHref": "",
+    "code": "import { Badge } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return <Badge variant=\"subtle\">Research</Badge>;\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "",
+    "filename": "badge-subtle-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L98",
+    "assetsHref": "",
+    "code": "import { Badge } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return (\n    <div className=\"ui-row\">\n      <Badge>Neutral</Badge>\n      <Badge tone=\"success\">Success</Badge>\n      <Badge tone=\"warning\">Warning</Badge>\n      <Badge tone=\"error\">Error</Badge>\n      <Badge tone=\"info\">Info</Badge>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "badge-status-tones-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L102",
+    "assetsHref": "",
+    "code": "import { Badge } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return (\n    <div className=\"ui-row\">\n      <Badge variant=\"outline\">Archived</Badge>\n      <Badge variant=\"outline\" tone=\"success\">\n        Ready\n      </Badge>\n      <Badge variant=\"outline\" tone=\"warning\">\n        Pending\n      </Badge>\n      <Badge variant=\"outline\" tone=\"error\">\n        Failed\n      </Badge>\n      <Badge variant=\"outline\" tone=\"info\">\n        Info\n      </Badge>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "badge-outline-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L108",
+    "assetsHref": "",
+    "code": "import { ArrowRight } from \"lucide-react\";\nimport { Badge } from \"@/components/ui/badge\";\nimport { Button } from \"@/components/ui/button\";\nimport { Popover } from \"@/components/ui/popover\";\n\nexport default function Example() {\n  return (\n    <Popover.Root>\n      <Popover.Trigger\n        render={\n          <Badge\n            layered\n            variant={\"ghost\"}\n            leading={<Badge>New</Badge>}\n            trailing={<ArrowRight />}\n            render={<Button variant=\"ghost\" size=\"xs\" />}\n          />\n        }\n      >\n        Search your workspace\n      </Popover.Trigger>\n      <Popover.Portal>\n        <Popover.Positioner>\n          <Popover.Popup>\n            <Popover.Arrow />\n            <Popover.Header>\n              <Popover.Title>Workspace search</Popover.Title>\n            </Popover.Header>\n            <Popover.Core>\n              Find answers across your connected documents and notes.\n            </Popover.Core>\n          </Popover.Popup>\n        </Popover.Positioner>\n      </Popover.Portal>\n    </Popover.Root>\n  );\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "",
+    "filename": "badge-ghost-12.jsx"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L114",
+    "assetsHref": "",
+    "code": "import { Badge } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return (\n    <div className=\"ui-row\">\n      <Badge size=\"lg\">Large · 12px</Badge>\n      <Badge>Default · 10px</Badge>\n      <Badge size=\"sm\">Small · 8px</Badge>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "badge-badge-sizes-13.jsx"
+  },
+  "preview-14": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L122",
+    "assetsHref": "",
+    "code": "import { Badge, BadgeGroup } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return (\n    <BadgeGroup>\n      {labels.map((label) => (\n        <Badge key={label}>{label}</Badge>\n      ))}\n    </BadgeGroup>\n  );\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "",
+    "filename": "badge-badge-group-14.jsx"
+  },
+  "preview-15": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L128",
+    "assetsHref": "",
+    "code": "import { Badge, BadgeGroup } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return (\n    <div className=\"badge-group-examples\">\n      {[480, 260, 112, 48].map((width) => (\n        <div\n          key={width}\n          style={{\n            width,\n            maxWidth: \"100%\",\n          }}\n        >\n          <BadgeGroup overflow>\n            {labels.map((label) => (\n              <Badge key={label}>{label}</Badge>\n            ))}\n          </BadgeGroup>\n        </div>\n      ))}\n    </div>\n  );\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "/* apps/web/src/demos/library/badge-examples.css */\n.badge-group-examples {\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n  width: 100%;\n}\n",
+    "filename": "badge-width-aware-badge-group-15.jsx",
+    "cssFilename": "badge-width-aware-badge-group-15.css"
+  },
+  "preview-16": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L134",
+    "assetsHref": "",
+    "code": "import { Badge, BadgeGroup } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return (\n    <div className=\"badge-narrow\">\n      <BadgeGroup overflow maxRows={2}>\n        {overflowLabels.map((label) => (\n          <Badge key={label}>{label}</Badge>\n        ))}\n      </BadgeGroup>\n    </div>\n  );\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "/* apps/web/src/demos/library/badge-examples.css */\n.badge-narrow {\n  width: 160px;\n}\n",
+    "filename": "badge-wrapping-overflow-16.jsx",
+    "cssFilename": "badge-wrapping-overflow-16.css"
+  },
+  "preview-17": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L140",
+    "assetsHref": "",
+    "code": "import { Badge, BadgeGroup } from \"@/components/ui/badge\";\n\nexport default function Example() {\n  return (\n    <div className=\"badge-narrow\">\n      <BadgeGroup overflow overflowLayout=\"stack\" maxRows={3}>\n        {overflowLabels.map((label) => (\n          <Badge key={label}>{label}</Badge>\n        ))}\n      </BadgeGroup>\n    </div>\n  );\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n",
+    "css": "/* apps/web/src/demos/library/badge-examples.css */\n.badge-narrow {\n  width: 160px;\n}\n",
+    "filename": "badge-vertical-overflow-17.jsx",
+    "cssFilename": "badge-vertical-overflow-17.css"
+  },
+  "preview-18": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L148",
+    "assetsHref": "",
+    "code": "import { ArrowRight } from \"lucide-react\";\nimport { Badge } from \"@/components/ui/badge\";\nimport { Button } from \"@/components/ui/button\";\nimport { Popover } from \"@/components/ui/popover\";\n\nexport default function Example() {\n  return (\n    <div className=\"badge-example-row\">\n      <AnnouncementBadge />\n      <AnnouncementBadge variant=\"outline\" />\n      <AnnouncementBadge variant=\"ghost\" />\n      <Badge layered trailing={<Badge kind=\"counter\">12</Badge>}>\n        Research sources\n      </Badge>\n      <div className=\"badge-narrow\">\n        <Badge layered leading={<Badge>New</Badge>} trailing={<ArrowRight />}>\n          Search your workspace\n        </Badge>\n      </div>\n    </div>\n  );\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n\nfunction AnnouncementBadge({ variant = \"subtle\" }) {\n  return (\n    <Popover.Root>\n      <Popover.Trigger\n        render={\n          <Badge\n            layered\n            variant={variant}\n            leading={<Badge>New</Badge>}\n            trailing={<ArrowRight />}\n            render={<Button variant=\"ghost\" size=\"xs\" />}\n          />\n        }\n      >\n        Search your workspace\n      </Popover.Trigger>\n      <Popover.Portal>\n        <Popover.Positioner>\n          <Popover.Popup>\n            <Popover.Arrow />\n            <Popover.Header>\n              <Popover.Title>Workspace search</Popover.Title>\n            </Popover.Header>\n            <Popover.Core>\n              Find answers across your connected documents and notes.\n            </Popover.Core>\n          </Popover.Popup>\n        </Popover.Positioner>\n      </Popover.Portal>\n    </Popover.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/library/badge-examples.css */\n.badge-example-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: flex-start;\n  gap: 16px;\n}\n.badge-narrow {\n  width: 160px;\n}\n",
+    "filename": "badge-layer-badges-18.jsx",
+    "cssFilename": "badge-layer-badges-18.css"
+  },
+  "preview-19": {
+    "sourcePath": "apps/web/content/components/badge.mdx#L154",
+    "assetsHref": "/example-source/assets/badge-source-footer-19.zip",
+    "code": "import { FileText, PanelsTopLeft } from \"lucide-react\";\nimport { Badge, BadgeGroup } from \"@/components/ui/badge\";\nimport { CitationList, CitationProvider } from \"@/components/ui/citation\";\nimport { Skeleton } from \"@/components/ui/skeleton\";\n\nexport default function Example() {\n  return (\n    <div className=\"badge-response\">\n      <div className=\"badge-placeholder-copy\" aria-hidden=\"true\">\n        <Skeleton animation=\"none\" />\n        <Skeleton\n          animation=\"none\"\n          style={{\n            width: \"82%\",\n          }}\n        />\n      </div>\n      <SourceFooter />\n    </div>\n  );\n}\n\nvar labels = [\n  \"Product\",\n  \"Research\",\n  \"Q4 launch\",\n  \"Customer voice\",\n  \"Pricing\",\n  \"Roadmap\",\n];\n\nvar overflowLabels = [\n  ...labels,\n  \"Activation\",\n  \"Retention\",\n  \"Onboarding\",\n  \"Support\",\n  \"Accessibility\",\n  \"Research synthesis\",\n];\n\nvar sources = [\n  {\n    id: \"interviews\",\n    type: \"url\",\n    title: \"Low Tide at Pourville\",\n    domain: \"airtable.com\",\n    snippet:\n      \"Customers most often mention the time it takes to reach their first useful result.\",\n  },\n  {\n    id: \"notes\",\n    type: \"url\",\n    title: \"Usability testing notes\",\n    snippet: \"Keep the first useful result close to the first step.\",\n  },\n  {\n    id: \"review\",\n    type: \"document\",\n    title: \"Onboarding review.pdf\",\n    document: {\n      name: \"Onboarding review.pdf\",\n      page: 4,\n    },\n    snippet:\n      \"The review compares the first session across five onboarding flows.\",\n  },\n  {\n    id: \"summary\",\n    type: \"document\",\n    title: \"Research summary\",\n    connectorName: \"Notion\",\n    snippet: \"Prioritize the issues that appear across interviews and testing.\",\n  },\n];\n\nfunction SourceFooter() {\n  return (\n    <CitationProvider\n      sources={sources}\n      citationOrder={sources.map((source) => source.id)}\n    >\n      <CitationList\n        title=\"Sources\"\n        leading={\n          <BadgeGroup aria-hidden=\"true\">\n            <Badge kind=\"object\">\n              <img src=\"/examples/item/low-tide.jpg\" alt=\"\" />\n            </Badge>\n            <Badge kind=\"object\">\n              <PanelsTopLeft />\n            </Badge>\n            <Badge kind=\"object\">\n              <FileText />\n            </Badge>\n            <Badge kind=\"object\">R</Badge>\n          </BadgeGroup>\n        }\n      />\n    </CitationProvider>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/library/badge-examples.css */\n.badge-placeholder-copy {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.badge-response {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 16px;\n  width: 420px;\n  max-width: 100%;\n}\n.badge-response > .badge-placeholder-copy {\n  width: 100%;\n}\n.badge-response p {\n  margin: 0;\n}\n",
+    "filename": "badge-source-footer-19.jsx",
+    "cssFilename": "badge-source-footer-19.css",
+    "assets": [
+      "examples/item/README.txt",
+      "examples/item/low-tide.jpg"
+    ]
+  }
+}

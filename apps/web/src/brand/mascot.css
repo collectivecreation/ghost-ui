@@ -1,0 +1,35 @@
+.brand-mascot { display:inline-flex; flex:none; align-items:center; justify-content:center; max-width:100%; vertical-align:middle; }.brand-mascot .gosh-svg {display:block; max-width:100%; height:auto; overflow:visible;}
+/* Use SVG units so the strokes follow the rendered size of the Spirit. */
+.brand-mascot [data-brand-part$="-eye"],
+.brand-compact-eyes {vector-effect:none;stroke-width:var(--brand-eye-stroke, 9);}
+.brand-mascot :is(.brand-body, [data-brand-part="mouth"]) {vector-effect:none;stroke-width:var(--brand-outline-stroke);}
+.brand-float,.brand-float .brand-face-reaction {transition:transform 180ms cubic-bezier(.23,1,.32,1);transform-origin:center;transform-box:fill-box;}
+@media(hover:hover) and (pointer:fine){.brand-float[data-moving="true"]:hover {transform:translateY(-1px);}.brand-float[data-moving="true"]:hover .brand-face-reaction {transform:translateY(-.7px) rotate(-2deg);}}
+.brand-float[data-moving="true"]:active {transform:scale(.97);transition-duration:120ms;}
+.brand-float[data-moving="true"]:active .brand-face-reaction {transform:translateY(.6px) scale(.98);transition-duration:120ms;}
+.gosh-svg[data-brand-night="true"] :is(.brand-night-only,.brand-night-spill,.brand-night-under-body) {display:inline;}
+.gosh-svg[data-brand-theme="auto"][data-brand-night="true"] :is(.brand-night-only,.brand-night-spill,.brand-night-under-body) {display:none;}
+.gosh-svg[data-brand-theme="auto"][data-brand-night="true"] .brand-night-normal-body {display:inline;}
+:root[data-theme="dark"] .gosh-svg[data-brand-theme="auto"][data-brand-night="true"] :is(.brand-night-only,.brand-night-spill,.brand-night-under-body) {display:inline;}
+:root[data-theme="dark"] .gosh-svg[data-brand-theme="auto"][data-brand-night="true"] .brand-night-normal-body {display:none;}
+:root[data-theme="dark"] .gosh-svg[data-brand-theme="auto"] {--brand-character-highlight:color-mix(in srgb,var(--brand-character-pastel) 78%,white);--brand-character-paint:var(--brand-character-pastel);--brand-character-depth:color-mix(in srgb,var(--brand-character-pastel) 90%,#18181b);}
+:root[data-theme="dark"] .gosh-svg[data-brand-night="true"] .brand-face {color:#201E25;}
+@keyframes brand-blink {0%,48%,54%,100%{transform:scaleY(1);}51%{transform:scaleY(.12);}}
+@keyframes brand-wink {0%,100%{transform:scaleY(1);}40%,60%{transform:scaleY(.12);}}
+@media(hover:hover) and (pointer:fine){.brand-reactive:not([data-happy="true"]):hover .gosh-svg[data-emotion="rest"] .brand-face [data-feature-motion="left-eye"] {animation:brand-wink 240ms cubic-bezier(.22,1,.36,1);transform-box:fill-box;transform-origin:center;}}
+.brand-float .brand-svg-drawing {animation:brand-idle-gosh 6s cubic-bezier(.77,0,.175,1) infinite paused;transform-origin:60px 60px;}
+.brand-float[data-character="lumi"] .brand-svg-drawing {animation-name:brand-idle-lumi;animation-duration:5.6s;}
+.brand-float[data-character="ember"] .brand-svg-drawing {animation-name:brand-idle-ember;animation-duration:4.2s;}
+.brand-float[data-character="jack"] .brand-svg-drawing {animation-name:brand-idle-jack;animation-duration:7.2s;}
+.brand-float[data-character="hex"] .brand-svg-drawing {animation-name:brand-idle-hex;animation-duration:6.8s;}
+.brand-float[data-moving="true"] .brand-svg-drawing {animation-play-state:running;}
+.brand-float .gosh-svg[data-emotion="rest"] [data-feature-motion$="-eye"] {animation:brand-blink 4.8s ease-in-out infinite paused;transform-box:fill-box;transform-origin:center;}
+.brand-float[data-character="lumi"] .gosh-svg[data-emotion="rest"] [data-feature-motion$="-eye"] {animation-delay:.4s;}
+.brand-float[data-character="ember"] .gosh-svg[data-emotion="rest"] [data-feature-motion$="-eye"] {animation-delay:.8s;}
+.brand-float[data-character="jack"] .gosh-svg[data-emotion="rest"] [data-feature-motion$="-eye"] {animation-delay:1.2s;}
+.brand-float[data-character="hex"] .gosh-svg[data-emotion="rest"] [data-feature-motion$="-eye"] {animation-delay:1.6s;}
+.brand-float[data-moving="true"] .gosh-svg[data-emotion="rest"] [data-feature-motion$="-eye"] {animation-play-state:running;}
+.brand-page[data-motion-paused="true"] .brand-mascot * {animation-play-state:paused!important;}
+.brand-page[data-motion-paused="true"] .brand-float,.brand-page[data-motion-paused="true"] .brand-face-reaction {transition:none;transform:none!important;}
+@media(prefers-reduced-motion:reduce){.brand-float,.brand-float .brand-face-reaction{animation:none!important;transition:none!important;transform:none!important;}}
+@media(prefers-reduced-motion:reduce){.brand-mascot .brand-svg-drawing,.brand-mascot .brand-face-motion,.brand-mascot [data-feature-motion],.brand-mascot [data-feature-motion] > *,.brand-reactive[data-greeting-motion="true"] .brand-mascot{animation:none!important;transform:none!important;}.brand-reactive:hover [data-feature-motion="left-eye"]{animation:none!important;}}

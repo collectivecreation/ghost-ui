@@ -1,0 +1,23 @@
+{
+  "name": "otp-field",
+  "type": "registry:ui",
+  "title": "OTP field",
+  "description": "OTP field with canonical Ghost styling and Base UI behavior.",
+  "dependencies": [
+    "@base-ui/react@1.8.0"
+  ],
+  "registryDependencies": [
+    "ghost-tokens",
+    "foundation",
+    "base-styled"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/otp-field.tsx",
+      "type": "registry:component",
+      "target": "@ui/otp-field.tsx",
+      "content": "\"use client\";\n\nimport { OTPField as BaseOTPField } from \"@base-ui/react/otp-field\";\nimport { forwardRef, type ComponentProps } from \"react\";\n\nimport { styled } from \"./base-styled\";\n\nexport type OTPFieldRootProps = ComponentProps<typeof BaseOTPField.Root> & {\n  /** Separate cells by default, or join their borders into one row. */\n  layout?: \"separate\" | \"joined\";\n};\n\nconst Root = forwardRef<HTMLDivElement, OTPFieldRootProps>(function OTPFieldRoot(\n  { layout = \"separate\", className, ...props }, ref,\n) {\n  const merged = typeof className === \"function\"\n    ? (state: BaseOTPField.Root.State) => [\"ui-otp\", className(state)].filter(Boolean).join(\" \")\n    : [\"ui-otp\", className].filter(Boolean).join(\" \");\n  return <BaseOTPField.Root {...props} ref={ref} data-layout={layout} className={merged} />;\n});\n\nconst StyledInput = /* @__PURE__ */ styled(BaseOTPField.Input, \"ui-input\");\nconst Input = forwardRef<HTMLInputElement, ComponentProps<typeof BaseOTPField.Input>>(function OTPFieldInput(\n  { placeholder = \"•\", ...props }, ref,\n) {\n  return <StyledInput {...props} ref={ref} placeholder={placeholder} />;\n});\n\nexport const OTPField = {\n  ...BaseOTPField,\n  /** Arrange outside text and the existing cell root without changing its value. */\n  Group: /* @__PURE__ */ styled(\"div\", \"ui-otp-group\"),\n  Addon: /* @__PURE__ */ styled(\"span\", \"ui-otp-addon\"),\n  Root,\n  Input,\n};\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

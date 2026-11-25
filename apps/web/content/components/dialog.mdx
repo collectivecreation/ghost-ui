@@ -1,0 +1,166 @@
+---
+title: "Dialog"
+lede: "Handle a task that temporarily interrupts the current page."
+crumb: "Dialog"
+description: "Handle a task that temporarily interrupts the current page."
+---
+
+import Demo, { MobileResponsivenessDemo } from "@web/demos/library/dialog";
+import { FullWidthActionsDemo, StateDemo, MenuDemo, NestedDemo, CloseConfirmationDemo, FocusDemo, OutsideScrollDemo, InsideScrollDemo, UncontainedDemo, DetachedDemo, MultipleTriggersDemo } from "@web/demos/library/dialog-variants";
+import dialogSource from "@web/demos/library/dialog.tsx?raw";
+import variantsSource from "@web/demos/library/dialog-variants.tsx?raw";
+
+import dialogCss from "@/components/ui/dialog.css?raw";
+
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { Table } from "@/components/ui/table";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/dialog.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="dialog-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="dialog-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Dialog for a focused task that temporarily interrupts the page. Use [Alert dialog](/components/alert-dialog) when a consequential action needs an explicit confirmation, and [Popover](/components/popover) for a short task anchored to its trigger. Give the dialog a title, keep the reading order clear, and use Core when its body must scroll.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Modal.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="dialog" />
+
+
+
+## Basic usage [#usage]
+
+<span id="accessibility"></span>
+
+<CodeBlock code={"import { Dialog } from \"@/components/ui/dialog\";\nimport { Button } from \"@/components/ui/button\";\n\nexport function DialogExample() {\n  return (\n    <Dialog.Root>\n      <Dialog.Trigger render={<Button variant=\"outline\" />}>\n        Open details\n      </Dialog.Trigger>\n      <Dialog.Portal>\n        <Dialog.Popup aria-label=\"Project details\">\n          <p>Review the project details.</p>\n        </Dialog.Popup>\n      </Dialog.Portal>\n    </Dialog.Root>\n  );\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+<span id="composition"></span>
+
+<Structure items={[{"id":"dialog-root","label":"Dialog.Root","code":true,"children":[{"id":"dialog-trigger","label":"Dialog.Trigger (optional)","code":true},{"id":"dialog-portal","label":"Dialog.Portal (optional)","code":true,"children":[{"id":"dialog-backdrop","label":"Dialog.Backdrop (optional)","code":true},{"id":"dialog-viewport","label":"Dialog.Viewport (optional)","code":true,"children":[{"id":"dialog-popup","label":"Dialog.Popup","code":true,"children":[{"id":"dialog-header","label":"Dialog.Header (optional)","code":true,"children":[{"id":"dialog-title","label":"Dialog.Title (accessible name)","code":true},{"id":"dialog-description","label":"Dialog.Description (optional)","code":true},{"id":"dialog-close","label":"Dialog.Close (optional)","code":true}]},{"id":"dialog-core","label":"Dialog.Core (optional body region)","code":true},{"id":"dialog-footer","label":"Dialog.Footer (optional)","code":true,"children":[{"id":"dialog-close-footer","label":"Dialog.Close (optional action)","code":true}]}]}]}]}]}]} label="Dialog composition" />
+
+`Root` owns open state. Start with `Popup` and a required accessible name (`Title` or `aria-label`); add `Portal`, `Backdrop`, `Header`, `Core`, `Footer`, and `Close` only when the layout or behavior needs them. The minimal recipe above names the popup without optional regions.
+
+## Examples [#examples]
+
+<span id="responsive-presentation" />
+
+### Mobile responsiveness [#mobile-responsiveness]
+
+The default presentation uses a bottom Drawer with a grip up to 639px and a centered Dialog from 640px. Keep the same parts and state across both surfaces. Set `mobilePresentation="dialog"` only when the task needs a centered dialog at every width. `onOpenChange` reports Drawer details on mobile, including swipe closes.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="dialog-mobile-responsiveness-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="dialog-mobile-responsiveness-2.css" exampleId="dialog-default-mobile-presentation" exampleLabel="Default mobile presentation"><MobileResponsivenessDemo /></Preview>
+
+The centered override is optional:
+
+```tsx
+import { Dialog } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+
+<Dialog.Root mobilePresentation="dialog">
+  <Dialog.Trigger render={<Button variant="outline" />}>Edit project</Dialog.Trigger>
+  <Dialog.Portal>
+    <Dialog.Backdrop />
+    <Dialog.Popup>
+      <Dialog.Title>Edit project</Dialog.Title>
+      <Dialog.Close render={<Button variant="outline" />}>Close</Dialog.Close>
+    </Dialog.Popup>
+  </Dialog.Portal>
+</Dialog.Root>
+```
+
+
+### Full-width actions [#full-width-actions]
+
+Use a grid footer when this task needs stacked, full-width actions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="dialog-full-width-actions-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="dialog-full-width-actions-3.jsx"><FullWidthActionsDemo /></Preview>
+
+
+### Save and retry [#state]
+
+Control the open state when another part of the page needs it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="dialog-save-and-retry-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="dialog-save-and-retry-4.css"><StateDemo /></Preview>
+
+### Open from a menu [#open-from-menu]
+
+Open the dialog from a menu item after the menu closes.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="dialog-open-from-a-menu-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="dialog-open-from-a-menu-5.css"><MenuDemo /></Preview>
+
+### Nested dialogs [#nested-dialogs]
+
+Open a second dialog for a related task.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="dialog-nested-dialogs-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="dialog-nested-dialogs-6.css"><NestedDemo /></Preview>
+
+### Close confirmation [#close-confirmation]
+
+Keep an unsaved draft until the user saves or confirms a discard.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="dialog-close-confirmation-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="dialog-close-confirmation-7.css"><CloseConfirmationDemo /></Preview>
+
+### Custom focus management [#custom-focus]
+
+Move focus to the field on open and to the chosen action on close.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="dialog-custom-focus-management-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="dialog-custom-focus-management-8.css"><FocusDemo /></Preview>
+
+### Outside scroll dialog [#outside-scroll]
+
+Scroll the viewport around a tall dialog.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="dialog-outside-scroll-dialog-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="dialog-outside-scroll-dialog-9.css"><OutsideScrollDemo /></Preview>
+
+### Inside scroll dialog [#inside-scroll]
+
+Keep scrolling inside a height-limited popup.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="dialog-inside-scroll-dialog-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="dialog-inside-scroll-dialog-10.css"><InsideScrollDemo /></Preview>
+
+### Elements outside the popup surface [#outside-elements]
+
+Place the close action outside the colored surface while it stays inside the dialog's focus order.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="dialog-elements-outside-the-popup-surface-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="dialog-elements-outside-the-popup-surface-11.css"><UncontainedDemo /></Preview>
+
+### Detached triggers [#detached-triggers]
+
+Connect a trigger to a dialog through a shared handle.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="dialog-detached-triggers-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="dialog-detached-triggers-12.css"><DetachedDemo /></Preview>
+
+### Multiple triggers [#multiple-triggers]
+
+Open one dialog from two actions and show which action opened it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="dialog-multiple-triggers-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="dialog-multiple-triggers-13.css"><MultipleTriggersDemo /></Preview>
+
+## API reference [#api]
+
+Presentation is chosen after hydration and stays fixed until the open cycle ends, so resizing preserves content and focus. Type an explicitly annotated handler from the Ghost Root props to include mobile Drawer event reasons.
+
+<ApiTable caption="Responsive Dialog.Root property" rows={[{"name":"mobilePresentation","type":"'drawer' | 'dialog'","default":"'drawer'","description":"Uses a bottom Drawer with a grip at widths up to 639px. Set to 'dialog' to keep the centered Dialog at all widths."}]} />
+
+Header and Footer accept native `<header>` and `<footer>` props and refs. Core accepts native `<div>` props and refs. These parts add layout only. Compose the canonical Button and IconButton through Close’s `render` prop. Omit any region you do not need.
+
+
+For inherited behavior and additional part properties, see the Base UI [Dialog API](https://base-ui.com/react/components/dialog#api-reference).
+
+<ApiTable caption="Dialog.Root properties" rows={[{"name":"open","type":"boolean","description":"Whether the dialog is currently open.","required":false},{"name":"defaultOpen","default":"false","type":"boolean","description":"Whether the dialog is initially open.\n\nTo render a controlled dialog, use the `open` prop instead.","required":false},{"name":"modal","default":"true","type":"boolean | \"trap-focus\"","description":"Determines if the dialog enters a modal state when open.\n- `true`: user interaction is limited to just the dialog: focus is trapped, document page scroll is locked, and pointer interactions on outside elements are disabled.\n- `false`: user interaction with the rest of the document is allowed.\n- `'trap-focus'`: focus is trapped inside the dialog, but document page scroll is not locked and pointer interactions outside of it remain enabled.\n\nWhen `modal` is `true` or `'trap-focus'`, render `<Dialog.Close>` inside `<Dialog.Popup>` so\ntouch screen readers can escape the popup.","required":false},{"name":"onOpenChange","type":"(open: boolean, details: Dialog.Root.ChangeEventDetails | Drawer.Root.ChangeEventDetails) => void","description":"Receives the original event details for the current presentation, including mobile swipe. Call details.cancel() to reject the request; the caller updates controlled open state.","required":false},{"name":"onOpenChangeComplete","type":"((open: boolean) => void)","description":"Event handler called after any animations complete when the dialog is opened or closed.","required":false},{"name":"disablePointerDismissal","default":"false","type":"boolean","description":"Whether to prevent the dialog from closing on outside presses.\nFor non-modal dialogs, this also prevents the dialog from closing when focus moves outside of it.","required":false},{"name":"actionsRef","type":"RefObject<Dialog.Root.Actions | null>","description":"A ref to imperative actions. `close()` closes the dialog. `unmount()` removes it; call this after any externally controlled closing animation finishes.","required":false},{"name":"handle","type":"Dialog.Handle<Payload> | Drawer.Handle<Payload>","description":"A handle to associate the Root with a trigger. Use the matching `Dialog.createHandle()` or `Drawer.createHandle()` method for the active presentation.","required":false},{"name":"children","type":"ReactNode | PayloadChildRenderFunction<Payload>","description":"The content of the dialog. This can be a regular React node or a render function that receives the `payload` of the active trigger.","required":false},{"name":"triggerId","type":"string | null","description":"ID of the trigger that the dialog is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled dialog.\nThere's no need to specify this prop when the dialog is uncontrolled (that is, when the `open` prop is not set).","required":false},{"name":"defaultTriggerId","type":"string | null","description":"ID of the trigger that the dialog is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open dialog.","required":false}]} />

@@ -1,0 +1,135 @@
+---
+title: "Time input"
+lede: "Enter a time or choose its hour and minute."
+crumb: "Time input"
+description: "Enter a time or choose its hour and minute."
+---
+
+import { TimeInputDemo, TimeInputBoundsDemo, TimeInputIftaDemo, TimeInputPeriodDemo, TimeInputSecondsDemo, TimeInputPeriodSecondsDemo } from "@web/demos/ui/time";
+import { TimeInputControlledExample, TimeInputStatesExample } from "@web/demos/ui/composition-examples";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import { SubtleTimeInputDemo } from "@web/demos/ui/calendar-input-variants";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/time-input.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="time-input-preview-1.css" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="time-input-preview-1.jsx"><TimeInputDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Time input owns a time of day as a 24-hour `HH:mm` string or `null` (`HH:mm:ss` with `showSeconds`). It does not attach a date or timezone. Type four digits, or enter an hour and minute separated by a colon. Complete valid values commit; partial or invalid text stays editable. The clock opens the styled [Time picker](/components/time-picker), with centered, scrolling time wheels. An empty field stays blank and unsubmitted until edited, while its popup previews the nearest allowed current local time.
+
+Use Time input in the Date picker footer for a date-and-time composition. The caller owns whether time edits apply or reset with the date review. Use the native Input `type="time"` when the browser's time interface is preferred.
+
+At viewport widths up to 639px, the clock opens in a dimmed bottom drawer. Drag its grip to dismiss it. Wider screens use an anchored popover. In either layout, scroll the wheels to choose a time and select Done to close.
+
+## Installation [#installation]
+
+<RegistryInstall item="time-input" />
+
+
+
+## Basic usage [#usage]
+
+```tsx
+import { TimeInput } from "@/components/ui/time-input";
+
+export function TimeInputExample() {
+  return (
+    <TimeInput label="Start time" defaultValue="09:00" name="start-time" />
+  );
+}
+```
+
+## Structures [#structure]
+
+<Structure label="TimeInput" items={[{id:"input",label:"TimeInput",code:true}]} />
+
+`TimeInput` is one convenience component. The caller owns its label and `inputProps`; the forwarded ref points to the root, while `name` submits a private hidden value. It composes Field, `InputGroup`, Popover, and `TimePicker` internally. Use [Time picker](/components/time-picker) directly when the caller needs only hour and minute selection.
+
+### Styling [#styling]
+
+Use `variant="subtle"` in a quiet editor. It uses the shared `InputGroup` appearance; the default remains `outline`.
+
+```tsx
+import * as React from "react";
+import { TimeInput } from "@/components/ui/time-input";
+
+export function SubtleTimeInput() {
+  const [time, setTime] = React.useState<string | null>("09:30");
+  return <TimeInput label="Start time" value={time} variant="subtle" onValueChange={setTime} />;
+}
+```
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} code={DOC_EXAMPLES["preview-2"].code} filename="time-input-styling-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="time-input-styling-2.css" language="jsx"><SubtleTimeInputDemo /></Preview>
+
+## Examples [#examples]
+
+### Bounds and minute steps [#bounds]
+
+Choose between 09:00 and 17:00 in five-minute steps. Unavailable hour/minute combinations cannot commit. Bounds that cross midnight are not supported.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="time-input-bounds-and-minute-steps-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="time-input-bounds-and-minute-steps-3.jsx"><TimeInputBoundsDemo /></Preview>
+
+### Label placement [#ifta]
+
+Keep the persistent label above the value. The clock aligns with the value row.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="time-input-label-placement-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="time-input-label-placement-4.jsx"><TimeInputIftaDemo /></Preview>
+
+### Required, invalid, read only, and disabled [#field-states]
+
+These states remain caller-owned constraints and messages around the same input.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="time-input-required-invalid-read-only-and-disabled-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="time-input-required-invalid-read-only-and-disabled-5.jsx"><TimeInputStatesExample /></Preview>
+
+### Controlled value and open state [#controlled]
+
+Keep both the committed time and picker visibility in caller state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="time-input-controlled-value-and-open-state-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="time-input-controlled-value-and-open-state-6.jsx"><TimeInputControlledExample /></Preview>
+
+<span id="read-only"></span>
+
+### AM/PM [#am-pm]
+
+Display and enter a 12-hour time with an explicit AM/PM suffix. The picker adds a period wheel; callbacks and submitted values remain 24-hour strings.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="time-input-am-pm-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="time-input-am-pm-7.jsx"><TimeInputPeriodDemo /></Preview>
+
+### Seconds [#seconds]
+
+Enter six digits or an `HH:mm:ss` time. Partial seconds stay editable until complete. Bounds use the same precision.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="time-input-seconds-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="time-input-seconds-8.jsx"><TimeInputSecondsDemo /></Preview>
+
+### AM/PM with seconds [#am-pm-seconds]
+
+Both display options can be combined without changing the 24-hour data contract.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="time-input-am-pm-with-seconds-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="time-input-am-pm-with-seconds-9.jsx"><TimeInputPeriodSecondsDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Time input properties" rows={[
+{name:"value / defaultValue",type:"string | null",description:"Controlled or initial 24-hour HH:mm time; HH:mm:ss with showSeconds. Default null."},
+{name:"onValueChange",type:"(value: string | null) => void",description:"Complete allowed times, or null when an optional input is cleared. Invalid or incomplete text does not emit."},
+{name:"min / max",type:"string",description:"Inclusive same-day bounds matching value precision. Invalid, reversed or step-empty ranges are unavailable."},
+{name:"hourCycle",type:"12 | 24",default:"24",description:"Display and type a 12-hour time with AM/PM, or a 24-hour time. Data stays 24-hour."},
+{name:"showSeconds",type:"boolean",default:"false",description:"Add seconds to text entry and picker; values and bounds use HH:mm:ss."},
+{name:"minuteStep",type:"number",default:"1",description:"Positive integer divisor of 60. Applies to typing and picker selection."},
+{name:"label / fieldPlacement",type:"ReactNode / top | ifta | left | placeholder",description:"Caller-owned Field label and placement. Defaults Time and top."},
+{name:"variant",type:'"outline" | "subtle"',default:'"outline"',description:"Shared InputGroup appearance for the time text field and clock action."},
+{name:"required / disabled / readOnly / invalid",type:"boolean",default:"false",description:"Required value, disabled interaction, read-only value or external invalid state."},
+{name:"name / form",type:"string",description:"Submit only a valid committed 24-hour value; form can associate an external form."},
+{name:"onValidityChange",type:"(valid: boolean) => void",description:"Current text/configuration validity."},
+{name:"open / defaultOpen / onOpenChange",type:"boolean / boolean / (open: boolean) => void",description:"Controlled or initial picker visibility and changes."},
+{name:"placeholder / inputProps",type:"string / native input properties",description:"Format-aware default prompt and native input attributes/events. Type, value, parsing, name and interaction state remain owned."},
+{name:"className / ref / native root props",type:"string / Ref<HTMLDivElement> / HTML attributes",description:"Root styling, ref and native root attributes."}
+]} />
+
+Arrow Down opens the picker. Enter normalizes a complete allowed time. Escape closes the picker first; in an edited field it restores the committed value. Picker wheels support Arrow Up/Down, Home/End, Page Up/Down and numeric entry; Tab moves between units. Text editing preserves selection and composition. The suggested current time does not commit on opening.

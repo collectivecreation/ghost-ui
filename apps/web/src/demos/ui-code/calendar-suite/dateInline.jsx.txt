@@ -1,0 +1,10 @@
+// apps/web/src/demos/ui/date-picker-inline.tsx
+import { useState } from "react";
+import { DatePicker } from "@/components/ui/date-picker";
+function Demo() {
+  const [value, setValue] = useState("2026-10-21");
+  return <DatePicker value={value} onValueChange={(next) => setValue(typeof next === "string" ? next : null)} />;
+}
+export {
+  Demo as default
+};

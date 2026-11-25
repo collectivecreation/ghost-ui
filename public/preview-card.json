@@ -1,0 +1,38 @@
+{
+  "name": "preview-card",
+  "type": "registry:ui",
+  "title": "Preview card",
+  "description": "Preview card with canonical Ghost styling and Base UI behavior.",
+  "dependencies": [
+    "@base-ui/react@1.8.0"
+  ],
+  "registryDependencies": [
+    "ghost-tokens",
+    "foundation",
+    "base-styled",
+    "link",
+    "popover",
+    "shared-background"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/preview-card.tsx",
+      "type": "registry:component",
+      "target": "@ui/preview-card.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { PreviewCard as BasePreviewCard } from \"@base-ui/react/preview-card\";\n\nimport { styled } from \"./base-styled\";\nimport { linkPart } from \"./link-part\";\nimport { PopoverArrowShape } from \"./internal/popover-arrow\";\nimport \"./popover.css\";\nimport \"./preview-card.css\";\nimport \"./shared-background.css\";\n\nconst PreviewCardTrigger = /* @__PURE__ */ linkPart(\n  BasePreviewCard.Trigger,\n  \"always\",\n  \"default\",\n);\n\nconst PreviewCardArrow = React.forwardRef<HTMLDivElement, React.ComponentProps<typeof BasePreviewCard.Arrow>>(function PreviewCardArrow({ children, className, ...props }, ref) {\n  const classes = typeof className === \"function\"\n    ? (state: BasePreviewCard.Arrow.State) => [\"ui-popover-arrow\", className(state)].filter(Boolean).join(\" \")\n    : [\"ui-popover-arrow\", className].filter(Boolean).join(\" \");\n  return <BasePreviewCard.Arrow {...props} ref={ref} className={classes}>{children ?? <PopoverArrowShape />}</BasePreviewCard.Arrow>;\n});\n\nfunction PreviewCardAction({ className, type = \"button\", ...props }: React.ComponentPropsWithRef<\"button\">) {\n  return <button {...props} type={type} className={[\"ui-preview-action\", className].filter(Boolean).join(\" \")} />;\n}\n\nexport const PreviewCard = {\n  ...BasePreviewCard,\n  Portal: /* @__PURE__ */ styled(BasePreviewCard.Portal, \"ui-overlay-portal\"),\n  Trigger: PreviewCardTrigger,\n  Positioner: /* @__PURE__ */ styled(\n    BasePreviewCard.Positioner,\n    \"ui-positioner\",\n  ),\n  Popup: /* @__PURE__ */ styled(BasePreviewCard.Popup, \"ui-popup ui-preview ui-popover\"),\n  Arrow: PreviewCardArrow,\n  Action: PreviewCardAction,\n};\n"
+    },
+    {
+      "path": "src/components/ui/preview-card.css",
+      "type": "registry:file",
+      "target": "@ui/preview-card.css",
+      "content": "/* Popover owns the arrow artwork, placement and joined surface shadow. */\n.ui-preview.ui-popover {\n  overflow: visible;\n  border-radius: var(--radius-lg);\n  /* Keep the frame on the arrow's stroke token even when foundation loads last. */\n  border-color: var(--ui-popover-border, var(--border));\n  box-shadow: none;\n  font: 400 14px/20px var(--font-sans);\n}\n\n.ui-preview-action {\n  position: absolute;\n  inset: 0;\n  border: 0;\n  border-radius: inherit;\n  background: transparent;\n  cursor: pointer;\n}\n\n.ui-preview.ui-popover:has(> .ui-preview-action:focus-visible) {\n  --ui-popover-border: var(--input-focus-border-color);\n}\n\n.ui-preview-action:focus-visible {\n  outline: none;\n}\n\n@media (hover: hover) {\n  .ui-preview.ui-popover:hover:has(> .ui-preview-action:not(:disabled, [aria-disabled=\"true\"])) {\n    --ui-popover-background: var(--ui-preview-hover-background, var(--quiet-active));\n  }\n}\n"
+    },
+    {
+      "path": "src/components/ui/link-part.tsx",
+      "type": "registry:component",
+      "target": "@ui/link-part.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Link, type LinkUnderline, type LinkVariant } from \"./link\";\n\n/** Internal composition adapter; Base UI keeps each part's roles and state. */\nexport function linkPart<C extends React.ElementType>(\n  Component: C,\n  underline: LinkUnderline = \"none\",\n  variant?: LinkVariant,\n  inferIcon = false,\n): C {\n  const resolvedVariant = variant ?? (underline === \"auto\" ? \"default\" : \"plain\");\n  const Part = React.forwardRef<unknown, Record<string, unknown>>(function LinkPart({ render, ...props }, ref) {\n    const renderProps = React.isValidElement(render)\n      ? render.props as React.AnchorHTMLAttributes<HTMLAnchorElement> & { to?: unknown }\n      : undefined;\n    const rendererHref = React.isValidElement(render)\n      ? renderProps?.href\n      : undefined;\n    return React.createElement(Component as React.ElementType, {\n      ...props,\n      ref,\n      render: (anchorProps: React.AnchorHTMLAttributes<HTMLAnchorElement>, state: unknown) => {\n        const className = typeof (anchorProps.className as unknown) === \"function\"\n          ? (anchorProps.className as unknown as (state: unknown) => string)(state)\n          : anchorProps.className;\n        if (renderProps?.to !== undefined && (anchorProps.href == null || anchorProps.href === \"\")) {\n          return React.cloneElement(render as React.ReactElement<Record<string, unknown>>, {\n            ...anchorProps,\n            className: [renderProps.className, className].filter(Boolean).join(\" \"),\n            children: anchorProps.children ?? renderProps.children,\n          });\n        }\n        if (React.isValidElement(render) && render.type !== \"a\" && !rendererHref && !anchorProps.href) {\n          const { href: _href, ...buttonProps } = anchorProps;\n          return React.cloneElement(render as React.ReactElement<Record<string, unknown>>, {\n            ...buttonProps,\n            className: [renderProps?.className, className].filter(Boolean).join(\" \"),\n            children: renderProps?.children ?? anchorProps.children,\n          });\n        }\n        return <Link\n          {...anchorProps}\n          href={anchorProps.href ?? rendererHref}\n          className={className}\n          underline={underline}\n          variant={resolvedVariant}\n          icon={inferIcon ? undefined : false}\n          render={typeof render === \"function\"\n            ? (linkProps) => render(linkProps, state)\n            : React.isValidElement(render) ? render : undefined}\n        />;\n      },\n    });\n  });\n  return Part as unknown as C;\n}\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

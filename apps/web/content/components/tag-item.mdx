@@ -1,0 +1,133 @@
+---
+title: "Tag item"
+lede: "Display a short value with optional selection or removal."
+crumb: "Tag item"
+description: "Display a short value with optional selection or removal."
+---
+
+import Demo, { Subtle, BottomBorder, RoleComparison, Outline, BaseSize, IconPositions, WithoutIcons, SelectedCheck, Controlled, Removable, SelectableRemoval, CustomEntry } from "@web/demos/ui/tag-item";
+import css from "@/components/ui/tag-item.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/tag-item.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="tag-item-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="tag-item-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use tags for values that users can select or remove. Use Badge for read-only metadata. `TagItem.Selectable` works on its own; its leading plus changes to a check when selected. It uses the existing Checkbox behavior, including keyboard activation, native form values and controlled or uncontrolled state.
+
+Tag item owns each tag's appearance, icon containers, selection indicators, removal and custom entry. Tag group adds collection selection and limits through these same parts. Tag input keeps text entry, parsing and validation, while Combobox keeps chip navigation. The lower-level Tag item view and its parts remain available for those compositions.
+
+The default filled style has a subtle surface and border. Outline uses Input background and border roles. Give remove actions accessible names. Selection and removal stay separate controls; removing an option does not also select it.
+
+Removal appears on hover or keyboard focus by default, without reserving space at rest. Touch devices show the action directly. Set `removeVisibility="always"` on Tag item or `TagItem.Selectable` to keep it visible, as input-family chips do.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Chip, Tag.
+
+A chip or tag represents a short value and may support selection or removal. Use [Badge](/components/badge) for passive status or metadata.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="tag-item" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { TagItem } from \"@/components/ui/tag-item\";\n\nexport function TagItemExample() {\n  return (\n    <TagItem.Selectable value=\"research\" variant=\"outline\">\n      Research\n    </TagItem.Selectable>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+<Structure items={[{"id":"tag-item-view","label":"TagItem — passive or removable value","code":true,"children":[{"id":"tag-item-icon","label":"TagItem.Icon (optional)","code":true},{"id":"tag-item-label","label":"TagItem.Label (or text children)","code":true},{"id":"tag-item-remove","label":"TagItem.Remove (optional, named action)","code":true}]},{"id":"tag-item-selectable","label":"TagItem.Selectable — selected value","code":true},{"id":"tag-item-input","label":"TagItem.Input — separate entry control","code":true},{"id":"tag-item-action","label":"TagItem.Action — separate action control","code":true}]} label="Tag item structure" />
+
+`TagItem`, `TagItem.Selectable`, `TagItem.Input`, and `TagItem.Action` are alternative compositions. A passive tag does not contain selection or an action unless the caller composes one.
+
+## Examples [#examples]
+
+### Roles [#roles]
+
+Choose passive display, selection, removal, entry, or an action according to the value's job. All roles use the same 32px default height, including a tag created from the entry control.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="tag-item-roles-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="tag-item-roles-2.jsx"><RoleComparison /></Preview>
+
+### Appearance [#appearance]
+
+The Preview uses the filled appearance. Compare the other surfaces with the same selection and removal parts.
+
+#### Outline [#outline]
+
+Select an input-like outline tag. Tag group uses this style by default.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="tag-item-outline-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="tag-item-outline-3.jsx"><Outline /></Preview>
+
+#### Subtle [#subtle]
+
+Use a quiet filled surface with separate selection and removal controls.
+
+<Preview code={DOC_EXAMPLES["preview-4"].code} filename="tag-item-subtle-4.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="tag-item-subtle-4.css" sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref}><Subtle /></Preview>
+
+#### Bottom border [#bottom-border]
+
+Use `variant="underline"` for a bottom boundary that stays visible when selected.
+
+<Preview code={DOC_EXAMPLES["preview-5"].code} filename="tag-item-bottom-border-5.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="tag-item-bottom-border-5.css" sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref}><BottomBorder /></Preview>
+
+### Tag item sizes [#base-size]
+
+Use the default `base` size for 32px tags, matching the entry and action controls. Choose `sm` for 28px compact tags or `xs` for 24px input chips. The rows show these sizes in order. Leading icons and Remove controls use matching 20px, 24px, and 28px containers, with a 2px inset from the tag edge.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="tag-item-tag-item-sizes-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="tag-item-tag-item-sizes-6.jsx"><BaseSize /></Preview>
+
+### Icon positions [#icon-positions]
+
+Select tags with leading or trailing state icons. Both positions use 20px in `xs`, 24px in `sm`, and 28px in `base`. Each 14px glyph stays centered inside its container, including the Remove icon.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="tag-item-icon-positions-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="tag-item-icon-positions-7.jsx"><IconPositions /></Preview>
+
+### Without icons [#without-icons]
+
+Keep selection and keyboard behavior while showing the selected border alone.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="tag-item-without-icons-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="tag-item-without-icons-8.jsx"><WithoutIcons /></Preview>
+
+### Selected check [#selected-check]
+
+Show a check only while selected. The tag remains selectable when the icon is absent.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="tag-item-selected-check-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="tag-item-selected-check-9.jsx"><SelectedCheck /></Preview>
+
+### Controlled selection [#controlled]
+
+Keep selection in the caller while using the same tag behavior and appearance.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="tag-item-controlled-selection-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="tag-item-controlled-selection-10.jsx"><Controlled /></Preview>
+
+### Always-visible removal [#remove]
+
+Set `removeVisibility="always"` to keep the named remove button visible. The caller owns the values and removes a tag when the button is pressed.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="tag-item-always-visible-removal-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="tag-item-always-visible-removal-11.jsx"><Removable /></Preview>
+
+### Selection and removal [#selectable-removal]
+
+Select a tag or remove it with its separate button. These tags hug their content at rest and grow when hover or keyboard focus reveals removal. Touch devices show the remove action directly.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="tag-item-selection-and-removal-12.css" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="tag-item-selection-and-removal-12.jsx"><SelectableRemoval /></Preview>
+
+### Custom entry [#custom-entry]
+
+Add a value with Enter or the Arrow Up button. Each value can then be selected or removed. The caller owns insertion and uniqueness; `TagItem.Input` owns the entry control and submission interaction.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="tag-item-custom-entry-13.css" language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="tag-item-custom-entry-13.jsx"><CustomEntry /></Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[{"name":"variant","type":"\"filled\" | \"outline\" | \"subtle\" | \"underline\" = \"filled\"","description":"Shared view and Selectable appearance. Filled has a surface and border; outline uses Input boundary roles; subtle removes the resting border; underline uses a bottom border."},{"name":"size","type":"\"xs\" | \"sm\" | \"base\" = \"base\"","description":"Default base is 32px, matching Input and Action. Explicit sm is 28px; xs is 24px for input chips."},{"name":"TagItem.Selectable","type":"TagItem props; native span attributes / ref","description":"An independent checkbox tag, or a checkbox/radio item when composed in TagGroup. Its ref targets the selection control. A grouped item requires value; the group owns its checked state."},{"name":"checked / defaultChecked / onCheckedChange","type":"boolean / boolean / (checked, details) => void","description":"Standalone controlled or initial uncontrolled selection. Form reset restores the initial uncontrolled value; a cancelled change leaves selection unchanged. Uses the existing Checkbox contract. Grouped selection uses TagGroup value/defaultValue/onValueChange instead."},{"name":"value / name / form / required","type":"string / string / string / boolean","description":"Standalone native checkbox form contract. Grouped items receive these policies from TagGroup."},{"name":"disabled / readOnly","type":"boolean = false (Selectable)","description":"Blocks selection and removal. Disabled values are omitted from form submission; readOnly values remain submitted."},{"name":"indicator / indicatorPlacement","type":"\"plus\" | \"check\" | \"none\" / \"leading\" | \"trailing\"","description":"Selectable defaults to leading plus. Plus changes to check when selected. Check appears only when selected; none keeps the selected border without an icon."},{"name":"onRemove / removeLabel / removeVisibility","type":"() => void / string / \"always\" | \"hover\"","description":"Optional Selectable removal as a sibling native button. removeVisibility also applies to the lower-level TagItem view and defaults to hover. Hover mode occupies no extra width at rest and remains available on keyboard focus or touch. Set always to keep removal visible. The caller removes the value."},{"name":"TagItem.Input","type":"Input props; onSubmit?: () => void; submitLabel?: string; ref","description":"Dashed 32px content-sized InputGroup entry, matching default tags. Enter or Arrow Up submits a non-empty draft; IME, readOnly and disabled are respected. The caller owns draft state and insertion."},{"name":"TagItem","type":"native span attributes / children / ref","description":"The shared lower-level tag view for selectable controls and removable values. Plain text receives TagItem.Label alignment automatically."},{"name":"TagItem.Label","type":"native span attributes / children / ref","description":"Aligns compound label content with icons and actions."},{"name":"TagItem.Icon","type":"native span attributes / children / ref","description":"A decorative 20px/24px/28px container at either edge, with a centered 14px glyph. Hidden from assistive technology by default."},{"name":"TagItem.Remove","type":"IconButton props; aria-label required; children?: ReactNode","description":"A canonical ghost button with X by default. Supply onClick to remove a value. Pass disabled to block the action; children can replace the icon."},{"name":"TagItem.Action","type":"Button props / ref","description":"A standard 32px outline Button, matching default tags and the entry control. Standalone actions can compose Button directly."}]} />

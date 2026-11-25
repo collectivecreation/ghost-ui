@@ -1,0 +1,71 @@
+@import "./tokens.css";
+
+.ui-snippet-preview {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.ui-snippet-preview-stage {
+  box-sizing: border-box;
+  display: flex;
+  /* Header stays fixed; disclosure growth extends downward. */
+  align-items: flex-start;
+  justify-content: safe center;
+  width: 100%;
+  min-height: var(--snippet-preview-min-height, calc(5 * var(--space-12)));
+  max-height: var(--snippet-preview-max-height, none);
+  aspect-ratio: auto;
+  padding: 0;
+  overflow: auto;
+}
+
+.ui-snippet-preview-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.ui-snippet-preview[data-sizing="stage"] .ui-snippet-preview-stage {
+  aspect-ratio: 21 / 9;
+}
+
+/* Some controls intentionally opt into start alignment in ordinary stacks. */
+.ui-snippet-preview .ui-snippet-preview-demo > * { align-self: center; min-width: 0; max-width: 100%; }
+
+.ui-snippet-preview--bleed .ui-snippet-preview-demo,
+.ui-snippet-preview--wide .ui-snippet-preview-demo {
+  width: 90%;
+  max-width: 100%;
+}
+
+.ui-snippet-preview-demo:has(.ui-postcard-root),
+.ui-snippet-preview-demo:has([data-ui-postcard]),
+.ui-snippet-preview-demo:has(.vc-root),
+.ui-snippet-preview-demo:has([class*="calendar"]),
+.ui-snippet-preview-demo:has(table),
+.ui-snippet-preview-demo:has([data-preview-wide]) {
+  width: 90%;
+  max-width: 100%;
+}
+
+.ui-snippet-preview-demo > [data-preview-wide] { width: 100%; min-width: 0; }
+.ui-snippet-preview-demo:has(.ui-chart),
+.ui-snippet-preview-demo:has(.ui-chart-toolbar) { width: 100%; }
+
+.ui-snippet-preview-source-snippet { width: 100%; min-width: 0; }
+
+/* Snippet owns body spacing; preview source headers stay flush. */
+.ui-snippet-preview-source { padding: 0; }
+
+.ui-snippet-preview-source-snippet > .ui-snippet-header { padding-inline: 0; }
+
+@media (max-width: 640px) {
+  .ui-snippet-preview .ui-snippet-preview-demo { width: 100%; }
+  .ui-snippet-preview-stage { padding-inline: var(--space-3); }
+}

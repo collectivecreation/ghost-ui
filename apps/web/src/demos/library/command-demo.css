@@ -1,0 +1,2 @@
+.ui-command-thumbnail { width: min(560px, 100%); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--popover); }
+

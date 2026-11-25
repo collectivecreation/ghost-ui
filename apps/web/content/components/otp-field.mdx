@@ -1,0 +1,159 @@
+---
+title: "OTP field"
+lede: "Enter a one-time code or PIN in character cells."
+crumb: "OTP field"
+description: "Enter a one-time code or PIN in character cells."
+---
+
+import Demo, { Thumbnail, SixDigitOtpDemo, FourDigitOtpDemo, GroupedOtpDemo, NoPlaceholderOtpDemo, JoinedOtpDemo, LeadingTextOtpDemo, TrailingTextOtpDemo, PinDemo, JoinedPinDemo, RevealPinDemo, AlphanumericOtpDemo, FormOtpDemo, EmptyOtpDemo, PartialOtpDemo, FocusedOtpDemo, InvalidOtpDemo, DisabledOtpDemo, CompleteOtpDemo } from "@web/demos/library/otp-field";
+import source from "@web/demos/library/otp-field.tsx?raw";
+import css from "@/components/ui/foundation.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/otp-field.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="otp-field-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="otp-field-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#guidance]
+
+Use OTP field for short, fixed-length codes and PINs, such as a verification code or device PIN. Use a regular text field when the value is variable length or should be read as ordinary text.
+
+Use `mask` for sensitive entry. It uses native password inputs and adds no reveal control. Masking hides the displayed value; the application still owns validation and storage. Choose the autocomplete hint for your task: `one-time-code` for a received code, or an explicit credential hint or `off` for a PIN. Browsers can apply their own autocomplete policy.
+
+Provide a visible label. The first cell uses that label; give later cells position labels. Base UI handles paste, navigation, deletion, and rejected characters. `onValueComplete` reports a complete value; it does not verify the code.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+PIN input, One-time password.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="otp-field" />
+
+
+## Basic usage [#usage]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" cssFilename="otp-field-basic-usage-2.css" code={DOC_EXAMPLES["preview-2"].code} filename="otp-field-basic-usage-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css}><SixDigitOtpDemo /></Preview>
+
+## Structures [#structure]
+
+<Structure label="OTP field parts" items={[{id:"group",label:"OTPField.Group (optional)",code:true,children:[{id:"leading",label:"OTPField.Addon (optional)",code:true},{id:"root",label:"OTPField.Root",code:true,children:[{id:"input",label:"OTPField.Input",code:true},{id:"separator",label:"OTPField.Separator",code:true}]},{id:"trailing",label:"OTPField.Addon (optional)",code:true}]}]} />
+
+Keep labels, descriptions, and optional actions outside `OTPField.Root`. A reveal action can be a sibling of `Field.Label` in the same row. Do not place the button inside the label. The example uses the shared `Field` and `IconButton` owners; the caller controls visibility.
+
+For text outside the cells, place `OTPField.Addon` before or after `OTPField.Root` inside `OTPField.Group`. Addon text is not part of the code or submitted value. Keep meaningful text accessible; use `aria-hidden` only for decorative punctuation.
+
+## Examples [#examples]
+
+### Length and grouping [#length-grouping]
+
+#### Four digits [#four-digits]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="otp-field-four-digits-3.css" code={DOC_EXAMPLES["preview-3"].code} filename="otp-field-four-digits-3.jsx"><FourDigitOtpDemo /></Preview>
+
+#### Grouped three plus three [#grouped]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="otp-field-grouped-three-plus-three-4.css" code={DOC_EXAMPLES["preview-4"].code} filename="otp-field-grouped-three-plus-three-4.jsx"><GroupedOtpDemo /></Preview>
+
+### Cell layout [#cell-layout]
+
+#### Leading text [#leading-text]
+
+The prefix stays outside the cell borders. Only the six entered digits form the value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} filename="otp-field-leading-text-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="otp-field-leading-text-5.css" code={DOC_EXAMPLES["preview-5"].code} language="jsx"><LeadingTextOtpDemo /></Preview>
+
+#### Trailing text [#trailing-text]
+
+Outside text also works with joined cells.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} filename="otp-field-trailing-text-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="otp-field-trailing-text-6.css" code={DOC_EXAMPLES["preview-6"].code} language="jsx"><TrailingTextOtpDemo /></Preview>
+
+#### Joined cells [#joined]
+
+Set `layout="joined"` to share cell borders. The value and editing behavior stay the same.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="otp-field-joined-cells-7.css" code={DOC_EXAMPLES["preview-7"].code} filename="otp-field-joined-cells-7.jsx"><JoinedOtpDemo /></Preview>
+
+#### Without placeholders [#no-placeholder]
+
+Set `placeholder=""` on each `Input` to remove the default dot. Native placeholder text also supports a custom hint.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="otp-field-without-placeholders-8.css" code={DOC_EXAMPLES["preview-8"].code} filename="otp-field-without-placeholders-8.jsx"><NoPlaceholderOtpDemo /></Preview>
+
+### Sensitive entry [#sensitive-entry]
+
+#### Sensitive PIN [#pin]
+
+Set `mask` on the root to conceal every cell. No reveal button is added.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="otp-field-sensitive-pin-9.css" code={DOC_EXAMPLES["preview-9"].code} filename="otp-field-sensitive-pin-9.jsx"><PinDemo /></Preview>
+
+#### Joined PIN [#joined-pin]
+
+Layout and masking are independent. Combine them for a compact private code.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="otp-field-joined-pin-10.css" code={DOC_EXAMPLES["preview-10"].code} filename="otp-field-joined-pin-10.jsx"><JoinedPinDemo /></Preview>
+
+#### Reveal beside the label [#reveal-pin]
+
+An optional `IconButton` sits immediately after the label. It controls `mask`, announces Show PIN or Hide PIN, and preserves the entered value. Its `type="button"` keeps it from submitting a form.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="otp-field-reveal-beside-the-label-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="otp-field-reveal-beside-the-label-11.css"><RevealPinDemo /></Preview>
+
+### Character set [#characters]
+
+#### Alphanumeric [#alphanumeric]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="otp-field-alphanumeric-12.css" code={DOC_EXAMPLES["preview-12"].code} filename="otp-field-alphanumeric-12.jsx"><AlphanumericOtpDemo /></Preview>
+
+### Form integration [#form-integration]
+
+#### Form [#form]
+
+The form reports local acceptance only when the complete example code matches.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="otp-field-form-13.css" code={DOC_EXAMPLES["preview-13"].code} filename="otp-field-form-13.jsx"><FormOtpDemo /></Preview>
+
+### OTP field states [#control-states]
+
+#### Partial entry [#states]
+
+Keep the value controlled when it belongs to a larger verification flow. Each character remains editable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="otp-field-partial-entry-14.css" code={DOC_EXAMPLES["preview-14"].code} filename="otp-field-partial-entry-14.jsx"><PartialOtpDemo /></Preview>
+
+#### Invalid code [#invalid]
+
+Show a specific error and clear it when the code changes.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="otp-field-invalid-code-15.css" code={DOC_EXAMPLES["preview-15"].code} filename="otp-field-invalid-code-15.jsx"><InvalidOtpDemo /></Preview>
+
+#### Disabled [#disabled]
+
+Use a disabled field while code entry is unavailable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="otp-field-disabled-16.css" code={DOC_EXAMPLES["preview-16"].code} filename="otp-field-disabled-16.jsx"><DisabledOtpDemo /></Preview>
+
+#### Complete [#complete]
+
+A complete code stays editable. Verification belongs to the application.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="otp-field-complete-17.css" code={DOC_EXAMPLES["preview-17"].code} filename="otp-field-complete-17.jsx"><CompleteOtpDemo /></Preview>
+
+<span id="thumbnail"></span>
+
+## API reference [#api]
+
+<ApiTable caption="OTPField parts" rows={[{name:"Group",type:"div props",description:"Optional layout around Root and outside text. Supports native attributes, className, style and ref."},{name:"Addon",type:"span props",description:"Plain leading or trailing text outside the cells. Does not change the code or form value. Supports native attributes and ref."},{name:"Root.length",type:"number",required:true,description:"Required number of code slots. Render the same number of Input parts."},{name:"Root.layout",default:"separate",type:"'separate' | 'joined'",description:"Separate cells or a joined row with shared borders."},{name:"Root.mask",default:"false",type:"boolean",description:"Use native password inputs. Does not add a reveal button."},{name:"Root.autoComplete",default:"one-time-code",type:"string",description:"Autocomplete hint on the first cell and hidden form input. Choose explicitly for PINs."},{name:"Root.autoSubmit",default:"false",type:"boolean",description:"Submits the owning form when the code becomes complete."},{name:"Root.form / name",type:"string",description:"Associates the hidden validation input with a form and supplies its submitted field name."},{name:"Root.inputMode",type:"React.HTMLAttributes<HTMLInputElement>['inputMode']",description:"Sets the virtual keyboard hint on the cells and hidden validation input."},{name:"Root.required / disabled / readOnly",default:"false",type:"boolean",description:"Native validation and interaction state."},{name:"Root.validationType",default:"numeric",type:"'numeric' | 'alpha' | 'alphanumeric' | 'none'",description:"Filters entered values using Base UI."},{name:"Root.normalizeValue",type:"(value: string) => string",description:"Normalizes values before validation; the result is filtered again and clamped to length. Keep this function idempotent."},{name:"Root.value / defaultValue",type:"string",description:"Controlled or initial code."},{name:"Root.onValueChange",type:"(value: string, eventDetails: ChangeEventDetails) => void",description:"Reports edits and the Base UI change reason."},{name:"Root.onValueComplete",type:"(value: string, eventDetails: CompleteEventDetails) => void",description:"Reports a complete value after the internal update, including when a complete code is pasted into an already-complete field."},{name:"Root.onValueInvalid",type:"(value: string, eventDetails: InvalidEventDetails) => void",description:"Reports attempted text rejected by validation or normalization before the value updates."},{name:"Input",type:"Base UI OTPField.Input",description:"A native editable cell. Supports native attributes, ref, render, and state-function className/style."},{name:"Input.placeholder",default:"•",type:"string",description:"Subtle centered empty hint. An empty string removes it."},{name:"Root native props",type:"Base UI OTPField.Root",description:"Preserves ref, render, state-function className/style and Base UI event details."},{name:"Separator",type:"Base UI Separator",description:"Separates visual code groups."}]} />
+
+The default cell is 32px square with a subtle dot placeholder. Cell sizes and gaps stay the same across mouse and touch input. Use `layout="joined"` for shared borders or `placeholder=""` to remove the dot.
+
+See the [Base UI OTP Field API](https://base-ui.com/react/components/otp-field#api-reference) for inherited input props and event details.

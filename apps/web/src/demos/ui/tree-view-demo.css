@@ -1,0 +1,7 @@
+/* Document context only. All TreeView, Select and progress appearance stays canonical. */
+.ui-tree-view-mobile-example { width: 100%; max-width: 390px; display: grid; gap: var(--space-4); font-family: var(--font-sans); }
+.ui-tree-view-mobile-example h2 { margin: 0; font-size: var(--font-size-xl); font-weight: var(--font-weight-medium); }
+.ui-tree-view-reading-example { max-height: 180px; overflow: auto; scrollbar-width: thin; }
+.ui-tree-view-reading-example section { padding-block-end: var(--space-6); }
+.ui-tree-view-reading-example h3 { margin: 0 0 var(--space-2); font-size: var(--font-size-lg); font-weight: var(--font-weight-medium); }
+.ui-tree-view-reading-example p { margin: 0; font-size: var(--font-size-base); line-height: var(--leading-copy); color: var(--muted-foreground); }

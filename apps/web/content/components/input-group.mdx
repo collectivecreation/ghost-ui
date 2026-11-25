@@ -1,0 +1,198 @@
+---
+title: "Input group"
+lede: "Keep an input with its context and nearby actions."
+crumb: "Input group"
+description: "Keep an input with its context and nearby actions."
+---
+
+import Demo from "@web/demos/library/input";
+import { InputGroupIftaLeadingDemo, InputGroupIftaTrailingDemo } from "@web/demos/library/input-group-ifta";
+import SelectorInputGroupDemo from "@web/demos/library/input-group-selectors";
+import selectorSource from "@web/demos/library/input-group-selectors.tsx?raw";
+import CompactInputGroupDemo from "@web/demos/library/input-group-compact";
+import SearchHeaderDemo, { ThemedSearchHeaderDemo } from "@web/demos/library/input-group-search";
+import searchSource from "@web/demos/library/input-group-search.tsx?raw";
+import compactSource from "@web/demos/library/input-group-compact.tsx?raw";
+import compactCss from "@/components/ui/input-group.css?raw";
+import { INPUT_SNIPPETS } from "@web/demos/ui-code/input";
+import inputgroupCss from "@/components/ui/foundation.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/input-group.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="input-group-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="input-group-preview-1.css"><Demo variant="leading-icon" /></Preview>
+
+## Design guidance [#purpose]
+
+Use a group when a field needs a prefix, unit, or nearby action. Use Field for the label. Top placement keeps it outside; IFTA keeps it inside above the value. Addons follow their DOM order, so visual and keyboard order agree. Use Composer for chat sending and Date picker for calendar selection.
+
+A group does not own validation, clipboard access, tool execution, or application state. It reuses Input and Textarea. Its actions use the regular Button and Dropdown menu components.
+
+## Installation [#installation]
+
+<RegistryInstall item="input-group" />
+
+The labeled examples also use [Field](/components/field). Action examples use [Button](/components/button) and [Dropdown menu](/components/dropdown-menu); install those owners when you use their parts. Icon examples use `lucide-react`.
+
+<CodeBlock code="npm install lucide-react" language="bash" />
+
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={INPUT_SNIPPETS["leading-icon"]} language="tsx" />
+
+## Structures [#structure]
+
+`InputGroup.Search` is the search-layout root. Compose `InputGroup.Control` and `InputGroup.Addon` inside it.
+
+<span id="composition"></span>
+
+<Structure items={[{"id":"group","label":"InputGroup.Root","code":true,"children":[{"id":"before","label":"InputGroup.Addon (optional)","code":true},{"id":"control","label":"InputGroup.Control (single-line input)","code":true},{"id":"input-group-multiline","label":"InputGroup.Multiline (alternative multiline input)","code":true},{"id":"after","label":"InputGroup.Addon (optional)","code":true}]}]} label="Input group structure" />
+
+Control renders the canonical Input. Multiline renders the canonical Textarea. Place either inside Root and add caller-owned content before or after it. For a textarea and footer, use layout="multiline"; set Root resizeGrip to "dashed" (default), "inset", or "none". "none" keeps native resizing enabled.
+
+## Examples [#examples]
+
+### Field layout [#field-layout]
+
+#### Compact ghost group [#compact-ghost]
+
+Set `variant="ghost"` for one transparent group that gains a shared surface on hover or focus. `controlSize="xs"` is 24px; `sm` is 28px. Root passes the appearance and size to Control. Leading and trailing addons stay inside that height. Ghost addon actions use a stronger hover/open color than the group. Set `--ui-input-group-action-hover` to customize that color, or `--ui-input-group-ghost-hover` for the group surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssFilename="input-group-compact-ghost-group-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="input-group-compact-ghost-group-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css}><CompactInputGroupDemo /></Preview>
+
+#### IFTA with a trailing action [#ifta-trailing]
+
+Set `placement="ifta"` on Field.Root. The label and value start together. The trailing action centers on the value row, below the label. This working calendar composition uses [Date input](/components/date-input), which reuses Field and Input group; install that owner for this example.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssFilename="input-group-ifta-with-a-trailing-action-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="input-group-ifta-with-a-trailing-action-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css}><InputGroupIftaTrailingDemo /></Preview>
+
+#### IFTA with a leading icon [#ifta-leading]
+
+The label starts on the leading icon lane. The value starts after the icon and gap. This uses the same Field placement and Input group parts.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssFilename="input-group-ifta-with-a-leading-icon-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="input-group-ifta-with-a-leading-icon-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css}><InputGroupIftaLeadingDemo /></Preview>
+
+#### Selectors and text [#selectors]
+
+Place a ghost Select trigger in an Addon for a leading selector. Addon text and selectors share the input value’s font size. For a pair of selectors, give the value trigger `className="ui-text-input-group-control"`; both stay inside one boundary, use the same outer inset, and wrap when space is tight. The subtle surface uses the theme’s next hover level.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="input-group-selectors-and-text-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="input-group-selectors-and-text-5.jsx"><SelectorInputGroupDemo /></Preview>
+
+### Search composition [#search-composition]
+
+#### Search header [#search-header]
+
+Use `InputGroup.Search` for a popup or inline results panel. It composes the same Root, Addon and Control owners. The theme supplies a 32px field, 4px padding above and below, and one divider. Combobox and Autocomplete input groups inside their popups adopt this rule automatically. Command, Emoji icon picker and Booking use the same owner. Ordinary popup form fields keep their normal style.
+
+This example composes [Command](/components/command) for filtering and keyboard behavior; install that owner to copy it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssFilename="input-group-search-header-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="input-group-search-header-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css}><SearchHeaderDemo /></Preview>
+
+#### Search theme [#search-theme]
+
+Set `--search-control-height`, `--search-padding-block`, `--search-padding-inline` and `--search-gap` on the host theme to update search headers together. Scoped overrides use the same tokens, as this larger example shows. The header grows with its control and padding. Popup headers derive their horizontal inset from `--popup-padding` and `--menu-item-padding-inline` so the leading content stays aligned with results.
+
+Hosts with a compact result layout, such as Select, supply their existing panel and item insets to the same recipe. New search compositions use this part instead of local search-header styles.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssFilename="input-group-search-theme-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="input-group-search-theme-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css}><ThemedSearchHeaderDemo /></Preview>
+
+<span id="leading"></span>
+<span id="leading-content"></span>
+
+### Addons and actions [#addons-actions]
+
+#### Icon
+
+Give a workspace email field a quiet visual cue.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="input-group-icon-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="input-group-icon-8.jsx"><Demo variant="leading-icon" /></Preview>
+
+#### Fixed text
+
+Keep the protocol and deployment suffix separate from the editable name. Plain text uses the muted caption role and shares the value baseline. Buttons, selectors, and icons keep their own size and vertical alignment.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="input-group-fixed-text-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="input-group-fixed-text-9.jsx"><Demo variant="leading-text" /></Preview>
+
+<span id="trailing"></span>
+<span id="trailing-content"></span>
+
+#### Copy action
+
+Copy a model endpoint. A failed clipboard write keeps a manual recovery message visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="input-group-copy-action-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="input-group-copy-action-10.jsx"><Demo variant="copy" /></Preview>
+
+#### Password visibility
+
+Reveal a provider key without changing its value. The action has a changing accessible name and pressed state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="input-group-password-visibility-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="input-group-password-visibility-11.jsx"><Demo variant="password" /></Preview>
+
+### Multiline [#multiline]
+
+#### Multiline with bottom actions
+
+Keep a review note and Save action in one outlined boundary. The four-row default and native textarea attributes come from Textarea. Use `layout="floating"` to place Save at the lower trailing corner. The button has equal bottom and trailing insets. A soft content fade replaces a solid footer strip. Resize the outer group vertically from its corner; the action stays in the corner. This example uses the default dashed resize grip. While dragging, a one-pixel dashed outline marks the whole group. Set `style={{ resize: "none" }}` on `InputGroup.Root` for a fixed group.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="input-group-multiline-with-bottom-actions-12.css" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="input-group-multiline-with-bottom-actions-12.jsx"><Demo variant="multiline" /></Preview>
+
+<span id="utilities"></span>
+<span id="utility-examples"></span>
+
+### Caller-owned formatting [#formatting]
+
+#### Masked input
+
+These optional recipes format as you type, paste, or edit. Install `react-number-format` for the examples below and compose `NumericFormat` or `PatternFormat` with `customInput={InputGroup.Control}`. The group itself has no masking dependency. A mask constrains the input shape; the application still validates its meaning. Native values and form submissions contain the displayed format. Their `onValueChange` callbacks expose an unformatted `value` string for application state.
+
+<CodeBlock code="npm install react-number-format" language="bash" />
+
+##### Currency
+
+Format a monthly budget with a leading symbol, thousands separators, and two decimal places. USD uses `1,250.00`; IDR and EUR use `1.250,00`. Changing the menu preserves the numeric amount and changes its presentation; it does not convert currencies.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="input-group-currency-13.css" language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="input-group-currency-13.jsx"><Demo variant="currency" /></Preview>
+
+##### Phone number
+
+Choose an explicit national format. Changing the region clears the current number. The example formats US and UK ten-digit numbers and an Indonesian twelve-digit national number; it does not cover every valid number in those countries.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="input-group-phone-number-14.css" language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="input-group-phone-number-14.jsx"><Demo variant="phone" /></Preview>
+
+##### Payment card
+
+Detect the network while typing and follow its digit grouping, including American Express’s four-six-five groups. Longer card numbers continue in another group of at most four digits. `credit-card-type` supplies network patterns, gaps, and supported lengths. Ambiguous or unknown prefixes remain editable without a guessed label. Identifying a network does not validate or authorize the card.
+
+The optional logo components show the detected network’s simplified mark. The [payment icon library](https://github.com/marcovoliveira/react-svg-credit-card-payment-icons) supplies the assets; Input group has no card or logo dependency.
+
+<CodeBlock code="npm install credit-card-type react-svg-credit-card-payment-icons" language="bash" />
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="input-group-payment-card-15.css" language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="input-group-payment-card-15.jsx"><Demo variant="payment" /></Preview>
+
+##### Date
+
+Insert separators for `DD / MM / YYYY` while typing. On blur, reject incomplete and impossible dates. Editing clears the previous validation error.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="input-group-date-16.css" language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="input-group-date-16.jsx"><Demo variant="date" /></Preview>
+
+##### Time
+
+Insert `:` for `HH:MM`. On blur, validate the 24-hour range.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="input-group-time-17.css" language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="input-group-time-17.jsx"><Demo variant="time" /></Preview>
+
+`InputGroup.Root` inherits outline or subtle appearance from Field.Root when its own `variant` is omitted. An explicit `variant` takes precedence. Disabled controls retain the group boundary and fill.
+
+## API reference [#api]
+
+<span id="accessibility"></span>
+
+<ApiTable caption="Input Group parts" rows={[{name:"Root.layout",type:'"single" | "multiline" | "floating"',default:'"single"',description:"Single line, multiline footer, or textarea with floating trailing actions. Both textarea layouts use native vertical resize; Root.style can disable it."},{name:"Root.resizeGrip",type:'"dashed" | "inset" | "none"',default:'"dashed"',description:"Chooses the one grip on a multiline/floating boundary; none keeps native resize without its decorative mark."},{name:"Root.controlSize",type:'"xs" | "sm" | "base" | "lg"',description:"Explicit 24/28/32/40px group height and Control default. Omit to infer size from the control. Control height stays the same across mouse and touch input."},{name:"Root.variant",type:'"outline" | "subtle" | "ghost"',default:'"outline" (inherits Field)',description:"Inherits Field.Root appearance when omitted. Ghost makes the single-line input and its group transparent at rest, with one hover/focus surface."},{name:"Root",type:'React.ComponentProps<"div">',description:"Native container props and div ref."},{name:"Search",type:'React.ComponentProps<"div"> & { variant?: "outline" | "ghost" }',description:"Single-line search header using theme-owned field height, padding, gap and divider. Native div props/ref; compose Addon and Control. Use search CSS tokens for geometry."},{name:"Addon",type:'React.ComponentProps<"span">',description:"Caller-owned icon, text, Button, or menu. DOM order determines position."},{name:"Control",type:"InputProps",description:"Canonical Input props and native control ref, including functional className and render composition. Explicit control props override inherited defaults."},{name:"Multiline",type:'Omit<TextareaProps, "resizeGrip">',description:"Canonical native textarea props and ref. Root owns the grip and boundary."}]} />
+
+Give the control an accessible name through Field.Label, `aria-label`, or `aria-labelledby`. Give icon-only actions their own names. Decorative icons use `aria-hidden`. The group reflects focus, invalid, and disabled states from the control.

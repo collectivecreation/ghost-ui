@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /design/
+Disallow: /v01/
+
+Sitemap: https://ghost-ui.com/sitemap.xml

@@ -1,0 +1,56 @@
+/* Shared appearance for panel and native-field resize indicators. */
+:where(.ui-resizable-handle, .ui-textarea, .ui-textarea-shell, .ui-text-input-group-shell, .ui-text-input-group, .ui-table__resize-handle, .ui-data-grid__resize) {
+  --ui-resize-grip-weight: 2px;
+  --ui-resize-grip-cap: calc(var(--ui-resize-grip-weight) / 2);
+  --ui-resize-duration: 180ms;
+  --ui-resize-easing: ease-out;
+}
+
+/* Root cause guard: the library owns touch-action inline, but text selection
+   is host-owned. Suppress selection/callout on every resize handle so a
+   mobile drag moves the panel instead of selecting nearby text. */
+:where(.ui-resizable-handle, .ui-table__resize-handle, .ui-data-grid__resize) {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* While any separator is dragged, the surrounding surface must not select. */
+:where(
+  .ui-resizable-group:has([data-separator="active"]),
+  .ui-table-wrap:has([data-resizing]),
+  .ui-data-grid:has([data-resizing])
+) {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Context-free painted line shared by panels, native tables and DataGrid. */
+.ui-resize-grip {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--ui-resize-grip-weight);
+  height: 24px;
+  max-height: 100%;
+  border-radius: 999px;
+  background: var(--muted-foreground);
+  pointer-events: none;
+  transition: width var(--ui-resize-duration) var(--ui-resize-easing), height var(--ui-resize-duration) var(--ui-resize-easing), background var(--ui-resize-duration) var(--ui-resize-easing);
+}
+.ui-resize-grip[data-axis="horizontal"],
+.ui-resizable-handle[aria-orientation="horizontal"] > .ui-resize-grip { width: 24px; max-width: 100%; height: var(--ui-resize-grip-weight); max-height: none; }
+.ui-resize-grip[data-state="hover"],
+.ui-resizable-handle[data-separator="hover"] > .ui-resize-grip { height: 48px; }
+.ui-resize-grip[data-axis="horizontal"][data-state="hover"],
+.ui-resizable-handle[aria-orientation="horizontal"][data-separator="hover"] > .ui-resize-grip { width: 48px; height: var(--ui-resize-grip-weight); }
+.ui-resize-grip[data-state="active"],
+.ui-resizable-handle[data-separator="active"] > .ui-resize-grip { width: 1px; height: 100%; box-sizing: border-box; border-inline-start: 1px dashed var(--primary); border-radius: 0; background: transparent; transition: none; }
+.ui-resize-grip[data-axis="horizontal"][data-state="active"],
+.ui-resizable-handle[aria-orientation="horizontal"][data-separator="active"] > .ui-resize-grip { width: 100%; height: 1px; border-inline-start: 0; border-block-start: 1px dashed var(--primary); }
+:is(.ui-resizable-handle, .ui-table__resize-handle, .ui-data-grid__resize):focus-visible:not([data-separator="active"]) > .ui-resize-grip:not([data-state="active"]) { background: var(--foreground); transition: none; }
+@media (forced-colors: active) {
+  :is(.ui-resizable-handle, .ui-table__resize-handle, .ui-data-grid__resize):focus-visible:not([data-separator="active"]) > .ui-resize-grip:not([data-state="active"]) { background: Highlight; forced-color-adjust: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ui-resize-grip { transition: none; } }

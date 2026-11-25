@@ -1,0 +1,238 @@
+---
+title: "Tool approval"
+lede: "Review an operation and its approval or result state."
+crumb: "Tool approval"
+description: "Review an operation and its approval or result state."
+---
+
+import Demo, { ScopedApprovalDemo, ApprovalDemo, ApprovalWithComposerDemo, CancelledDemo, CompletedDemo, CustomResultDemo, FailureDemo, RunningDemo, PendingApprovalDemo, FailedApprovalDemo, ExpiredApprovalDemo, SubmittingApprovalDemo, LongApprovalDemo, MessageApprovalDemo, ApprovalAboveComposerDemo, ActivityApprovalDemo, FailedApprovalComposerDemo } from "@web/demos/library/tool";
+import { AiSdkAgentDemo, TanStackAgentDemo } from "@web/demos/library/agent-runtime";
+import runtimeSource from "@web/demos/library/agent-runtime.tsx?raw";
+import toolSource from "@web/demos/library/tool.tsx?raw";
+import toolCss from "@/components/ui/tool.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/tool.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="tool-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="tool-preview-1.css"><Demo /></Preview>
+
+## Design guidance
+
+Use Tool approval when an operation needs permission and Tool when readers need its execution details. Use Activity for a sequence of observable steps. Tool composes Activity row/disclosure parts backed by canonical Collapsible; Tool approval is a separate decision surface. Direct approval children stay visible when execution details are closed. Approval actions follow the review target at every width by default. Set `actionsPlacement="header"` only when inline prompt actions suit the composition; that option moves actions below the target in hosts at or below `22rem`. Deny and Allow disable while submitting or awaiting acknowledgement. Retry stays within the error region. Approved, denied, failed, and expired records remain honest; approval does not claim that execution succeeded. Errors use an alert region, and custom content keeps the caller's semantics.
+
+`MessageParts` renders a Tool summary by default. Supplying `part.input`/`part.output` does not automatically serialize payloads or render decision buttons. Use its caller-owned tool renderer with `ToolInput`, `ToolOutput`, Snippet and an independently reachable `ToolApproval` for the complete composition. Only expose content the application has validated for this reader.
+
+Use the [guarded runtime command](/docs/ai-runtime#identity) for native approval responses. Direct adapter `bindApproval` callers must provide `getCurrent` and their own context/duplicate protection. A fulfilled submission callback is not acknowledgement, approval is not execution, and a stopped reader is not proof of remote cancellation. Keep pending decisions outside a disclosure that could hide them. Generic confirmation belongs in Dialog/`AlertDialog`; clarification belongs in Questionnaire.
+
+Tool output can be present while `state="running"`; render it as a preview. `output-ready` means known final output. Error/cancellation takes precedence over retained content. See [subagent](/components/activity#subagents), [process](/components/activity#terminal) and [test result](/components/activity#test-results) compositions for these different host facts.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Tool approval, Permission confirmation.
+
+These names describe the approval state within Tool. The caller grants permission and executes the operation; approval is not execution.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="tool" />
+
+
+## Basic usage [#usage]
+
+The caller owns the decision state. Connect the callbacks to your application or runtime. An approved decision does not imply successful execution.
+
+<CodeBlock code={"import { useState } from \"react\";\nimport {\n  ToolApproval,\n  type ToolApprovalState,\n} from \"@/components/ui/tool-approval\";\n\nexport function SaveApproval() {\n  const [state, setState] = useState<ToolApprovalState>(\"pending\");\n  return (\n    <ToolApproval\n      approvalId=\"save-weekly-update\"\n      state={state}\n      prompt=\"Save weekly update?\"\n      onApprove={() => setState(\"approved\")}\n      onDeny={() => setState(\"denied\")}\n    >\n      docs/weekly-update.md\n    </ToolApproval>\n  );\n}"} language="tsx" />
+
+Execution has a separate lifecycle. Render only the safe input and output content your caller has; `Tool` does not execute operations or serialize those values.
+
+<CodeBlock code={"import { Tool, ToolInput, ToolOutput } from \"@/components/ui/tool\";\n\nexport function ToolExample() {\n  return (\n    <Tool name=\"Find receipt\" state=\"output-ready\">\n      <ToolInput>Order 4815</ToolInput>\n      <ToolOutput>Receipt details are ready for review.</ToolOutput>\n    </Tool>\n  );\n}"} language="tsx" />
+
+## Structures [#anatomy]
+
+<Structure items={[{"id": "tool-approval", "label": "ToolApproval", "code": true}, {"id": "tool", "label": "Tool (optional execution details)", "code": true, "children": [{"id": "tool-header", "label": "ToolHeader", "code": true}, {"id": "tool-input", "label": "ToolInput", "code": true}, {"id": "tool-output", "label": "ToolOutput", "code": true}, {"id": "tool-error", "label": "ToolError", "code": true}]}]} label="Tool and approval public parts" />
+
+`ToolApproval` can stand alone or attach to Composer. Tool groups optional execution details; a direct approval child stays visible outside its collapsed detail.
+
+## Examples [#examples]
+
+Review execution lifecycle first, then approval states, SDK integrations, and optional product compositions.
+
+
+### Running [#running]
+
+The running state names the operation and shows only caller-provided input.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="tool-running-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="tool-running-2.css"><RunningDemo /></Preview>
+
+
+### Result details [#completed]
+
+The quiet result summary opens only when the user asks to inspect the returned details.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="tool-result-details-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="tool-result-details-3.css"><CompletedDemo /></Preview>
+
+
+### Failure and retry [#failure]
+
+The error remains visible and retry is available only when the caller supplies it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="tool-failure-and-retry-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="tool-failure-and-retry-4.css"><FailureDemo /></Preview>
+
+
+### Cancelled [#cancelled]
+
+Cancelled operations remain readable and do not claim completion.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="tool-cancelled-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="tool-cancelled-5.css"><CancelledDemo /></Preview>
+
+
+### Custom result [#custom-result]
+
+Custom result content stays caller-rendered and is not serialized by Tool.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="tool-custom-result-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="tool-custom-result-6.css"><CustomResultDemo /></Preview>
+
+
+### Approval [#approval]
+
+Approval is a separate decision. Approve or deny updates the caller-owned record immediately.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="tool-approval-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="tool-approval-7.css"><ApprovalDemo /></Preview>
+
+
+### Standalone approval
+
+The decision remains visible without a disclosure.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="tool-standalone-approval-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="tool-standalone-approval-8.css"><PendingApprovalDemo /></Preview>
+
+### Submitting a decision
+
+Actions stay disabled until the caller acknowledges the decision.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="tool-submitting-a-decision-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="tool-submitting-a-decision-9.css"><SubmittingApprovalDemo /></Preview>
+
+### Approval failure and retry
+
+Retry returns to the pending request. A failed submission retains the request.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="tool-approval-failure-and-retry-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="tool-approval-failure-and-retry-10.css"><FailedApprovalDemo /></Preview>
+
+### Failed decision in the Composer layer [#approval-failed-composer]
+
+Retry the decision without implying that the operation has run.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="tool-failed-decision-in-the-composer-layer-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="tool-failed-decision-in-the-composer-layer-11.css"><FailedApprovalComposerDemo /></Preview>
+
+### Expired approval
+
+An expired request cannot send another decision.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="tool-expired-approval-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="tool-expired-approval-12.css"><ExpiredApprovalDemo /></Preview>
+
+### Long approval
+
+The affected path wraps while the two actions remain usable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="tool-long-approval-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="tool-long-approval-13.css"><LongApprovalDemo /></Preview>
+
+### Scoped approval choices [#approval-scopes]
+
+Scope choices use the same action group in every placement. Wide hosts keep it at the top right while the prompt flows around its actual size. Hosts at or below `22rem` put the group after the review content. Reading and keyboard order remain content-first at both sizes.
+
+The default Allow menu offers **Allow once** in every placement. `approveOptions` adds only choices the host can honor. This example records a local choice; your application owns permission storage and enforcement. The Vercel and TanStack examples use their supported one-time approval command.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="tool-scoped-approval-choices-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="tool-scoped-approval-choices-14.css"><ScopedApprovalDemo /></Preview>
+
+### Placement [#placement]
+
+`actionsPlacement="header"` is the default: actions share the title row and align right, with Allow last. Set `actionsPlacement="content"` to put them below the review content, aligned left with Allow first.
+
+#### Inside composer [#approval-composer]
+
+Place `ToolApproval` in `Composer.secondary`. The containing surface owns its padding; the approval adds no background or border. Its nested review surface uses an outline. Supply the decision question through `prompt` and the affected file or action through children.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="tool-inside-composer-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="tool-inside-composer-15.css"><ApprovalWithComposerDemo /></Preview>
+
+
+#### Outside composer [#approval-above-composer]
+
+The approval supplies its own compact outline card, with a subtle nested review surface. No additional Card wrapper is needed.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="tool-outside-composer-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="tool-outside-composer-16.css"><ApprovalAboveComposerDemo /></Preview>
+
+##### Approval in an agent message [#approval-message]
+
+Review the proposed email as part of the assistant response.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="tool-approval-in-an-agent-message-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="tool-approval-in-an-agent-message-17.css"><MessageApprovalDemo /></Preview>
+
+#### Inside activity [#approval-activity]
+
+Place the decision in `ActivityContent`. The branch keeps its left rail; the approval and its nested review surface use the same treatment as outside Composer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="tool-inside-activity-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="tool-inside-activity-18.css"><ActivityApprovalDemo /></Preview>
+
+## Integrations [#integrations]
+
+### Vercel AI SDK
+
+An actual installed SDK hook and deterministic native transport drive approval and output.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="tool-vercel-ai-sdk-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="tool-vercel-ai-sdk-19.css"><AiSdkAgentDemo /></Preview>
+
+### TanStack AI
+
+The TanStack v1 hook restores a native paused run and resolves a bound tool-approval interrupt. The local connection receives its native continuation; it calls no model or filesystem.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-20"].code} filename="tool-tanstack-ai-20.jsx" cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="tool-tanstack-ai-20.css"><TanStackAgentDemo /></Preview>
+
+## API reference [#api]
+
+`ToolState` is `"input-streaming" | "input-ready" | "approval-required" | "approval-resolved" | "running" | "output-ready" | "error" | "cancelled"`. A missing or unsupported runtime state displays “Unsupported state”; it does not imply completion. Explicit `name`, `state` and `error` override corresponding `part` fields.
+
+`Tool` accepts `open`, `defaultOpen` (default `false`) and `onOpenChange(open, details?)`. Pass `open` back from the callback when controlling the disclosure. Native attributes and its div ref are forwarded to Activity.
+
+`input` and `output`, including those in `part`, do not serialize or render data automatically. Put already-safe content in `ToolInput` and `ToolOutput` children; both omit their section when children are absent and forward native attributes and refs. `ToolError` renders caller children in an alert region. An `error` string supplies the fallback error region when no direct `ToolError` child is provided.
+
+<ApiTable caption="Tool execution properties" rows={[
+  {name:"part",type:'Pick<ToolPart, "name" | "state" | "input" | "output" | "error">',description:"Optional runtime data. Explicit name, state, and error props override the same fields in part. Payload fields are not rendered automatically."},
+  {name:"name",type:"string",description:"Operation label. Falls back to part.name, then Tool."},
+  {name:"state",type:"ToolState",description:"Declared lifecycle state. Falls back to part.state; absent or unsupported values show Unsupported state."},
+  {name:"input / output",type:"unknown",description:"Data only; it is not serialized or displayed. Render validated content as ToolInput or ToolOutput children."},
+  {name:"error",type:"string",description:"Error text fallback when there is no direct ToolError child."},
+  {name:"open / defaultOpen",type:"boolean",default:"false (uncontrolled)",description:"Controlled or initial detail disclosure state."},
+  {name:"onOpenChange",type:"(open: boolean, details?: unknown) => void",description:"Receives disclosure changes from the composed Activity; update open in controlled use."},
+  {name:"children",type:"ReactNode",description:"Optional ToolHeader, ToolInput, ToolOutput, ToolError, or direct ToolApproval children."},
+  {name:"native attributes / ref",type:"HTMLAttributes<HTMLDivElement>; Ref<HTMLDivElement>",description:"Forwarded to the Activity root, including its accessible name."}
+]} />
+
+<ApiTable caption="Tool parts" rows={[
+  {name:"ToolHeader.name / state",type:"string / ToolState | \"unknown\"",description:"Required operation label and lifecycle state for a caller-supplied header."},
+  {name:"ToolHeader.glyphState / icon",type:'"pending" | "active" | "complete" | "error" | "cancelled" / ReactNode',description:"Optional Activity marker state and replacement icon; header props otherwise follow ActivityTrigger."},
+  {name:"ToolInput / ToolOutput.children",type:"ReactNode",description:"Optional caller-rendered content. With no children, the section is omitted; native div attributes and refs are forwarded."},
+  {name:"ToolError.children",type:"ReactNode",description:"Optional error content; defaults to The tool failed. Native div attributes and ref are forwarded, with role=alert by default."}
+]} />
+
+<ApiTable caption="Tool approval properties" rows={[
+  {name:"state",type:'"pending" | "submitting" | "approved" | "denied" | "failed" | "expired"',default:"pending",description:"Caller-owned decision lifecycle. Pending decisions permit input; submitting keeps the decision actions visible and disabled while awaiting acknowledgement."},
+  {name:"approvalId",type:"string",description:"Request identity. A new ID invalidates late results from the previous decision; falls back to the root id."},
+  {name:"onApprove",type:"(optionId?: string) => void | Promise<void>",description:"Receives the selected option ID; without approveOptions it receives undefined. The caller owns authorization and persistence."},
+  {name:"onDeny / onRetry",type:"() => void | Promise<void>",description:"Caller-owned denial and failed-decision recovery callbacks."},
+  {name:"approveOptions",type:"readonly ToolApprovalOption[]",description:"Host-supplied unique IDs, labels and optional disabled flags. Undefined offers Allow once; an explicit empty list disables approval."},
+  {name:"error / approveLabel",type:"string / string",default:"— / Allow",description:"Optional error text and Allow button label."},
+  {name:"actionsPlacement",type:'"header" | "content"',default:"header",description:"Header places actions at the title’s right edge, with Allow last. Content places actions below the review target, aligned left with Allow first. DOM and keyboard order follow placement."},
+  {name:"layout",type:'"default" | "compact"',default:"default",description:"Sets data-layout on the approval section. The component stylesheet does not style either value; use it only as a caller-facing marker."},
+  {name:"prompt / children",type:"ReactNode / ReactNode",description:"Caller-owned decision question and affected content."},
+  {name:"disabled",type:"boolean",default:"false",description:"Disables approval and denial actions."},
+  {name:"native attributes / ref",type:"HTMLAttributes<HTMLDivElement>; Ref<HTMLDivElement>",description:"Forwarded to the approval section."}
+]} />
+
+Import decisions from `@/components/ui/tool-approval`. Existing `@/components/ui/tool` imports remain compatible. Tool names an execution; `ToolApproval` names the decision. Approval acknowledgement does not imply a successful result. AI SDK uses `bindApproval({ approvalId, addToolApprovalResponse, getCurrent })`; [TanStack v1](/docs/ai-runtime-tanstack#approval) uses `{ interrupt, getCurrent }` with the current native interrupt state. Both reject obsolete requests before dispatch; the host owns authorization and persistence.

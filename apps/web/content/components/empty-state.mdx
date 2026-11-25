@@ -1,0 +1,108 @@
+---
+title: "Empty state"
+lede: "Explain why a view is empty and offer a useful next action."
+crumb: "Empty state"
+description: "Explain why a view is empty and offer a useful next action."
+---
+
+import Demo, { BasicEmptyStateDemo, EmptyStateWithMediaDemo, EmptyStateWithActionDemo, CenteredEmptyStateDemo, StartEmptyStateDemo, PlainMediaEmptyStateDemo, SearchEmptyStateDemo, RetryEmptyStateDemo } from "@web/demos/ui/empty-state";
+import source from "@web/demos/ui/empty-state.tsx?raw";
+import examplesCss from "@web/demos/ui/empty-state-examples.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/empty-state.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="empty-state-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="empty-state-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#guidance]
+
+Explain the missing content and offer a relevant next step. These examples keep the empty state visible; your application owns the actions and their results.
+
+Content is centered by default. The regular-weight heading uses the Input font size; the secondary description uses the default Field label size. Match `headingLevel` to the surrounding page hierarchy. Media is decorative; put meaningful information in the title or description.
+
+<span id="title-size"></span>
+
+Set `titleSize` to use a different heading size. The heading stays regular weight.
+
+## Installation [#installation]
+
+<RegistryInstall item="empty-state" />
+
+An empty state can use a Ghost UI Spirit for a quiet welcome. Keep the default empty state neutral. [Spirit expressions](/brand/characters#emotions) shows which expressions fit each state.
+
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { EmptyState } from \"@/components/ui/empty-state\";\n\nexport function EmptyStateExample() {\n  return (\n    <EmptyState\n      title=\"Add context to your project\"\n      description=\"Give your assistant documents and notes to reference in its answers.\"\n    />\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+`EmptyState` is a compact shell with a required `title` and optional `description`, `media`, and caller-owned `action` slots.
+
+## Examples [#examples]
+
+### Alignment [#alignment]
+
+#### Centered [#centered]
+
+The default alignment centers the media, text, and actions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="empty-state-centered-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="empty-state-centered-2.css"><CenteredEmptyStateDemo /></Preview>
+
+#### Start aligned [#start]
+
+Use `align="start"` to match the reading edge of nearby content.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="empty-state-start-aligned-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="empty-state-start-aligned-3.css"><StartEmptyStateDemo /></Preview>
+
+### Empty state composition [#composition]
+
+#### Empty state basic [#basic]
+
+Use a title and description to explain the missing content.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="empty-state-empty-state-basic-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="empty-state-empty-state-basic-4.css"><BasicEmptyStateDemo /></Preview>
+
+#### With media [#media]
+
+Add decorative media to support the message. Direct SVG icons use the same size and stroke as Input group icons, inside a subtle surface. Images and custom media keep their own dimensions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="empty-state-with-media-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="empty-state-with-media-5.css"><EmptyStateWithMediaDemo /></Preview>
+
+#### Icon without a background [#plain-media]
+
+Set `mediaBackground={false}` to show the icon without its subtle surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="empty-state-icon-without-a-background-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="empty-state-icon-without-a-background-6.css"><PlainMediaEmptyStateDemo /></Preview>
+
+#### With an action [#action]
+
+Offer a next step that leads to content. The caller owns the action and its result.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="empty-state-with-an-action-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="empty-state-with-an-action-7.css"><EmptyStateWithActionDemo /></Preview>
+
+### Use cases [#use-cases]
+
+<span id="result"></span>
+
+#### Search results [#search]
+
+Let people revise their query when no conversations match. Compose Input group and a search button in the `action` slot.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="empty-state-search-results-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="empty-state-search-results-8.css"><SearchEmptyStateDemo /></Preview>
+
+#### Recovery and navigation [#retry]
+
+Offer a primary recovery action and a secondary route back to the project.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="empty-state-recovery-and-navigation-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="empty-state-recovery-and-navigation-9.css"><RetryEmptyStateDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Empty state properties" rows={[{name:"title",type:"ReactNode",description:"Required heading."},{name:"description",type:"ReactNode",description:"Optional supporting copy in the secondary text color."},{name:"media",type:"ReactNode",description:"Optional decorative media. Direct SVG icons inherit shared icon geometry."},{name:"mediaBackground",default:"true",type:"boolean",description:"Shows a subtle background for a direct SVG icon; does not affect other media."},{name:"action",type:"ReactNode",description:"Optional caller-owned buttons, search form, or command trigger."},{name:"titleSize",default:"var(--font-size-base)",type:"CSSProperties['fontSize']",description:"Heading font size. Accepts a pixel number or CSS size string."},{name:"headingLevel",default:"2",type:"2 | 3",description:"Selects the heading element."},{name:"align",default:"center",type:"'start' | 'center'",description:"Aligns the content."},{name:"size",default:"base",type:"'sm' | 'base'",description:"Sets vertical padding without changing text size."},{name:"HTML div attributes",type:"HTMLAttributes<HTMLDivElement>",description:"Forwarded to the root element."}]} />

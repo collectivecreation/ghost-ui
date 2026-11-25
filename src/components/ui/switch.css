@@ -1,0 +1,1 @@
+.ui-switch-row[data-align="start"] > .ui-switch { margin-block-start: calc((var(--space-5) - 18px) / 2); }

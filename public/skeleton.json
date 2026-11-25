@@ -1,0 +1,26 @@
+{
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "Reserve stable geometry while content loads.",
+  "registryDependencies": [
+    "ghost-tokens",
+    "foundation"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/skeleton.tsx",
+      "type": "registry:ui",
+      "target": "@ui/skeleton.tsx",
+      "content": "import \"./foundation.css\";\nimport * as React from 'react'\nimport './skeleton.css'\n\nexport type SkeletonProps = React.ComponentPropsWithoutRef<'div'> & { variant?: 'text' | 'circle' | 'rectangle'; animation?: 'pulse' | 'none' }\nexport const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(function Skeleton({ variant = 'text', animation = 'pulse', className, ...props }, ref) {\n  return <div {...props} ref={ref} aria-hidden=\"true\" data-variant={variant} data-animation={animation} className={`ui-skeleton${className ? ' ' + className : ''}`} />\n})\nexport default Skeleton\n"
+    },
+    {
+      "path": "src/components/ui/skeleton.css",
+      "type": "registry:ui",
+      "target": "@ui/skeleton.css",
+      "content": ".ui-skeleton{box-sizing:border-box;display:block;flex:0 0 auto;min-width:0;background:var(--border);border-radius:var(--radius-sm);animation:ui-skeleton-pulse 1.6s ease-in-out infinite}\n.ui-skeleton[data-variant=text]{height:12px}\n.ui-skeleton[data-variant=circle]{width:28px;height:28px;border-radius:50%}\n.ui-skeleton[data-variant=rectangle]{height:120px;border-radius:var(--radius-lg)}\n.ui-skeleton[data-animation=none]{animation:none}\n@keyframes ui-skeleton-pulse{50%{opacity:.45}}\n@media(prefers-reduced-motion:reduce){.ui-skeleton{animation:none}}\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

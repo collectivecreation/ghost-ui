@@ -1,0 +1,10 @@
+// apps/web/src/demos/ui/date-input.tsx
+import { DateInput } from "@/components/ui/date-input";
+function DateInputIsoDemo() {
+  return <DateInput label="Review date" dateFormat="YYYY-MM-DD" defaultValue="2026-10-21" />;
+}
+var stdin_default = DateInputIsoDemo;
+export {
+  DateInputIsoDemo,
+  stdin_default as default
+};

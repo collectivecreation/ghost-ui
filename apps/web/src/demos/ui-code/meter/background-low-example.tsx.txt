@@ -1,0 +1,7 @@
+import { LayerCard } from "@/components/ui/layer-card";
+import { Meter } from "@/components/ui/meter";
+import "./meter-example.css";
+function BackgroundLowExample() {
+    return <LayerCard.Primary className="four-meter-surface" density="compact" style={{ padding: "var(--space-3)" }} render={<Meter.Background value={800} max={10000} label="Monthly usage"/>}><div className="four-meter-surface__row"><div><span>Monthly usage</span><span>9,200 available · Renews 1 Nov</span></div><span>800 / 10,000 credits</span></div></LayerCard.Primary>;
+}
+export default function Example() { return <BackgroundLowExample />; }

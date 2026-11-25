@@ -1,0 +1,33 @@
+{
+  "name": "label",
+  "type": "registry:ui",
+  "title": "Label",
+  "description": "Associate a visible name with a native form control.",
+  "registryDependencies": [
+    "ghost-tokens",
+    "input-appearance-internal",
+    "foundation"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/label.tsx",
+      "type": "registry:ui",
+      "target": "@ui/label.tsx",
+      "content": "\"use client\";\n\nimport \"./foundation.css\";\nimport * as React from 'react'\nimport './label.css'\nimport { labelPresentationAttributes, labelPresentationClassName } from './internal/label-presentation'\nimport { InputAppearanceContext, type InputSurfaceVariant } from './internal/input-appearance'\n\nexport type LabelProps = React.ComponentPropsWithoutRef<'label'> & { variant?: InputSurfaceVariant; required?: boolean; optional?: boolean; disabled?: boolean; invalid?: boolean }\nexport const Label = React.forwardRef<HTMLLabelElement, LabelProps>(function Label({ required = false, optional = false, variant, disabled: disabledProp, invalid: invalidProp, className, ...props }, ref) {\n  const appearance = React.useContext(InputAppearanceContext)\n  const disabled = disabledProp ?? appearance.disabled ?? false\n  const invalid = invalidProp ?? appearance.invalid ?? false\n  return <label {...props} ref={ref} {...labelPresentationAttributes({ required, optional })} data-variant={variant ?? appearance.variant} data-disabled={disabled || undefined} data-invalid={invalid || undefined} className={labelPresentationClassName(className)} />\n})\nexport default Label\n"
+    },
+    {
+      "path": "src/components/ui/label.css",
+      "type": "registry:ui",
+      "target": "@ui/label.css",
+      "content": ".ui-form-label{display:inline-flex;max-width:100%;align-items:baseline;gap:calc(var(--space-1) * 1.5);color:var(--foreground);font-family:var(--font-sans,\"IBM Plex Sans\",sans-serif);font-size:var(--font-size-xs);font-weight:var(--font-weight-regular);line-height:var(--space-5);margin:0;overflow-wrap:anywhere}\n.ui-form-label[data-disabled]{color:var(--muted-foreground)}\n.ui-form-label[data-invalid]{color:var(--destructive)}\n.ui-form-label[data-required]::after{content:'*';color:var(--destructive)}\n.ui-form-label[data-optional]::after{content:'(optional)';color:var(--muted-foreground);font-size:var(--font-size-xs);font-weight:var(--font-weight-regular)}\n.ui-form-label[data-variant][data-disabled]{color:var(--muted-foreground)}\n"
+    },
+    {
+      "path": "src/components/ui/internal/label-presentation.ts",
+      "type": "registry:ui",
+      "target": "@ui/internal/label-presentation.ts",
+      "content": "export type LabelPresentationOptions = {\n  required?: boolean;\n  optional?: boolean;\n};\n\nexport type LabelClassName<State = unknown> =\n  | string\n  | ((state: State) => string | undefined)\n  | undefined;\n\n/** Shared class and visual-indicator contract for native and contextual labels. */\nexport function labelPresentationClassName(className: string | undefined): string;\nexport function labelPresentationClassName<State>(\n  className: ((state: State) => string | undefined) | undefined,\n  legacyClassName?: string,\n): (state: State) => string;\nexport function labelPresentationClassName<State>(\n  className: LabelClassName<State>,\n  legacyClassName?: string,\n): LabelClassName<State>;\nexport function labelPresentationClassName<State>(\n  className: LabelClassName<State>,\n  legacyClassName?: string,\n): string | ((state: State) => string) {\n  const compose = (value: string | undefined) =>\n    [legacyClassName, \"ui-form-label\", value].filter(Boolean).join(\" \");\n\n  return typeof className === \"function\"\n    ? (state: State) => compose(className(state))\n    : compose(className);\n}\n\nexport function labelPresentationAttributes({\n  required = false,\n  optional = false,\n}: LabelPresentationOptions) {\n  return {\n    \"data-required\": required || undefined,\n    \"data-optional\": !required && optional || undefined,\n  } as const;\n}\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

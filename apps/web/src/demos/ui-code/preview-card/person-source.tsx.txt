@@ -1,0 +1,9 @@
+import "./preview-card-example.css"
+
+function PersonContent() {
+  return <div className="four-preview-card-content"><div className="four-preview-card-person"><span className="four-preview-card-avatar" aria-hidden="true">AL</span><div><strong>Alex Lee</strong><span className="ui-hint">Product designer</span><span className="ui-hint">Jakarta · UTC+7</span></div></div><span className="four-preview-card-domain ui-hint">Available today · 09:00–17:00</span></div>;
+}
+
+function PersonSource() { return <article className="four-preview-card-destination"><PersonContent /><p>Alex’s role, timezone, and project availability are available from the team directory.</p></article>; }
+
+export default function Example() { return <PersonSource /> }

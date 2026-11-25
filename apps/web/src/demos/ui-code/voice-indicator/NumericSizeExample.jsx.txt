@@ -1,0 +1,13 @@
+import "./voice-indicator-examples.css";
+
+
+
+
+
+import { VoiceIndicator } from "@/components/ui/voice-indicator";
+function NumericSizeExample() {
+  return <div className="voice-example__custom"><VoiceIndicator state="thinking" size={72} /><div><strong>Ask about this page</strong><p>Preparing a reply about your onboarding flow.</p></div></div>;
+}
+export {
+  NumericSizeExample as default
+};

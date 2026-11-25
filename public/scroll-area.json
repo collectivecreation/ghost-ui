@@ -1,0 +1,29 @@
+{
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "ScrollArea",
+  "description": "ScrollArea provides its canonical documented behavior.",
+  "dependencies": [
+    "@base-ui/react@1.8.0"
+  ],
+  "registryDependencies": [
+    "ghost-tokens",
+    "foundation",
+    "base-styled"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/scroll-area.tsx",
+      "type": "registry:component",
+      "target": "@ui/scroll-area.tsx",
+      "content": "\"use client\";\n\nimport { ScrollArea as BaseScrollArea } from \"@base-ui/react/scroll-area\";\nimport type { ComponentPropsWithRef } from \"react\";\n\nimport { styled } from \"./base-styled\";\nimport \"./scroll-area.css\";\n\nconst ScrollAreaRoot = /* @__PURE__ */ styled(BaseScrollArea.Root, \"ui-scroll\");\n\nfunction Root({ scrollbar, ...props }: ComponentPropsWithRef<typeof ScrollAreaRoot> & {\n  scrollbar?: \"thumb\" | \"hidden\";\n}) {\n  return <ScrollAreaRoot {...props} data-scrollbar={scrollbar} />;\n}\n\nexport const ScrollArea = {\n  ...BaseScrollArea,\n  Root,\n  Viewport: /* @__PURE__ */ styled(BaseScrollArea.Viewport, \"ui-scroll-viewport\"),\n  Scrollbar: /* @__PURE__ */ styled(BaseScrollArea.Scrollbar, \"ui-scrollbar\"),\n  Thumb: /* @__PURE__ */ styled(BaseScrollArea.Thumb, \"ui-scroll-thumb\"),\n  Corner: /* @__PURE__ */ styled(BaseScrollArea.Corner, \"ui-scroll-corner\"),\n};\n"
+    },
+    {
+      "path": "src/components/ui/scroll-area.css",
+      "type": "registry:file",
+      "target": "@ui/scroll-area.css",
+      "content": ".ui-scroll-fade > .ui-scroll-viewport {\n  mask-image: linear-gradient(to bottom, transparent, black 18px, black calc(100% - 18px), transparent);\n  -webkit-mask-image: linear-gradient(to bottom, transparent, black 18px, black calc(100% - 18px), transparent);\n}\n\n.ui-scroll-corner {\n  background: var(--background);\n}\n\n.ui-scroll[data-scrollbar=\"thumb\"] > :is(.ui-scrollbar, .ui-scroll-corner) {\n  background: transparent;\n}\n\n.ui-scroll[data-scrollbar=\"hidden\"] > :is(.ui-scrollbar, .ui-scroll-corner) {\n  display: none;\n}\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

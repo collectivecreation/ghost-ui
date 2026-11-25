@@ -1,0 +1,22 @@
+.ui-loader{display:inline-block;flex:0 0 auto;color:inherit}
+.ui-loader__spinner{transform-box:view-box;transform-origin:50% 50%;animation:ui-loader-rotate .8s linear infinite}
+.ui-loader__track{stroke:currentColor;stroke-width:2;opacity:.2}
+.ui-loader__arc{stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ui-loader__segment{fill:currentColor;opacity:.2;animation:ui-loader-fade 1s linear infinite}
+@keyframes ui-loader-rotate{to{transform:rotate(360deg)}}
+@keyframes ui-loader-fade{from{opacity:1}to{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.ui-loader__spinner,.ui-loader__segment{animation:none}}
+.ui-typing-dots{display:inline-flex;align-items:center;gap:.3em;vertical-align:middle;flex-shrink:0}
+.ui-typing-dots>span{display:inline-block;width:.3em;height:.3em;border-radius:50%;aspect-ratio:1/1;background:currentColor;flex-shrink:0;animation:ui-typing-bounce 1.2s cubic-bezier(.4, 0, .2, 1) infinite backwards}
+.ui-typing-dots>span:nth-child(2){animation-delay:120ms}
+.ui-typing-dots>span:nth-child(3){animation-delay:240ms}
+@keyframes ui-typing-bounce{0%,30%,100%{translate:0 0;opacity:.25}15%{translate:0 -.28em;opacity:1}}
+.ui-ellipsis{display:inline-flex;gap:0}
+.ui-ellipsis>span{display:inline-block;min-width:.18em;animation:ui-ellipsis-steps-1 1.2s steps(1, end) infinite}
+.ui-ellipsis>span:nth-child(2){animation-name:ui-ellipsis-steps-2}
+.ui-ellipsis>span:nth-child(3){animation-name:ui-ellipsis-steps-3}
+/* Hide glyphs as well as ink so a parent text-clipped shimmer cannot paint hidden periods. */
+@keyframes ui-ellipsis-steps-1{0%,50%{visibility:visible}75%,100%{visibility:hidden}}
+@keyframes ui-ellipsis-steps-2{0%{visibility:hidden}25%,50%{visibility:visible}75%,100%{visibility:hidden}}
+@keyframes ui-ellipsis-steps-3{0%,25%{visibility:hidden}50%{visibility:visible}75%,100%{visibility:hidden}}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.ui-typing-dots>span,.ui-ellipsis>span{animation:none;opacity:1;translate:0 0;visibility:visible}}

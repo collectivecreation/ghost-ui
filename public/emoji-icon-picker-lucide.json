@@ -1,0 +1,21 @@
+{
+  "name": "emoji-icon-picker-lucide",
+  "type": "registry:lib",
+  "title": "Emoji Icon Picker Lucide provider",
+  "description": "Emoji Icon Picker Lucide provider. Canonical Emoji Icon Picker owner.",
+  "dependencies": [
+    "lucide-react@0.561.0"
+  ],
+  "registryDependencies": [
+    "emoji-icon-picker-provider"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/emoji-icon-picker-lucide.tsx",
+      "type": "registry:ui",
+      "target": "@ui/emoji-icon-picker-lucide.tsx",
+      "content": "import type { LucideIcon, LucideProps } from \"lucide-react\";\nimport type { EmojiIconContent } from \"../../lib/emoji-icon-picker\";\nimport { createEmojiIconProvider } from \"./emoji-icon-picker-provider\";\n\nexport interface LucideEmojiIconDefinition {\n  name: string;\n  label: string;\n  icon: LucideIcon;\n  /** Use the icon library's metadata; the first category owns its grid group. */\n  categories?: readonly string[];\n  tags?: readonly string[];\n}\n\n/** Static imports only. The caller chooses its icon collection and metadata. */\nexport function createLucideEmojiIconProvider(\n  definitions: readonly LucideEmojiIconDefinition[],\n) {\n  const provider = createEmojiIconProvider<LucideProps>({\n    id: \"lucide\",\n    definitions: definitions.map(({ name, label, icon: Icon, categories, tags }) => ({\n      name,\n      label,\n      categories,\n      tags,\n      style: \"outline\",\n      corners: \"round\",\n      render(props, content) {\n        const iconContent = content as Extract<EmojiIconContent, { type: \"icon\" }>;\n        const supported =\n          (!iconContent.style || iconContent.style === \"outline\") &&\n          (!iconContent.corners || iconContent.corners === \"round\") &&\n          iconContent.weight === undefined;\n        if (!supported) return null;\n        const stroke =\n          props.strokeWidth ?? iconContent.strokeWidth ?? \"var(--icon-stroke)\";\n        const size = Number(props.size ?? 24);\n        const width =\n          props.absoluteStrokeWidth && Number.isFinite(size) && size > 0\n            ? typeof stroke === \"number\"\n              ? (stroke * 24) / size\n              : `calc(${stroke} * ${24 / size})`\n            : stroke;\n        return (\n          <Icon\n            aria-hidden=\"true\"\n            {...props}\n            strokeWidth={props.strokeWidth ?? iconContent.strokeWidth}\n            style={{ strokeWidth: width, ...props.style }}\n          />\n        );\n      },\n    })),\n    capabilities: {\n      strokeWidth: true,\n      absoluteStrokeWidth: true,\n      styles: [\"outline\"],\n      corners: [\"round\"],\n    },\n  });\n  return {\n    ...provider,\n    renderIcon(\n      content: EmojiIconContent,\n      props: LucideProps = {},\n    ) {\n      return provider.renderIcon(content, props);\n    },\n  };\n}\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

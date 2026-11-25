@@ -1,0 +1,13 @@
+.web-progress-background-demo {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .ui-snippet-preview-stage:has(.web-progress-background-demo) {
+    aspect-ratio: auto;
+  }
+
+  .ui-snippet-preview-demo:has(.web-progress-background-demo) {
+    width: 90%;
+  }
+}

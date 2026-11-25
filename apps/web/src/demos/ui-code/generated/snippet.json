@@ -1,0 +1,103 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L19",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <Snippet\n      value=\"npm run design-tokens\"\n      language=\"bash\"\n      className=\"snippet-basic-demo\"\n    />\n  );\n}\n",
+    "css": "/* apps/web/src/demos/ui/snippet-examples.css */\n.snippet-basic-demo {\n  width: 24rem;\n  max-width: 100%;\n}\n",
+    "filename": "snippet-preview-1.jsx",
+    "cssFilename": "snippet-preview-1.css"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L53",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <Snippet\n      value=\"npm run design-tokens\"\n      language=\"bash\"\n      className=\"snippet-basic-demo\"\n    />\n  );\n}\n",
+    "css": "/* apps/web/src/demos/ui/snippet-examples.css */\n.snippet-basic-demo {\n  width: 24rem;\n  max-width: 100%;\n}\n",
+    "filename": "snippet-snippet-basic-value-2.jsx",
+    "cssFilename": "snippet-snippet-basic-value-2.css"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L59",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <Snippet\n      variant=\"block\"\n      value={\"const tokens = await loadDesignTokens();\\napplyTheme(tokens);\"}\n      language=\"tsx\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-block-code-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L65",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <Snippet\n      variant=\"block\"\n      contentType=\"text\"\n      title=\"Release note\"\n      value=\"The component is ready for review.\\nCheck the narrow layout before merge.\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-text-content-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L75",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <p>\n      {\"Run \"}\n      <Snippet\n        variant=\"inline\"\n        inlineCopy=\"inline\"\n        value=\"npm run typecheck\"\n        language=\"bash\"\n      />\n      {\" before opening a pull request.\"}\n    </p>\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-inline-copy-button-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L81",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <p>\n      {\"Run \"}\n      <Snippet\n        variant=\"inline\"\n        inlineCopy=\"floating\"\n        copyVisibility=\"hover\"\n        value=\"npm run typecheck\"\n        language=\"bash\"\n      />\n      {\" before opening a pull request.\"}\n    </p>\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-floating-inline-copy-button-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L91",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <Snippet\n      value=\"npm run design-tokens\"\n      language=\"bash\"\n      copyVisibility=\"hover\"\n      className=\"snippet-basic-demo\"\n    />\n  );\n}\n",
+    "css": "/* apps/web/src/demos/ui/snippet-examples.css */\n.snippet-basic-demo {\n  width: 24rem;\n  max-width: 100%;\n}\n",
+    "filename": "snippet-copy-on-hover-7.jsx",
+    "cssFilename": "snippet-copy-on-hover-7.css"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L101",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <Snippet\n      variant=\"block\"\n      appearance=\"outline\"\n      title=\"Terminal · ghost-ui\"\n      value=\"npm run typecheck\"\n      language=\"bash\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-outline-appearance-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L107",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <>\n      <Snippet\n        variant=\"block\"\n        title=\"Deployment\"\n        value=\"Preview is ready.\"\n        headerSeparator={false}\n      />\n    </>\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-header-divider-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L117",
+    "assetsHref": "",
+    "code": "import { Terminal } from \"lucide-react\";\nimport { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <Snippet\n      variant=\"block\"\n      title=\"API request\"\n      icon={<Terminal size={14} />}\n      sources={[\n        {\n          id: \"curl\",\n          label: \"cURL\",\n          value: \"curl https://api.example.com/tasks\",\n          language: \"bash\",\n        },\n        {\n          id: \"javascript\",\n          label: \"JavaScript\",\n          value: 'await fetch(\"https://api.example.com/tasks\");',\n          language: \"javascript\",\n        },\n      ]}\n      value=\"\"\n      language=\"bash\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-multiple-sources-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L127",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <Snippet\n      variant=\"block\"\n      title=\"Response payload\"\n      value={\n        '{\\n  \"task\": \"Review onboarding flow\",\\n  \"status\": \"backlog\",\\n  \"assignee\": null,\\n  \"labels\": [\"product\", \"design\"],\\n  \"createdAt\": \"2026-10-09T09:00:00Z\"\\n}'\n      }\n      language=\"json\"\n      collapsible\n      initialLines={3}\n      maxExpandedLines={8}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-truncated-content-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L133",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <Snippet\n      variant=\"block\"\n      title=\"Deploy preview\"\n      value={\n        'await deployPreview({\\n  branch: \"feature/settings\",\\n  region: \"us-west\"\\n});'\n      }\n      language=\"typescript\"\n      collapsible\n      collapseMode=\"hide\"\n      expandLabel=\"View Code\"\n      collapseLabel=\"Collapse\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-hidden-source-12.jsx"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L139",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return <Snippet variant=\"block\" title=\"No source\" value=\"\" />;\n}\n",
+    "css": "",
+    "filename": "snippet-empty-value-13.jsx"
+  },
+  "preview-14": {
+    "sourcePath": "apps/web/content/components/snippet.mdx#L145",
+    "assetsHref": "",
+    "code": "import { Snippet } from \"@/components/ui/snippet\";\n\nexport default function Example() {\n  return (\n    <Snippet\n      variant=\"block\"\n      title=\"Deployment command\"\n      value=\"npm run deploy:preview\"\n      language=\"bash\"\n      onCopy={async () => {\n        throw new Error(\"Clipboard unavailable\");\n      }}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-copy-failure-14.jsx"
+  }
+}

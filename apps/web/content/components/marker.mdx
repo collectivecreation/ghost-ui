@@ -1,0 +1,139 @@
+---
+title: "Marker"
+lede: "Mark a conversation boundary or event without turning it into a message."
+crumb: "Marker"
+description: "Mark a conversation boundary or event without turning it into a message."
+---
+
+import MarkerDemo, { AgentJoinedDemo, AgentLeftDemo, CompletionNoteDemo, ConversationEndedDemo, ConversationStartedDemo, DateSeparatorDemo, HandoffDemo, HandoffNoteDemo, LastConversationDemo, LastReadDemo, LongParticipantDemo, PersonJoinedDemo, PersonLeftDemo, TimeDemo, UnreadDemo, WorkingStatusDemo } from "@web/demos/library/marker";
+import markerCss from "@/components/ui/marker.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { CodeBlock } from "@web/docs/CodeBlock";
+import { Preview } from "@web/docs/Preview";
+import { Snippet } from "@web/docs/Snippet";
+import { Terminal } from "lucide-react";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/marker.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="marker-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="marker-preview-1.css"><MarkerDemo /></Preview>
+
+The handoff action sits inside the assistant message. Selecting “Talk to a human agent” shows a 900 ms connecting status, then adds Rina to the conversation. The application owns real handoff policy and transport.
+
+## Design guidance
+
+Use Marker for short transcript boundaries and events such as a date, unread count, participant change, or handoff. Use [Message](/components/message) for authored conversation content. `kind` records caller-owned event meaning; it does not create event text. The default presentation puts decorative rules on both sides. Choose `variant="note"` to omit the rules. Status content is caller-owned and uses `role="status"` unless the caller overrides it.
+
+## Installation [#installation]
+
+<RegistryInstall item="marker" />
+
+<Snippet variant="block" title="Source files" icon={<Terminal size={16} />} value={"src/components/ui/marker.tsx\nsrc/components/ui/marker.css"} contentType="text" />
+
+
+Import `foundation.css` once after shared tokens when using foundation styles.
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Marker } from \"@/components/ui/marker\";\n\nexport function MarkerExample() {\n  return <Marker kind=\"date\">Today</Marker>;\n}"} language="tsx" />
+
+## Structures [#anatomy]
+
+<Structure items={[{"id":"marker","label":"Marker","code":true,"children":[{"id":"marker-content","label":"MarkerContent (optional explicit wrapper)","code":true}]}]} label="Marker public parts" />
+
+Marker wraps plain children in optional `MarkerContent`; use it explicitly when you need span attributes or a ref. It renders two decorative `Separator` parts except with `variant="note"`. `kind` identifies caller-owned event meaning, while `variant` selects appearance. A bare Marker has `kind="note"` and the separator presentation. Explicit `variant="separator"` defaults to `kind="date"`; explicit `variant="status"` defaults to `kind="status"`. The `status` kind keeps status semantics with any explicit variant, unless the caller overrides `role`.
+
+## Examples [#examples]
+
+### Time and history boundaries [#conversation-semantics]
+
+#### Time marker
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="marker-time-marker-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="marker-time-marker-2.css"><TimeDemo /></Preview>
+
+#### Date boundary [#date-separator]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="marker-date-boundary-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="marker-date-boundary-3.css"><DateSeparatorDemo /></Preview>
+
+#### Previous conversation boundary
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="marker-previous-conversation-boundary-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="marker-previous-conversation-boundary-4.css"><LastConversationDemo /></Preview>
+
+### Read boundaries
+
+#### Last-read marker
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="marker-last-read-marker-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="marker-last-read-marker-5.css"><LastReadDemo /></Preview>
+
+#### Unread count
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="marker-unread-count-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="marker-unread-count-6.css"><UnreadDemo /></Preview>
+
+### Participant events
+
+#### Person joined
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="marker-person-joined-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="marker-person-joined-7.css"><PersonJoinedDemo /></Preview>
+
+#### Agent joined
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="marker-agent-joined-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="marker-agent-joined-8.css"><AgentJoinedDemo /></Preview>
+
+#### Person left
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="marker-person-left-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="marker-person-left-9.css"><PersonLeftDemo /></Preview>
+
+#### Agent left
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="marker-agent-left-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="marker-agent-left-10.css"><AgentLeftDemo /></Preview>
+
+### Conversation events
+
+#### Human handoff
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="marker-human-handoff-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="marker-human-handoff-11.css"><HandoffDemo /></Preview>
+
+#### Conversation started
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="marker-conversation-started-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="marker-conversation-started-12.css"><ConversationStartedDemo /></Preview>
+
+#### Conversation ended
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="marker-conversation-ended-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="marker-conversation-ended-13.css"><ConversationEndedDemo /></Preview>
+
+### Notes and status
+
+#### Caller-defined note
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="marker-caller-defined-note-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="marker-caller-defined-note-14.css"><HandoffNoteDemo /></Preview>
+
+#### Caller-owned status [#working-status]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="marker-caller-owned-status-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="marker-caller-owned-status-15.css"><WorkingStatusDemo /></Preview>
+
+#### Plain note variant [#completion-note]
+
+<span id="handoff-note" className="doc-heading-alias" aria-hidden="true" />
+
+Use the explicit note presentation when the content should read as a plain line without rules.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="marker-plain-note-variant-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="marker-plain-note-variant-16.css"><CompletionNoteDemo /></Preview>
+
+#### Long participant label [#long-participant-name]
+
+Long participant names wrap inside the available conversation width, including unbroken strings.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="marker-long-participant-label-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="marker-long-participant-label-17.css"><LongParticipantDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Marker properties" rows={[
+  { name: "variant", type: "'note' | 'separator' | 'status'", default: "kind === 'status' ? 'status' : 'separator'", description: "Selects appearance. Explicit `note` omits the decorative rules.", required: false },
+  { name: "kind", type: "'note' | 'status' | 'time' | 'date' | 'last-conversation' | 'last-read' | 'unread' | 'person-joined' | 'agent-joined' | 'person-left' | 'agent-left' | 'handoff' | 'conversation-started' | 'conversation-ended'", default: "'note' (or 'date'/'status' for explicit separator/status variant)", description: "Preserves caller-owned event meaning.", required: false },
+  { name: "label", type: "string", description: "Sets `aria-label` when supplied.", required: false },
+  { name: "children", type: "ReactNode", description: "Caller-owned content. Empty and whitespace-only content renders nothing; numeric zero remains visible.", required: false },
+  { name: "native div props and ref", type: "HTMLDivElement attributes + ref", description: "Forwarded to the root. The caller's `role` overrides the default `status` role for kind `status`.", required: false },
+  { name: "MarkerContent", type: "span props + ref", description: "Wraps content automatically; use explicitly for span attributes or a ref.", required: false }
+]} />

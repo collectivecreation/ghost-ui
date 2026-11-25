@@ -1,0 +1,44 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/pagination.mdx#L20",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Pagination } from \"@/components/ui/pagination\";\n\nexport default function Example() {\n  const [page, setPage] = useState(2);\n  return <Pagination page={page} pageCount={8} onPageChange={setPage} />;\n}\n",
+    "css": "",
+    "filename": "pagination-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/pagination.mdx#L48",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Pagination } from \"@/components/ui/pagination\";\n\nexport default function Example() {\n  const [page, setPage] = useState(2);\n  return <Pagination page={page} pageCount={8} onPageChange={setPage} />;\n}\n",
+    "css": "",
+    "filename": "pagination-numbered-and-compact-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/pagination.mdx#L50",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Pagination } from \"@/components/ui/pagination\";\n\nexport default function Example() {\n  const [page, setPage] = useState(2);\n  return (\n    <Pagination\n      page={page}\n      pageCount={8}\n      onPageChange={setPage}\n      variant=\"compact\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "pagination-numbered-and-compact-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/pagination.mdx#L56",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Pagination } from \"@/components/ui/pagination\";\n\nexport default function Example() {\n  const [page, setPage] = useState(2);\n  return (\n    <Pagination\n      page={page}\n      pageCount={8}\n      onPageChange={setPage}\n      variant=\"previous-next\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "pagination-previous-and-next-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/pagination.mdx#L62",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Pagination } from \"@/components/ui/pagination\";\n\nexport default function Example() {\n  const [page, setPage] = useState(2);\n  return <Pagination page={page} pageCount={48} onPageChange={setPage} />;\n}\n",
+    "css": "",
+    "filename": "pagination-jump-to-a-page-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/pagination.mdx#L76",
+    "assetsHref": "",
+    "code": "import { Pagination } from \"@/components/ui/pagination\";\n\nexport default function Example() {\n  return (\n    <Pagination.Navigation\n      previous={{\n        href: \"/components/table-of-contents\",\n        label: \"Table of contents\",\n      }}\n      next={{\n        href: \"/components/tree-view\",\n        label: \"Tree View\",\n      }}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "pagination-adjacent-links-6.jsx"
+  }
+}

@@ -1,0 +1,6 @@
+.ui-form-label{display:inline-flex;max-width:100%;align-items:baseline;gap:calc(var(--space-1) * 1.5);color:var(--foreground);font-family:var(--font-sans,"IBM Plex Sans",sans-serif);font-size:var(--font-size-xs);font-weight:var(--font-weight-regular);line-height:var(--space-5);margin:0;overflow-wrap:anywhere}
+.ui-form-label[data-disabled]{color:var(--muted-foreground)}
+.ui-form-label[data-invalid]{color:var(--destructive)}
+.ui-form-label[data-required]::after{content:'*';color:var(--destructive)}
+.ui-form-label[data-optional]::after{content:'(optional)';color:var(--muted-foreground);font-size:var(--font-size-xs);font-weight:var(--font-weight-regular)}
+.ui-form-label[data-variant][data-disabled]{color:var(--muted-foreground)}

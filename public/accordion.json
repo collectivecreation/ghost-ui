@@ -1,0 +1,25 @@
+{
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "Accordion",
+  "description": "Reveal related sections with shared disclosure styling.",
+  "dependencies": [
+    "@base-ui/react@1.8.0"
+  ],
+  "registryDependencies": [
+    "ghost-tokens",
+    "foundation",
+    "base-styled",
+    "collapsible",
+    "shared-background"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/accordion.tsx",
+      "type": "registry:component",
+      "target": "@ui/accordion.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Accordion as BaseAccordion } from \"@base-ui/react/accordion\";\n\nimport { styled } from \"./base-styled\";\nimport { Collapsible } from \"./collapsible\";\nimport { SharedBackground } from \"./shared-background\";\n\nexport type AccordionVariant = \"default\" | \"inline\";\nexport type AccordionRootProps<Value = any> = BaseAccordion.Root.Props<Value> & {\n  variant?: AccordionVariant;\n  /** Shows pointer-hover backgrounds. Keyboard focus and open feedback remain. */\n  hoverBackground?: boolean;\n};\n\ninterface AccordionRootComponent {\n  <Value = any>(props: AccordionRootProps<Value> & React.RefAttributes<HTMLDivElement>): React.ReactElement | null;\n}\n\nfunction RootImpl<Value = any>(\n  { variant = \"default\", hoverBackground = true, children, ...props }: AccordionRootProps<Value>,\n  ref: React.ForwardedRef<HTMLDivElement>,\n) {\n  return (\n    <BaseAccordion.Root {...props} ref={ref} data-variant={variant} data-hover-background={hoverBackground ? undefined : \"false\"} className={mergeClassName(props.className)}>\n      <SharedBackground\n        className=\"ui-disclosure-surface\"\n        surface=\"secondary\"\n        inset={0}\n        targetSelector=\"[data-ui-shared-background-row]\"\n      >\n        {children}\n      </SharedBackground>\n    </BaseAccordion.Root>\n  );\n}\n\nfunction mergeClassName(className: AccordionRootProps[\"className\"]): AccordionRootProps[\"className\"] {\n  return typeof className === \"function\"\n    ? (state) => [\"ui-stack\", \"ui-accordion\", className(state)].filter(Boolean).join(\" \")\n    : [\"ui-stack\", \"ui-accordion\", className].filter(Boolean).join(\" \");\n}\n\nconst Root = React.forwardRef(RootImpl) as AccordionRootComponent;\nconst StyledTrigger = styled(BaseAccordion.Trigger, \"ui-disclosure\");\ntype TriggerProps = React.ComponentPropsWithoutRef<typeof BaseAccordion.Trigger> & {\n  /** Override the decorative indicator, or pass null to omit it. */\n  indicator?: React.ReactNode;\n};\n\nconst Trigger = React.forwardRef<HTMLButtonElement, TriggerProps>(\n  function Trigger({ children, indicator, ...props }, ref) {\n    return (\n      <StyledTrigger {...props} ref={ref}>\n        <span className=\"ui-disclosure-label\">{children}</span>\n        {indicator === undefined ? <Collapsible.Indicator /> : indicator}\n      </StyledTrigger>\n    );\n  },\n);\n\nexport const Accordion = {\n  ...BaseAccordion,\n  Root,\n  Trigger,\n  Panel: /* @__PURE__ */ styled(BaseAccordion.Panel, \"ui-disclosure-panel\"),\n  Indicator: Collapsible.Indicator,\n};\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

@@ -1,0 +1,87 @@
+---
+title: "Signature"
+lede: "Capture a signature by drawing, typing, or uploading an image."
+crumb: "Signature"
+description: "Capture a signature by drawing, typing, or uploading an image."
+---
+
+import Demo, { DrawSignatureDemo, TypeSignatureDemo, UploadSignatureDemo, DisabledSignatureDemo, SavedTypeSignatureDemo, SavedUploadSignatureDemo, InvalidSignatureDemo, SubtleSignatureDemo } from "@web/demos/library/signature";
+import signatureSource from "@web/demos/library/signature.tsx?raw";
+import signatureCss from "@/components/ui/signature.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/signature.json";
+
+## Preview [#preview]
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="signature-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="signature-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+<span id="accessibility"></span>
+Tabs provide keyboard mode selection. The draw canvas has an accessible name and a separate clear button; typed mode uses one Input; upload mode exposes a labeled file input and contained image with remove and replace actions. Keep the component inside a labeled form when the signature is required.
+
+## Installation [#installation]
+
+<RegistryInstall item="signature" />
+
+
+## Basic usage [#usage]
+<CodeBlock code={"import { Signature } from \"@/components/ui/signature\";\n\nexport function SignatureExample() {\n  return <Signature defaultMode=\"draw\" aria-label=\"Your signature\" />;\n}"} language="tsx" />
+
+## Structures [#structure]
+
+<span id="anatomy"></span>
+<span id="structure-root"></span>
+<span id="structure-draw"></span>
+<span id="structure-type"></span>
+<span id="structure-upload"></span>
+<span id="structure-values"></span>
+
+`Signature` is the single public component. It owns mode selection, retained values, and upload validation; `header` is optional caller content. Labels and required-field validation stay with the caller. `SignatureValue` stores `draw`, optional `drawDimensions`, `type`, and `upload`; use `value` with `onValueChange` for controlled state or `defaultValue` for initial values. `mode` with `onModeChange` controls selection independently.
+
+## Examples [#examples]
+### Draw and clear [#draw]
+Draw inside the dashed outline. Sample strokes and a “Draw here” hint appear while the pad is empty; they are never part of the saved signature. Clear restores that empty state and stays disabled until a stroke is drawn.
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="signature-draw-and-clear-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="signature-draw-and-clear-2.css"><DrawSignatureDemo /></Preview>
+
+### Subtle pad [#subtle]
+
+Use `variant="subtle"` for a filled pad with the shared Input hover, focus and error appearance. Outline remains the default with a dashed border. Signature imports `Input.Surface` for this boundary; its typed entry keeps the underline Input.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="signature-subtle-pad-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="signature-subtle-pad-3.css"><SubtleSignatureDemo /></Preview>
+
+### Type signature [#type]
+Type a name on the signature line. Hover, focus, and invalid states change only its underline. The typed value stays available when another mode is selected.
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="signature-type-signature-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="signature-type-signature-4.css"><TypeSignatureDemo /></Preview>
+
+### Upload a signature image [#upload]
+Choose a supported raster image up to 5 MB. The image stays contained in the pad, and Replace image opens the chooser without discarding the current value if the chooser is canceled. SVG, HTML, wrong MIME types, and oversized files are rejected; removing the image revokes only an object URL created by this component.
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="signature-upload-a-signature-image-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="signature-upload-a-signature-image-5.css"><UploadSignatureDemo /></Preview>
+
+### Saved typed signature [#saved-type]
+<span id="fonts"></span>
+Restore a typed name with `defaultValue.type`. Typed signatures use Playwrite Canada (Playwrite CA), without guides. The value stays plain text.
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="signature-saved-typed-signature-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="signature-saved-typed-signature-6.css"><SavedTypeSignatureDemo /></Preview>
+
+### Saved image [#saved-image]
+Restore an uploaded signature with its URL and file metadata. The image keeps its aspect ratio within the pad, with room for replace and remove actions.
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="signature-saved-image-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="signature-saved-image-7.css"><SavedUploadSignatureDemo /></Preview>
+
+### Required signature [#invalid]
+The caller owns validation and its message. Set `aria-invalid` on `Signature` to mark the typed input; compose `Field.Error` for feedback.
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="signature-required-signature-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="signature-required-signature-8.css"><InvalidSignatureDemo /></Preview>
+
+### Disabled signature [#states]
+Show a saved signature while locking mode selection and editing.
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="signature-disabled-signature-9.css" code={DOC_EXAMPLES["preview-9"].code} filename="signature-disabled-signature-9.jsx"><DisabledSignatureDemo /></Preview>
+
+Retain the complete value, including `drawDimensions`, when restoring drawn ink. The pad preserves its shape when resized.
+
+## API reference [#api]
+<ApiTable caption="Signature properties" rows={[{"name":"variant","type":"\"outline\" | \"subtle\"","default":"outline","description":"Pad appearance. Inherits Field.Root when omitted; explicit value wins. Typed entry remains underline."},{"name": "defaultMode", "type": "\"draw\" | \"type\" | \"upload\"", "default": "draw", "description": "Initial uncontrolled mode."},{"name": "disabled", "type": "boolean", "default": "false", "description": "Locks all modes and actions."},{"name": "typeLabel", "type": "string", "default": "Type your signature", "description": "Accessible name for the canonical typed Input; it is not rendered as a duplicate field label."},{"name": "accept", "type": "string", "default": "image/png,image/jpeg,image/webp,image/gif,image/avif", "description": "File chooser filter; validation still rejects unsupported or empty images."},{"name":"header","type":"ReactNode","description":"Caller-owned header content beside mode tabs. Compose Field.Label for a visible question.","required":false},{"name":"mode","type":"'draw' | 'type' | 'upload'","description":"Active mode. Omit for uncontrolled mode.","required":false},{"name":"value","type":"SignatureValue","description":"Controlled draw path and dimensions, typed text, and upload value.","required":false},{"name":"defaultValue","type":"Partial<SignatureValue>","description":"Initial values for uncontrolled use.","required":false},{"name":"onValueChange","type":"(value, details) => void","description":"Receives changed values and mode/reason details.","required":false},{"name":"onModeChange","type":"(mode) => void","description":"Receives mode changes.","required":false},{"name":"maxUploadSize","type":"number","default":"5242880","description":"Maximum accepted image size in bytes.","required":false},{"name":"onUploadError","type":"(message) => void","description":"Receives validation failures.","required":false}]} />
+
+
+Native div attributes and a div ref are supported on the root. Labels and business validation belong to the caller.
+
+The saved-image example uses [Steve Jobs’ public-domain signature](https://commons.wikimedia.org/wiki/File:Steve_Jobs_signature.svg).

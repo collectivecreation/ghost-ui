@@ -1,0 +1,23 @@
+{
+  "name": "form",
+  "type": "registry:ui",
+  "title": "Form",
+  "description": "Compose validated native form fields.",
+  "dependencies": [
+    "@base-ui/react@1.8.0"
+  ],
+  "registryDependencies": [
+    "ghost-tokens",
+    "foundation",
+    "base-styled"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/form.tsx",
+      "type": "registry:component",
+      "target": "@ui/form.tsx",
+      "content": "\"use client\";\n\nimport { Form as BaseForm } from \"@base-ui/react/form\";\n\nimport { styled } from \"./base-styled\";\n\nexport const Form = /* @__PURE__ */ styled(BaseForm, \"ui-form ui-stack\");\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

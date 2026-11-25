@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts", "source.config.ts"],
+  "exclude": ["dist", "src/routeTree.gen.ts"],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@web/*": ["./src/*"],
+      "@/*": ["../../src/*"]
+    }
+  }
+}

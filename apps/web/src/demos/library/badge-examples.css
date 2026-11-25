@@ -1,0 +1,13 @@
+.badge-preview { display: flex; flex-direction: column; align-items: center; gap: var(--space-6); width: 300px; max-width: 100%; }
+.badge-labels { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-4); }
+.badge-content { --ui-radius-outer: var(--radius-surface); width: 100%; }
+.badge-content > .ui-badge { align-self: flex-start; }
+.badge-placeholder-heading, .badge-placeholder-copy { display: flex; flex-direction: column; gap: 8px; }
+.badge-thumbnail { display: flex; flex-direction: column; align-items: center; gap: var(--space-5); width: 260px; max-width: 100%; }
+.badge-thumbnail > .ui-skeleton { align-self: stretch; }
+.badge-example-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+.badge-group-examples { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+.badge-narrow { width: 160px; }
+.badge-response { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 420px; max-width: 100%; }
+.badge-response > .badge-placeholder-copy { width: 100%; }
+.badge-response p { margin: 0; }

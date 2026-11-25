@@ -1,0 +1,87 @@
+---
+title: "Layer card"
+lede: "Keep primary content with related context or controls."
+crumb: "Layer card"
+description: "Keep primary content with related context or controls."
+---
+
+import Demo from "@web/demos/ui/layer-card";
+import { LayeringAppearanceExample, PlacementExample, SecondarySurfaceExample, PrimaryOnlyExample } from "@web/demos/ui/layer-card-examples";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/layer-card.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="layer-card-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="layer-card-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Layer card when one task has primary content and related context or controls. The root owns containment and the paired surfaces. The caller owns content, actions, and business state. Use Meter for capacity and Audio player for playback.
+
+`variant` controls containment. `secondaryPlacement` controls DOM, reading, and focus order. `primarySurface` controls the paired hierarchy. These choices remain independent.
+
+## Installation [#installation]
+
+<RegistryInstall item="layer-card" />
+
+Install the owners used by your composition: `audio-player`, `button`, `dialog`, `item`, `meter`, and `aspect-ratio`. The examples use bundled local media. The voiceover regeneration transition is local demo state; connect your own generation service in an application.
+
+
+
+## Basic usage [#usage]
+
+Pass the URL of your audio file as `audioSrc`. The complete Preview includes its sample media.
+
+<CodeBlock code={"import { LayerCard } from \"@/components/ui/layer-card\";\nimport { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport function LayerCardExample({ audioSrc }: { audioSrc: string }) {\n  return (\n    <LayerCard\n      variant=\"basic\"\n      secondaryPlacement=\"bottom\"\n      aria-label=\"Launch voiceover\"\n    >\n      <LayerCard.Primary>\n        <h3>Launch announcement</h3>\n        <p>Meet your new research workspace.</p>\n      </LayerCard.Primary>\n      <LayerCard.Secondary>\n        <AudioPlayer src={audioSrc} label=\"Launch announcement\" />\n      </LayerCard.Secondary>\n    </LayerCard>\n  );\n}"} language="tsx" />
+
+## Structures [#anatomy]
+
+<Structure label="Public parts" items={[{id:"layer",label:"LayerCard",code:true,children:[{id:"primary",label:"LayerCard.Primary",code:true},{id:"secondary",label:"LayerCard.Secondary",code:true}]}]} />
+
+Primary contains the main task. Secondary contains its related context or controls. Direct parts, including Fragment-wrapped parts, follow the requested placement. Every variant uses the same containing surface and Primary geometry. Ordinary children are placed in Primary automatically; title, description, and footer compose Secondary parts. Give the group an accessible name. Surfaces add no keyboard stops.
+
+## Examples [#examples]
+
+### Layering appearance [#layering-appearance]
+
+Use `basic` for an inset primary surface or `compact` for an edge-to-edge primary surface inside one border.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="layer-card-layering-appearance-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="layer-card-layering-appearance-2.css"><LayeringAppearanceExample /></Preview>
+
+### Placement [#compact-bottom]
+
+<span id="compact-top" />
+<span id="generating" />
+
+Place Secondary above, below, to the left, or to the right of Primary. Side regions share the available width. Left secondary content starts at the top; right secondary content ends at the bottom. Choose content that fits the card. Placement also sets reading and focus order. The top example reuses the pending audio state; Cancel restores the player.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="layer-card-placement-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="layer-card-placement-3.css"><PlacementExample /></Preview>
+
+### Custom appearance [#secondary-surface]
+
+On a secondary background, set `primarySurface="secondary"` to keep the outer layer distinct from its surroundings. Primary uses the secondary surface, and the outer layer uses the next darker surface in light mode or the next lighter surface in dark mode.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="layer-card-custom-appearance-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="layer-card-custom-appearance-4.css"><SecondarySurfaceExample /></Preview>
+
+### Layer composition [#composition]
+
+#### Primary layer [#primary-only]
+
+Set `secondaryVisible={false}` to hide Secondary while keeping Primary mounted and preserving its state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="layer-card-primary-layer-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="layer-card-primary-layer-5.css"><PrimaryOnlyExample /></Preview>
+
+## API reference [#api]
+
+Replace `variant="default"` with `variant="basic"` and `variant="stacked"` with `variant="compact"`. The default variant is now `basic`.
+
+Basic and compact variants use the shared theme surface radii. The inner radius follows the outer radius minus shell padding and border width. Primary retains all four rounded corners in every variant and placement, including media with zero content padding. The root paints the containing secondary surface; Secondary holds context or controls without painting another panel. Use `className="ui-radius-inset"` on inset media; buttons and other independent content keep their own corners. For custom shell padding, set `--ui-layer-card-padding` so the inset stays accurate.
+
+<ApiTable caption="Layer card properties" rows={[{"name":"variant","type":"'basic' | 'compact'","default":"'basic'","description":"Selects outer containment. All variants share one surface structure; compact adjusts shell inset and border while preserving primary corners.","required":false},{"name":"secondaryVisible","type":"boolean","default":"true","description":"Omits Secondary when compound regions are used, preserving Primary and its draft state."},{"name":"secondaryPlacement","type":"'top' | 'bottom' | 'left' | 'right'","default":"'top'","description":"Places Secondary on the requested side. Top/left precede Primary in DOM and focus order; bottom/right follow it.","required":false},{"name":"primarySurface","type":"'card' | 'secondary'","default":"'card'","description":"Pairs card with secondary, or secondary with the next lower surface (palette-200 in light, palette-700 in dark) when compound regions are used.","required":false},{"name":"title","type":"string","description":"Legacy default composition title.","required":false},{"name":"description","type":"string","description":"Legacy default composition description.","required":false},{"name":"footer","type":"React.ReactNode","description":"Legacy default composition footer.","required":false},{"name":"children","type":"React.ReactNode","description":"Caller-owned content and semantic actions.","required":true}]} />
+
+<ApiTable caption="LayerCard.Primary properties" rows={[{"name":"density","type":"'default' | 'compact'","default":"'default'","description":"Inner content padding: 24 px or 16 px. Independent of root containment and placement."},{"name":"render","type":"React.ReactElement | render function","description":"Base UI render override; div by default."},{"name":"ref","type":"React.Ref<HTMLDivElement>","description":"Forwards to the rendered primary element."}]} />
+
+`Secondary` renders a div and accepts native div attributes and a ref. It has no `render` or density prop. Both parts accept caller-owned children and className. The root renders a section and forwards native attributes and its ref; it has no render override. Use `aria-label` or `aria-labelledby` when needed. Surfaces add no keyboard stops. With compound parts, both variants use the same region ordering and visibility behavior. Without compound parts, ordinary children render inside Primary; `title`, `description`, and `footer` compose Secondary content.

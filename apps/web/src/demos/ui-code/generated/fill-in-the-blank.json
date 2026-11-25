@@ -1,0 +1,121 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L26",
+    "assetsHref": "",
+    "code": "import { FillInTheBlank } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  return (\n    <FillInTheBlank\n      parts={parts}\n      defaultValues={{\n        action: \"action\",\n      }}\n      aria-label=\"Complete the acceptance criterion\"\n    />\n  );\n}\n\nvar parts = [\n  {\n    type: \"text\",\n    text: \"An acceptance criterion links a user\",\n  },\n  {\n    type: \"slot\",\n    id: \"action\",\n    kind: \"typed\",\n    label: \"Action\",\n  },\n  {\n    type: \"text\",\n    text: \"to an observable\",\n  },\n  {\n    type: \"slot\",\n    id: \"outcome\",\n    kind: \"typed\",\n    label: \"Outcome\",\n  },\n  {\n    type: \"text\",\n    text: \".\",\n  },\n];\n",
+    "css": "",
+    "filename": "fill-in-the-blank-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L63",
+    "assetsHref": "",
+    "code": "import { FillInTheBlank } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  return (\n    <FillInTheBlank\n      parts={parts}\n      defaultValues={{\n        action: \"action\",\n      }}\n      aria-label=\"Complete the acceptance criterion\"\n    />\n  );\n}\n\nvar parts = [\n  {\n    type: \"text\",\n    text: \"An acceptance criterion links a user\",\n  },\n  {\n    type: \"slot\",\n    id: \"action\",\n    kind: \"typed\",\n    label: \"Action\",\n  },\n  {\n    type: \"text\",\n    text: \"to an observable\",\n  },\n  {\n    type: \"slot\",\n    id: \"outcome\",\n    kind: \"typed\",\n    label: \"Outcome\",\n  },\n  {\n    type: \"text\",\n    text: \".\",\n  },\n];\n",
+    "css": "",
+    "filename": "fill-in-the-blank-typed-blanks-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L69",
+    "assetsHref": "",
+    "code": "import { FillInTheBlank as FillInTheBlank2 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  return (\n    <form onSubmit={(event) => event.preventDefault()}>\n      <FillInTheBlank2 parts={parts} aria-label=\"Choose a research method\" />\n    </form>\n  );\n}\n\nvar parts = [\n  {\n    type: \"text\",\n    text: \"To learn whether people can complete a task, run a\",\n  },\n  {\n    type: \"slot\",\n    id: \"method\",\n    kind: \"choice\",\n    label: \"Research method\",\n    options: [\n      {\n        value: \"usability-test\",\n        label: \"usability test\",\n        key: \"A\",\n      },\n      {\n        value: \"stakeholder-review\",\n        label: \"stakeholder review\",\n        key: \"B\",\n      },\n      {\n        value: \"code-review\",\n        label: \"code review\",\n        key: \"C\",\n      },\n    ],\n  },\n  {\n    type: \"text\",\n    text: \".\",\n  },\n];\n",
+    "css": "",
+    "filename": "fill-in-the-blank-choice-answer-bank-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L75",
+    "assetsHref": "",
+    "code": "import { FillInTheBlank as FillInTheBlank4 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  return (\n    <FillInTheBlank4\n      parts={parts}\n      choicePresentation=\"select\"\n      aria-label=\"Choose a component owner\"\n    />\n  );\n}\n\nvar parts = [\n  {\n    type: \"text\",\n    text: \"A component keeps its\",\n  },\n  {\n    type: \"slot\",\n    id: \"owner\",\n    kind: \"choice\",\n    label: \"Owner\",\n    placeholder: \"Choose an owner\",\n    options: [\n      {\n        value: \"behavior\",\n        label: \"behavior\",\n      },\n      {\n        value: \"state\",\n        label: \"state\",\n      },\n      {\n        value: \"theme\",\n        label: \"theme\",\n      },\n    ],\n  },\n  {\n    type: \"text\",\n    text: \"with one canonical source.\",\n  },\n];\n",
+    "css": "",
+    "filename": "fill-in-the-blank-select-presentation-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L81",
+    "assetsHref": "",
+    "code": "import { FillInTheBlank as FillInTheBlank3 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  return (\n    <FillInTheBlank3\n      parts={parts}\n      defaultValues={{\n        first: \"task\",\n      }}\n      aria-label=\"Choose two review focuses\"\n    />\n  );\n}\n\nvar options = [\n  {\n    value: \"task\",\n    label: \"task\",\n  },\n  {\n    value: \"state\",\n    label: \"state\",\n  },\n  {\n    value: \"copy\",\n    label: \"copy\",\n  },\n];\n\nvar parts = [\n  {\n    type: \"text\",\n    text: \"A useful review checks the\",\n  },\n  {\n    type: \"slot\",\n    id: \"first\",\n    kind: \"choice\",\n    label: \"First focus\",\n    options,\n  },\n  {\n    type: \"text\",\n    text: \"before the\",\n  },\n  {\n    type: \"slot\",\n    id: \"second\",\n    kind: \"choice\",\n    label: \"Second focus\",\n    options,\n  },\n  {\n    type: \"text\",\n    text: \".\",\n  },\n];\n",
+    "css": "",
+    "filename": "fill-in-the-blank-multiple-choice-targets-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L89",
+    "assetsHref": "",
+    "code": "import { FillInTheBlank as FillInTheBlank6 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  return (\n    <FillInTheBlank6\n      variant=\"underline\"\n      parts={typed}\n      defaultValues={{\n        action: \"action\",\n      }}\n      aria-label=\"Complete the acceptance criterion\"\n    />\n  );\n}\n\nvar typed = [\n  {\n    type: \"text\",\n    text: \"An acceptance criterion links a user\",\n  },\n  {\n    type: \"slot\",\n    id: \"action\",\n    kind: \"typed\",\n    label: \"Action\",\n  },\n  {\n    type: \"text\",\n    text: \"to an observable\",\n  },\n  {\n    type: \"slot\",\n    id: \"outcome\",\n    kind: \"typed\",\n    label: \"Outcome\",\n  },\n  {\n    type: \"text\",\n    text: \".\",\n  },\n];\n",
+    "css": "",
+    "filename": "fill-in-the-blank-underline-typed-answers-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L95",
+    "assetsHref": "",
+    "code": "import { FillInTheBlank as FillInTheBlank6 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  return (\n    <FillInTheBlank6\n      variant=\"underline\"\n      parts={choice}\n      aria-label=\"Choose a research method\"\n    />\n  );\n}\n\nvar choice = [\n  {\n    type: \"text\",\n    text: \"To learn whether people can complete a task, run a\",\n  },\n  {\n    type: \"slot\",\n    id: \"method\",\n    kind: \"choice\",\n    label: \"Research method\",\n    options: [\n      {\n        value: \"usability-test\",\n        label: \"usability test\",\n      },\n      {\n        value: \"stakeholder-review\",\n        label: \"stakeholder review\",\n      },\n      {\n        value: \"code-review\",\n        label: \"code review\",\n      },\n    ],\n  },\n  {\n    type: \"text\",\n    text: \".\",\n  },\n];\n",
+    "css": "",
+    "filename": "fill-in-the-blank-underline-choices-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L101",
+    "assetsHref": "",
+    "code": "import { FillInTheBlank as FillInTheBlank7 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  return (\n    <FillInTheBlank7\n      choiceLayout=\"wrap\"\n      parts={parts}\n      aria-label=\"Choose a research method\"\n    />\n  );\n}\n\nvar parts = [\n  {\n    type: \"text\",\n    text: \"To learn whether people can complete a task, run a\",\n  },\n  {\n    type: \"slot\",\n    id: \"method\",\n    kind: \"choice\",\n    label: \"Research method\",\n    options: [\n      {\n        value: \"usability-test\",\n        label: \"usability test\",\n      },\n      {\n        value: \"stakeholder-review\",\n        label: \"stakeholder review\",\n      },\n      {\n        value: \"code-review\",\n        label: \"code review\",\n      },\n      {\n        value: \"survey\",\n        label: \"survey\",\n      },\n      {\n        value: \"interview\",\n        label: \"interview\",\n      },\n      {\n        value: \"analytics-review\",\n        label: \"analytics review\",\n      },\n    ],\n  },\n  {\n    type: \"text\",\n    text: \".\",\n  },\n];\n",
+    "css": "",
+    "filename": "fill-in-the-blank-horizontal-wrap-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L107",
+    "assetsHref": "",
+    "code": "import { FillInTheBlank as FillInTheBlank7 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  return (\n    <FillInTheBlank7\n      choiceLayout=\"vertical\"\n      parts={parts}\n      aria-label=\"Choose a research method\"\n    />\n  );\n}\n\nvar parts = [\n  {\n    type: \"text\",\n    text: \"To learn whether people can complete a task, run a\",\n  },\n  {\n    type: \"slot\",\n    id: \"method\",\n    kind: \"choice\",\n    label: \"Research method\",\n    options: [\n      {\n        value: \"usability-test\",\n        label: \"usability test\",\n      },\n      {\n        value: \"stakeholder-review\",\n        label: \"stakeholder review\",\n      },\n      {\n        value: \"code-review\",\n        label: \"code review\",\n      },\n      {\n        value: \"survey\",\n        label: \"survey\",\n      },\n      {\n        value: \"interview\",\n        label: \"interview\",\n      },\n      {\n        value: \"analytics-review\",\n        label: \"analytics review\",\n      },\n    ],\n  },\n  {\n    type: \"text\",\n    text: \".\",\n  },\n];\n",
+    "css": "",
+    "filename": "fill-in-the-blank-vertical-choices-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L113",
+    "assetsHref": "",
+    "code": "import { FillInTheBlank as FillInTheBlank7 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  return (\n    <FillInTheBlank7\n      choiceLayout=\"scroll\"\n      parts={parts}\n      aria-label=\"Choose a research method\"\n    />\n  );\n}\n\nvar parts = [\n  {\n    type: \"text\",\n    text: \"To learn whether people can complete a task, run a\",\n  },\n  {\n    type: \"slot\",\n    id: \"method\",\n    kind: \"choice\",\n    label: \"Research method\",\n    options: [\n      {\n        value: \"usability-test\",\n        label: \"usability test\",\n      },\n      {\n        value: \"stakeholder-review\",\n        label: \"stakeholder review\",\n      },\n      {\n        value: \"code-review\",\n        label: \"code review\",\n      },\n      {\n        value: \"survey\",\n        label: \"survey\",\n      },\n      {\n        value: \"interview\",\n        label: \"interview\",\n      },\n      {\n        value: \"analytics-review\",\n        label: \"analytics review\",\n      },\n    ],\n  },\n  {\n    type: \"text\",\n    text: \".\",\n  },\n];\n",
+    "css": "",
+    "filename": "fill-in-the-blank-horizontal-scroll-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L121",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { FillInTheBlank as FillInTheBlank5 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  const initialValues = {};\n  const [values, setValues] = useState(initialValues);\n  const [checked, setChecked] = useState(false);\n  const actionCorrect = values.action?.trim().toLowerCase() === \"action\";\n  const outcomeCorrect = values.outcome?.trim().toLowerCase() === \"outcome\";\n  const allCorrect = actionCorrect && outcomeCorrect;\n  const parts = [\n    {\n      type: \"text\",\n      text: \"An acceptance criterion links a user\",\n    },\n    {\n      type: \"slot\",\n      id: \"action\",\n      kind: \"typed\",\n      label: \"Action\",\n      status: checked\n        ? allCorrect\n          ? \"correct\"\n          : actionCorrect\n            ? undefined\n            : \"incorrect\"\n        : undefined,\n    },\n    {\n      type: \"text\",\n      text: \"to an observable\",\n    },\n    {\n      type: \"slot\",\n      id: \"outcome\",\n      kind: \"typed\",\n      label: \"Outcome\",\n      status: checked\n        ? allCorrect\n          ? \"correct\"\n          : outcomeCorrect\n            ? undefined\n            : \"incorrect\"\n        : undefined,\n      hint: \"The correct answer is \\u201Coutcome\\u201D.\",\n      showHint: checked && false,\n    },\n    {\n      type: \"text\",\n      text: \".\",\n    },\n  ];\n  return (\n    <FillInTheBlank5\n      parts={parts}\n      values={values}\n      onValuesChange={(next) => {\n        setValues(next);\n        setChecked(false);\n      }}\n      aria-label=\"Complete the acceptance criterion\"\n    >\n      <Button\n        type=\"button\"\n        variant=\"solid\"\n        disabled={!values.action?.trim() || !values.outcome?.trim()}\n        onClick={() => setChecked(true)}\n      >\n        Check answer\n      </Button>\n    </FillInTheBlank5>\n  );\n}\n",
+    "css": "",
+    "filename": "fill-in-the-blank-optional-answer-checking-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L127",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { FillInTheBlank as FillInTheBlank5 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  const initialValues = {\n    action: \"action\",\n    outcome: \"outcome\",\n  };\n  const [values, setValues] = useState(initialValues);\n  const [checked, setChecked] = useState(true);\n  const actionCorrect = values.action?.trim().toLowerCase() === \"action\";\n  const outcomeCorrect = values.outcome?.trim().toLowerCase() === \"outcome\";\n  const allCorrect = actionCorrect && outcomeCorrect;\n  const parts = [\n    {\n      type: \"text\",\n      text: \"An acceptance criterion links a user\",\n    },\n    {\n      type: \"slot\",\n      id: \"action\",\n      kind: \"typed\",\n      label: \"Action\",\n      status: checked\n        ? allCorrect\n          ? \"correct\"\n          : actionCorrect\n            ? undefined\n            : \"incorrect\"\n        : undefined,\n    },\n    {\n      type: \"text\",\n      text: \"to an observable\",\n    },\n    {\n      type: \"slot\",\n      id: \"outcome\",\n      kind: \"typed\",\n      label: \"Outcome\",\n      status: checked\n        ? allCorrect\n          ? \"correct\"\n          : outcomeCorrect\n            ? undefined\n            : \"incorrect\"\n        : undefined,\n      hint: \"The correct answer is \\u201Coutcome\\u201D.\",\n      showHint: checked && false,\n    },\n    {\n      type: \"text\",\n      text: \".\",\n    },\n  ];\n  return (\n    <FillInTheBlank5\n      parts={parts}\n      values={values}\n      onValuesChange={(next) => {\n        setValues(next);\n        setChecked(false);\n      }}\n      aria-label=\"Complete the acceptance criterion\"\n    >\n      <Button\n        type=\"button\"\n        variant=\"solid\"\n        disabled={!values.action?.trim() || !values.outcome?.trim()}\n        onClick={() => setChecked(true)}\n      >\n        Check answer\n      </Button>\n    </FillInTheBlank5>\n  );\n}\n",
+    "css": "",
+    "filename": "fill-in-the-blank-correct-answer-12.jsx"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L133",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { FillInTheBlank as FillInTheBlank5 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  const initialValues = {\n    action: \"action\",\n    outcome: \"output\",\n  };\n  const [values, setValues] = useState(initialValues);\n  const [checked, setChecked] = useState(true);\n  const actionCorrect = values.action?.trim().toLowerCase() === \"action\";\n  const outcomeCorrect = values.outcome?.trim().toLowerCase() === \"outcome\";\n  const allCorrect = actionCorrect && outcomeCorrect;\n  const parts = [\n    {\n      type: \"text\",\n      text: \"An acceptance criterion links a user\",\n    },\n    {\n      type: \"slot\",\n      id: \"action\",\n      kind: \"typed\",\n      label: \"Action\",\n      status: checked\n        ? allCorrect\n          ? \"correct\"\n          : actionCorrect\n            ? undefined\n            : \"incorrect\"\n        : undefined,\n    },\n    {\n      type: \"text\",\n      text: \"to an observable\",\n    },\n    {\n      type: \"slot\",\n      id: \"outcome\",\n      kind: \"typed\",\n      label: \"Outcome\",\n      status: checked\n        ? allCorrect\n          ? \"correct\"\n          : outcomeCorrect\n            ? undefined\n            : \"incorrect\"\n        : undefined,\n      hint: \"The correct answer is \\u201Coutcome\\u201D.\",\n      showHint: checked && false,\n    },\n    {\n      type: \"text\",\n      text: \".\",\n    },\n  ];\n  return (\n    <FillInTheBlank5\n      parts={parts}\n      values={values}\n      onValuesChange={(next) => {\n        setValues(next);\n        setChecked(false);\n      }}\n      aria-label=\"Complete the acceptance criterion\"\n    >\n      <Button\n        type=\"button\"\n        variant=\"solid\"\n        disabled={!values.action?.trim() || !values.outcome?.trim()}\n        onClick={() => setChecked(true)}\n      >\n        Check answer\n      </Button>\n    </FillInTheBlank5>\n  );\n}\n",
+    "css": "",
+    "filename": "fill-in-the-blank-incorrect-answer-13.jsx"
+  },
+  "preview-14": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L139",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { FillInTheBlank as FillInTheBlank5 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  const initialValues = {\n    action: \"action\",\n    outcome: \"output\",\n  };\n  const [values, setValues] = useState(initialValues);\n  const [checked, setChecked] = useState(true);\n  const actionCorrect = values.action?.trim().toLowerCase() === \"action\";\n  const outcomeCorrect = values.outcome?.trim().toLowerCase() === \"outcome\";\n  const allCorrect = actionCorrect && outcomeCorrect;\n  const parts = [\n    {\n      type: \"text\",\n      text: \"An acceptance criterion links a user\",\n    },\n    {\n      type: \"slot\",\n      id: \"action\",\n      kind: \"typed\",\n      label: \"Action\",\n      status: checked\n        ? allCorrect\n          ? \"correct\"\n          : actionCorrect\n            ? undefined\n            : \"incorrect\"\n        : undefined,\n    },\n    {\n      type: \"text\",\n      text: \"to an observable\",\n    },\n    {\n      type: \"slot\",\n      id: \"outcome\",\n      kind: \"typed\",\n      label: \"Outcome\",\n      status: checked\n        ? allCorrect\n          ? \"correct\"\n          : outcomeCorrect\n            ? undefined\n            : \"incorrect\"\n        : undefined,\n      hint: \"The correct answer is \\u201Coutcome\\u201D.\",\n      showHint: checked && true && !outcomeCorrect,\n    },\n    {\n      type: \"text\",\n      text: \".\",\n    },\n  ];\n  return (\n    <FillInTheBlank5\n      parts={parts}\n      values={values}\n      onValuesChange={(next) => {\n        setValues(next);\n        setChecked(false);\n      }}\n      aria-label=\"Complete the acceptance criterion\"\n    >\n      <Button\n        type=\"button\"\n        variant=\"solid\"\n        disabled={!values.action?.trim() || !values.outcome?.trim()}\n        onClick={() => setChecked(true)}\n      >\n        Check answer\n      </Button>\n    </FillInTheBlank5>\n  );\n}\n",
+    "css": "",
+    "filename": "fill-in-the-blank-incorrect-answer-with-a-hint-14.jsx"
+  },
+  "preview-15": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L147",
+    "assetsHref": "",
+    "code": "import { useState as useState2 } from \"react\";\nimport { Button as Button2 } from \"@/components/ui/button\";\nimport { FillInTheBlank as FillInTheBlank8 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  const [saved, setSaved] = useState2(\"\");\n  return (\n    <form\n      onSubmit={(event) => {\n        event.preventDefault();\n        setSaved(\n          String(new FormData(event.currentTarget).get(\"tracking\") ?? \"\"),\n        );\n      }}\n    >\n      <FillInTheBlank8\n        parts={parts}\n        onValuesChange={() => setSaved(\"\")}\n        aria-label=\"Shipment tracking reference\"\n      >\n        <Button2 type=\"submit\" variant=\"solid\">\n          Save tracking reference\n        </Button2>\n      </FillInTheBlank8>\n      {saved ? (\n        <p role=\"status\">\n          {\"Tracking reference: \"}\n          {saved}\n        </p>\n      ) : null}\n    </form>\n  );\n}\n\nvar parts = [\n  {\n    type: \"text\",\n    text: \"A shipment needs a\",\n  },\n  {\n    type: \"slot\",\n    id: \"tracking\",\n    kind: \"typed\",\n    label: \"Tracking reference\",\n    required: true,\n  },\n];\n",
+    "css": "",
+    "filename": "fill-in-the-blank-required-answers-15.jsx"
+  },
+  "preview-16": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L153",
+    "assetsHref": "",
+    "code": "import { FillInTheBlank as FillInTheBlank8 } from \"@/components/ui/fill-in-the-blank\";\n\nexport default function Example() {\n  return (\n    <FillInTheBlank8\n      parts={parts}\n      defaultValues={{\n        tracking: \"AB-1234\",\n      }}\n      disabled\n      aria-label=\"Locked tracking reference\"\n    />\n  );\n}\n\nvar parts = [\n  {\n    type: \"text\",\n    text: \"A shipment needs a\",\n  },\n  {\n    type: \"slot\",\n    id: \"tracking\",\n    kind: \"typed\",\n    label: \"Tracking reference\",\n    required: true,\n  },\n];\n",
+    "css": "",
+    "filename": "fill-in-the-blank-disabled-answers-16.jsx"
+  },
+  "preview-17": {
+    "sourcePath": "apps/web/content/components/fill-in-the-blank.mdx#L161",
+    "assetsHref": "",
+    "code": "import { RankingField } from \"@/components/ui/ranking-field\";\n\nexport default function Example() {\n  return (\n    <RankingField\n      aria-label=\"Rank research priorities\"\n      options={[\n        {\n          id: \"usability\",\n          label: \"Usability\",\n        },\n        {\n          id: \"reliability\",\n          label: \"Reliability\",\n        },\n        {\n          id: \"performance\",\n          label: \"Performance\",\n        },\n      ]}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "fill-in-the-blank-shared-dragging-behavior-17.jsx"
+  }
+}

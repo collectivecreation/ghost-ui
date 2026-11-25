@@ -1,0 +1,19 @@
+{
+  "name": "chat-runtime-react",
+  "type": "registry:lib",
+  "title": "Chat runtime React bindings",
+  "description": "Optional React snapshot,context and external-store bindings.",
+  "dependencies": [],
+  "registryDependencies": [
+    "chat-runtime"
+  ],
+  "files": [
+    {
+      "path": "src/lib/chat-runtime-react.tsx",
+      "type": "registry:lib",
+      "target": "@lib/chat-runtime-react.tsx",
+      "content": "\"use client\";\n\nimport { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useSyncExternalStore, type ReactNode } from 'react';\nimport { createChatRuntimeBinding, type ChatAdapter, type ChatRuntimeInput, type ChatRuntimeOptions, type ChatRuntimeSnapshot, type ChatRuntimeStore } from './chat-runtime';\n\nconst RuntimeContext = createContext<ChatRuntimeSnapshot | null>(null);\nconst useCommitEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;\n\n/** Consume native hook state directly; only committed inputs may receive commands. */\nexport function useChatAdapter<TBinding>(adapter: ChatAdapter<TBinding>, binding: TBinding, options: ChatRuntimeOptions): ChatRuntimeSnapshot {\n  const current = useMemo(() => ({ value: undefined as ChatRuntimeInput | undefined }), [adapter]);\n  const project = useMemo(() => createChatRuntimeBinding(() => current.value), [current]);\n  const input = useMemo(() => adapter.getSnapshot(binding, options), [adapter, binding, options]);\n  const snapshot = useMemo(() => project(input), [input, project]);\n  useCommitEffect(() => {\n    current.value = input;\n    return () => { if (current.value === input) current.value = undefined; };\n  }, [input, current]);\n  return snapshot;\n}\n\nexport function useChatRuntimeStore(store: ChatRuntimeStore): ChatRuntimeSnapshot {\n  const subscribe = useCallback((listener: () => void) => store.subscribe(listener), [store]);\n  const read = useCallback(() => store.getSnapshot(), [store]);\n  const server = useMemo(() => store.getServerSnapshot ? () => store.getServerSnapshot!() : undefined, [store]);\n  return useSyncExternalStore(subscribe, read, server);\n}\n\ntype ChatRuntimeProviderProps = { children?: ReactNode } & (\n  | { value: ChatRuntimeSnapshot; store?: never }\n  | { store: ChatRuntimeStore; value?: never }\n);\nfunction StoreProvider({ store, children }: { store: ChatRuntimeStore; children?: ReactNode }) {\n  const value = useChatRuntimeStore(store);\n  return <RuntimeContext.Provider value={value}>{children}</RuntimeContext.Provider>;\n}\n/** Optional composition context. Existing views continue to accept explicit props. */\nexport function ChatRuntimeProvider({ value, store, children }: ChatRuntimeProviderProps) {\n  if (value && store) throw new Error('ChatRuntimeProvider accepts either a snapshot or a store.');\n  if (store) return <StoreProvider store={store}>{children}</StoreProvider>;\n  if (!value) throw new Error('ChatRuntimeProvider needs a snapshot or a store.');\n  return <RuntimeContext.Provider value={value}>{children}</RuntimeContext.Provider>;\n}\nexport function useChatRuntime(): ChatRuntimeSnapshot {\n  const value = useContext(RuntimeContext);\n  if (!value) throw new Error('useChatRuntime must be inside ChatRuntimeProvider.');\n  return value;\n}\nexport type { ChatRuntimeProviderProps };\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

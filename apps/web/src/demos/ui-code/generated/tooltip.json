@@ -1,0 +1,41 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/tooltip.mdx#L17",
+    "assetsHref": "",
+    "code": "import { Copy } from \"lucide-react\";\nimport { IconButton } from \"@/components/ui/button\";\nimport { Tooltip, TooltipContent } from \"@/components/ui/tooltip\";\n\nexport default function Example() {\n  return (\n    <Tooltip.Root defaultOpen>\n      <Tooltip.Trigger\n        render={\n          <IconButton\n            aria-label=\"Copy answer\"\n            variant=\"ghost\"\n            icon={<Copy />}\n          />\n        }\n      />\n      <TooltipContent>Copy answer</TooltipContent>\n    </Tooltip.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tooltip-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/tooltip.mdx#L46",
+    "assetsHref": "",
+    "code": "import { Copy, Globe, Search } from \"lucide-react\";\nimport { createLucideIcon } from \"lucide-react\";\nimport { Badge } from \"@/components/ui/badge\";\nimport { Button, IconButton } from \"@/components/ui/button\";\nimport { Kbd, KbdGroup } from \"@/components/ui/kbd\";\nimport { Tooltip, TooltipContent } from \"@/components/ui/tooltip\";\n\nexport default function Example() {\n  return (\n    <Tooltip.Provider>\n      <div className=\"tooltip-examples\">\n        <BasicExample />\n        <ShortcutExample />\n        <MultilineExample />\n        <BadgeTextExample />\n      </div>\n    </Tooltip.Provider>\n  );\n}\n\nvar Astroid = /* @__PURE__ */ createLucideIcon(\"Astroid\", [\n  [\n    \"path\",\n    {\n      d: \"M12.983 21.186a1 1 0 0 1-1.966 0 10 10 0 0 0-8.203-8.203 1 1 0 0 1 0-1.966 10 10 0 0 0 8.203-8.203 1 1 0 0 1 1.966 0 10 10 0 0 0 8.203 8.203 1 1 0 0 1 0 1.966 10 10 0 0 0-8.203 8.203\",\n      key: \"astroid\",\n    },\n  ],\n]);\n\nfunction BasicExample() {\n  return (\n    <Tooltip.Root>\n      <Tooltip.Trigger\n        render={\n          <IconButton\n            aria-label=\"Copy answer\"\n            variant=\"ghost\"\n            icon={<Copy />}\n          />\n        }\n      />\n      <TooltipContent>Copy answer</TooltipContent>\n    </Tooltip.Root>\n  );\n}\n\nfunction ShortcutExample() {\n  return (\n    <Tooltip.Root>\n      <Tooltip.Trigger\n        render={\n          <IconButton\n            aria-label=\"Search chats\"\n            variant=\"ghost\"\n            icon={<Search />}\n          />\n        }\n      />\n      <TooltipContent>\n        <div className=\"tooltip-content-row\">\n          Search chats\n          <KbdGroup>\n            <Kbd keyName=\"Command\" size=\"sm\" />\n            <Kbd size=\"sm\">K</Kbd>\n          </KbdGroup>\n        </div>\n      </TooltipContent>\n    </Tooltip.Root>\n  );\n}\n\nfunction MultilineExample() {\n  return (\n    <Tooltip.Root>\n      <Tooltip.Trigger\n        render={<Button variant=\"outline\" leadingIcon={<Globe />} />}\n      >\n        Web search\n      </Tooltip.Trigger>\n      <TooltipContent>\n        Search the web for current sources before writing your answer.\n      </TooltipContent>\n    </Tooltip.Root>\n  );\n}\n\nfunction BadgeTextExample() {\n  return (\n    <Tooltip.Root>\n      <Tooltip.Trigger\n        render={<Button variant=\"outline\" leadingIcon={<Astroid />} />}\n      >\n        Deep research\n      </Tooltip.Trigger>\n      <TooltipContent>\n        <span className=\"tooltip-content-row\">\n          <Badge size=\"sm\">New</Badge>\n          <span>Compare sources in depth.</span>\n        </span>\n      </TooltipContent>\n    </Tooltip.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/library/tooltip-examples.css */\n.tooltip-examples {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: var(--space-4);\n  inline-size: 100%;\n}\n.tooltip-examples > button {\n  align-self: center;\n}\n.tooltip-content-row {\n  display: flex;\n  align-items: center;\n  gap: var(--space-2);\n}\n",
+    "filename": "tooltip-content-composition-2.jsx",
+    "cssFilename": "tooltip-content-composition-2.css"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/tooltip.mdx#L52",
+    "assetsHref": "",
+    "code": "import { Button } from \"@/components/ui/button\";\nimport { Tooltip, TooltipContent } from \"@/components/ui/tooltip\";\n\nexport default function Example() {\n  return (\n    <Tooltip.Provider>\n      <div className=\"tooltip-examples\">\n        {[\"top\", \"right\", \"bottom\", \"left\"].map((side) => (\n          <Tooltip.Root key={side}>\n            <Tooltip.Trigger render={<Button variant=\"outline\" />}>\n              {side[0].toUpperCase() + side.slice(1)}\n            </Tooltip.Trigger>\n            <TooltipContent side={side}>Copy answer</TooltipContent>\n          </Tooltip.Root>\n        ))}\n      </div>\n    </Tooltip.Provider>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/library/tooltip-examples.css */\n.tooltip-examples {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: var(--space-4);\n  inline-size: 100%;\n}\n.tooltip-examples > button {\n  align-self: center;\n}\n",
+    "filename": "tooltip-positioning-3.jsx",
+    "cssFilename": "tooltip-positioning-3.css"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/tooltip.mdx#L58",
+    "assetsHref": "",
+    "code": "import { Button } from \"@/components/ui/button\";\nimport { Tooltip, TooltipContent } from \"@/components/ui/tooltip\";\n\nexport default function Example() {\n  return (\n    <Tooltip.Root>\n      <Tooltip.Trigger\n        render={\n          <span\n            className=\"tooltip-disabled-trigger\"\n            tabIndex={0}\n            aria-label=\"Generate answer unavailable\"\n          />\n        }\n      >\n        <Button disabled>Generate answer</Button>\n      </Tooltip.Trigger>\n      <TooltipContent>Add a prompt to generate an answer.</TooltipContent>\n    </Tooltip.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/library/tooltip-examples.css */\n.tooltip-disabled-trigger {\n  display: inline-flex;\n  border-radius: var(--radius-md);\n}\n.tooltip-disabled-trigger:focus-visible {\n  outline: var(--focus-border-width) solid var(--ring);\n  outline-offset: var(--focus-outline-offset);\n}\n",
+    "filename": "tooltip-disabled-control-4.jsx",
+    "cssFilename": "tooltip-disabled-control-4.css"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/tooltip.mdx#L62",
+    "assetsHref": "",
+    "code": "import { useId } from \"react\";\nimport { Info } from \"lucide-react\";\nimport { IconButton } from \"@/components/ui/button\";\nimport { Field } from \"@/components/ui/field\";\nimport { InputGroup } from \"@/components/ui/input-group\";\nimport { Tooltip, TooltipContent } from \"@/components/ui/tooltip\";\n\nexport default function Example() {\n  const id = useId();\n  return (\n    <Field.Root className=\"tooltip-instructions\">\n      <Field.Label htmlFor={id}>Instructions</Field.Label>\n      <InputGroup.Root>\n        <InputGroup.Control id={id} placeholder=\"e.g. Keep answers concise\" />\n        <InputGroup.Addon>\n          <Tooltip.Root>\n            <Tooltip.Trigger\n              render={\n                <IconButton\n                  aria-label=\"About instructions\"\n                  variant=\"ghost\"\n                  size=\"icon-sm\"\n                  icon={<Info />}\n                />\n              }\n            />\n            <TooltipContent>\n              Set the tone and level of detail for your assistant.\n            </TooltipContent>\n          </Tooltip.Root>\n        </InputGroup.Addon>\n      </InputGroup.Root>\n    </Field.Root>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/library/tooltip-examples.css */\n.tooltip-instructions {\n  inline-size: min(100%, 288px);\n}\n",
+    "filename": "tooltip-form-field-5.jsx",
+    "cssFilename": "tooltip-form-field-5.css"
+  }
+}

@@ -1,0 +1,189 @@
+---
+title: "Snippet"
+lede: "Read and copy a code or text value."
+crumb: "Snippet"
+description: "Read and copy a code or text value."
+---
+
+import Demo, { SnippetOutlineDemo, SnippetBasicDemo, SnippetBlockDemo, SnippetInlineButtonDemo, SnippetInlineFloatingDemo, SnippetHoverCopyDemo, SnippetTextDemo, SnippetLongContentDemo, SnippetHideDemo, SnippetSourcesDemo, SnippetEmptyDemo, SnippetCopyFailureDemo } from "@web/demos/ui/snippet";
+import snippetCss from "@/components/ui/snippet.css?raw";
+import syntaxCodeCss from "@/components/ui/syntax-code.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Snippet } from "@/components/ui/snippet";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/snippet.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="snippet-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="snippet-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Snippet for code or text that readers need to copy. Choose inline for a value inside a sentence and block for multiline code. Use [Snippet preview](/components/snippet-preview) when readers also need to try the rendered example.
+
+Snippet owns content inspection, copying and disclosure. A [process output](/components/activity#terminal), [test failure](/components/activity#test-results) or [stack trace](/components/activity#stack-trace) reuses it with Activity/Tool lifecycle and caller-validated data. It does not execute commands, emulate a terminal, parse arbitrary stacks or decide whether a result is final. The host retains native process/run IDs, exit status and partial output.
+
+## Installation [#installation]
+
+<RegistryInstall item="snippet" />
+
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Snippet } from \"@/components/ui/snippet\";\n\nexport function SnippetExample() {\n  return <Snippet value=\"npm run build\" language=\"bash\" />;\n}"} language="tsx" />
+
+`Snippet` displays the caller-supplied value and owns copy feedback. The caller owns its label, content and surrounding layout.
+
+## Structures [#structure]
+
+`Snippet` is one component with optional `sources` choices and an optional `children` body. The caller owns the title and body content; `activeSource`/`expanded` control state only when paired with their change callbacks.
+
+## Examples [#examples]
+
+### Content variants [#variants]
+
+Choose a layout for the value.
+
+#### Snippet basic value [#basic]
+
+Use the basic variant for a short command or value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="snippet-snippet-basic-value-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="snippet-snippet-basic-value-2.css"><SnippetBasicDemo /></Preview>
+
+#### Block code [#block]
+
+Use the block variant when the value needs a padded code surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="snippet-block-code-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="snippet-block-code-3.css"><SnippetBlockDemo /></Preview>
+
+#### Text content [#text]
+
+Use `contentType="text"` for caller-owned prose.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="snippet-text-content-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="snippet-text-content-4.css"><SnippetTextDemo /></Preview>
+
+### Inline values [#inline]
+
+Place a copyable command inside a sentence. Keep the copy icon inline or reveal it beside the value. Click anywhere on the command to copy it.
+
+#### Inline copy button [#inline-button]
+
+Keep the copy icon visible beside the value. The complete inline control copies the value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} code={DOC_EXAMPLES["preview-5"].code} filename="snippet-inline-copy-button-5.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="snippet-inline-copy-button-5.css"><SnippetInlineButtonDemo /></Preview>
+
+#### Floating inline copy button [#inline-floating]
+
+Show Copy to the right of the value on hover, focus, or click without reserving space in the sentence.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} code={DOC_EXAMPLES["preview-6"].code} filename="snippet-floating-inline-copy-button-6.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="snippet-floating-inline-copy-button-6.css"><SnippetInlineFloatingDemo /></Preview>
+
+### Copy visibility [#copy-visibility]
+
+Control when the copy action appears.
+
+#### Copy on hover [#copy-on-hover]
+
+For a floating body action, use `copyVisibility="hover"` to reveal Copy on hover, keyboard focus, or tap. The default is `"always"`. Header-row actions stay visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} code={DOC_EXAMPLES["preview-7"].code} filename="snippet-copy-on-hover-7.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="snippet-copy-on-hover-7.css"><SnippetHoverCopyDemo /></Preview>
+
+### Appearance [#appearance]
+
+Adjust the surface and header divider.
+
+#### Outline appearance [#outline]
+
+Set `appearance="outline"` for a transparent bordered surface. Omit `appearance` for the default filled surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="snippet-outline-appearance-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="snippet-outline-appearance-8.css"><SnippetOutlineDemo /></Preview>
+
+#### Header divider [#header-separator]
+
+Set `headerSeparator={false}` when a heading and value share a surface without a divider.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="snippet-header-divider-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="snippet-header-divider-9.css"><Snippet variant="block" title="Deployment" value="Preview is ready." headerSeparator={false} /></Preview>
+
+### Source choices [#source-choices]
+
+Offer alternate values for the same snippet.
+
+#### Multiple sources [#sources]
+
+Use `sources` for alternate values. Tabs keep the active source and copy action together.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="snippet-multiple-sources-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="snippet-multiple-sources-10.css"><SnippetSourcesDemo /></Preview>
+
+### Disclosure and states [#disclosure-states]
+
+Disclose long content and handle empty or failed states.
+
+#### Truncated content [#long-content]
+
+Set `collapsible` to disclose a long value. The default `collapseMode="truncate"` keeps a line-limited body and offers Show more when the value exceeds `initialLines`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="snippet-truncated-content-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="snippet-truncated-content-11.css"><SnippetLongContentDemo /></Preview>
+
+#### Hidden source [#hidden-source]
+
+Set `collapseMode="hide"` with `collapsible` to keep source hidden until requested. The headed action area shows View Code while closed and Copy while open. Copy is disabled for an empty source.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="snippet-hidden-source-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="snippet-hidden-source-12.css"><SnippetHideDemo /></Preview>
+
+#### Empty value [#empty]
+
+An empty source shows its empty message and disables Copy.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="snippet-empty-value-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="snippet-empty-value-13.css"><SnippetEmptyDemo /></Preview>
+
+#### Copy failure [#copy-failure]
+
+The failure status stays visible and tells the reader to copy the displayed value manually.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="snippet-copy-failure-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="snippet-copy-failure-14.css"><SnippetCopyFailureDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[
+  {"name":"sourceHref","type":"string","description":"Optional example source URL shown beside the source actions."},
+  {"name":"assetsHref","type":"string","description":"Optional supporting-asset download shown beside the source actions."},
+ { name: "children", type: "ReactNode", description: "Optional body content for basic or block variants, rendered instead of the source text. A headed block keeps Copy for value; other basic/block compositions with children omit the body copy control." },
+  {"name":"value","type":"string","description":"Source value. Required even when sources supplies the displayed choices.","required":true},
+  {"name":"variant","type":"SnippetVariant","description":"Content layout: basic (default), block, or inline."},
+  {name: "inlineCopy", type: "\"value\" | \"inline\" | \"floating\"", default: "value", description: "Inline copy presentation: clickable value only, a visible inline icon, or an icon floating to the right of the value. The full value is clickable in every mode."},
+  {name: "copyVisibility", type: "\"always\" | \"hover\"", default: "always", description: "Visibility of floating Copy controls. Hover also reveals on focus or tap. Header actions and the explicit inline icon stay visible."},
+  {"name":"appearance","type":"\"subtle\" | \"outline\"","description":"Filled or transparent bordered surface for basic/block. Omit for the default filled surface; inline stays unboxed. Copy uses a 24px IconButton with a 12px glyph."},
+  {"name":"contentType","type":"SnippetContentType","description":"Render code (default) or plain text."},
+  {"name":"language","type":"string","description":"Syntax language. Defaults to tsx."},
+  {"name":"title","type":"string","description":"Optional heading in the shared secondary surface."},
+  {"name":"headerSeparator","type":"boolean","description":"Shows the divider below a real header. Defaults to true."},
+  {"name":"icon","type":"React.ReactNode","description":"Optional decorative heading icon."},
+  {"name":"sources","type":"SnippetSource[]","description":"Optional source choices. More than one source renders tabs."},
+  {"name":"activeSource","type":"string","description":"Controlled active source id."},
+  {"name":"defaultSource","type":"string","description":"Initial active source id when uncontrolled; defaults to the first source."},
+  {"name":"onSourceChange","type":"(sourceId: string) => void","description":"Called when the active source changes."},
+  {"name":"expanded","type":"boolean","description":"Controlled disclosure state."},
+  {"name":"defaultExpanded","type":"boolean","description":"Initial disclosure state when uncontrolled. Defaults to false."},
+  {"name":"onExpandedChange","type":"(expanded: boolean) => void","description":"Called when disclosure changes."},
+  {"name":"collapsible","type":"boolean","description":"Enables disclosure. Defaults to false."},
+  {"name":"collapseMode","type":"SnippetCollapseMode","description":"truncate (default) limits visible lines; hide removes the closed body. Hide mode requires collapsible."},
+  {"name":"expandLabel","type":"string","description":"Closed disclosure label. Defaults to Show more."},
+  {"name":"collapseLabel","type":"string","description":"Open disclosure label. Defaults to Show less."},
+  {"name":"sourceTabVariant","type":"\"line\" | \"segmented\"","description":"Source tab style. Defaults to segmented."},
+  {"name":"sourceTabSize","type":"\"sm\" | \"base\"","description":"Source tab size. Defaults to sm."},
+  {"name":"sourceTabsActivateOnFocus","type":"boolean","description":"Activate source tabs on focus. Defaults to false."},
+  {"name":"initialLines","type":"number","description":"Collapsed line limit for truncate mode. Defaults to 8; values are floored and clamped to at least 1."},
+  {"name":"maxExpandedLines","type":"number","description":"Scrollable line limit when expanded. Defaults to 24; values are floored and clamped to at least 1."},
+  {"name":"onCopy","type":"(value: string) => void | Promise<void>","description":"Optional copy handler. Rejection shows copy failure feedback."},
+  {"name":"disabled","type":"boolean","description":"Disables copying. Defaults to false."},
+  {"name":"className","type":"string","description":"Class added to the Snippet root."}
+]} caption="Snippet properties" />
+
+`SnippetSource` accepts `id`, `label`, and `value`, with optional `language`, `icon`, `filename`, copy feedback labels, and `emptyLabel`.
+
+<span id="accessibility" />
+
+Source choices use Tabs keyboard behavior. Disclosure exposes `aria-expanded` and `aria-controls`; copy feedback uses a live status. Empty and disabled values cannot be copied. A rejected copy handler shows an error message.
+

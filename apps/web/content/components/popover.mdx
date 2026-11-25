@@ -1,0 +1,90 @@
+---
+title: "Popover"
+lede: "Show anchored content and controls beside a trigger."
+crumb: "Popover"
+description: "Show anchored content and controls beside a trigger."
+---
+
+import Demo, { PlacementExample, ContentExamples } from "@web/demos/library/popover";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/popover.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="popover-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="popover-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Popover for information or a short task tied to a trigger: source details, a few follow-up actions, or a brief feedback form. Use Dropdown menu for an action list, Tooltip for a brief hint, and Dialog or Drawer when the task needs more space.
+
+Compose Header, Core and Footer as in Dialog, Alert dialog and Drawer. Core is the body and scroll region; keep the arrow, title and footer outside it. The arrow follows the footer surface when placement flips beside the footer. Give the popup a title and each icon-only action an accessible name.
+
+## Installation [#installation]
+
+<RegistryInstall item="popover" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock language="tsx" code={"import { Popover } from \"@/components/ui/popover\";\n\nexport function PopoverExample() {\n  return (\n    <Popover.Root>\n      <Popover.Trigger>Source details</Popover.Trigger>\n      <Popover.Portal>\n        <Popover.Positioner>\n          <Popover.Popup>\n            <Popover.Arrow />\n            <Popover.Header>\n              <Popover.Title>Source details</Popover.Title>\n              <Popover.Close aria-label=\"Close source details\" />\n              <Popover.Description>\n                Product brief · Workspace\n              </Popover.Description>\n            </Popover.Header>\n            <Popover.Core>\n              <p>Test onboarding with five new users before launch.</p>\n            </Popover.Core>\n          </Popover.Popup>\n        </Popover.Positioner>\n      </Popover.Portal>\n    </Popover.Root>\n  );\n}"} />
+
+## Structures [#structure]
+
+<Structure items={[{"id": "popover-root", "label": "Popover.Root", "code": true, "children": [{"id": "popover-trigger", "label": "Popover.Trigger", "code": true}, {"id": "popover-portal", "label": "Popover.Portal", "code": true, "children": [{"id": "popover-positioner", "label": "Popover.Positioner", "code": true, "children": [{"id": "popover-popup", "label": "Popover.Popup", "code": true, "children": [{"id": "popover-arrow", "label": "Popover.Arrow", "code": true}, {"id": "popover-header", "label": "Popover.Header", "code": true, "children": [{"id": "popover-title", "label": "Popover.Title", "code": true}, {"id": "popover-close", "label": "Popover.Close (optional)", "code": true}, {"id": "popover-description", "label": "Popover.Description (optional)", "code": true}]}, {"id": "popover-core", "label": "Popover.Core \u2014 body and scroll region", "code": true}, {"id": "popover-footer", "label": "Popover.Footer (optional)", "code": true}]}]}]}]}]} label="Popover composition" />
+
+Header, Core and Footer are optional layout parts. Put the title, close action and optional description in Header, caller content in Core, and actions in Footer. Set a maximum height on Core when its content needs to scroll.
+
+## Examples [#examples]
+
+### Placement [#example-placement]
+
+Choose top, right, bottom or left in one preview. Base UI adjusts placement when the preferred side does not fit.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="popover-placement-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="popover-placement-2.css"><PlacementExample /></Preview>
+
+### Content [#example-content]
+
+Open **Source details** for read-only information, **Refine answer** for two quick follow-up actions, **Give feedback** for a short form, or **Sources** for long content. The source list scrolls while its header and footer stay visible. Refinements update the example text; feedback saves in local demo state and closes the panel.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="popover-content-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="popover-content-3.css"><ContentExamples /></Preview>
+
+<span id="mobile-form" />
+
+### Mobile responsiveness [#mobile-responsiveness]
+
+Popover stays anchored at every width by default. Add `mobilePresentation="drawer"` only when the task benefits from a full-width mobile surface. The feedback form in the example above uses this opt-in; it keeps the same controlled state and close action. Drawer mode defaults to `modal={true}` on mobile, while anchored Popover mode keeps Base UI's `modal={false}` default. An explicit `modal` prop applies to both. `onOpenChange` reports Drawer reasons, including swipe, in mobile mode. Remove any consumer-owned Popover/Drawer switch and set this Root prop instead.
+
+```tsx
+import * as React from "react";
+import { Popover } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+
+function FeedbackForm() {
+  const [open, setOpen] = React.useState(false);
+  const [saved, setSaved] = React.useState(false);
+  return <Popover.Root mobilePresentation="drawer" open={open} onOpenChange={setOpen}>
+    <Popover.Trigger render={<Button variant="outline" />}>Give feedback</Popover.Trigger>
+    <Popover.Portal><Popover.Positioner><Popover.Popup>
+      <Popover.Title>Give feedback</Popover.Title>
+      <Popover.Close aria-label="Close feedback" />
+      <Popover.Core><p>Share one thing we can improve.</p></Popover.Core>
+      <Popover.Footer><Button variant="solid" onClick={() => { setSaved(true); setOpen(false); }}>Save feedback</Button></Popover.Footer>
+    </Popover.Popup></Popover.Positioner></Popover.Portal>
+    {saved && <p role="status">Feedback saved.</p>}
+  </Popover.Root>;
+}
+```
+
+
+## API reference [#api]
+
+Presentation is chosen after hydration and stays fixed until the open cycle ends, so resizing preserves content and focus. Type an explicitly annotated handler from the Ghost Root props to include mobile Drawer event reasons.
+
+<ApiTable caption="Responsive Popover.Root properties" rows={[{"name":"mobilePresentation","type":"'popover' | 'drawer'","default":"'popover'","description":"Keeps the anchored Popover at all widths by default. Set to 'drawer' to use a gripped bottom Drawer up to 639px; wider screens keep the anchored Popover."},{"name":"modal","type":"boolean | 'trap-focus'","default":"false anchored; true in mobile drawer mode","description":"An explicit value applies to both presentations. The mobile Drawer omits its backdrop when modal is false."}]} />
+
+<ApiTable rows={[{"name":"Header / Core / Footer","type":"header / div / footer native props and refs","description":"Uses the same region owners as Dialog, AlertDialog and Drawer. Core is the body and scroll owner. Footer has a separator and subtle background. Caller content and actions remain caller-owned."},{"name":"Root.open","type":"boolean","description":"Controlled open state. Update it in onOpenChange."},{"name":"Root.defaultOpen","type":"boolean","default":"false","description":"Initial open state when uncontrolled."},{"name":"Root.onOpenChange","type":"React.ComponentProps<typeof Popover.Root>[\"onOpenChange\"]","description":"Reports the next open state and Base UI reason/event details."},{"name":"Trigger.render / ref","type":"ReactElement | render function / ref","default":"subtle Button","description":"Caller render wins. Native trigger behavior and payload inference remain available."},{"name":"Positioner.side / align","type":"Side / \"start\" | \"center\" | \"end\"","default":"\"bottom\" / \"center\"","description":"Base UI can change the resolved side to avoid collisions."},{"name":"Positioner.sideOffset / alignOffset / arrowPadding","type":"number | OffsetFunction / number","default":"8 / 0 / 12","description":"Offsets accept a number or `OffsetFunction` for sideOffset and alignOffset; arrowPadding accepts a number. The callback receives `side`, `align`, `anchor`, and `positioner`."},{"name":"Popup.className / style / render / ref","type":"Base UI popup props","description":"Forwarded popup props and ref. CSS prefers 320px width, bounded by available space; override through className or style."},{"name":"Arrow","type":"Base UI Arrow props","description":"Follows the resolved side. Keep it directly inside Popup, outside Core."},{"name":"Root.modal","type":"false | true | \"trap-focus\"","default":"false anchored; true in mobile drawer mode","description":"An explicit value applies to both presentations."},{"name":"Popup.initialFocus / finalFocus","type":"Base UI focus props","description":"Sets initial focus and focus restoration without a separate focus implementation."},{"name":"Title / Description","type":"heading / paragraph props","description":"Preserves Base UI label and description associations."},{"name":"Close.render","type":"ReactElement | render function","default":"IconButton with accessible name Close","description":"Render a Button for a text action; caller render and accessible names override defaults."}]} caption="Popover properties" />
+
+Additional behavior and advanced handles follow [Base UI Popover](https://base-ui.com/react/components/popover#api-reference).

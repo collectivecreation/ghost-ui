@@ -1,0 +1,88 @@
+---
+title: "Table of contents"
+lede: "Navigate page headings and follow the section in view."
+crumb: "Table of contents"
+description: "Navigate page headings and follow the section in view."
+---
+
+import { Preview } from "@web/docs/Preview";
+import { ScrollSpyDemo } from "@web/demos/library/scroll-spy";
+import { NestedTableOfContentsDemo, CompactTableOfContentsDemo, HiddenTableOfContentsDemo, DepthLimitedTableOfContentsDemo } from "@web/demos/ui/table-of-contents";
+import tableOfContentsSource from "@web/demos/ui/table-of-contents.tsx?raw";
+import tableOfContentsCss from "@/components/ui/table-of-contents.css?raw";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/table-of-contents.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="table-of-contents-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="table-of-contents-preview-1.css"><NestedTableOfContentsDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Table of contents to move between headings within one document. Use [Tree view](/components/tree-view) to explore nested data and [Navigation menu](/components/navigation-menu) for destinations across a site. Keep each label aligned with a real, stable section ID.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+TOC.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="table-of-contents" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { TableOfContents } from \"@/components/ui/table-of-contents\";\nexport function TableOfContentsExample() {\n  return (\n    <>\n      <TableOfContents\n        items={[\n          { id: \"overview\", label: \"Overview\", depth: 2, href: \"#overview\" },\n        ]}\n        activeId=\"overview\"\n      />\n      <section id=\"overview\">\n        <h2>Overview</h2>\n        <p>Findings from the latest research.</p>\n      </section>\n    </>\n  );\n}"} language="tsx" />
+
+The full view shows every accepted heading with native anchors. Indentation follows Tree view’s parent-label default. Set `indent="step"` for a fixed nesting step. Branches have no disclosure arrows by default. Set `collapsible` to enable independent branch controls. The caller owns heading discovery, scroll observation, hash updates, and focus. The compact selector calls `onNavigate` after a choice, while modified clicks keep native browser behavior.
+
+## Structures [#structure]
+
+`TableOfContents` renders caller-supplied heading items, marks the active location, and chooses a full tree or compact presentation. The expanded outline uses Tree view. The compact mode uses Popover.
+
+## Examples [#examples]
+
+### Outline and compact presentation [#outline-compact]
+
+#### Nested tree [#nested-tree]
+
+Show the full heading hierarchy without collapse controls.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="table-of-contents-nested-tree-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="table-of-contents-nested-tree-2.css"><NestedTableOfContentsDemo /></Preview>
+
+#### Compact selector [#compact-selector]
+
+Set `compact="popover"` to show the heading list in a popover at any viewport width. The trigger includes a reading progress clock. Open Search contents to filter the list.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="table-of-contents-compact-selector-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="table-of-contents-compact-selector-3.css"><CompactTableOfContentsDemo /></Preview>
+
+#### Hidden compact mode [#hidden-compact]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="table-of-contents-hidden-compact-mode-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="table-of-contents-hidden-compact-mode-4.css"><HiddenTableOfContentsDemo /></Preview>
+
+### Depth and disclosure [#depth-disclosure]
+
+#### Depth-limited and collapsible [#depth-limited]
+
+Enable `collapsible` to let readers hide nested headings. Heading labels keep their native navigation action.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="table-of-contents-depth-limited-and-collapsible-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="table-of-contents-depth-limited-and-collapsible-5.css"><DepthLimitedTableOfContentsDemo /></Preview>
+
+### Follow the reader [#scroll-spy]
+
+Compose with [Scroll spy](/components/scroll-spy) to supply the active heading and reading progress from a page or panel. The observer stays separate from the navigation view; your page retains control of links, URL history and destination focus.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="table-of-contents-follow-the-reader-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="table-of-contents-follow-the-reader-6.css" maxWidth="wide"><ScrollSpyDemo /></Preview>
+
+## API reference [#api]
+
+Use `renderLink` to compose heading links with your router. The rail passes it to Tree View, which supplies each link’s destination, accessible state and navigation handlers.
+
+`readingProgress` accepts a fraction from 0 to 1 supplied by the caller. It fills the compact clock. The desktop rail highlights only the active heading, starting at that heading’s row. The compact clock has no numeric counter. Scroll observation belongs to the consuming page. The heading list uses 12 px text at every depth.
+
+
+<ApiTable rows={[{"name":"readingProgress","type":"number | undefined","description":"Reading fraction from 0 to 1. Drives the compact reading clock; activeId controls the rail segment."},{"name":"completed / total","type":"number | undefined / number | undefined","description":"Alternative progress inputs. When total is positive and finite, completed / total supplies the compact clock fraction."},{ name: "items", type: "TableOfContentsItem[] | undefined", description: "Heading items with stable IDs, labels, optional depth, and optional href." }, { name: "activeId", type: "string | undefined", description: "Controlled heading ID shown as active." }, { name: "onNavigate", type: "((id: string, event?: React.MouseEvent<HTMLAnchorElement>) => void) | undefined", description: "Called for ordinary anchor activation and compact selection." }, { name: "collapsible", type: "boolean", default: "false", description: "Enables branch arrows and expansion state. Without it, every heading remains visible." }, { name: "indent", type: '"label" | "step"', default: '"label"', description: "Aligns children to parent labels, or uses a fixed 24px nesting step." }, { name: "maxDepth", type: "number | undefined", default: "6", description: "Bounds accepted heading depth to 2 through 6." }, { name: "defaultExpandedIds", type: "string[] | undefined", description: "Initial expanded branch IDs when collapsible is enabled." }, { name: "expandedIds", type: "string[] | undefined", description: "Controlled expanded branch IDs when collapsible is enabled." }, { name: "onExpandedIdsChange", type: "((ids: string[]) => void) | undefined", description: "Receives disclosure changes." }, { name: "compact", type: '"popover" | "hidden" | "tree" | "select" | undefined', default: '"popover"', description: "Chooses the presentation at every viewport width. Select is a deprecated alias for popover." }, { name: "responsive", type: "boolean", default: "true", description: "Deprecated. The compact prop controls the layout at every width." }, { name: "searchable", type: "boolean", default: "true", description: "Shows the search control in the popover." }, { name: "label", type: "string | undefined", default: '"On this page"', description: "Visible label for the page index. An empty string hides its heading while retaining the accessible name On this page." }, { name: "stickyOffset", type: "number | string | undefined", description: "Optional sticky top offset." }, { name: "className", type: "string | undefined", description: "Adds a class to the composition root." }]} caption="Table of contents properties" />

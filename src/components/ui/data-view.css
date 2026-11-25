@@ -1,0 +1,28 @@
+/* Opt-in semantic paint shared by data views and their actual Button owners. */
+:where(.ui-table-wrap, .ui-data-grid, .ui-data-action--ai) {
+  --ui-data-ai-foreground: var(--link-topic);
+  --ui-data-ai-background: var(--link-topic-background);
+}
+.ui-button.ui-data-action--ai {
+  --foreground: var(--link-topic);
+  --secondary: var(--link-topic-background);
+  --secondary-hover: color-mix(in srgb, var(--link-topic) 14%, var(--card));
+  --quiet-hover: var(--secondary-hover);
+  color: var(--link-topic);
+}
+.ui-button.ui-data-action--info {
+  --foreground: var(--link);
+  --secondary: var(--link-background);
+  --secondary-hover: color-mix(in srgb, var(--link) 14%, var(--card));
+  color: var(--link);
+}
+.ui-button.ui-data-action--danger {
+  --foreground: var(--destructive);
+  --secondary: var(--color-danger-soft);
+  --secondary-hover: color-mix(in srgb, var(--destructive) 14%, var(--card));
+  color: var(--destructive);
+}
+.ui-data-ai-surface {
+  background-color: color-mix(in srgb, var(--link-topic) 3%, var(--card));
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--link-topic) 8%, transparent) 4px 5px);
+}

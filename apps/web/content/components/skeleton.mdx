@@ -1,0 +1,66 @@
+---
+title: "Skeleton"
+lede: "Reserve space for content while it loads."
+crumb: "Skeleton"
+description: "Reserve space for content while it loads."
+---
+
+import Demo, { ShapeComparisonExample, MotionExample, CardAndListRecipesExample } from "@web/demos/ui/skeleton";
+import css from "@/components/ui/skeleton.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/skeleton.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="skeleton-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="skeleton-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Skeleton when the shape of the arriving content is known. Use [Loader](/components/loader) for activity without a useful content outline, or [Progress](/components/progress) when completion can be represented truthfully. Match the expected layout so replacement feels stable; do not display fabricated content as if it has loaded.
+
+## Installation [#installation]
+
+<RegistryInstall item="skeleton" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Skeleton } from \"@/components/ui/skeleton\";\n\nexport function Answer({ loading }: { loading: boolean }) {\n  return (\n    <section aria-busy={loading}>\n      {loading ? (\n        <>\n          <div role=\"status\">Preparing answer</div>\n          <Skeleton style={{ width: \"80%\" }} />\n        </>\n      ) : (\n        <p>Answer text</p>\n      )}\n    </section>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+Skeleton is a decorative div with aria-hidden set. Put aria-busy and one concise pending status on the parent region. Replace the shapes with the loaded content when ready.
+
+## Examples [#examples]
+
+### Shape comparison [#shape]
+
+Choose text, circle, or rectangle geometry to match the arriving content.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="skeleton-shape-comparison-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="skeleton-shape-comparison-2.jsx"><ShapeComparisonExample /></Preview>
+
+### Motion [#motion]
+
+Compare the default pulse with static geometry. Reduced-motion preferences also disable animation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="skeleton-motion-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="skeleton-motion-3.jsx"><MotionExample /></Preview>
+
+### Loading to content [#loading-to-content]
+
+Use the preview control to replace placeholders with the matching answer. The host owns `aria-busy` and the pending status because Skeleton is decorative.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="skeleton-loading-to-content-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="skeleton-loading-to-content-4.jsx"><Demo /></Preview>
+
+### Card and list layouts [#layout-recipes]
+
+Use several shapes together when the host has a known card or row layout.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="skeleton-card-and-list-layouts-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="skeleton-card-and-list-layouts-5.jsx"><CardAndListRecipesExample /></Preview>
+
+<span id="text"></span><span id="circle"></span><span id="rectangle"></span><span id="no-animation"></span><span id="avatar-and-answer"></span><span id="loaded"></span><span id="card"></span><span id="list"></span>
+
+## API reference [#api]
+
+<ApiTable caption="Skeleton properties" rows={[{name:"variant",type:'"text" | "circle" | "rectangle"',default:'"text"',description:"Selects deterministic placeholder geometry. Text reserves a 12px line height."},{name:"animation",type:'"pulse" | "none"',default:'"pulse"',description:"Controls the pulse. Reduced-motion preferences disable animation."},{name:"style / native props / ref / className",type:"React div props",description:"Set dimensions and forward native div attributes. aria-hidden is always true."}]} />
