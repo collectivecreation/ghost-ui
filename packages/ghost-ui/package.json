@@ -1,0 +1,847 @@
+{
+  "name": "@ghost-ui/core",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Ghost UI: minimal, source-distributed React components built on Base UI.",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collectivecreation/ghost-ui.git",
+    "directory": "packages/ghost-ui"
+  },
+  "homepage": "https://ghost-ui.com#readme",
+  "bugs": {
+    "url": "https://github.com/collectivecreation/ghost-ui/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/styles.css",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/components.d.ts",
+      "import": "./dist/components.js",
+      "default": "./dist/components.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "import": "./dist/theme.js",
+      "default": "./dist/theme.js"
+    },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "import": "./dist/charts.js",
+      "default": "./dist/charts.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./components.css": "./dist/components.css",
+    "./snippet-preview.css": "./dist/snippet-preview.css",
+    "./typeset.css": "./dist/typeset.css",
+    "./postcard.css": "./dist/postcard.css",
+    "./charts.css": "./dist/charts.css",
+    "./full.css": "./dist/full.css",
+    "./package.json": "./package.json",
+    "./markdown": {
+      "types": "./dist/markdown.d.ts",
+      "import": "./dist/markdown.js",
+      "default": "./dist/markdown.js"
+    },
+    "./markdown.css": "./dist/markdown.css",
+    "./chat-runtime": {
+      "types": "./dist/chat-runtime.d.ts",
+      "import": "./dist/chat-runtime.js",
+      "default": "./dist/chat-runtime.js"
+    },
+    "./chat-runtime-react": {
+      "types": "./dist/chat-runtime-react.d.ts",
+      "import": "./dist/chat-runtime-react.js",
+      "default": "./dist/chat-runtime-react.js"
+    },
+    "./chat-model": {
+      "types": "./dist/chat-model.d.ts",
+      "import": "./dist/chat-model.js",
+      "default": "./dist/chat-model.js"
+    },
+    "./components/message-parts": {
+      "types": "./dist/types/ui/message-parts.d.ts",
+      "import": "./dist/ui/message-parts.js",
+      "default": "./dist/ui/message-parts.js"
+    },
+    "./conversation": {
+      "types": "./dist/conversation.d.ts",
+      "import": "./dist/conversation.js",
+      "default": "./dist/conversation.js"
+    },
+    "./chat-adapter-tanstack": {
+      "types": "./dist/chat-adapter-tanstack.d.ts",
+      "import": "./dist/chat-adapter-tanstack.js",
+      "default": "./dist/chat-adapter-tanstack.js"
+    },
+    "./chat-adapter-ai-sdk": {
+      "types": "./dist/chat-adapter-ai-sdk.d.ts",
+      "import": "./dist/chat-adapter-ai-sdk.js",
+      "default": "./dist/chat-adapter-ai-sdk.js"
+    },
+    "./conversation.css": "./dist/conversation.css",
+    "./calendar-core": {
+      "types": "./dist/calendar-core.d.ts",
+      "import": "./dist/calendar-core.js",
+      "default": "./dist/calendar-core.js"
+    },
+    "./emoji-icon-picker": {
+      "types": "./dist/emoji-icon-picker.d.ts",
+      "import": "./dist/emoji-icon-picker.js",
+      "default": "./dist/emoji-icon-picker.js"
+    },
+    "./emoji-icon-picker-adapters": {
+      "types": "./dist/emoji-icon-picker-adapters.d.ts",
+      "import": "./dist/emoji-icon-picker-adapters.js",
+      "default": "./dist/emoji-icon-picker-adapters.js"
+    },
+    "./emoji-icon-picker-accent": {
+      "types": "./dist/emoji-icon-picker-accent.d.ts",
+      "import": "./dist/emoji-icon-picker-accent.js",
+      "default": "./dist/emoji-icon-picker-accent.js"
+    },
+    "./emoji-icon-picker-data": {
+      "types": "./dist/emoji-icon-picker-data.d.ts",
+      "import": "./dist/emoji-icon-picker-data.js",
+      "default": "./dist/emoji-icon-picker-data.js"
+    },
+    "./emoji-icon-picker-react": {
+      "types": "./dist/emoji-icon-picker-react.d.ts",
+      "import": "./dist/emoji-icon-picker-react.js",
+      "default": "./dist/emoji-icon-picker-react.js"
+    },
+    "./emoji-icon-picker-lucide": {
+      "types": "./dist/emoji-icon-picker-lucide.d.ts",
+      "import": "./dist/emoji-icon-picker-lucide.js",
+      "default": "./dist/emoji-icon-picker-lucide.js"
+    },
+    "./emoji-icon-picker-provider": {
+      "types": "./dist/emoji-icon-picker-provider.d.ts",
+      "import": "./dist/emoji-icon-picker-provider.js",
+      "default": "./dist/emoji-icon-picker-provider.js"
+    },
+    "./audio": {
+      "types": "./dist/audio.d.ts",
+      "import": "./dist/audio.js",
+      "default": "./dist/audio.js"
+    },
+    "./components/accordion": {
+      "types": "./dist/types/ui/accordion.d.ts",
+      "import": "./dist/ui/accordion.js",
+      "default": "./dist/ui/accordion.js"
+    },
+    "./components/activity": {
+      "types": "./dist/types/ui/activity.d.ts",
+      "import": "./dist/ui/activity.js",
+      "default": "./dist/ui/activity.js"
+    },
+    "./components/alert-dialog": {
+      "types": "./dist/types/ui/alert-dialog.d.ts",
+      "import": "./dist/ui/alert-dialog.js",
+      "default": "./dist/ui/alert-dialog.js"
+    },
+    "./components/attachment": {
+      "types": "./dist/types/ui/attachment.d.ts",
+      "import": "./dist/ui/attachment.js",
+      "default": "./dist/ui/attachment.js"
+    },
+    "./components/autocomplete": {
+      "types": "./dist/types/ui/autocomplete.d.ts",
+      "import": "./dist/ui/autocomplete.js",
+      "default": "./dist/ui/autocomplete.js"
+    },
+    "./components/avatar": {
+      "types": "./dist/types/ui/avatar.d.ts",
+      "import": "./dist/ui/avatar.js",
+      "default": "./dist/ui/avatar.js"
+    },
+    "./components/badge": {
+      "types": "./dist/types/ui/badge.d.ts",
+      "import": "./dist/ui/badge.js",
+      "default": "./dist/ui/badge.js"
+    },
+    "./components/banner": {
+      "types": "./dist/types/ui/banner.d.ts",
+      "import": "./dist/ui/banner.js",
+      "default": "./dist/ui/banner.js"
+    },
+    "./components/breadcrumb": {
+      "types": "./dist/types/ui/breadcrumb.d.ts",
+      "import": "./dist/ui/breadcrumb.js",
+      "default": "./dist/ui/breadcrumb.js"
+    },
+    "./components/button": {
+      "types": "./dist/types/ui/button.d.ts",
+      "import": "./dist/ui/button.js",
+      "default": "./dist/ui/button.js"
+    },
+    "./components/button-group": {
+      "types": "./dist/types/ui/button-group.d.ts",
+      "import": "./dist/ui/button-group.js",
+      "default": "./dist/ui/button-group.js"
+    },
+    "./components/calendar": {
+      "types": "./dist/types/ui/calendar.d.ts",
+      "import": "./dist/ui/calendar.js",
+      "default": "./dist/ui/calendar.js"
+    },
+    "./components/chart": {
+      "types": "./dist/types/ui/chart.d.ts",
+      "import": "./dist/ui/chart.js",
+      "default": "./dist/ui/chart.js"
+    },
+    "./components/chat": {
+      "types": "./dist/types/ui/chat.d.ts",
+      "import": "./dist/ui/chat.js",
+      "default": "./dist/ui/chat.js"
+    },
+    "./components/checkbox": {
+      "types": "./dist/types/ui/checkbox.d.ts",
+      "import": "./dist/ui/checkbox.js",
+      "default": "./dist/ui/checkbox.js"
+    },
+    "./components/checkbox-group": {
+      "types": "./dist/types/ui/checkbox-group.d.ts",
+      "import": "./dist/ui/checkbox-group.js",
+      "default": "./dist/ui/checkbox-group.js"
+    },
+    "./components/choice-matrix": {
+      "types": "./dist/types/ui/choice-matrix.d.ts",
+      "import": "./dist/ui/choice-matrix.js",
+      "default": "./dist/ui/choice-matrix.js"
+    },
+    "./components/citation": {
+      "types": "./dist/types/ui/citation.d.ts",
+      "import": "./dist/ui/citation.js",
+      "default": "./dist/ui/citation.js"
+    },
+    "./components/collapsible": {
+      "types": "./dist/types/ui/collapsible.d.ts",
+      "import": "./dist/ui/collapsible.js",
+      "default": "./dist/ui/collapsible.js"
+    },
+    "./components/combobox": {
+      "types": "./dist/types/ui/combobox.d.ts",
+      "import": "./dist/ui/combobox.js",
+      "default": "./dist/ui/combobox.js"
+    },
+    "./components/command": {
+      "types": "./dist/types/ui/command.d.ts",
+      "import": "./dist/ui/command.js",
+      "default": "./dist/ui/command.js"
+    },
+    "./components/composer": {
+      "types": "./dist/types/ui/composer.d.ts",
+      "import": "./dist/ui/composer.js",
+      "default": "./dist/ui/composer.js"
+    },
+    "./components/context-menu": {
+      "types": "./dist/types/ui/context-menu.d.ts",
+      "import": "./dist/ui/context-menu.js",
+      "default": "./dist/ui/context-menu.js"
+    },
+    "./components/conversation": {
+      "types": "./dist/types/ui/conversation.d.ts",
+      "import": "./dist/ui/conversation.js",
+      "default": "./dist/ui/conversation.js"
+    },
+    "./components/data-grid": {
+      "types": "./dist/types/ui/data-grid.d.ts",
+      "import": "./dist/ui/data-grid.js",
+      "default": "./dist/ui/data-grid.js"
+    },
+    "./components/date-picker": {
+      "types": "./dist/types/ui/date-picker.d.ts",
+      "import": "./dist/ui/date-picker.js",
+      "default": "./dist/ui/date-picker.js"
+    },
+    "./components/date-input": {
+      "types": "./dist/types/ui/date-input.d.ts",
+      "import": "./dist/ui/date-input.js",
+      "default": "./dist/ui/date-input.js"
+    },
+    "./components/dialog": {
+      "types": "./dist/types/ui/dialog.d.ts",
+      "import": "./dist/ui/dialog.js",
+      "default": "./dist/ui/dialog.js"
+    },
+    "./components/drawer": {
+      "types": "./dist/types/ui/drawer.d.ts",
+      "import": "./dist/ui/drawer.js",
+      "default": "./dist/ui/drawer.js"
+    },
+    "./components/dropdown-menu": {
+      "types": "./dist/types/ui/dropdown-menu.d.ts",
+      "import": "./dist/ui/dropdown-menu.js",
+      "default": "./dist/ui/dropdown-menu.js"
+    },
+    "./components/empty-state": {
+      "types": "./dist/types/ui/empty-state.d.ts",
+      "import": "./dist/ui/empty-state.js",
+      "default": "./dist/ui/empty-state.js"
+    },
+    "./components/field": {
+      "types": "./dist/types/ui/field.d.ts",
+      "import": "./dist/ui/field.js",
+      "default": "./dist/ui/field.js"
+    },
+    "./components/fieldset": {
+      "types": "./dist/types/ui/fieldset.d.ts",
+      "import": "./dist/ui/fieldset.js",
+      "default": "./dist/ui/fieldset.js"
+    },
+    "./components/fill-in-the-blank": {
+      "types": "./dist/types/ui/fill-in-the-blank.d.ts",
+      "import": "./dist/ui/fill-in-the-blank.js",
+      "default": "./dist/ui/fill-in-the-blank.js"
+    },
+    "./components/form": {
+      "types": "./dist/types/ui/form.d.ts",
+      "import": "./dist/ui/form.js",
+      "default": "./dist/ui/form.js"
+    },
+    "./components/input": {
+      "types": "./dist/types/ui/input.d.ts",
+      "import": "./dist/ui/input.js",
+      "default": "./dist/ui/input.js"
+    },
+    "./components/input-group": {
+      "types": "./dist/types/ui/input-group.d.ts",
+      "import": "./dist/ui/input-group.js",
+      "default": "./dist/ui/input-group.js"
+    },
+    "./components/kbd": {
+      "types": "./dist/types/ui/kbd.d.ts",
+      "import": "./dist/ui/kbd.js",
+      "default": "./dist/ui/kbd.js"
+    },
+    "./components/layer-card": {
+      "types": "./dist/types/ui/layer-card.d.ts",
+      "import": "./dist/ui/layer-card.js",
+      "default": "./dist/ui/layer-card.js"
+    },
+    "./components/link": {
+      "types": "./dist/types/ui/link.d.ts",
+      "import": "./dist/ui/link.js",
+      "default": "./dist/ui/link.js"
+    },
+    "./components/markdown": {
+      "types": "./dist/types/ui/markdown.d.ts",
+      "import": "./dist/ui/markdown.js",
+      "default": "./dist/ui/markdown.js"
+    },
+    "./components/marker": {
+      "types": "./dist/types/ui/marker.d.ts",
+      "import": "./dist/ui/marker.js",
+      "default": "./dist/ui/marker.js"
+    },
+    "./components/menubar": {
+      "types": "./dist/types/ui/menubar.d.ts",
+      "import": "./dist/ui/menubar.js",
+      "default": "./dist/ui/menubar.js"
+    },
+    "./components/message": {
+      "types": "./dist/types/ui/message.d.ts",
+      "import": "./dist/ui/message.js",
+      "default": "./dist/ui/message.js"
+    },
+    "./components/message-scroller": {
+      "types": "./dist/types/ui/message-scroller.d.ts",
+      "import": "./dist/ui/message-scroller.js",
+      "default": "./dist/ui/message-scroller.js"
+    },
+    "./components/meter": {
+      "types": "./dist/types/ui/meter.d.ts",
+      "import": "./dist/ui/meter.js",
+      "default": "./dist/ui/meter.js"
+    },
+    "./components/navigation-menu": {
+      "types": "./dist/types/ui/navigation-menu.d.ts",
+      "import": "./dist/ui/navigation-menu.js",
+      "default": "./dist/ui/navigation-menu.js"
+    },
+    "./components/number-field": {
+      "types": "./dist/types/ui/number-field.d.ts",
+      "import": "./dist/ui/number-field.js",
+      "default": "./dist/ui/number-field.js"
+    },
+    "./components/otp-field": {
+      "types": "./dist/types/ui/otp-field.d.ts",
+      "import": "./dist/ui/otp-field.js",
+      "default": "./dist/ui/otp-field.js"
+    },
+    "./components/pagination": {
+      "types": "./dist/types/ui/pagination.d.ts",
+      "import": "./dist/ui/pagination.js",
+      "default": "./dist/ui/pagination.js"
+    },
+    "./components/popover": {
+      "types": "./dist/types/ui/popover.d.ts",
+      "import": "./dist/ui/popover.js",
+      "default": "./dist/ui/popover.js"
+    },
+    "./components/postcard": {
+      "types": "./dist/types/ui/postcard.d.ts",
+      "import": "./dist/ui/postcard.js",
+      "default": "./dist/ui/postcard.js"
+    },
+    "./components/preview-card": {
+      "types": "./dist/types/ui/preview-card.d.ts",
+      "import": "./dist/ui/preview-card.js",
+      "default": "./dist/ui/preview-card.js"
+    },
+    "./components/progress": {
+      "types": "./dist/types/ui/progress.d.ts",
+      "import": "./dist/ui/progress.js",
+      "default": "./dist/ui/progress.js"
+    },
+    "./components/questionnaire": {
+      "types": "./dist/types/ui/questionnaire.d.ts",
+      "import": "./dist/ui/questionnaire.js",
+      "default": "./dist/ui/questionnaire.js"
+    },
+    "./components/radio-group": {
+      "types": "./dist/types/ui/radio-group.d.ts",
+      "import": "./dist/ui/radio-group.js",
+      "default": "./dist/ui/radio-group.js"
+    },
+    "./components/ranking-field": {
+      "types": "./dist/types/ui/ranking-field.d.ts",
+      "import": "./dist/ui/ranking-field.js",
+      "default": "./dist/ui/ranking-field.js"
+    },
+    "./components/rating": {
+      "types": "./dist/types/ui/rating.d.ts",
+      "import": "./dist/ui/rating.js",
+      "default": "./dist/ui/rating.js"
+    },
+    "./components/scroll-spy": {
+      "types": "./dist/types/ui/scroll-spy.d.ts",
+      "import": "./dist/ui/scroll-spy.js",
+      "default": "./dist/ui/scroll-spy.js"
+    },
+    "./components/scroll-area": {
+      "types": "./dist/types/ui/scroll-area.d.ts",
+      "import": "./dist/ui/scroll-area.js",
+      "default": "./dist/ui/scroll-area.js"
+    },
+    "./components/select": {
+      "types": "./dist/types/ui/select.d.ts",
+      "import": "./dist/ui/select.js",
+      "default": "./dist/ui/select.js"
+    },
+    "./components/separator": {
+      "types": "./dist/types/ui/separator.d.ts",
+      "import": "./dist/ui/separator.js",
+      "default": "./dist/ui/separator.js"
+    },
+    "./components/shared-background": {
+      "types": "./dist/types/ui/shared-background.d.ts",
+      "import": "./dist/ui/shared-background.js",
+      "default": "./dist/ui/shared-background.js"
+    },
+    "./components/signature": {
+      "types": "./dist/types/ui/signature.d.ts",
+      "import": "./dist/ui/signature.js",
+      "default": "./dist/ui/signature.js"
+    },
+    "./components/slider": {
+      "types": "./dist/types/ui/slider.d.ts",
+      "import": "./dist/ui/slider.js",
+      "default": "./dist/ui/slider.js"
+    },
+    "./components/snippet": {
+      "types": "./dist/types/ui/snippet.d.ts",
+      "import": "./dist/ui/snippet.js",
+      "default": "./dist/ui/snippet.js"
+    },
+    "./components/snippet-preview": {
+      "types": "./dist/types/ui/snippet-preview.d.ts",
+      "import": "./dist/ui/snippet-preview.js",
+      "default": "./dist/ui/snippet-preview.js"
+    },
+    "./components/switch": {
+      "types": "./dist/types/ui/switch.d.ts",
+      "import": "./dist/ui/switch.js",
+      "default": "./dist/ui/switch.js"
+    },
+    "./components/table": {
+      "types": "./dist/types/ui/table.d.ts",
+      "import": "./dist/ui/table.js",
+      "default": "./dist/ui/table.js"
+    },
+    "./components/table-of-contents": {
+      "types": "./dist/types/ui/table-of-contents.d.ts",
+      "import": "./dist/ui/table-of-contents.js",
+      "default": "./dist/ui/table-of-contents.js"
+    },
+    "./components/tabs": {
+      "types": "./dist/types/ui/tabs.d.ts",
+      "import": "./dist/ui/tabs.js",
+      "default": "./dist/ui/tabs.js"
+    },
+    "./components/tag-input": {
+      "types": "./dist/types/ui/tag-input.d.ts",
+      "import": "./dist/ui/tag-input.js",
+      "default": "./dist/ui/tag-input.js"
+    },
+    "./components/textarea": {
+      "types": "./dist/types/ui/textarea.d.ts",
+      "import": "./dist/ui/textarea.js",
+      "default": "./dist/ui/textarea.js"
+    },
+    "./components/toast": {
+      "types": "./dist/types/ui/toast.d.ts",
+      "import": "./dist/ui/toast.js",
+      "default": "./dist/ui/toast.js"
+    },
+    "./components/todo-list": {
+      "types": "./dist/types/ui/todo-list.d.ts",
+      "import": "./dist/ui/todo-list.js",
+      "default": "./dist/ui/todo-list.js"
+    },
+    "./components/toggle": {
+      "types": "./dist/types/ui/toggle.d.ts",
+      "import": "./dist/ui/toggle.js",
+      "default": "./dist/ui/toggle.js"
+    },
+    "./components/toggle-group": {
+      "types": "./dist/types/ui/toggle-group.d.ts",
+      "import": "./dist/ui/toggle-group.js",
+      "default": "./dist/ui/toggle-group.js"
+    },
+    "./components/tool": {
+      "types": "./dist/types/ui/tool.d.ts",
+      "import": "./dist/ui/tool.js",
+      "default": "./dist/ui/tool.js"
+    },
+    "./components/toolbar": {
+      "types": "./dist/types/ui/toolbar.d.ts",
+      "import": "./dist/ui/toolbar.js",
+      "default": "./dist/ui/toolbar.js"
+    },
+    "./components/tooltip": {
+      "types": "./dist/types/ui/tooltip.d.ts",
+      "import": "./dist/ui/tooltip.js",
+      "default": "./dist/ui/tooltip.js"
+    },
+    "./components/tree-view": {
+      "types": "./dist/types/ui/tree-view.d.ts",
+      "import": "./dist/ui/tree-view.js",
+      "default": "./dist/ui/tree-view.js"
+    },
+    "./components/message-sender": {
+      "types": "./dist/types/ui/message-sender.d.ts",
+      "import": "./dist/ui/message-sender.js",
+      "default": "./dist/ui/message-sender.js"
+    },
+    "./components/message-actions": {
+      "types": "./dist/types/ui/message-actions.d.ts",
+      "import": "./dist/ui/message-actions.js",
+      "default": "./dist/ui/message-actions.js"
+    },
+    "./components/card": {
+      "types": "./dist/types/ui/card.d.ts",
+      "import": "./dist/ui/card.js",
+      "default": "./dist/ui/card.js"
+    },
+    "./components/item": {
+      "types": "./dist/types/ui/item.d.ts",
+      "import": "./dist/ui/item.js",
+      "default": "./dist/ui/item.js"
+    },
+    "./components/aspect-ratio": {
+      "types": "./dist/types/ui/aspect-ratio.d.ts",
+      "import": "./dist/ui/aspect-ratio.js",
+      "default": "./dist/ui/aspect-ratio.js"
+    },
+    "./components/label": {
+      "types": "./dist/types/ui/label.d.ts",
+      "import": "./dist/ui/label.js",
+      "default": "./dist/ui/label.js"
+    },
+    "./components/skeleton": {
+      "types": "./dist/types/ui/skeleton.d.ts",
+      "import": "./dist/ui/skeleton.js",
+      "default": "./dist/ui/skeleton.js"
+    },
+    "./components/loader": {
+      "types": "./dist/types/ui/loader.d.ts",
+      "import": "./dist/ui/loader.js",
+      "default": "./dist/ui/loader.js"
+    },
+    "./components/carousel": {
+      "types": "./dist/types/ui/carousel.d.ts",
+      "import": "./dist/ui/carousel.js",
+      "default": "./dist/ui/carousel.js"
+    },
+    "./components/resizable": {
+      "types": "./dist/types/ui/resizable.d.ts",
+      "import": "./dist/ui/resizable.js",
+      "default": "./dist/ui/resizable.js"
+    },
+    "./components/shimmer": {
+      "types": "./dist/types/ui/shimmer.d.ts",
+      "import": "./dist/ui/shimmer.js",
+      "default": "./dist/ui/shimmer.js"
+    },
+    "./components/choice-group": {
+      "types": "./dist/types/ui/choice-group.d.ts",
+      "import": "./dist/ui/choice-group.js",
+      "default": "./dist/ui/choice-group.js"
+    },
+    "./components/tag-group": {
+      "types": "./dist/types/ui/tag-group.d.ts",
+      "import": "./dist/ui/tag-group.js",
+      "default": "./dist/ui/tag-group.js"
+    },
+    "./components/tag-item": {
+      "types": "./dist/types/ui/tag-item.d.ts",
+      "import": "./dist/ui/tag-item.js",
+      "default": "./dist/ui/tag-item.js"
+    },
+    "./components/emoji-icon-picker": {
+      "types": "./dist/types/ui/emoji-icon-picker.d.ts",
+      "import": "./dist/ui/emoji-icon-picker.js",
+      "default": "./dist/ui/emoji-icon-picker.js"
+    },
+    "./components/audio-player": {
+      "types": "./dist/types/ui/audio-player.d.ts",
+      "import": "./dist/ui/audio-player.js",
+      "default": "./dist/ui/audio-player.js"
+    },
+    "./components/audio-recorder": {
+      "types": "./dist/types/ui/audio-recorder.d.ts",
+      "import": "./dist/ui/audio-recorder.js",
+      "default": "./dist/ui/audio-recorder.js"
+    },
+    "./components/time-input": {
+      "types": "./dist/types/ui/time-input.d.ts",
+      "import": "./dist/ui/time-input.js",
+      "default": "./dist/ui/time-input.js"
+    },
+    "./components/time-picker": {
+      "types": "./dist/types/ui/time-picker.d.ts",
+      "import": "./dist/ui/time-picker.js",
+      "default": "./dist/ui/time-picker.js"
+    },
+    "./components/voice-indicator": {
+      "types": "./dist/types/ui/voice-indicator.d.ts",
+      "import": "./dist/ui/voice-indicator.js",
+      "default": "./dist/ui/voice-indicator.js"
+    },
+    "./components/transcript": {
+      "types": "./dist/types/ui/transcript.d.ts",
+      "import": "./dist/ui/transcript.js",
+      "default": "./dist/ui/transcript.js"
+    },
+    "./chat-normalizers": {
+      "types": "./dist/chat-normalizers.d.ts",
+      "import": "./dist/chat-normalizers.js",
+      "default": "./dist/chat-normalizers.js"
+    },
+    "./chat-adapter-ag-ui": {
+      "types": "./dist/chat-adapter-ag-ui.d.ts",
+      "import": "./dist/chat-adapter-ag-ui.js",
+      "default": "./dist/chat-adapter-ag-ui.js"
+    },
+    "./chat-adapter-langchain": {
+      "types": "./dist/chat-adapter-langchain.d.ts",
+      "import": "./dist/chat-adapter-langchain.js",
+      "default": "./dist/chat-adapter-langchain.js"
+    },
+    "./chat-adapter-eve": {
+      "types": "./dist/chat-adapter-eve.d.ts",
+      "import": "./dist/chat-adapter-eve.js",
+      "default": "./dist/chat-adapter-eve.js"
+    },
+    "./components/sidebar": {
+      "types": "./dist/types/ui/sidebar.d.ts",
+      "import": "./dist/ui/sidebar.js",
+      "default": "./dist/ui/sidebar.js"
+    },
+    "./components/kanban": {
+      "types": "./dist/types/ui/kanban.d.ts",
+      "import": "./dist/ui/kanban.js",
+      "default": "./dist/ui/kanban.js"
+    },
+    "./components/stepper": {
+      "types": "./dist/types/ui/stepper.d.ts",
+      "import": "./dist/ui/stepper.js",
+      "default": "./dist/ui/stepper.js"
+    },
+    "./components/timeline": {
+      "types": "./dist/types/ui/timeline.d.ts",
+      "import": "./dist/ui/timeline.js",
+      "default": "./dist/ui/timeline.js"
+    },
+    "./graphs": {
+      "types": "./dist/graphs.d.ts",
+      "import": "./dist/graphs.js",
+      "default": "./dist/graphs.js"
+    },
+    "./graph-model": {
+      "types": "./dist/graph-model.d.ts",
+      "import": "./dist/graph-model.js",
+      "default": "./dist/graph-model.js"
+    },
+    "./graphs.css": "./dist/graphs.css",
+    "./components/diagram": {
+      "types": "./dist/types/ui/diagram.d.ts",
+      "import": "./dist/ui/diagram.js",
+      "default": "./dist/ui/diagram.js"
+    },
+    "./components/node-canvas": {
+      "types": "./dist/types/ui/node-canvas.d.ts",
+      "import": "./dist/ui/node-canvas.js",
+      "default": "./dist/ui/node-canvas.js"
+    },
+    "./components/node-card": {
+      "types": "./dist/types/ui/node-card.d.ts",
+      "import": "./dist/ui/node-card.js",
+      "default": "./dist/ui/node-card.js"
+    },
+    "./components/node-port": {
+      "types": "./dist/types/ui/node-port.d.ts",
+      "import": "./dist/ui/node-port.js",
+      "default": "./dist/ui/node-port.js"
+    },
+    "./components/node-path": {
+      "types": "./dist/types/ui/node-path.d.ts",
+      "import": "./dist/ui/node-path.js",
+      "default": "./dist/ui/node-path.js"
+    },
+    "./components/edge-path": {
+      "types": "./dist/types/ui/edge-path.d.ts",
+      "import": "./dist/ui/edge-path.js",
+      "default": "./dist/ui/edge-path.js"
+    },
+    "./components/file-upload": {
+      "types": "./dist/types/ui/file-upload.d.ts",
+      "import": "./dist/ui/file-upload.js",
+      "default": "./dist/ui/file-upload.js"
+    }
+  },
+  "files": [
+    "dist/**"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mts",
+    "prepack": "node scripts/build.mts",
+    "prepublishOnly": "node scripts/validate-release.mts"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@base-ui/react": "1.8.0",
+    "lucide-react": "^0.561.0",
+    "react-syntax-highlighter": "^16.1.1",
+    "motion": "^12.0.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "@tanstack/ai": "1.4.0",
+    "@tanstack/ai-client": "1.1.0",
+    "@tanstack/ai-react": "1.0.2",
+    "@tanstack/react-table": "^9.2.8",
+    "@tanstack/charts": "1.1.0",
+    "@tanstack/react-charts": "1.1.0",
+    "embla-carousel-react": "8.6.0",
+    "react-resizable-panels": "4.14.5",
+    "@tanstack/react-virtual": "^3.14.13",
+    "wavesurfer.js": "8.0.3",
+    "@fix-webm-duration/fix": "1.0.1",
+    "@fix-webm-duration/parser": "1.0.1",
+    "@react-three/fiber": "9.8.2",
+    "three": "0.186.1",
+    "@xyflow/react": "12.12.1",
+    "@dagrejs/dagre": "3.1.3"
+  },
+  "peerDependenciesMeta": {
+    "lucide-react": {
+      "optional": true
+    },
+    "motion": {
+      "optional": true
+    },
+    "react-markdown": {
+      "optional": true
+    },
+    "remark-gfm": {
+      "optional": true
+    },
+    "@tanstack/ai": {
+      "optional": true
+    },
+    "@tanstack/ai-client": {
+      "optional": true
+    },
+    "@tanstack/ai-react": {
+      "optional": true
+    },
+    "react-syntax-highlighter": {
+      "optional": true
+    },
+    "@tanstack/charts": {
+      "optional": true
+    },
+    "@tanstack/react-charts": {
+      "optional": true
+    },
+    "embla-carousel-react": {
+      "optional": true
+    },
+    "react-resizable-panels": {
+      "optional": true
+    },
+    "@tanstack/react-virtual": {
+      "optional": true
+    },
+    "wavesurfer.js": {
+      "optional": true
+    },
+    "@fix-webm-duration/fix": {
+      "optional": true
+    },
+    "@fix-webm-duration/parser": {
+      "optional": true
+    },
+    "@react-three/fiber": {
+      "optional": true
+    },
+    "three": {
+      "optional": true
+    },
+    "@xyflow/react": {
+      "optional": true
+    },
+    "@dagrejs/dagre": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/nothing-you-could-do": "^5.3.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.0.2",
+    "@react-aria/dnd": "3.12.1",
+    "@fontsource/playwrite-ca": "5.3.0"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ]
+}

@@ -1,0 +1,134 @@
+---
+title: "Questionnaire"
+lede: "Collect structured answers one question at a time."
+crumb: "Questionnaire"
+description: "Collect structured answers one question at a time."
+---
+
+import QuestionnaireDemo, { CancelledQuestionnaireDemo, ExpiredQuestionnaireDemo, FailedRetryAckQuestionnaireDemo, FreeformQuestionnaireDemo, MultipleChoicesQuestionnaireDemo, OptionalSkipQuestionnaireDemo, RequiredSingleQuestionnaireDemo, UnavailableQuestionnaireDemo, SubmittedQuestionnaireDemo, ValidationQuestionnaireDemo, RenderQuestionDemo } from "@web/demos/library/questionnaire";
+import questionnaireCss from "@/components/ui/questionnaire.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Snippet } from "@web/docs/Snippet";
+import { Terminal } from "lucide-react";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/questionnaire.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="questionnaire-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="questionnaire-preview-1.css"><QuestionnaireDemo /></Preview>
+
+The footer shows the current question and total question count. Acknowledgement, cancellation, and expiry are caller-owned lifecycle states; retained answers remain readable in the corresponding record.
+
+## Design guidance [#design-guidance]
+
+In a chat, place Questionnaire directly in `ChatFooter` in place of Composer. Set `appearance="composer"` to place the question and choices in the secondary region, with navigation and a custom answer in the primary surface. The appearance uses the same form and answer engine; it never nests a Composer form. Keep the editable questionnaire outside Message; put the acknowledged QuestionnaireRecord in one user Message. The caller restores the preserved draft and textarea focus after acknowledgement. See [the advisory and required chat examples](/components/chat#advisory-questionnaire) and [SDK integration](/components/chat#sdk-integration) for workflow policy and tool-result wiring.
+
+### Accessibility [#accessibility]
+
+Each question has a real legend or Field label. Errors link to the invalid control and focus the first invalid question after validation. Back, Next, Skip, and Submit are native buttons; terminal responses are read-only and cancelled or expired requests are inert.
+
+## Installation [#installation]
+
+<RegistryInstall item="questionnaire" />
+
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { useState } from \"react\";\nimport {\n  Questionnaire,\n  type QuestionDefinition,\n  type QuestionnaireResponse,\n} from \"@/components/ui/questionnaire\";\n\nconst questions: QuestionDefinition[] = [\n  {\n    id: \"work\",\n    title: \"What is next?\",\n    kind: \"single\",\n    required: true,\n    options: [\n      { value: \"explore\", label: \"Explore\" },\n      { value: \"refine\", label: \"Refine\" },\n    ],\n  },\n];\n\nexport function DesignQuestion() {\n  const [response, setResponse] = useState<QuestionnaireResponse>();\n  return (\n    <Questionnaire\n      questions={questions}\n      response={response}\n      onSubmit={setResponse}\n    />\n  );\n}"} language="tsx" />
+
+## Structures [#anatomy]
+
+<Structure items={[{"id":"part-56","label":"Questionnaire","code":true,"children":[{"id":"part-53","label":"QuestionnaireProgress (optional)","code":true},{"id":"part-54","label":"QuestionnaireItem (current question)","code":true},{"id":"part-55","label":"QuestionnaireActions","code":true}]},{"id":"part-57","label":"QuestionnaireRecord (separate acknowledged response)","code":true}]} label="Questionnaire public parts" />
+
+Progress, the current item and actions share `Questionnaire` context. `QuestionnaireItem` accepts a render function for the current question, allowing a caller to supply its own input while controlling answers through `value` and `onValueChange`. Render `QuestionnaireRecord` separately for an acknowledged response.
+
+## Examples [#examples]
+
+### Question and answer types [#question-types]
+
+<span id="design-intake" />
+Choose a single option, several options, or a text answer from a stable question definition.
+
+Use the `QuestionnaireItem` render function when a question needs a caller-owned input. Keep answer state in the caller and update it through `value` and `onValueChange`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="questionnaire-question-and-answer-types-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="questionnaire-question-and-answer-types-2.css"><RenderQuestionDemo /></Preview>
+
+#### Required single-choice
+
+Move through required choices with the native Radio group and explicit arrow action.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="questionnaire-required-single-choice-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="questionnaire-required-single-choice-3.css"><RequiredSingleQuestionnaireDemo /></Preview>
+
+#### Multiple choices
+
+Toggle one or more options with the shared Checkbox owner, then continue explicitly.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="questionnaire-multiple-choices-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="questionnaire-multiple-choices-4.css"><MultipleChoicesQuestionnaireDemo /></Preview>
+
+#### Freeform
+
+Enter a required text answer with the shared Field and Input owners.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="questionnaire-freeform-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="questionnaire-freeform-5.css"><FreeformQuestionnaireDemo /></Preview>
+
+### Validation and navigation [#validation-navigation]
+
+Required choice and text questions use explicit Back, Next, and Submit actions.
+
+
+#### Validation
+
+Submit without a required choice to show the linked error and focus the first invalid control.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="questionnaire-validation-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="questionnaire-validation-6.css"><ValidationQuestionnaireDemo /></Preview>
+
+#### Optional skip
+
+Skip an optional question while preserving the skipped id in the response.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="questionnaire-optional-skip-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="questionnaire-optional-skip-7.css"><OptionalSkipQuestionnaireDemo /></Preview>
+
+### Submit, retry, and acknowledge [#submit-retry-acknowledge]
+
+Submission is a caller-owned operation; acknowledgement is a separate status update.
+
+#### Failed send and acknowledgement
+
+A rejected send retains the draft. A later success waits for the parent to confirm receipt.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="questionnaire-failed-send-and-acknowledgement-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="questionnaire-failed-send-and-acknowledgement-8.css"><FailedRetryAckQuestionnaireDemo /></Preview>
+
+#### Submitted record
+
+Show the accepted response as a read-only record.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="questionnaire-submitted-record-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="questionnaire-submitted-record-9.css"><SubmittedQuestionnaireDemo /></Preview>
+
+### Cancelled, expired, or unavailable [#terminal-states]
+
+Keep retained answers readable and terminal requests inert. If a submitted response is unavailable, say so without inferring an empty answer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} exampleLabel="Cancelled" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="questionnaire-cancelled-expired-or-unavailable-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="questionnaire-cancelled-expired-or-unavailable-10.css"><CancelledQuestionnaireDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} exampleLabel="Expired" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="questionnaire-cancelled-expired-or-unavailable-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="questionnaire-cancelled-expired-or-unavailable-11.css"><ExpiredQuestionnaireDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} exampleLabel="Unavailable" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="questionnaire-cancelled-expired-or-unavailable-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="questionnaire-cancelled-expired-or-unavailable-12.css"><UnavailableQuestionnaireDemo /></Preview>
+
+### Conversation handoff [#conversation-handoff]
+
+See the [required questionnaire dock](/components/chat#required-questionnaire-dock) for answering questions before continuing a conversation.
+
+## API reference [#api]
+
+<ApiTable caption="Questionnaire properties" rows={[{"name":"questions","type":"readonly QuestionDefinition[]","description":"The stable-id questions to answer.","required":true},{"name":"appearance","type":"standalone | composer","default":"standalone","description":"Uses the standalone card or places question content and primary actions in Composer's layered surface."},{"name":"value","type":"QuestionnaireAnswers | undefined","description":"Controls the draft answers."},{"name":"defaultValue","type":"QuestionnaireAnswers | undefined","description":"Seeds an uncontrolled draft."},{"name":"onValueChange","type":"(value: QuestionnaireAnswers) => void","description":"Receives reconciled draft answers."},{"name":"onSubmit","type":"(response: QuestionnaireResponse) => void | Promise<void>","description":"Receives a validated response.","required":true},{"name":"onCancel","type":"() => void","description":"Adds a Close icon inside the questionnaire navigation. The caller owns cancellation and dismissal; it remains available during a pending submission."},{"name":"status","type":"editing | submitting | submitted | cancelled | expired","default":"editing","description":"Reports caller-owned lifecycle state."},{"name":"response","type":"QuestionnaireResponse | undefined","description":"Provides the accepted response for read-only display."},{"name":"error","type":"string | undefined","description":"Returns a controlled submission to editing with retained answers."},{"name":"label","type":"string","default":"Questionnaire","description":"Names the form."},{"name":"disabled","type":"boolean","default":"false","description":"Disables question controls while retaining the draft."}]} />
+
+<ApiTable caption="QuestionnaireItem properties" rows={[{"name":"id","type":"string","description":"Identifies the question to render when it is current.","required":true},{"name":"children","type":"ReactNode | (question: QuestionDefinition) => ReactNode","description":"Renders caller-owned input, optionally from the current question definition."}]} />
+
+<ApiTable caption="Question definitions and answers" rows={[{"name":"QuestionDefinition.id / title","type":"string / string","description":"Stable question ID and visible prompt.","required":true},{"name":"kind","type":"single | multiple | text","description":"Answer shape; text questions use the text input contract.","required":true},{"name":"required / description / options","type":"boolean / string / readonly QuestionOption[]","description":"Validation requirement, optional supporting text, or choices with value, label, optional description and disabled state."},{"name":"placeholder / maxLength","type":"string / number","description":"Optional text-answer hint and character limit."},{"name":"minSelections / maxSelections","type":"number / number","description":"Optional bounds for multiple-choice answers."},{"name":"custom","type":"boolean | QuestionCustomDefinition","description":"Adds a custom answer row to single- or multiple-choice questions; an object may set placeholder and maxLength."},{"name":"QuestionnaireResponse.answers / skipped","type":"QuestionnaireAnswers / readonly string[]","description":"Answer records keyed by question ID and IDs the caller skipped."}]} />
+
+`QuestionDefinition.custom` adds a final editable row to a single- or multiple-choice question. Set it to `true`, or provide its placeholder and maximum length as an object. The submitted value is `{ type: "custom", id: "custom:<question-id>", value: "..." }`; multiple-choice answers contain this record beside known option values.
+
+<ApiTable caption="QuestionnaireRecord properties" rows={[{"name":"questions","type":"readonly QuestionDefinition[]","description":"The stable-id questions to display.","required":true},{"name":"response","type":"QuestionnaireResponse | undefined","description":"Retains submitted or cancelled answers when available."},{"name":"status","type":"submitted | cancelled | expired | unavailable","description":"Selects the read-only record state.","required":true}]} />
+
+`QuestionnaireRecord` displays submitted, cancelled, expired, or unavailable answers as a read-only record and forwards native div props and its ref.

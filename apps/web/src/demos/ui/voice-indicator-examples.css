@@ -1,0 +1,23 @@
+.voice-example { width: min(100%, 560px); min-width: 0; color: var(--foreground); font-family: var(--font-sans); }
+.voice-example__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); width: 100%; align-items: start; justify-items: center; }
+.voice-example__sizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; justify-items: center; gap: var(--space-6); width: 100%; }
+.voice-example__size { display: grid; justify-items: center; gap: var(--space-2); min-width: 96px; }
+.voice-example__size > span { color: var(--muted-foreground); font-size: var(--font-size-xs); }
+.voice-example__settings { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: var(--space-6); width: 100%; }
+.voice-example__fields { display: grid; gap: var(--space-4); }
+.voice-example__field { display: grid; gap: var(--space-1); min-width: 0; }
+.voice-example__field > span { font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); }
+.voice-example__controls { display: flex; align-items: end; justify-content: center; gap: var(--space-3); flex-wrap: wrap; margin-block-start: var(--space-4); }
+.voice-example__controls .voice-example__field { width: 180px; }
+.voice-example__motion-switch { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--space-8); color: var(--foreground); font-size: var(--font-size-sm); }
+.voice-example__custom { display: flex; align-items: center; gap: var(--space-4); width: min(100%, 360px); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.voice-example__custom > div { display: grid; gap: var(--space-1); }
+.voice-example__custom strong { font-size: var(--font-size-base); font-weight: var(--font-weight-regular); }
+.voice-example__custom p { margin: 0; font-size: var(--font-size-sm); line-height: var(--leading-copy); color: var(--muted-foreground); }
+.voice-example { container-type: inline-size; }
+@container (max-width: 400px) {
+  .voice-example__settings { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-4); }
+  .voice-example__fields { width: 100%; }
+  .voice-example__grid { gap: var(--space-3); }
+}
+.voice-example__level-label { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; }

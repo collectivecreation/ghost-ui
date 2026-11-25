@@ -1,0 +1,223 @@
+---
+title: "Carousel"
+lede: "Browse an ordered collection with navigable slides."
+crumb: "Carousel"
+description: "Browse an ordered collection with navigable slides."
+---
+
+import { Preview as CarouselPreview, ContentFamilies, BasicUsage, DotsNavigation, ArrowNavigation, ThumbnailsOnly, DotPlacement, ArrowPlacement, ThumbnailPlacement, NavigationCombinations, ControlSurfaces, Orientations, TimedPlayback, OptionalCount, CaptionOptions, DotLimit, VisibleSlides, SlideSpacing, ScrollGroups, MediaFitting, Looping, Empty, OneSlide, DynamicSlides, ImageFeedback, ControlledIndicators } from "@web/demos/ui/carousel";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/carousel.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="carousel-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="carousel-preview-1.css"><CarouselPreview /></Preview>
+
+## Design guidance [#guidance]
+
+Use a carousel for related content with a clear order. Separate the slide axis from navigation layout: a vertical thumbnail rail can control horizontal slides. Keep controls readable over media, give the region a concise name, and leave content outside this component when it needs independent reading or navigation.
+
+Use manual navigation by default. When rotation is useful, the active elapsed indicator is its pause/resume control; it starts only while the carousel is visible and motion is allowed. Hidden documents, offscreen carousels, and reduced-motion preference stop rotation. A manual pause stays paused until the active indicator is activated again.
+
+## Installation [#installation]
+
+<RegistryInstall item="carousel" />
+
+The carousel uses Embla React 8.6.0. The playback example additionally uses the optional official plugin:
+
+```sh
+npm install embla-carousel-autoplay@8.6.0
+```
+
+Add the components imported by the example you copy. Media examples use Aspect ratio; content examples use Card, Avatar, Button and Link. Image feedback composes Skeleton and Loader.
+
+The examples ship local Monet images; standalone source uses the museum's original image URLs. [Cleveland Museum of Art provides these digital reproductions under CC0](https://www.clevelandart.org/open-access). The selected works are [Water Lilies](https://www.clevelandart.org/art/1960.81), [Gardener’s House at Antibes](https://www.clevelandart.org/art/1916.1044), [Low Tide at Pourville](https://www.clevelandart.org/art/1947.196), and [Spring Flowers](https://www.clevelandart.org/art/1953.155).
+
+
+## Basic usage [#usage]
+
+The default uses cover media in Aspect ratio and small dots inside the image. Arrows, thumbnails, count, and captions are optional compositions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="carousel-basic-usage-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="carousel-basic-usage-2.css"><BasicUsage /></Preview>
+
+## Structures [#structure]
+
+<Structure label="Carousel parts" items={[{id:"root",label:"Carousel.Root",code:true,children:[{id:"content",label:"Carousel.Content",code:true,children:[{id:"item",label:"Carousel.Item",code:true}]},{id:"previous",label:"Carousel.Previous",code:true},{id:"next",label:"Carousel.Next",code:true},{id:"count",label:"Carousel.Count",code:true},{id:"indicators",label:"Carousel.Indicators",code:true,children:[{id:"indicator",label:"Carousel.Indicator",code:true}]},{id:"thumbnails",label:"Carousel.Thumbnails",code:true,children:[{id:"thumbnail",label:"Carousel.Thumbnail",code:true}]}]}]} />
+
+Content wraps the scroll viewport; use its viewportProps for the actual viewport's height, name or ref. Navigation remains inside Root but can sit beside or over Content. Count is optional; captions and content remain caller-owned. Indicators and Thumbnails use actual snap indices; thumbnail-per-artwork navigation fits one artwork per snap. Give items stable keys. Offscreen slide controls are inert.
+
+## Examples [#examples]
+
+### Content families [#content]
+
+The same parts can present actionable prompt tasks, source links, editorial cards, or testimonials. The next card stays in view to signal that more content is available; actions remain independently usable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="carousel-content-families-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="carousel-content-families-3.css"><ContentFamilies /></Preview>
+
+### Navigation type [#navigation]
+
+Each example uses one navigation type.
+
+#### Carousel dots [#indicators]
+
+The default: small dots inside the image, with no backing container.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="carousel-carousel-dots-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="carousel-carousel-dots-4.css"><DotsNavigation /></Preview>
+
+#### Caller-owned selection [#controlled-indicators]
+
+Use Indicators without Root when your page already owns the slides and selection. Pass the total count, zero-based value and onValueChange together. The controls request a new index; your caller updates the content and handles its transition.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} code={DOC_EXAMPLES["preview-5"].code} filename="carousel-caller-owned-selection-5.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="carousel-caller-owned-selection-5.css"><ControlledIndicators /></Preview>
+
+#### Carousel arrows [#arrows-only]
+
+Move one position at a time with previous and next controls.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="carousel-carousel-arrows-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="carousel-carousel-arrows-6.css"><ArrowNavigation /></Preview>
+
+#### Carousel thumbnails [#thumbnail-navigation]
+
+Choose an artwork from its image preview.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="carousel-carousel-thumbnails-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="carousel-carousel-thumbnails-7.css"><ThumbnailsOnly /></Preview>
+
+### Navigation placement [#placement]
+
+Choose a tab to compare placements in the same preview.
+
+#### Carousel dot placement [#dot-placement]
+
+Inside dots can sit at the centre or either corner. Outside dots sit below the frame.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="carousel-carousel-dot-placement-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="carousel-carousel-dot-placement-8.css"><DotPlacement /></Preview>
+
+#### Carousel arrow placement [#arrow-placement]
+
+Place arrows over the media or in a separate row below it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="carousel-carousel-arrow-placement-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="carousel-carousel-arrow-placement-9.css"><ArrowPlacement /></Preview>
+
+#### Carousel thumbnail placement [#thumbnail-placement]
+
+Compare below, above, inside, left, and right. A side rail still controls horizontal slides. Left and right rails keep their chosen side at narrow widths.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="carousel-carousel-thumbnail-placement-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="carousel-carousel-thumbnail-placement-10.css"><ThumbnailPlacement /></Preview>
+
+Side rails stay within the media height. This example sets `Thumbnails.maxHeight` to `128` pixels to show vertical scrolling. Omit it to use the full media height.
+
+### Navigation combinations [#combinations]
+
+Combine controls when each adds a useful way to browse. These tabs show arrows with dots, arrows with thumbnails, and dots with thumbnails.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="carousel-navigation-combinations-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="carousel-navigation-combinations-11.css"><NavigationCombinations /></Preview>
+
+#### Navigation appearance [#navigation-appearance]
+
+Bare navigation sits directly over the image, while glass adds a compact translucent backing for contrast.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="carousel-navigation-appearance-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="carousel-navigation-appearance-12.css"><ControlSurfaces /></Preview>
+
+### Orientation [#orientation]
+
+Tabs compare horizontal slides, vertical slides with right-side dots, vertical slides with bottom-right up/down arrows, and both. Vertical changes the slide axis and keyboard mapping; it uses an explicit frame height.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="carousel-orientation-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="carousel-orientation-13.css"><Orientations /></Preview>
+
+### Playback [#playback]
+
+The active elapsed indicator is the only rotation toggle. It starts automatically while visible unless reduced motion is requested. Hover pauses rotation until the pointer leaves. Focus pauses rotation and stays paused until the active indicator is activated to resume; manually paused playback also stays paused until resumed. Hidden documents, offscreen carousels, and reduced motion stop rotation. Resuming may restart the five-second interval. The caller supplies the optional official Embla autoplay plugin; Carousel core does not own timing policy.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="carousel-playback-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="carousel-playback-14.css"><TimedPlayback /></Preview>
+
+### Count and captions [#content-options]
+
+#### Position count [#position-count]
+
+The count is optional. Compose `Carousel.Count` only when it is useful. The default example omits it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="carousel-position-count-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="carousel-position-count-15.css"><OptionalCount /></Preview>
+
+#### Caption display [#caption]
+
+Captions use the active artwork's title and date over a soft bottom gradient, with indicators below the media. Hide the caption to reveal a small details button; activating it restores the same caption in place. The tabs compare no caption, visible caption, and initially hidden caption.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="carousel-caption-display-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="carousel-caption-display-16.css"><CaptionOptions /></Preview>
+
+### Slide layout [#slide-layout]
+
+#### Visible slides [#multiple-visible]
+
+Show one item, one item and half of the next, or two items. The partial item signals that more content is available; the last tabs compare clipped media with visible neighboring slides inside page gutters.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="carousel-visible-slides-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="carousel-visible-slides-17.css"><VisibleSlides /></Preview>
+
+#### Dot limit [#dot-limit]
+
+`Carousel.Indicators` shows at most five dots by default. Set `maxVisible` to another positive integer, or to the snap count to show every dot. The active dot advances from the first position, then stays second-to-last as the window moves. When you reverse direction, it moves back through the middle to the second position before the window moves backward. The first and final snaps use the first and last dots. Short sets stay fixed.
+
+Smaller dots at an edge indicate more snaps beyond the visible window. The active dot stays full-size, and sets that fit use full-size dots throughout. When the window moves, the other dots make a short movement along the reading axis. Reduced motion disables this animation. Only the visible mark changes size; the button target and focus ring stay the same. Caller-provided `Indicator` children keep their own layout and timed progress. Labels and indexes always refer to Embla's actual snap positions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="carousel-dot-limit-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="carousel-dot-limit-18.css"><DotLimit /></Preview>
+
+#### Slide spacing [#slide-spacing]
+
+Set `Carousel.Root gap` in pixels. The same setting applies to horizontal and vertical slides. These tabs compare 0, 8, 16, and 24 px.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="carousel-slide-spacing-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="carousel-slide-spacing-19.css"><SlideSpacing /></Preview>
+
+#### Scroll groups and dots [#scroll-groups]
+
+Dots count **scroll positions**. They do not always count artworks. With `slidesToScroll={1}`, each step advances one item. With `slidesToScroll="auto"`, each step advances a visible group. Embla's snap list determines the dots and optional count, including positions trimmed at the end. Compare the two modes with two items visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-20"].code} filename="carousel-scroll-groups-and-dots-20.jsx" cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="carousel-scroll-groups-and-dots-20.css"><ScrollGroups /></Preview>
+
+### Media fitting [#media-fitting]
+
+Aspect ratio owns the frame. Cover fills it by default. Contain keeps the full painting visible. The tabs also show square and portrait frames.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-21"].code} filename="carousel-media-fitting-21.jsx" cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="carousel-media-fitting-21.css"><MediaFitting /></Preview>
+
+### Carousel states and collections [#states]
+
+#### Looping [#looping]
+
+Enable looping only when continuous browsing fits the collection.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-22"].sourcePath} assetsHref={DOC_EXAMPLES["preview-22"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-22"].code} filename="carousel-looping-22.jsx" cssCode={DOC_EXAMPLES["preview-22"].css} cssFilename="carousel-looping-22.css"><Looping /></Preview>
+
+#### Empty [#empty]
+
+Keep useful feedback when there are no artworks.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-23"].sourcePath} assetsHref={DOC_EXAMPLES["preview-23"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-23"].code} filename="carousel-empty-23.jsx" cssCode={DOC_EXAMPLES["preview-23"].css} cssFilename="carousel-empty-23.css"><Empty /></Preview>
+
+#### One artwork [#one-slide]
+
+A single artwork does not need navigation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-24"].sourcePath} assetsHref={DOC_EXAMPLES["preview-24"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-24"].code} filename="carousel-one-artwork-24.jsx" cssCode={DOC_EXAMPLES["preview-24"].css} cssFilename="carousel-one-artwork-24.css"><OneSlide /></Preview>
+
+#### Changing the collection [#dynamic]
+
+Stable identities keep navigation aligned when items are added or removed.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-25"].sourcePath} assetsHref={DOC_EXAMPLES["preview-25"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-25"].code} filename="carousel-changing-the-collection-25.jsx" cssCode={DOC_EXAMPLES["preview-25"].css} cssFilename="carousel-changing-the-collection-25.css"><DynamicSlides /></Preview>
+
+#### Image feedback [#image-feedback]
+
+Keep the frame stable while loading or when an image is unavailable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-26"].sourcePath} assetsHref={DOC_EXAMPLES["preview-26"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-26"].code} filename="carousel-image-feedback-26.jsx" cssCode={DOC_EXAMPLES["preview-26"].css} cssFilename="carousel-image-feedback-26.css"><ImageFeedback /></Preview>
+
+## API reference [#api]
+
+Pass `renderIndicator(indicator, index)` to wrap a generated dot with a tooltip or another decoration. Keep the supplied indicator in the result so it retains its snap index, focus and click behavior.
+
+<ApiTable caption="Carousel.Root" rows={[{name:"opts",type:"EmblaOptionsType",description:"Embla options, including loop, alignment and startIndex. Axis follows orientation; direction follows dir."},{name:"gap",type:"number",default:"spacing token",description:"Non-negative item spacing in pixels; applies to either slide axis."},{name:"plugins",type:"EmblaPluginType[]",description:"Optional caller-supplied Embla plugins. Core owns no autoplay timer or application policy."},{name:"orientation",type:"horizontal | vertical",default:"horizontal",description:"Actual slide axis. A vertical viewport needs an explicit height."},{name:"appearance",type:"default | bare | glass",default:"default",description:"Default appearance for media controls and indicators; individual parts may override it."},{name:"dir",type:"ltr | rtl",description:"Reading direction, inherited when omitted."},{name:"Native section props / ref",type:"ComponentPropsWithRef<section>",description:"Region name, handlers, className, style and section ref."}]} />
+
+<ApiTable caption="Content and navigation" rows={[{name:"Content.viewportProps",type:"ComponentPropsWithRef<div>",description:"Props/ref for the actual viewport wrapper. Content props and ref still target the inner item container."},{name:"Content.overflow",type:"hidden | visible",default:"hidden",description:"Clip the viewport by default or expose neighboring slides when the surrounding layout is bounded."},{name:"Previous / Next",type:"IconButton props & { appearance? }",default:"icon-xs / inherited appearance",description:"Actual IconButton size and shape defaults, caller overrides, boundary state and media appearance; prevented events do not navigate."},{name:"Count",type:"HTMLAttributes<HTMLSpanElement>",description:"Current scroll position and snap count. Override aria-live to off while rotating."},{name:"Indicators",type:"HTMLAttributes<HTMLDivElement> & { appearance?, orientation?, maxVisible? }",description:"Generated named indicator buttons, or supplied Indicator children. Orientation defaults to the slide axis; generated dots default to a maximum of five with a size hierarchy. Longer sets follow the active snap; custom children retain their layout."},{name:"Indicators.count / value / onValueChange",type:"{ count: number; value: number; onValueChange: (index: number) => void }",description:"Pass all three to control indicators from caller-owned slides without Root or an Embla engine. value and callback indices are zero-based. Selection changes only when the caller updates value."},{name:"Indicators.maxVisible",type:"number",default:"5",description:"Positive integer limiting generated dots. Invalid values use 5. Short sets stay fixed. Overflow follows selection between the second and second-to-last positions; reversing crosses the current window before moving it. First and final snaps use the first and last dots. A limit of 1 shows only the active dot. Smaller edge dots indicate hidden snaps. Pass the snap count for all dots. Custom children remain unchanged."},{name:"Indicator.index",type:"number",required:true,description:"Zero-based scroll-snap index; invalid/unavailable indices are disabled."},{name:"Indicator.progress",type:"number",description:"Optional elapsed fraction, clamped to 0–1. Only a timed active indicator expands; core does not advance it. Caller handlers can prevent default navigation to implement a playback toggle."},{name:"Thumbnails",type:"div props & { orientation?: horizontal | vertical; appearance?: default | bare | glass; maxHeight?: CSSProperties['maxHeight'] }",default:"horizontal / default; vertical max-height 100%",description:"Bounded visual navigation rail; vertical rails scroll within their media row by default. Set maxHeight to another CSS value or none to opt out."},{name:"Thumbnail.index",type:"number",required:true,description:"Actual snap index. Supply an accessible name and caller-owned thumbnail content; native props/ref are retained."},{name:"useCarousel",type:"() => CarouselContextValue",description:"Read the current Embla API, selection, count, visible slides and direction from inside Root."}]} />

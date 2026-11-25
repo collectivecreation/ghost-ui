@@ -1,0 +1,15 @@
+// apps/web/src/demos/ui/date-picker-variants.tsx
+import * as React from "react";
+import { DatePicker as DatePicker2 } from "@/components/ui/date-picker";
+import { TimeInput } from "@/components/ui/time-input";
+
+// apps/web/src/demos/ui/date-picker-presets.tsx
+import { DatePicker } from "@/components/ui/date-picker";
+
+// apps/web/src/demos/ui/date-picker-variants.tsx
+function DatePickerSingleMonthRangeDemo() {
+  return <DatePicker2 numberOfMonths={1} mode="range" defaultValue={{ start: "2026-10-21", end: "2026-11-05" }} />;
+}
+export {
+  DatePickerSingleMonthRangeDemo as default
+};

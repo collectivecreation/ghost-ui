@@ -1,0 +1,437 @@
+---
+title: "Message"
+lede: "Compose one authored item with caller-owned content, presentation, metadata, and actions."
+crumb: "Message"
+description: "Compose one authored item with caller-owned content, presentation, metadata, and actions."
+---
+
+import { AttachmentCountMessageDemo, CriticalMessageDemo, GroupedMessageDemo, ImageMessageDemo, LongMessageDemo, MessageAlignmentDemo, MessageFooterMetadataDemo, MessageFooterPersistenceDemo, MessageFooterPositionDemo, MessageIdentityDemo, MessagePreviewDemo, MixedAttachmentMessageDemo, OutlineMessageDemo, PlainMessageDemo, ReplyMessageDemo, SenderFooterMessageDemo, SolidMessageDemo, SubtleAltMessageDemo, VoiceTranscriptDemo } from "@web/demos/library/message";
+import { TranscriptPendingExample, TranscriptErrorExample, VoiceDeliveryErrorExample } from "@web/demos/ui/voice-message";
+import { MessageActionsPreviewDemo } from "@web/demos/library/message-actions";
+import { MessageFooterCombinedDemo as CombinedFooterDemo } from "@web/demos/ui/emoji-icon-picker";
+import { SimpleCountDemo as ToolbarReactionsDemo } from "@web/demos/ui/emoji-icon-picker";
+import messageSource from "@web/demos/library/message.tsx?raw";
+import actionsSource from "@web/demos/library/message-actions.tsx?raw";
+import messageCss from "@/components/ui/message.css?raw";
+import toolbarDemoCss from "@web/demos/ui/emoji-icon-picker.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { Terminal } from "lucide-react";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/message.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="message-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="message-preview-1.css"><MessagePreviewDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Message renders a named article for one authored item. Native `aria-labelledby`, then `aria-label`, then `label` override the actor-based accessible name. Streaming sets `aria-busy`; it does not create a live region or move focus. Message styles the surface, alignment, identity, content, footer placement and persistence, and visible lifecycle state. Human bubbles hug their content. Incoming bubbles reserve a 44px opposite gutter. Own outgoing bubbles reserve 88px on the left: two 32px avatar lanes and their 12px gaps. Avatar and grouped-message offsets stay 44px, including when identity is hidden. Agent and assistant messages can use the full content lane. Keep ordinary metadata in MessageFooter. Human delivery time, valid delivery mark, and optional edit state may use `MessageMeta placement="inline"` as an explicit compact tail inside the final text block; the metadata reserves its rendered width and wraps as a unit when the line is short. Citations, reactions, and commands stay outside the bubble tail. Keep this composition for text; media or rich block layouts should use the footer. Use [Conversation](/components/conversation#context-defaults) for roster and transcript defaults, [`MessageActions`](/components/message-actions#commands) for callbacks and recovery, and the content owners for rich parts. A complete Conversation roster can derive defaults; explicit Message and part props win.
+
+The two footer visibility props are independent. `actionsReveal` controls commands; `metadataAtRest` controls supplied time, receipts, and citations. Saved reactions can remain visible while commands are hidden. Standalone assistant and system messages keep commands and supplied metadata visible. Standalone human messages reveal commands on interaction; own-human metadata also reveals on interaction, while incoming-human metadata persists. Conversation derives context defaults from a complete roster. Context menu and toolbar invoke the same supported callbacks.
+
+<span id="accessibility"></span><span id="presentation"></span>
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Message bubble, Chat bubble.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+Install the Message owner and its shared Chat model dependency.
+
+<RegistryInstall item="message" />
+
+<Snippet variant="block" title="Source files" icon={<Terminal size={16} />} value={"src/components/ui/chat-model.ts\nsrc/components/ui/message.tsx\nsrc/components/ui/message.css"} contentType="text" />
+
+
+## Basic usage [#basic-usage]
+
+`Message` renders a named article. Keep the body and any optional parts inside it; keep participant facts and side effects in the host.
+
+<CodeBlock code={"import { Message, MessageBody } from \"@/components/ui/message\";\n\nexport function MessageExample() {\n  return (\n    <Message actor=\"assistant\">\n      <MessageBody>Staging passed the retry check.</MessageBody>\n    </Message>\n  );\n}"} language="tsx" />
+
+## Structures [#structures]
+
+`MessageExpandButton` uses the Message disclosure context to expand or collapse its body. It hides when the body does not overflow.
+
+<Structure items={[
+  { id: "message-group", label: "MessageGroup (optional grouping)", code: true, children: [
+    { id: "message", label: "Message", code: true, children: [
+      { id: "avatar", label: "MessageAvatar (optional)", code: true },
+      { id: "content", label: "MessageContent", code: true, children: [
+        { id: "header", label: "MessageHeader (optional)", code: true },
+        { id: "body", label: "MessageBody", code: true, children: [
+          { id: "attachments", label: "MessageAttachments (optional)", code: true },
+          { id: "parts", label: "Caller-owned text, media, or Markdown", code: false },
+          { id: "inline-meta", label: "MessageMeta (optional inline delivery tail, text content only)", code: true },
+        ]},
+        { id: "footer", label: "MessageFooter (optional footer region)", code: true },
+      ]},
+      { id: "toolbar", label: "MessageToolbar (optional direct sibling)", code: true, children: [
+        { id: "reactions", label: "MessageReactions (optional)", code: true },
+        { id: "metadata", label: "MessageMeta (optional)", code: true },
+        { id: "commands", label: "Toolbar groups with MessageActions (optional)", code: false },
+      ]},
+    ]},
+  ]},
+]} label="Message structure" />
+
+For long content, place `MessageContent` and `MessageFooter` inside `MessageBody`. Set `maxLines` on `MessageContent` so the text can collapse while the footer and disclosure control stay reachable.
+
+<Structure items={[
+  { id: "long-message", label: "Message", code: true, children: [
+    { id: "long-body", label: "MessageBody", code: true, children: [
+      { id: "long-text", label: "MessageContent (maxLines clips only this text)", code: true },
+      { id: "long-footer", label: "MessageFooter", code: true, children: [
+        { id: "long-meta", label: "MessageMeta (optional)", code: true },
+        { id: "long-expand", label: "MessageExpandButton (optional)", code: true },
+      ]},
+    ]},
+  ]},
+]} label="Long message structure" />
+
+`MessageAvatar` is a direct sibling of `MessageContent` and uses a fixed identity lane. `MessageContent` groups the optional header, body, and footer. Put a floating `MessageToolbar` directly under `Message`; it can contain timestamp/delivery metadata, command, and saved-reaction groups in that order. For human text, append `MessageMeta placement="inline"` inside `MessageBody` after the final text only when the compact tail fits the task. The inline-end footprint aligns at the bubble edge and reserves its rendered width as text wraps; timestamp, delivery mark, and an optional Edited or Not sent label stay together. Keep commands and reactions outside this tail. Use the footer for media and rich block compositions because their final-line geometry is not predictable.
+
+## Examples [#examples]
+
+### Appearance [#appearance]
+
+Use the surface to express message styling. The `status` prop describes lifecycle separately. A failed outgoing human item may choose the critical appearance explicitly; its idle delivery fact belongs once in `MessageMeta`, while `MessageActions` owns Retry/Delete and pending or rejected-command feedback. A generic error does not change an authored surface. Use `MessageMeta placement="inline"` after final plain text when its width is useful; for files and other rich parts, put compact delivery metadata in the footer because their final-line geometry is not predictable.
+
+#### Subtle and subtle alternative [#subtle-appearances]
+
+Use subtle for your own human message and subtle alternative for another human. Keep the older appearance aliases for compatibility.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="message-subtle-and-subtle-alternative-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="message-subtle-and-subtle-alternative-2.css"><SubtleAltMessageDemo /></Preview>
+<span id="subtle-alt"></span><span id="muted"></span><span id="tinted"></span>
+
+#### Plain [#plain]
+
+Agent content can sit directly on the surrounding surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="message-plain-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="message-plain-3.css"><PlainMessageDemo /></Preview>
+
+#### Solid [#solid]
+
+Choose a stronger surface explicitly.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="message-solid-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="message-solid-4.css"><SolidMessageDemo /></Preview>
+
+#### Outline [#outline]
+
+Add a boundary only where the product needs it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="message-outline-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="message-outline-5.css"><OutlineMessageDemo /></Preview>
+
+#### Critical failed outgoing surface [#critical]
+
+This preview explicitly selects critical for an unsent human item, keeps one `Not sent` fact in the bubble, and gives Retry/Delete useful local outcomes. The full retained-message retry transaction is in [`MessageActions` recovery](/components/message-actions#failed-send).
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="message-critical-failed-outgoing-surface-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="message-critical-failed-outgoing-surface-6.css"><CriticalMessageDemo /></Preview>
+<span id="failed-send"></span>
+
+### Header and identity [#identity-layout]
+
+Conversation decides whether an identity belongs in a roster context. Message renders caller-provided identity and keeps it in the separate avatar lane when supplied. Product demos use Dylan for humans and Gaze with an AI indicator for agents; intentional photos and fallbacks remain supported.
+
+#### Identity choices [#identity]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="message-identity-choices-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="message-identity-choices-7.css"><MessageIdentityDemo /></Preview>
+
+### Alignment and grouping [#alignment]
+
+Alignment is independent of actor and appearance. Direct grid bodies use horizontal self-alignment to place their fit-content surface; bodies inside MessageContent align across its column. Conversation derives self and remote placement only from supplied current-user and roster facts. Marker owns centered transcript boundaries.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="message-alignment-and-grouping-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="message-alignment-and-grouping-8.css"><MessageAlignmentDemo /></Preview>
+
+#### Same-sender grouping [#grouping]
+
+`MessageGroup` groups adjacent direct Message children when actor, stable sender ID, and effective alignment match. Conversation owns grouping from stable message identity and history.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="message-same-sender-grouping-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="message-same-sender-grouping-9.css"><GroupedMessageDemo /></Preview>
+<span id="multiplayer"></span>
+
+### Content [#content]
+
+Message composes content in order; Attachment, Citation, `AudioPlayer`, Transcript, and reply content retain their own semantics. Bubbles, attachment cards and +N tiles each keep the independent 12px theme baseline across all senders, including bubble-less agent messages. Only the cover inside an attachment derives inward: 11px after a 1px border for full-bleed media, or 3px after 8px padding and a 1px border for padded previews. Bubbles use uniform padding.
+
+#### File and copy action [#file-copy]
+
+The message owns its file placement. `MessageActions` owns Copy and its feedback.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="message-file-and-copy-action-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="message-file-and-copy-action-10.css"><SenderFooterMessageDemo /></Preview>
+
+#### Mixed image and document files [#mixed-attachments]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="message-mixed-image-and-document-files-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="message-mixed-image-and-document-files-11.css"><MixedAttachmentMessageDemo /></Preview>
+
+#### File count and overflow [#file-count]
+
+Adjacent files keep their source order. One ready file uses the larger preview; two and three use compact tiles; four or more show two tiles and a +N disclosure. Uploading and failed files remain full rows with their own recovery.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="message-file-count-and-overflow-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="message-file-count-and-overflow-12.css"><AttachmentCountMessageDemo /></Preview>
+
+#### Image [#image]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="message-image-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="message-image-13.css"><ImageMessageDemo /></Preview>
+
+#### Reply [#reply]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="message-reply-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="message-reply-14.css"><ReplyMessageDemo /></Preview>
+
+#### Long content [#long-content]
+
+Long disclosure is opt-in. Clamp only the human text region; keep files, media, transcript, footer, and agent text visible. The essential Show more button uses 10px/14px text, a trailing chevron, and stays available on touch and keyboard.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="message-long-content-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="message-long-content-15.css"><LongMessageDemo /></Preview>
+
+#### Voice and transcript [#voice-transcript]
+
+The player and transcript belong to the same voice content. Expanding uses a 4px gap between the disclosure and first transcript line. Transcript pending and transcript retry are content states; outgoing send retry belongs to `MessageActions`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="message-voice-and-transcript-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="message-voice-and-transcript-16.css"><VoiceTranscriptDemo /></Preview>
+
+#### Transcript pending [#voice-transcript-pending]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="message-transcript-pending-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="message-transcript-pending-17.css"><TranscriptPendingExample /></Preview>
+
+#### Transcript retry [#voice-transcript-error]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="message-transcript-retry-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="message-transcript-retry-18.css"><TranscriptErrorExample /></Preview>
+
+### Footer and Action [#footer-actions]
+
+Footer appearance, persistence, and position are separate choices. Read metadata left to right for every bubble alignment. Human footers show the supplied timestamp, delivery icon, commands, then saved reactions. Agent footers show the supplied timestamp, commands, then citations. Alignment controls placement, not priority. Separate only nonempty groups with the canonical `Separator`. Use [`MessageActions`](/components/message-actions#commands) for commands and recovery, and [Emoji Icon Picker](/components/emoji-icon-picker#simple) for reaction selection. A citation can disclose or navigate, but it is not a command. Context menu is an alternate access path to the same command callbacks. [Conversation](/components/conversation#context-defaults) supplies roster-derived visibility defaults.
+
+<span id="actions"></span><span id="agent-actions"></span><span id="reactions"></span><span id="message-toolbar"></span><span id="floating-metadata"></span><span id="reaction-placement"></span><span id="user-actions"></span><span id="context-actions"></span>
+
+#### Footer appearance [#footer-appearance]
+
+##### Persistence [#footer-persistence]
+
+Compare persistent and interaction-revealed content at the same inline position. The two controls are explicit Message props; metadata persistence does not follow action persistence.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="message-persistence-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="message-persistence-19.css"><MessageFooterPersistenceDemo /></Preview>
+
+##### Position [#footer-position]
+
+Compare floating and separate inline placement with the same persistent commands and metadata. Floating is a 32px toolbar with a 12px radius, half-overlaid on the message; inline participates in content flow.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-20"].code} filename="message-position-20.jsx" cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="message-position-20.css"><MessageFooterPositionDemo /></Preview>
+
+#### Footer composition [#footer-composition]
+
+##### Actions [#footer-actions-example]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-21"].code} filename="message-actions-21.jsx" cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="message-actions-21.css"><MessageActionsPreviewDemo /></Preview>
+
+##### Reactions [#footer-reactions-example]
+
+Reaction selection and counts remain caller-owned. The picker opens from the aggregate reaction control.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-22"].sourcePath} assetsHref={DOC_EXAMPLES["preview-22"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-22"].code} filename="message-reactions-22.jsx" cssCode={DOC_EXAMPLES["preview-22"].css} cssFilename="message-reactions-22.css"><ToolbarReactionsDemo /></Preview>
+
+##### Metadata
+
+<span id="footer-metadata"></span>
+
+Supply only the time, receipt, and citations the host can verify. This example shows a short edited message and a wrapped message with only time and delivery inside the text flow; its commands and reaction stay outside the bubble.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-23"].sourcePath} assetsHref={DOC_EXAMPLES["preview-23"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-23"].code} filename="message-metadata-23.jsx" cssCode={DOC_EXAMPLES["preview-23"].css} cssFilename="message-metadata-23.css"><MessageFooterMetadataDemo /></Preview>
+
+##### Combined
+
+<Preview sourcePath={DOC_EXAMPLES["preview-24"].sourcePath} assetsHref={DOC_EXAMPLES["preview-24"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-24"].code} filename="message-combined-24.jsx" cssCode={DOC_EXAMPLES["preview-24"].css} cssFilename="message-combined-24.css"><CombinedFooterDemo /></Preview>
+
+### Edit handoff [#editing]
+
+<span id="edit-message"></span><span id="edit-error"></span>
+
+Message supplies the authored item. The [Message actions edit example](/components/message-actions#edit) shows a caller-owned edit and linked-reply regeneration transaction; [Composer](/components/composer#message-edit) supplies the edit surface. A targeted edit changes the selected human item and its explicitly linked AI reply, preserving every later visible message. A whole-conversation fork is a separate host feature. No backend deletion or model call is implied by the deterministic example.
+
+### Delivery and generation [#delivery-states]
+
+Generation is a Message status, while sending and delivery are host facts. Use Conversation for streaming, stop, following, and history. Use `MessageActions` for truthful receipts and outgoing Retry/Delete callbacks. No receipt is inferred from a status.
+
+#### Sending voice message [#voice-delivery-error]
+
+A delivery retry resends the voice message; transcript retry only requests transcription.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-25"].sourcePath} assetsHref={DOC_EXAMPLES["preview-25"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-25"].code} filename="message-sending-voice-message-25.jsx" cssCode={DOC_EXAMPLES["preview-25"].css} cssFilename="message-sending-voice-message-25.css"><VoiceDeliveryErrorExample /></Preview>
+
+Message status marks one authored item as queued, streaming, complete, stopped, or error. The full stop/follow interaction belongs to [Conversation](/components/conversation#stream-stop); truthful receipt details and failed-send recovery belong to [`MessageActions`](/components/message-actions#delivery).
+
+<span id="streaming"></span><span id="read-receipt"></span>
+## API reference [#api-reference]
+
+### Message [#api-message]
+
+<ApiTable caption="Message properties" rows={[
+  {
+    "name": "actor",
+    "type": "ChatActor",
+    "description": "Required author role: user, assistant, or system.",
+    "required": true
+  },
+  {
+    "name": "senderId",
+    "type": "string",
+    "description": "Optional stable participant identity. Adjacent messages group only when actor, senderId and alignment match."
+  },
+  {
+    "name": "status",
+    "default": "complete",
+    "type": "MessageStatus",
+    "description": "Reports queued, streaming, complete, stopped, or error status."
+  },
+  {
+    "name": "align",
+    "default": "actor-and-self-derived",
+    "type": "start | end | center",
+    "description": "Sets placement independently of actor. Defaults to start for assistant, system, and incoming humans; own user messages default to end."
+  },
+  {
+    "name": "actionsReveal",
+    "default": "actor/self-derived",
+    "type": "boolean",
+    "description": "Explicit values override Conversation context. Standalone human messages reveal commands on interaction; assistant and system messages keep them persistent."
+  },
+  {
+    "name": "metadataAtRest",
+    "default": "actor/self-derived",
+    "type": "boolean",
+    "description": "Explicit values override Conversation context. Supplied metadata persists for assistant, system, and incoming human messages; own-human metadata reveals on interaction. Independent of actionsReveal."
+  },
+  {
+    "name": "self",
+    "default": "true",
+    "type": "boolean",
+    "description": "Identifies an own user message. Set false for another human; this does not change actor."
+  },
+  {
+    "name": "expanded / defaultExpanded / onExpandedChange",
+    "type": "boolean / boolean / (expanded: boolean) => void",
+    "default": "false",
+    "description": "Controls the local Show more disclosure for overflowing human-sent content when MessageContent.maxLines is set. Agent and system content stays expanded."
+  },
+  {
+    "name": "groupPosition",
+    "default": "single",
+    "type": "single | first | middle | last",
+    "description": "Sets transcript spacing; an explicit value overrides MessageGroup context."
+  },
+  {
+    "name": "label",
+    "type": "string",
+    "description": "Provides the accessible name when native naming props are absent."
+  },
+  {
+    "name": "children",
+    "type": "ReactNode",
+    "description": "Renders caller-owned parts or legacy flat children in supplied order."
+  },
+  {
+    "name": "...articleProps",
+    "type": "ComponentPropsWithoutRef<'article'>",
+    "description": "Forwards native article attributes and aria naming props; the component forwards its ref to the article."
+  }
+]} />
+
+### Message parts [#api-parts]
+
+<ApiTable caption="Message parts" rows={[
+  {
+    "name": "MessageContent",
+    "type": "div part",
+    "description": "Groups optional header, body, and footer in a vertical region. maxLines applies only to this part when it contains the selected text; keep metadata and essential disclosure controls outside it. Accepts native div props and ref."
+  },
+  {
+    "name": "MessageContent.maxLines",
+    "type": "number",
+    "description": "Opt-in line limit for human-sent text. The examples use six lines; agent and system content stays fully visible. Put only the text or rich-text region here, outside files, players, transcripts, metadata, and the disclosure."
+  },
+  {
+    "name": "MessageExpandButton",
+    "type": "Button props + HTMLButtonElement ref",
+    "description": "Shows 10px/14px Show more or Show less text with a trailing 12px chevron when the paired human MessageContent exceeds maxLines. Keep this essential control visible outside the clamped text and any reveal-only metadata wrapper."
+  },
+  {
+    "name": "MessageMeta",
+    "type": "div part; span when placement is inline",
+    "description": "Composes caller-owned timestamp or delivery metadata. placement defaults to footer; inline is a text-flow tail and reserves its rendered width. Inside Message it follows explicit metadataAtRest, Conversation context, then the actor/self-derived fallback; outside Message it stays visible."
+  },
+  {
+    "name": "MessageAvatar",
+    "type": "div part",
+    "description": "Use as a direct sibling of MessageContent for the fixed identity lane; accepts native div props and ref."
+  },
+  {
+    "name": "MessageHeader",
+    "type": "div part; optional render element",
+    "description": "Accepts native div props and ref. Pass render={<ActivityTitle />} to compose the same identity into an inline Activity row; refs, classes, style, and native handlers merge with the render element, and Conversation identity hiding still applies."
+  },
+  {
+    "name": "MessageParts.activityLabel",
+    "type": "ReactNode",
+    "description": "Places a caller-owned identity label in the first default-rendered Activity summary or line. Conversation uses MessageHeader here so its roster identity and hide rules remain authoritative."
+  },
+  {
+    "name": "MessageFooter / MessageAttachments",
+    "type": "div part",
+    "description": "Optional caller-owned regions; accept native div props and ref."
+  },
+  {
+    "name": "MessageBody.appearance",
+    "default": "actor-derived",
+    "type": "plain | subtle | subtle-alt | muted | tinted | solid | outline | critical",
+    "description": "Chooses the body surface. Own user messages default to subtle, other user messages to subtle-alt, and assistant/system messages to plain. muted and tinted remain compatibility aliases."
+  },
+  {
+    "name": "MessageBody.actor",
+    "type": "ChatActor",
+    "description": "Overrides inherited actor only for body appearance and data."
+  },
+  {
+    "name": "MessageBody.children",
+    "type": "ReactNode",
+    "description": "Caller-owned text, rich media, attachments, replies, or MessageReactions."
+  }
+]} />
+
+`MessageBody` accepts native div attributes and an `HTMLDivElement` ref. `MessageAttachments`, `MessageFooter`, `MessageAvatar`, `MessageContent`, and `MessageReactions` also forward native div attributes and `HTMLDivElement` refs. `MessageHeader` accepts div props through Base UI `useRender`, with a ref typed `HTMLElement`; its `render` element receives merged props/ref, and the default element is a div. `MessageMeta` accepts div attributes with footer placement and span attributes with inline placement; its forwarded ref is typed `HTMLElement`. `MessageExpandButton` accepts the shared Button props and button ref, defaulting to `size="xs"` and `variant="text"`. `MessageGroup` accepts div props but does not forward a ref. `MessageGroupProvider` is a context provider, not a DOM wrapper: it requires `groupPosition`, optionally accepts `presentation` and `children`, and accepts no native element props or ref. `MessageToolbar` uses Base UI Toolbar.Root props/ref; the installed Toolbar declarations include native div props and the compositional `render` prop.
+
+### Grouping and reactions [#api-grouping-reactions]
+
+<ApiTable caption="Grouping and reaction properties" rows={[
+  {
+    "name": "MessageGroup.children",
+    "type": "ReactNode",
+    "description": "Groups adjacent direct Message children only when actor, senderId and effective alignment match; any other child breaks adjacency."
+  },
+  {
+    "name": "MessageReactions.side",
+    "default": "bottom",
+    "type": "top | bottom",
+    "description": "Places caller-provided controls above or below the relative MessageBody."
+  },
+  {
+    "name": "MessageReactions.align",
+    "default": "Message alignment; end outside Message",
+    "type": "start | end",
+    "description": "Follows the Message edge unless explicitly overridden. Inside MessageToolbar the region stays inline, with no second border."
+  },
+  {
+    "name": "MessageToolbar",
+    "type": "Toolbar.Root props + HTMLDivElement ref",
+    "description": "Canonical Toolbar with message-edge placement in a 32px capsule with 12px radius. Saved reactions and supplied metadata follow their own persistence policy. Message.actionsReveal controls commands; Message.metadataAtRest controls time, receipts, and citations. MessageActions joins Toolbar navigation."
+  },
+  {
+    "name": "MessageReactions.children",
+    "type": "ReactNode",
+    "description": "Caller-owned controls such as Buttons with accessible names, aria-pressed state, and counts."
+  }
+]} />

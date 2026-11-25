@@ -1,0 +1,132 @@
+---
+title: "Combobox"
+lede: "Search and select one or more values from a known set."
+crumb: "Combobox"
+description: "Search and select one or more values from a known set."
+---
+
+import Demo from "@web/demos/library/combobox";
+import MultipleDemo from "@web/demos/library/combobox-multiple";
+import PopupInputDemo from "@web/demos/library/combobox-popup-input";
+import CreatableDemo from "@web/demos/library/combobox-creatable";
+import GroupedDemo from "@web/demos/library/combobox-grouped";
+import AsyncSingleDemo from "@web/demos/library/combobox-async-single";
+import AsyncMultipleDemo from "@web/demos/library/combobox-async-multiple";
+import VirtualizedDemo from "@web/demos/library/combobox-virtualized";
+import demoSource from "@web/demos/library/combobox.tsx?raw";
+import multipleSource from "@web/demos/library/combobox-multiple.tsx?raw";
+import popupInputSource from "@web/demos/library/combobox-popup-input.tsx?raw";
+import creatableSource from "@web/demos/library/combobox-creatable.tsx?raw";
+import groupedSource from "@web/demos/library/combobox-grouped.tsx?raw";
+import asyncSingleSource from "@web/demos/library/combobox-async-single.tsx?raw";
+import asyncMultipleSource from "@web/demos/library/combobox-async-multiple.tsx?raw";
+import virtualizedSource from "@web/demos/library/combobox-virtualized.tsx?raw";
+
+import comboboxCss from "@/components/ui/combobox.css?raw";
+
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { Table } from "@/components/ui/table";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/combobox.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="combobox-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="combobox-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+<p>Use Combobox for a bounded choice with filtering. Use Select for a short fixed list and Menu or Dropdown menu for actions. Use <a href="/components/tag-input">Tag input</a> for freeform tag editing.</p>
+
+
+## Installation [#installation]
+
+<RegistryInstall item="combobox" />
+
+
+## Basic usage [#usage]
+
+<span id="accessibility"></span>
+
+<CodeBlock code={"import { Combobox } from \"@/components/ui/combobox\";\n\nconst fruits = [\"Apple\", \"Banana\", \"Orange\"];\n\nexport function FruitPicker() {\n  return (\n    <Combobox.Root items={fruits}>\n      <Combobox.Input aria-label=\"Choose a fruit\" placeholder=\"Search fruits\" />\n      <Combobox.Portal>\n        <Combobox.Positioner>\n          <Combobox.Popup aria-label=\"Fruits\">\n            <Combobox.Empty>No fruits match.</Combobox.Empty>\n            <Combobox.List>\n              {(fruit: string) => (\n                <Combobox.Item key={fruit} value={fruit}>\n                  {fruit}\n                </Combobox.Item>\n              )}\n            </Combobox.List>\n          </Combobox.Popup>\n        </Combobox.Positioner>\n      </Combobox.Portal>\n    </Combobox.Root>\n  );\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+`Combobox.InputGroup` wraps `Combobox.Input`, optional `Combobox.Trigger` and `Combobox.Clear`. `Combobox.SelectTrigger` is an alternative trigger for a select-style popup. Inside `Combobox.List`, `Combobox.Group` contains `Combobox.GroupLabel` and items, optionally rendered through `Combobox.Collection`; `Combobox.Separator` separates groups. `Combobox.ItemIndicator` belongs inside `Combobox.Item`. `Combobox.Empty` and `Combobox.Status` report empty results and updates inside the popup.
+
+<span id="composition"></span>
+
+<Structure items={[{"id":"combobox-part-7","label":"Combobox.Root","code":true,"children":[{"id":"combobox-part-1","label":"Combobox.Input","code":true},{"id":"combobox-part-6","label":"Combobox.Portal","code":true,"children":[{"id":"combobox-part-5","label":"Combobox.Positioner","code":true,"children":[{"id":"combobox-part-4","label":"Combobox.Popup","code":true,"children":[{"id":"combobox-part-3","label":"Combobox.List","code":true,"children":[{"id":"combobox-part-2","label":"Combobox.Item","code":true}]}]}]}]}]}]} label="Combobox structure" />
+
+<Structure items={[{"id":"combobox-part-13","label":"Combobox.Root","code":true,"children":[{"id":"combobox-part-12","label":"Combobox.Value","code":true,"children":[{"id":"combobox-part-11","label":"Combobox.Chips","code":true,"children":[{"id":"combobox-part-9","label":"Combobox.Chip","code":true,"children":[{"id":"combobox-part-8","label":"Combobox.ChipRemove (optional)","code":true}]},{"id":"combobox-part-10","label":"Combobox.Input","code":true}]}]}]}]} label="Combobox structure" />
+
+Use Input for one value and Value → Chips for multiple values. In multiple mode, the editable Input is a sibling of the selected chips, never inside a Chip. Add Group/GroupLabel and Collection around categorized choices as shown in the grouped example.
+
+## Examples [#examples]
+
+### Single value [#single-select]
+
+Filter the fruit list and choose one value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="combobox-single-value-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="combobox-single-value-2.css"><Demo /></Preview>
+
+### Multiple select [#multiple-select]
+
+Select several programming languages. Each selected value becomes a removable chip.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="combobox-multiple-select-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="combobox-multiple-select-3.css"><MultipleDemo /></Preview>
+
+### Input inside popup [#input-inside-popup]
+
+Open the country selector, then search inside its popup. Compose `Combobox.InputGroup` with an `InputGroup.Addon` for the search icon. Popup search fields use a full-width header with one bottom border, like Command. The leading icon and list items share the same horizontal inset.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="combobox-input-inside-popup-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="combobox-input-inside-popup-4.css"><PopupInputDemo /></Preview>
+
+### Creatable [#creatable]
+
+Pick an existing issue label or create the name entered in the field.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="combobox-creatable-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="combobox-creatable-5.css"><CreatableDemo /></Preview>
+
+
+
+
+### Groups [#grouped]
+
+Find produce in Fruit and Vegetable groups.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="combobox-groups-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="combobox-groups-6.css"><GroupedDemo /></Preview>
+
+### Asynchronous search [#async-search]
+
+Search a delayed local reviewer fixture. Loading, no match, failure, and retry appear in the popup; older query results cannot replace newer ones. The single-value version selects one reviewer, while the multiple-value version adds removable chips.
+
+<span id="async-search-single"></span>
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} exampleLabel="Single person" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="combobox-asynchronous-search-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="combobox-asynchronous-search-7.css"><AsyncSingleDemo /></Preview>
+
+<span id="async-search-multiple"></span>
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} exampleLabel="Multiple people" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="combobox-asynchronous-search-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="combobox-asynchronous-search-8.css"><AsyncMultipleDemo /></Preview>
+
+### Virtualized [#virtualized]
+
+Search a 240-project list. The popup mounts only rows near the viewport and scrolls with keyboard navigation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="combobox-virtualized-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="combobox-virtualized-9.css"><VirtualizedDemo /></Preview>
+
+## API reference [#api]
+
+### Composition and styling [#composition-styling]
+
+Combobox renders its chips through `TagItem` and `TagItem.Remove`. `InputGroup` owns the field boundary; Chips lays out the selected values. Put Clear and Trigger inside `InputGroup.Addon` to use the shared inset ghost icon buttons. Caller-provided `render` values remain supported.
+
+Selected options use a trailing checkmark and no resting background. Input focus changes the border color through `--input-focus-border-color`. Group labels share `--menu-label-color`, `--menu-label-font-size`, `--menu-label-font-weight`, and `--menu-label-text-transform` with Select and Autocomplete. Compose Separator between groups. Status and Empty share padding and typography; keep Status mounted and update its children.
+
+`Combobox.ItemIndicator` renders a standard Check icon by default. Supply children for a custom indicator; refs, `render`, and `keepMounted` remain available.
+
+For inherited behavior and additional part properties, see the Base UI [Combobox API](https://base-ui.com/react/components/combobox#api-reference).
+
+<ApiTable caption="Combobox.Root properties" rows={[{"name":"form","type":"string","description":"Identifies the form that owns the internal input.\nUseful when the combobox is rendered outside the form.","required":false},{"name":"filter","type":"((item: Item, query: string, itemToString?: ((item: Item) => string)) => boolean) | null","description":"Filter function used to match items vs input query.\nReceives the source item, which is the derived value's item when `items` is a `createItems()`\ncollection, and the item itself otherwise.","required":false},{"name":"disabled","default":"false","type":"boolean","description":"Whether the component should ignore user interaction.","required":false},{"name":"name","type":"string","description":"Identifies the field when a form is submitted.","required":false},{"name":"id","type":"string","description":"The id of the component.","required":false},{"name":"children","type":"React.ReactNode","description":"Sets children.","required":false},{"name":"grid","default":"false","type":"boolean","description":"Whether list items are presented in a grid layout.\nWhen enabled, arrow keys navigate across rows and columns inferred from DOM rows.","required":false},{"name":"inline","default":"false","type":"boolean","description":"Whether the list is rendered inline without using the component's own popup.\n\nSpecify `open` unconditionally in conjunction with this prop so the list is considered\nvisible: `<Combobox.Root inline open>`\n\nIn a `Combobox.Root` > `Dialog.Root` composition, bind the Combobox's `open` and\n`onOpenChange` props to the `Dialog`'s `open` and `onOpenChange` state instead so the\ncomponent resets its transient state (filter query, highlighted item, and input value) when\nthe dialog closes.","required":false},{"name":"loopFocus","default":"true","type":"boolean","description":"Whether to loop keyboard focus back to the input when the end of the list is reached while using the arrow keys. The first item can then be reached by pressing <kbd>ArrowDown</kbd> again from the input, or the last item can be reached by pressing <kbd>ArrowUp</kbd> from the input.\nThe input is always included in the focus loop per [ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).\nWhen disabled, focus does not move when on the last element and the user presses <kbd>ArrowDown</kbd>, or when on the first element and the user presses <kbd>ArrowUp</kbd>.","required":false},{"name":"readOnly","default":"false","type":"boolean","description":"Whether the user should be unable to choose a different option from the popup.","required":false},{"name":"required","default":"false","type":"boolean","description":"Whether the user must choose a value before submitting a form.","required":false},{"name":"modal","default":"false","type":"boolean","description":"Determines if the popup enters a modal state when open.\n- `true`: user interaction is limited to the popup: document page scroll is locked and pointer interactions on outside elements are disabled.\n- `false`: user interaction with the rest of the document is allowed.\n\nOn touch devices, a `true` modal blocks outside taps but leaves the page scrollable unless the popup spans nearly the full viewport width, matching native iOS behavior.","required":false},{"name":"open","type":"boolean","description":"Whether the popup is currently open. Use when controlled.","required":false},{"name":"defaultOpen","default":"false","type":"boolean","description":"Whether the popup is initially open.\n\nTo render a controlled popup, use the `open` prop instead.","required":false},{"name":"onOpenChangeComplete","type":"((open: boolean) => void)","description":"Event handler called after any animations complete when the popup is opened or closed.","required":false},{"name":"items","type":"readonly any[] | readonly Group<any>[] | ComboboxItemCollection<Item, Value>","description":"The items to be displayed in the list.\nCan be a flat array of items, an array of groups with items, or a collection created by\nthe `createItems()` function, which derives each item's selection value and label.\nNullish entries are not supported: remove them from the data before passing it.","required":false},{"name":"inputValue","type":"string | number | readonly string[]","description":"The input value of the combobox. Use when controlled.","required":false},{"name":"defaultInputValue","type":"string | number | readonly string[]","description":"The uncontrolled input value when initially rendered.\n\nTo render a controlled input, use the `inputValue` prop instead.","required":false},{"name":"openOnInputClick","default":"true","type":"boolean","description":"Whether the popup opens when clicking the input.","required":false},{"name":"filteredItems","type":"readonly Item[] | readonly Group<Item>[]","description":"Filtered items to display in the list.\nWhen provided, the list uses these items instead of filtering the `items` prop internally.\nWhen `items` is also provided, this array must preserve its flat or grouped structure.\nWith a `createItems()` collection, pass source items rather than derived values.\nNullish entries are not supported, as in `items`.\nUse when you want to control filtering logic externally with the `useFilter()` hook.","required":false},{"name":"inputRef","type":"React.Ref<HTMLInputElement>","description":"A ref to the hidden input element.","required":false},{"name":"virtualized","default":"false","type":"boolean","description":"Whether the items are being externally virtualized.","required":false},{"name":"limit","default":"-1","type":"number","description":"The maximum number of items to display in the list.","required":false},{"name":"locale","type":"Intl.LocalesArgument","description":"The locale to use for string comparison.\nDefaults to the user's runtime locale.","required":false},{"name":"multiple","default":"false","type":"Multiple","description":"Whether multiple items can be selected.","required":false},{"name":"autoComplete","type":"string","description":"Provides a hint to the browser for autofill.","required":false},{"name":"autoHighlight","default":"false","type":"boolean","description":"Whether the first matching item is highlighted automatically while filtering.","required":false},{"name":"highlightItemOnHover","default":"true","type":"boolean","description":"Whether moving the pointer over items should highlight them.\nDisabling this prop allows CSS `:hover` to be differentiated from the `:focus` (`data-highlighted`) state.","required":false},{"name":"itemToStringLabel","type":"((itemValue: Value) => string)","description":"When the item values are objects (`<Combobox.Item value={object}>`), this function converts the object value to a string representation for display in the input.\nIf the shape of the object is `{ value, label }`, the label will be used automatically without needing to specify this prop.\nWith a `createItems()` collection, this receives the derived value, and the collection's\n`getLabel` takes precedence for values it can resolve.","required":false},{"name":"itemToStringValue","type":"((itemValue: Value) => string)","description":"When the item values are objects (`<Combobox.Item value={object}>`), this function converts the object value to a string representation for form submission.\nIf the shape of the object is `{ value, label }`, the value will be used automatically without needing to specify this prop.\nWith a `createItems()` collection, this receives the derived value.","required":false},{"name":"isItemEqualToValue","type":"((itemValue: Value, value: Value) => boolean)","description":"Custom comparison logic used to determine if a combobox item value matches the current selected value. Useful when item values are objects without matching referentially.\nWith a `createItems()` collection, both arguments are derived values.\nDefaults to `Object.is` comparison.","required":false},{"name":"defaultValue","type":"(Multiple extends true ? Value[] : Value) | null","description":"The uncontrolled selected value of the combobox when it's initially rendered.\n\nTo render a controlled combobox, use the `value` prop instead.","required":false},{"name":"actionsRef","type":"React.RefObject<AriaCombobox.Actions | null>","description":"A ref to imperative actions.\n- `unmount`: Manually unmounts the combobox.\nCall this after any externally controlled closing animation finishes.","required":false},{"name":"onOpenChange","type":"((open: boolean, eventDetails: Combobox.Root.ChangeEventDetails) => void)","description":"Event handler called when the popup is opened or closed.","required":false},{"name":"onInputValueChange","type":"((inputValue: string, eventDetails: Combobox.Root.ChangeEventDetails) => void)","description":"Event handler called when the input value changes.","required":false},{"name":"onItemHighlighted","type":"((highlightedValue: Value, eventDetails: Combobox.Root.HighlightEventDetails) => void)","description":"Callback fired when an item is highlighted or unhighlighted.\nReceives the highlighted item value (or `undefined` if no item is highlighted) and event details with a `reason` property describing why the highlight changed.\nThe `reason` can be:\n- `'keyboard'`: the highlight changed due to keyboard navigation.\n- `'pointer'`: the highlight changed due to pointer hovering.\n- `'none'`: the highlight changed programmatically.","required":false},{"name":"value","type":"(Multiple extends true ? Value[] : Value) | null","description":"The selected value of the combobox. Use when controlled.","required":false},{"name":"onValueChange","type":"((value: (Multiple extends true ? Value[] : Value) | (Multiple extends true ? never : null), eventDetails: Combobox.Root.ChangeEventDetails) => void)","description":"Event handler called when the selected value of the combobox changes.","required":false}]} />

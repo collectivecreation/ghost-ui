@@ -1,0 +1,69 @@
+---
+title: "Node card"
+lede: "Compose a node shell from the same Card layout parts."
+crumb: "Node card"
+description: "Compose a node shell from the same Card layout parts."
+---
+
+import Demo, { NodeStates, CardAlternatives } from "@web/demos/library/node-card";
+import examplesCss from "@web/demos/library/graph-creative-demo.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+import { CodeBlock } from "@web/docs/CodeBlock";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/node-card.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="node-card-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="node-card-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#guidance]
+
+Use `NodeCard` only when a graph node needs selected, dragging or status styling. It is a thin adapter over the real Card parts; it does not provide geometry, ports or graph behavior. Use `Card` with `NodePortGroup` for an ordinary prompt or media node, and `LayerCard` for stacked model configuration. Selected and status values are caller facts. Disabled styling does not disable child controls.
+
+## Installation [#installation]
+
+<RegistryInstall item="node-card" />
+
+`NodeCard` and Card are React components with no React Flow runtime dependency. React Flow is an optional caller integration; its renderer may compose this owner inside the native node element.
+
+
+
+## Basic usage [#usage]
+
+<CodeBlock language="tsx" code={`import { NodeCard } from "@ghost-ui/core/components/node-card";
+
+<NodeCard.Root variant="outline">
+  <NodeCard.Header><NodeCard.Title>Research</NodeCard.Title></NodeCard.Header>
+  <NodeCard.Content>Preparing the source review</NodeCard.Content>
+  <NodeCard.Footer>In progress</NodeCard.Footer>
+</NodeCard.Root>`} />
+
+## Structures [#structure]
+
+<Structure label="NodeCard parts" items={[{id:"root",label:"NodeCard.Root",code:true,children:[{id:"header",label:"NodeCard.Header (optional)",code:true,children:[{id:"title",label:"NodeCard.Title",code:true},{id:"description",label:"NodeCard.Description (optional)",code:true}]},{id:"content",label:"NodeCard.Content (optional)",code:true},{id:"footer",label:"NodeCard.Footer (optional)",code:true,children:[{id:"actions",label:"NodeCard.Actions (optional)",code:true}]}]}]} />
+
+## Examples [#examples]
+
+### Card alternatives [#creative-review]
+
+The preview uses `NodeCard` for a real image direction task. These alternatives show plain Card with the same ports and `LayerCard` for configuration. Choose the adapter only when its graph state styling is needed.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="node-card-card-alternatives-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="node-card-card-alternatives-2.css"><CardAlternatives /></Preview>
+
+### Node appearance [#node-appearance]
+
+Selected, running and error are caller-supplied appearance states. They do not execute a model or disable child controls. Choose a state to inspect the same card.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="node-card-node-appearance-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="node-card-node-appearance-3.css"><NodeStates /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="NodeCard API" rows={[
+ {name:"NodeCard.Root",type:"Card root props plus graph states",description:"Forwards Card layout, variant, density, native attributes and div ref. Density defaults to compact."},
+ {name:"selected / interactive / stagedParent",type:"boolean",default:"false",description:"Independent appearance states retained for Diagram and custom renderers."},
+ {name:"disabled / dragging",type:"boolean",default:"false",description:"Presentation only. Disable descendant controls and graph handles at their owners."},
+ {name:"status",type:"'idle' | 'running' | 'success' | 'error'",default:"'idle'",description:"Caller supplied node appearance. It does not trigger work or authorize a descendant action."},
+ {name:"NodeCard.Header / Title / Description / Content / Footer / Actions",type:"Card part props",description:"Optional layout slots that retain Card native attributes and render composition."}
+]} />

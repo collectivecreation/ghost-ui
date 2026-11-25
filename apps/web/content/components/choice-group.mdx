@@ -1,0 +1,103 @@
+---
+title: "Choice group"
+lede: "Choose one or several answers from composed options."
+crumb: "Choice group"
+description: "Choose one or several answers from composed options."
+---
+
+import Demo, { SimpleChoices, MultipleChoices, CardChoices, MediaChoices, WithoutKeys, DisabledChoices, InvalidChoices, SubmitWithButton, SubmitOnSelection } from "@web/demos/ui/choice-group";
+import source from "@web/demos/ui/choice-group.tsx?raw";
+import css from "@/components/ui/choice-group.css?raw";
+import { exampleSource } from "@web/docs/example-source";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/choice-group.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="choice-group-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="choice-group-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Choice group when all answers should be visible. Use Radio group or Checkbox group for simple controls with separate labels. Use Combobox when users need to search. Labels, descriptions, images and question validation stay in your application. Leading letter hints follow item order, including wrapped and disabled items. Press an option’s letter to select it. The first 26 choices support A–Z selection, including Shift plus a letter. When several questions are visible, the question nearest the viewport center receives the shortcut; a focused question receives its own letters. Typing in text fields and keys inside menus or an unrelated modal stay with those controls. Set `showKeys={false}` to hide hints and disable letter shortcuts. Later choices continue with AA/AB visual order hints. Standard radio and checkbox keyboard behavior stays available. Do not put links, buttons or text inputs inside a choice item.
+
+Keep selection separate from submission when people may revise an answer before continuing. Submit on selection only when choosing an answer should save it and advance at once; disclose that behavior before the choices. Use Questionnaire when the task needs a complete multi-question workflow with shared progress, answer records, or submission lifecycle.
+
+## Installation [#installation]
+
+<RegistryInstall item="choice-group" />
+
+Install `fieldset` or `field` as well when using the labelled example compositions.
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { ChoiceGroup, ChoiceItem } from \"@/components/ui/choice-group\";\n\nexport function ChoiceGroupExample() {\n  return (\n    <ChoiceGroup aria-label=\"Response style\" defaultValue=\"concise\">\n      <ChoiceItem value=\"concise\">Concise</ChoiceItem>\n      <ChoiceItem value=\"detailed\">Detailed</ChoiceItem>\n    </ChoiceGroup>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+<Structure items={[{"id":"choice-group","label":"ChoiceGroup","code":true,"children":[{"id":"choice-item","label":"ChoiceItem","code":true,"children":[{"id":"content","label":"ChoiceGroup.Content (optional)","code":true,"children":[{"id":"label","label":"ChoiceGroup.Label (optional)","code":true},{"id":"description","label":"ChoiceGroup.Description (optional)","code":true},{"id":"media","label":"ChoiceGroup.Media (optional)","code":true}]}]}]}]} label="Public parts" />
+
+`ChoiceGroup` owns selection and contains `ChoiceItem` options. Use string children for a short label, or compose `Content` with `Label`, `Description`, and optional `Media` for richer choices. Application validation remains caller-owned.
+
+## Examples [#examples]
+
+### Single selection [#simple]
+
+Select one answer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="choice-group-single-selection-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="choice-group-single-selection-2.jsx"><SimpleChoices /></Preview>
+
+### Multiple selection and limits [#multiple]
+
+Keep a controlled set of answers. Selected answers remain removable when the maximum is reached.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="choice-group-multiple-selection-and-limits-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="choice-group-multiple-selection-and-limits-3.jsx"><MultipleChoices /></Preview>
+
+### List, grid, and rich content [#cards]
+
+Use Content, Label and Description for a larger answer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} exampleLabel="Card choices" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="choice-group-list-grid-and-rich-content-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="choice-group-list-grid-and-rich-content-4.jsx"><CardChoices /></Preview>
+
+Media accepts an image or your own preview. Give images useful alternative text.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} exampleLabel="Media choices" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="choice-group-list-grid-and-rich-content-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="choice-group-list-grid-and-rich-content-5.jsx"><MediaChoices /></Preview>
+
+### Without letter hints [#without-keys]
+
+Hide the leading hints in a compact settings surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="choice-group-without-letter-hints-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="choice-group-without-letter-hints-6.jsx"><WithoutKeys /></Preview>
+
+### Disabled answers [#disabled]
+
+Disable a specific answer without hiding it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="choice-group-disabled-answers-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="choice-group-disabled-answers-7.jsx"><DisabledChoices /></Preview>
+
+### Submission behavior [#validation-behavior]
+
+#### Submit with a button [#detached-validation]
+
+Keep a draft answer editable until the user chooses Continue. Empty submission shows an error; Back returns to the accepted answer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="choice-group-submit-with-a-button-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="choice-group-submit-with-a-button-8.jsx"><SubmitWithButton /></Preview>
+
+#### Submit on selection [#attached-validation]
+
+Choose this flow when selecting an answer should save it and open the next question immediately. The disclosure before the choices makes the action clear before pointer or keyboard selection.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="choice-group-submit-on-selection-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="choice-group-submit-on-selection-9.jsx"><SubmitOnSelection /></Preview>
+
+### Validation feedback [#invalid]
+
+Connect caller-owned error text with `aria-describedby`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="choice-group-validation-feedback-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="choice-group-validation-feedback-10.jsx"><InvalidChoices /></Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[{"name": "type", "type": "\"single\" | \"multiple\" = \"single\"", "description": "Selects actual radio or checkbox semantics. It also determines the value type."}, {"name": "value / defaultValue", "type": "string | null (single); string[] (multiple)", "description": "Controlled value or initial uncontrolled value. Uncontrolled form reset restores the default."}, {"name": "onValueChange", "type": "(value) => void", "description": "Receives the next selection with the type selected by type."}, {"name": "max", "type": "number (multiple only)", "description": "A non-negative whole-number cap. Selected answers remain removable."}, {"name": "layout", "type": "\"list\" | \"grid\" = \"list\"", "description": "List rows or a responsive grid; control available width through native styles."}, {"name": "showKeys", "type": "boolean = true", "description": "Show A/B/C hints and enable letter selection for the visible or focused question."}, {"name": "name / form", "type": "string", "description": "Forwarded to the semantic controls for native form submission."}, {"name": "disabled / readOnly", "type": "boolean = false", "description": "Blocks changes; disabled values are omitted from submission; readOnly values remain included."}, {"name": "className / style / ref", "type": "native attributes", "description": "Customize layout and connect the root. Content, labels and descriptions remain caller-owned."}, {"name": "ChoiceItem / ChoiceGroup.Item", "type": "value: string; disabled?: boolean", "description": "Semantic selectable surface. Content may contain Label, Description and Media. No nested interactive elements."}, {"name": "Content / Label / Description / Media", "type": "native attributes / children / refs", "description": "Layout and accessible text parts. Description stays separate from the label. Media accepts caller-owned React content."}]} />

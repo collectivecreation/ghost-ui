@@ -1,0 +1,72 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/kbd.mdx#L18",
+    "assetsHref": "",
+    "code": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        alignItems: \"center\",\n        gap: \"var(--space-2)\",\n      }}\n    >\n      Search\n      <KbdGroup aria-label=\"Command K\">\n        <Kbd keyName=\"Command\" />\n        <Kbd>K</Kbd>\n      </KbdGroup>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "kbd-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/kbd.mdx#L49",
+    "assetsHref": "",
+    "code": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\";\n\nexport default function Example() {\n  return (\n    <KbdGroup aria-label=\"Enter and Escape keys\">\n      <Kbd keyName=\"Enter\" />\n      <Kbd keyName=\"Escape\" />\n    </KbdGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "kbd-keys-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/kbd.mdx#L55",
+    "assetsHref": "",
+    "code": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\";\n\nexport default function Example() {\n  return (\n    <KbdGroup aria-label=\"Common keyboard keys\">\n      {symbols.map((keyName) => (\n        <Kbd key={keyName} keyName={keyName} />\n      ))}\n    </KbdGroup>\n  );\n}\n\nvar symbols = [\n  \"Enter\",\n  \"Shift\",\n  \"Command\",\n  \"Option\",\n  \"Control\",\n  \"Tab\",\n  \"Backspace\",\n  \"Escape\",\n  \"ArrowUp\",\n  \"ArrowDown\",\n  \"ArrowLeft\",\n  \"ArrowRight\",\n];\n",
+    "css": "",
+    "filename": "kbd-symbols-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/kbd.mdx#L61",
+    "assetsHref": "",
+    "code": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        alignItems: \"center\",\n        gap: \"var(--space-2)\",\n      }}\n    >\n      Search\n      <KbdGroup aria-label=\"Command K\">\n        <Kbd keyName=\"Command\" />\n        <Kbd>K</Kbd>\n      </KbdGroup>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "kbd-text-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/kbd.mdx#L67",
+    "assetsHref": "",
+    "code": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\";\n\nexport default function Example() {\n  return (\n    <KbdGroup aria-label=\"Command K\">\n      <Kbd keyName=\"Command\" />\n      <Kbd>K</Kbd>\n    </KbdGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "kbd-groups-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/kbd.mdx#L75",
+    "assetsHref": "",
+    "code": "import { Kbd } from \"@/components/ui/kbd\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        alignItems: \"center\",\n        gap: \"var(--space-2)\",\n        padding: \"var(--space-4)\",\n        borderRadius: \"var(--radius-lg)\",\n        background: \"var(--secondary)\",\n        \"--ui-kbd-background\":\n          \"light-dark(var(--palette-200), var(--palette-900))\",\n      }}\n    >\n      <Kbd keyName=\"Enter\" />\n      <Kbd keyName=\"Escape\" />\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "kbd-secondary-surface-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/kbd.mdx#L81",
+    "assetsHref": "",
+    "code": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\";\n\nexport default function Example() {\n  return (\n    <KbdGroup aria-label=\"Command K\">\n      <Kbd variant={\"subtle\"} keyName=\"Command\" />\n      <Kbd variant={\"subtle\"}>K</Kbd>\n    </KbdGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "kbd-subtle-keycaps-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/kbd.mdx#L87",
+    "assetsHref": "",
+    "code": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\";\n\nexport default function Example() {\n  return (\n    <KbdGroup aria-label=\"Command K\">\n      <Kbd variant={\"plain\"} keyName=\"Command\" />\n      <Kbd variant={\"plain\"}>K</Kbd>\n    </KbdGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "kbd-plain-shortcuts-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/kbd.mdx#L95",
+    "assetsHref": "",
+    "code": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\";\n\nexport default function Example() {\n  return (\n    <KbdGroup aria-label=\"Compact keys\">\n      <Kbd size=\"sm\" keyName=\"Enter\" />\n      <Kbd size=\"sm\">:smile:</Kbd>\n    </KbdGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "kbd-small-keycaps-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/kbd.mdx#L101",
+    "assetsHref": "",
+    "code": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\";\n\nexport default function Example() {\n  return (\n    <KbdGroup aria-label=\"Control Page Down\">\n      <Kbd>Ctrl</Kbd>\n      <Kbd>Page Down</Kbd>\n      <Kbd>+</Kbd>\n    </KbdGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "kbd-long-hints-10.jsx"
+  }
+}

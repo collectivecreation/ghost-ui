@@ -1,0 +1,87 @@
+/* Documentation experience styles. */
+.docs-reference { display: inline; white-space: normal; }
+.docs-reference > svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  stroke-width: var(--icon-stroke);
+  margin-inline-end: .35em;
+  vertical-align: calc((1cap - var(--icon-size-sm)) / 2);
+}
+
+.docs-documentation-preview {
+  width: min(18rem, calc(100vw - 2rem));
+  max-height: min(22rem, calc(100vh - 2rem));
+  overflow: auto;
+  padding: 0;
+  --ui-popover-background: var(--secondary);
+  --ui-radius-outer: var(--radius-lg);
+}
+
+.docs-documentation-preview__content {
+  display: grid;
+  min-height: 5rem;
+  place-items: center;
+  overflow: hidden;
+}
+
+.docs-documentation-preview__content > * {
+  max-width: 100%;
+}
+
+.ui-popover.docs-documentation-preview--example.ui-radius-container {
+  --ui-radius-outer: var(--radius-lg);
+  --ui-popover-background: var(--secondary);
+  --ui-radius-inset: var(--space-2);
+  --docs-example-preview-height: calc(5 * var(--space-12));
+  width: min(36rem, calc(100vw - 2rem));
+  max-width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border-radius: var(--ui-radius-outer);
+  overflow: visible;
+}
+
+.docs-documentation-preview > [inert] {
+  min-block-size: 0;
+  overflow: auto;
+  border-radius: var(--ui-popover-content-radius);
+}
+
+.docs-documentation-preview > [inert] > .ui-layer-card {
+  --ui-radius-outer: var(--ui-popover-content-radius);
+  background-color: var(--ui-popover-background);
+}
+
+.docs-documentation-preview--example > [inert] > .ui-layer-card > .ui-layer-card__secondary {
+  padding-inline: var(--space-2);
+}
+
+.docs-documentation-preview--example .docs-documentation-preview__content {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Match SnippetPreview's default stage; tall examples grow within the viewport. */
+.docs-documentation-preview--example .docs-documentation-preview__stage {
+  min-height: min(calc(5 * var(--space-12)), calc(100dvh - 10rem));
+  max-height: calc(100dvh - 10rem);
+}
+
+.docs-documentation-preview__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: min(var(--docs-example-preview-height, 17.5rem), calc(100dvh - 6rem));
+  overflow: hidden;
+}
+
+.docs-documentation-preview__specimen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: none;
+  transform-origin: center;
+}

@@ -1,0 +1,120 @@
+---
+title: "Loader"
+lede: "Show ongoing work when its completion is unknown."
+crumb: "Loader"
+description: "Show ongoing work when its completion is unknown."
+---
+
+import Demo, { TypesExample, SizesExample, ButtonExample, BadgeExample, InputGroupExample, EmptyStateExample, OverlayExample, InlineExample, EllipsisExample, TypingBubbleExample, ThinkingExample } from "@web/demos/ui/loader";
+import source from "@web/demos/ui/loader.tsx?raw";
+import css from "@/components/ui/loader.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/loader.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="loader-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="loader-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Loader when the amount of work is unknown. Use Progress when you can measure completion, or Skeleton when the loading content has a known layout. Name the pending task beside the loader.
+
+All types inherit their color and stop animating when reduced motion is requested. The glyph is decorative by default. Use `label` for a standalone loader with no nearby status text. Remove the loader when the operation finishes or is cancelled.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Spinner, Loading indicator.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="loader" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Loader } from \"@/components/ui/loader\";\n\nexport function LoaderExample() {\n  return (\n    <div role=\"status\">\n      <Loader type=\"petals\" size=\"sm\" />\n      {\" Checking sources\"}\n    </div>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+`Loader` is a leaf SVG glyph. Give a standalone status a non-empty `label`; omit it when nearby text already names the pending task, such as inside a named button.
+
+`type` selects the shape. Every type shares the same size and accessibility contract. Native SVG `children` can replace the geometry; the Spinner type supplies rotation. Keep placement and request state in the parent.
+
+`TypingDots` starts three dots in an overlapping left-to-right wave, then rests them landed before repeating. Its `.3em` dots scale with surrounding text. `Ellipsis` reveals one period, then two, then three, then empty. Both are decorative (`aria-hidden`); keep the pending task named beside them, or give a standalone status an `aria-label` region.
+
+## Examples [#examples]
+
+### Shape and size [#shape-size]
+
+#### Type [#type]
+
+Choose a shape. Spinner rotates an arc; the other types fade their segments in sequence.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="loader-type-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="loader-type-2.jsx"><TypesExample /></Preview>
+
+#### Loader sizes [#sizes]
+
+Compare each type at Small, Default, and Large: 16, 20, and 24 pixels.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="loader-loader-sizes-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="loader-loader-sizes-3.jsx"><SizesExample /></Preview>
+
+### Placement [#placement]
+
+#### Inline [#inline]
+
+Keep a short source check in the reading flow. Cancel removes the loader; Check again restores it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="loader-inline-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="loader-inline-4.jsx"><InlineExample /></Preview>
+
+These examples start in their loading state. They show local UI states and sample data; they do not call an AI service.
+
+#### Button [#button]
+
+Show a pending action and prevent a second request.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="loader-button-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="loader-button-5.jsx"><ButtonExample /></Preview>
+
+#### Badge [#badge]
+
+Keep a background task status compact.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="loader-badge-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="loader-badge-6.jsx"><BadgeExample /></Preview>
+
+#### Input group [#input-group]
+
+Place Loader in an Input group addon while searching. Edit the query to filter local sample documents.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="loader-input-group-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="loader-input-group-7.jsx"><InputGroupExample /></Preview>
+
+#### Empty state [#empty-state]
+
+Show a source search before results arrive. Keep its status and cancel action visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="loader-empty-state-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="loader-empty-state-8.jsx"><EmptyStateExample /></Preview>
+
+#### Overlay [#overlay]
+
+Cover a summary while it refreshes. Cancel removes the cover and restores access to the Card.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="loader-overlay-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="loader-overlay-9.jsx"><OverlayExample /></Preview>
+
+#### Typing bubble [#typing-bubble]
+
+Show typing dots inside the other person's message bubble.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="loader-typing-bubble-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="loader-typing-bubble-10.jsx"><TypingBubbleExample /></Preview>
+
+#### Thinking state [#thinking-state]
+
+Open an agent turn with a thinking state before the first real output.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="loader-thinking-state-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="loader-thinking-state-11.jsx"><ThinkingExample /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Loader properties" rows={[{name:"type",type:'"spinner" | "petals" | "dots" | "flower" | "orbit" | "bars"',default:'"spinner"',description:"Spinner: rotating arc. Petals: eight outward ovals. Dots: eight circles. Flower: six teardrops. Orbit: eight sideways ovals. Bars: twelve rounded bars."},{name:"TypingDots",type:"span, no props",description:"Three dots start in an overlapping left-to-right wave and land before the cycle repeats; `.3em` dots scale with surrounding text. A typing indicator."},{name:"Ellipsis",type:"span, no props",description:"Three periods revealing one, then two, then three, then empty. A thinking state."},{name:"size",type:'"sm" | "default" | "lg" | number',default:'"default"',description:"Named sizes are 16, 20, and 24 pixels. A positive finite number sets a custom pixel size; invalid numbers fall back to 20."},{name:"label",type:"string",description:"A non-empty label sets role=status and aria-label. Omit beside an existing status message."},{name:"children",type:"React.ReactNode",description:"Optional custom SVG geometry in the default 24 × 24 viewBox. Replaces the built-in shape."},{name:"ref / native SVG props / className / style",type:"React SVG props",description:"Forwarded to the svg. Decorative mode sets aria-hidden."}]} />

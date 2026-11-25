@@ -1,0 +1,101 @@
+@import "./tokens.css";
+
+.ui-chat {
+  --ui-radius-outer: var(--radius-lg);
+  --ui-message-scroller-focus-outline: none;
+  --ui-radius-inset: calc(var(--space-card-x) + 1px);
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  max-inline-size: 100%;
+  block-size: 42rem;
+  max-block-size: 42rem;
+  max-block-size: min(42rem, 100vh);
+  max-block-size: min(42rem, 100svh);
+  max-block-size: min(42rem, max(0px, var(--available-height, 100svh)));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-outer);
+  background: var(--card);
+  color: var(--card-foreground);
+  font: var(--font-size-base)/var(--leading-copy) var(--font-sans);
+}
+
+.ui-chat-header,
+.ui-chat-footer {
+  display: flex;
+  flex: 0 0 auto;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-list);
+  padding: var(--space-card-y) var(--space-card-x);
+  background: transparent;
+}
+
+.ui-chat:is(:hover, :focus-within):not(:has(.ui-composer:is(:hover, :focus-within))) { border-color: var(--ring); }
+.ui-chat:focus-visible,
+.ui-chat-header:focus-visible,
+.ui-chat-content:focus-visible,
+.ui-chat-footer:focus-visible { outline: none; }
+
+.ui-chat-header {
+  border-block-end: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-regular);
+}
+.ui-chat-header :is(h1, h2, h3, h4, h5, h6, strong, b) { margin: 0; font: inherit; }
+.ui-chat-footer { flex-shrink: 1; min-block-size: 0; max-block-size: 100%; overflow-y: auto; padding-block: 0 var(--space-card-y); }
+.ui-chat-footer > :is(.ui-composer, .ui-questionnaire, .ui-composer-layer-card, .ui-file-upload) { flex: 1 1 100%; width: 100%; min-inline-size: 0; }
+.ui-chat-footer > [hidden] { display: none !important; }
+
+.ui-chat-policy-message {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: var(--space-control-y) var(--space-card-x);
+  border-block-end: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-caption);
+}
+
+.ui-chat-content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-inline-size: 0;
+  /* A tall input dock scrolls before it can consume the entire transcript. */
+  min-block-size: min(calc(var(--space-12) * 2), 25%);
+  overflow: auto;
+  padding: var(--space-card-y) var(--space-card-x);
+}
+
+/* Nested scroll owners must shrink with the transcript, not overflow an implicit grid row. */
+.ui-chat-content > .ui-conversation { display: flex; flex-direction: column; flex: 1 1 auto; block-size: auto; min-block-size: 0; }
+.ui-chat-content > .ui-conversation > .ui-conversation-scroller { flex: 1 1 auto; block-size: var(--conversation-height, calc(var(--space-16) * 7)); max-block-size: 100%; min-block-size: 0; }
+.ui-chat-content > .ui-message-scroller { flex: 1 1 auto; block-size: auto; }
+/* The scroller carries the same conversation padding around its floating controls. */
+.ui-chat-content:has(> .ui-message-scroller, > .ui-conversation > .ui-conversation-scroller) { overflow: hidden; padding: 0; }
+
+.ui-chat-status {
+  display: flex;
+  flex: 0 0 auto;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-list);
+  padding: var(--space-control-y) var(--space-card-x);
+  color: var(--muted-foreground);
+  font-size: var(--font-size-caption);
+}
+
+.ui-chat-status__message { min-inline-size: 0; overflow-wrap: anywhere; }
+.ui-chat-status--error { color: var(--color-danger-strong); }
+
+@media (max-width: 40rem) {
+  .ui-chat { --ui-radius-inset: calc(var(--space-3) + 1px); }
+  .ui-chat-header,
+  .ui-chat-footer,
+  .ui-chat-content { padding-inline: var(--space-3); }
+}

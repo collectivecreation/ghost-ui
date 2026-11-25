@@ -1,0 +1,103 @@
+@import "./tokens.css";
+
+.ui-conversation {
+  --conversation-height: calc(var(--space-16) * 7);
+  --conversation-edge: var(--space-3);
+  position: relative;
+  display: grid;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--leading-copy);
+}
+
+.ui-conversation-viewport {
+  min-inline-size: 0;
+  min-block-size: 0;
+  max-inline-size: 100%;
+  max-block-size: var(--conversation-height);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ring) transparent;
+  overflow-anchor: none;
+}
+
+.ui-conversation-scroller {
+  block-size: var(--conversation-height);
+  max-block-size: var(--conversation-height);
+  min-block-size: 0;
+}
+
+.ui-conversation-content {
+  --message-human-gutter: calc(var(--space-8) + var(--space-3));
+  max-inline-size: 100%;
+}
+
+.ui-conversation-item {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-anchor: none;
+}
+
+.ui-conversation-item[data-group-position="first"],
+.ui-conversation-item[data-group-position="middle"] {
+  margin-block-end: calc(var(--gap-list) * -1 + var(--space-1));
+}
+
+.ui-conversation-content:has(> .ui-conversation-item[data-group-position="first"] > .ui-message[data-align="start"][data-sender-kind="human"] > .ui-message-avatar:not([hidden])) > .ui-conversation-item:is([data-group-position="middle"], [data-group-position="last"]):has(> .ui-message[data-align="start"][data-sender-kind="human"]:not(:has(> .ui-message-avatar:not([hidden])))) { margin-inline-start: var(--message-human-gutter); inline-size: calc(100% - var(--message-human-gutter)); }
+.ui-conversation-content:has(> .ui-conversation-item[data-group-position="first"] > .ui-message[data-align="end"][data-sender-kind="human"] > .ui-message-avatar:not([hidden])) > .ui-conversation-item:is([data-group-position="middle"], [data-group-position="last"]):has(> .ui-message[data-align="end"][data-sender-kind="human"]:not(:has(> .ui-message-avatar:not([hidden])))) { margin-inline-end: var(--message-human-gutter); inline-size: calc(100% - var(--message-human-gutter)); }
+
+.ui-conversation-empty,
+.ui-conversation-status {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: var(--muted-foreground);
+}
+
+.ui-conversation-empty {
+  display: grid;
+  min-block-size: var(--space-12);
+  place-items: center;
+  padding: var(--space-card-y) var(--space-card-x);
+  text-align: center;
+}
+
+.ui-conversation-status {
+  padding-block: var(--space-2);
+  font-size: var(--font-size-caption);
+}
+
+.ui-conversation-announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ui-conversation-rich {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ui-conversation-rich pre,
+.ui-conversation-rich table {
+  max-inline-size: 100%;
+  overflow: auto;
+}
+
+.ui-conversation-rich pre {
+  white-space: pre;
+}
+
+@media (max-width: 40rem) {
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-conversation-viewport { scroll-behavior: auto; }
+}

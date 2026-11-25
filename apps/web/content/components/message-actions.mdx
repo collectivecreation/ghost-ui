@@ -1,0 +1,130 @@
+---
+title: "Message actions"
+lede: "Offer only the actions and delivery details supported by a message."
+crumb: "Message actions"
+description: "Offer only the actions and delivery details supported by a message."
+---
+
+import { FailedMessageRecoveryDemo, MessageActionMenuDemo, MessageActionsPreviewDemo, MessageActionsUserDemo, MessageDeliveryDemo, MessageEditDemo, MessageEditErrorDemo } from "@web/demos/library/message-actions";
+import actionsSource from "@web/demos/library/message-actions.tsx?raw";
+import actionsCss from "@/components/ui/message-actions.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/message-actions.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="message-actions-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="message-actions-preview-1.css"><MessageActionsPreviewDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+`MessageActions` owns Copy, optional callback commands, and truthful delivery recovery for one authored item. The toolbar and context menu call the same handlers for supported actions. Timestamps, delivery and citations are supplied metadata, separate from commands. [Message](/components/message#footer-actions) owns their placement and visibility.
+
+Use the same left-to-right reading order for every alignment. Human metadata is timestamp, delivery icon, commands, then saved reactions. Agent metadata is timestamp, commands, then citations. Recovery puts Retry before Delete in DOM and keyboard order. Supplied timestamps precede commands; supplied citations follow them. Use spacing between these items; automatic dividers can become orphaned when a footer wraps. Keep ordinary metadata in the footer. Inline metadata remains available for a deliberate compact composition.
+
+### Conversation defaults [#conversation-defaults]
+
+[Conversation](/components/conversation#context-defaults) supplies complete-roster defaults. The established one-human/one-agent case retains the full agent toolbar; group contexts can keep supplied citations and times visible while commands reveal. Explicit Message props still win.
+
+<span id="commands"></span><span id="accessibility"></span>
+Copy is built in when message text is supplied; other commands appear only when their callback is supplied. Copy feedback is announced. Context actions use the canonical Context menu keyboard and pointer behavior. Receipt details open in a named Popover.
+
+## Installation [#installation]
+
+<RegistryInstall item="message-actions" />
+
+
+## Basic usage [#basic-usage]
+
+<CodeBlock code={"import { MessageActions } from \"@/components/ui/message-actions\";\n\nexport function MessageActionsExample() {\n  return <MessageActions text=\"The staging check passed.\" />;\n}"} language="tsx" />
+
+## Structures [#structures]
+
+`MessageActions` composes IconButton for commands, Toggle for votes, and `ButtonGroup`. It spaces the command, citation, and time groups without automatic dividers. MessageDelivery uses the canonical `Separator` between nonempty receipt groups. A selected vote uses a filled thumb with no persistent container background. Vote state and repeated-vote policy stay with the caller. MessageActionMenu wraps the caller's message content in canonical `ContextMenu` behavior. MessageEdit owns only a local draft. MessageDelivery displays only supplied runtime receipts.
+
+<Structure items={[{"id":"message-actions","label":"MessageActions","code":true},{"id":"message-action-menu","label":"MessageActionMenu","code":true},{"id":"message-edit","label":"MessageEdit","code":true},{"id":"message-delivery","label":"MessageDelivery","code":true}]} label="Message action parts" />
+
+## Examples [#examples]
+
+### Own user message [#own-user]
+
+Hover, focus, or tap a non-interactive message to reveal its commands. The supplied timestamp follows Message metadata visibility; an own-human timestamp reveals on interaction by default.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="message-actions-own-user-message-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="message-actions-own-user-message-2.css"><MessageActionsUserDemo /></Preview>
+
+### Context actions [#context-menu]
+
+Right-click or use the platform context-menu gesture on the message. The menu includes only supplied callbacks.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="message-actions-context-actions-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="message-actions-context-actions-3.css"><MessageActionMenuDemo /></Preview>
+
+### Edit a message [#edit]
+
+The actual form is the [Composer edit surface](/components/composer#message-edit). Cancel restores caller-owned message state. A rejected submit keeps the draft and attachments available for correction. A plain edit saves the selected message. The host may instead edit one human item and regenerate its explicitly linked AI reply while preserving every later visible message; that is a branch for this turn, not a whole-conversation fork. Full conversation fork/restart is a separate host capability. This local example is deterministic and makes no backend or model call. Installed SDK helpers target their own current-history semantics and do not perform this arbitrary linked-reply transaction.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="message-actions-edit-a-message-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="message-actions-edit-a-message-4.css"><MessageEditDemo /></Preview>
+
+### Rejected edit [#edit-error]
+
+The first save is rejected. Keep the draft and retry after correcting the message.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="message-actions-rejected-edit-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="message-actions-rejected-edit-5.css"><MessageEditErrorDemo /></Preview>
+
+### Read receipt [#delivery]
+
+Supply recipient timestamps from the runtime. Rows include only the sent, delivered, and read timestamps actually supplied.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="message-actions-read-receipt-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="message-actions-read-receipt-6.css"><MessageDeliveryDemo /></Preview>
+
+### Failed outgoing message [#failed-send]
+
+Keep the failed message and its attachment under the same stable ID while queued or retrying. `MessageActions` shows Retry/Delete only when those callbacks exist, announces active recovery, and reports a rejected action; the persistent idle `Not sent` fact belongs to `MessageMeta`. This local example keeps the same item and file through a rejected retry, a successful retry, or deletion; it does not infer delivery or delete persisted backend history.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="message-actions-failed-outgoing-message-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="message-actions-failed-outgoing-message-7.css"><FailedMessageRecoveryDemo /></Preview>
+
+### Metadata and reactions [#floating-metadata]
+
+Metadata and reaction selection are caller-owned; see the [Message footer composition](/components/message#footer-composition) and the current [picker toolbar example](/components/emoji-icon-picker#simple). They do not add `MessageActions` commands.
+
+## API reference [#api-reference]
+
+### Message actions [#api-actions]
+
+<ApiTable caption="Message actions properties" rows={[
+  {"name":"text","type":"string","description":"Message text copied to the browser clipboard.","required":true},
+  {"name":"onEdit / onRetry / onShare / onDownload","type":"() => void","description":"Adds the matching action only when its callback is supplied."},
+  {"name":"onVote","type":"(vote: 'up' | 'down') => void","description":"Adds helpful and not-helpful actions."},
+  {"name":"vote","type":"up | down | null","description":"Caller-owned pressed state for feedback controls."},
+  {"name":"timestamp","type":"Date | string | ReactNode","description":"Caller-owned timestamp. Inside Message, visibility follows explicit metadataAtRest, Conversation context, then the actor/self-derived fallback."},
+  {"name":"sources","type":"ReactNode","description":"Caller-owned source list, commonly CitationList."},
+  {"name":"metadataPlacement","type":"\"inline\" | \"end\"","default":"\"end\"","description":"Retained for existing compositions. It does not change timestamp/actions/citation reading order; MessageFooter and MessageToolbar own physical placement."},
+  {"name":"failed / onRetry / onDelete","type":"boolean / () => void | Promise<void> / () => void | Promise<void>","description":"Adds supplied Retry/Delete recovery actions; active work is announced and rejected callbacks retain the failed message. Show its persistent idle delivery fact in MessageMeta."},
+  {"name":"busy","default":"false","type":"boolean","description":"Disables all message actions while work is active."},
+  {"name":"className","type":"string","description":"Adds a class to the action row."}
+]} />
+
+### MessageEdit and MessageDelivery [#api-edit-delivery]
+
+<ApiTable caption="MessageActionMenu properties" rows={[
+  {"name":"children","type":"ReactNode","description":"The message content that opens the context menu.","required":true},
+  {"name":"text","type":"string","description":"Message text copied to the clipboard.","required":true},
+  {"name":"onEdit / onRetry / onShare / onDownload","type":"() => void","description":"Adds the matching menu action only when its callback is supplied."},
+  {"name":"onVote","type":"(vote: 'up' | 'down') => void","description":"Adds helpful and not-helpful menu actions."},
+  {"name":"busy","type":"boolean","default":"false","description":"Disables all menu actions while work is active."}
+]} />
+
+<ApiTable caption="MessageEdit and MessageDelivery properties" rows={[
+  {"name":"MessageEdit.defaultValue","type":"string","description":"Initial local draft."},
+  {"name":"MessageEdit.onSubmit","type":"(text: string, submission?: ComposerSubmission) => void | Promise<void>","description":"Requests caller-owned save or regeneration; rejection keeps the draft and attachments. Existing one-argument callbacks remain valid."},
+  {"name":"MessageEdit.originalText / originalAuthor","type":"string / string","description":"Supplies the reply context shown above the editor; originalText defaults to defaultValue."},
+  {"name":"MessageEdit.attachments","type":"readonly AttachmentFile[]","description":"Passes retained canonical attachment metadata to the edit Composer; acquisition and file upload stay with the host."},
+  {"name":"MessageEdit.toolbarStart / toolbarEnd","type":"ReactNode","description":"Adds caller-owned controls at either end of the Composer toolbar."},
+  {"name":"MessageEdit.submitLabel","type":"string","default":"\"Save changes\"","description":"Visible submit button label."},
+  {"name":"MessageEdit.targetKey","type":"string","description":"Identifies the edit target so stale or duplicate asynchronous completion cannot update a different message."},
+  {"name":"MessageEdit.onCancel","type":"() => void","description":"Returns control to caller-owned original message state."},
+  {"name":"MessageDelivery.delivery","type":"ChatDelivery","description":"Explicit delivered/read status and recipient timestamps; never inferred by this component."}
+]} />
+
+`MessageEdit` also accepts the remaining `ComposerProps` except `onSubmit`, `defaultValue`, `value`, `onValueChange`, `secondary`, `secondaryVisible`, `children`, `label`, `status`, and `error`; its `onSubmit` uses `(text, submission?)`. This includes native form attributes and `ref` is not forwarded. `MessageActions` accepts only its listed props plus `className`; `MessageActionMenu` accepts only its listed props. Neither action composition forwards a native root element or ref. `MessageDelivery` accepts only the required caller-supplied `delivery` value.

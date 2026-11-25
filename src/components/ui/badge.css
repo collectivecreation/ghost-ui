@@ -1,0 +1,114 @@
+@import "./tokens.css";
+
+.ui-badge.ui-badge {
+  --badge-height: var(--space-4);
+  --badge-font-size: var(--font-size-2xs);
+  --badge-line-height: var(--font-size-base);
+  --badge-radius: var(--radius-sm);
+  --badge-padding: calc(var(--space-1) * 1.5);
+  --badge-base-fill: var(--secondary);
+  --badge-fill: var(--badge-base-fill);
+  --badge-hover-fill: color-mix(in srgb, var(--badge-ink) var(--surface-hover-opacity), var(--badge-fill));
+  --badge-ink: var(--secondary-foreground);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: var(--space-1);
+  min-height: var(--badge-height);
+  height: auto;
+  max-width: 100%;
+  padding: 0 var(--badge-padding);
+  border: 1px solid transparent;
+  border-radius: var(--badge-radius);
+  background: var(--badge-fill);
+  color: var(--badge-ink);
+  font-family: var(--font-sans);
+  font-size: var(--badge-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--badge-line-height);
+  white-space: nowrap;
+  vertical-align: middle;
+  text-decoration: none;
+  transition: none;
+}
+.ui-badge.ui-badge--sm { --badge-height: var(--space-3); --badge-font-size: calc(var(--font-size-2xs) * .8); --badge-line-height: var(--font-size-2xs); --badge-padding: var(--space-1); --badge-radius: calc(var(--radius) * .375); }
+.ui-badge.ui-badge--lg { --badge-height: var(--space-5); --badge-font-size: var(--font-size-caption); --badge-line-height: var(--space-4); --badge-radius: var(--radius-control-keycap); }
+.ui-badge.ui-badge--rounded { border-radius: var(--radius-pill); }
+.ui-badge.ui-badge--success { --badge-base-fill: var(--color-success-soft); --badge-ink: var(--color-success); }
+.ui-badge.ui-badge--warning { --badge-base-fill: var(--color-warning-soft); --badge-ink: var(--color-warning-strong); }
+.ui-badge.ui-badge--error { --badge-base-fill: var(--color-danger-soft); --badge-ink: var(--color-danger-strong); }
+.ui-badge.ui-badge--info { --badge-base-fill: var(--color-info-soft); --badge-ink: var(--color-info); }
+.ui-badge.ui-badge--outline { background: transparent; border-color: currentColor; }
+.ui-badge--outline.ui-badge--neutral { border-color: var(--border); color: var(--foreground); }
+.ui-badge.ui-badge--ghost { background: transparent; }
+.ui-badge.ui-badge--solid { --badge-hover-fill: color-mix(in srgb, var(--badge-ink) 90%, var(--background)); background: var(--badge-ink); color: var(--background); }
+.ui-badge.ui-badge--object { width: var(--badge-height); height: var(--badge-height); padding: 0; overflow: hidden; }
+.ui-badge.ui-badge--counter { width: max-content; min-width: var(--badge-height); padding-inline: calc(var(--space-1) / 2); font-variant-numeric: tabular-nums; }
+.ui-badge.ui-badge--object, .ui-badge.ui-badge--counter { border-radius: var(--radius-pill); }
+.ui-badge.ui-badge--annotation { --badge-base-fill: var(--color-blue-400); --badge-ink: #fff; --control-selected-background: var(--badge-base-fill); --badge-height: var(--space-5); --badge-font-size: var(--font-size-2xs); --badge-line-height: 1; width: var(--badge-height); height: var(--badge-height); min-width: var(--badge-height); padding: 0; border: 0; border-radius: 50%; background: var(--badge-base-fill); color: var(--badge-ink); font-variant-numeric: tabular-nums; }
+.ui-badge--annotation.ui-badge--sm { --badge-height: calc(var(--space-4) + 2px); }
+.ui-badge--annotation.ui-badge--lg { --badge-height: var(--space-6); --badge-font-size: var(--font-size-caption); }
+.ui-badge.ui-badge--annotation:is([data-active], [aria-pressed="true"], :focus-visible) { --badge-base-fill: var(--color-blue-200); color: var(--color-blue-600); }
+.ui-badge.ui-badge--annotation:focus-visible { outline: none; box-shadow: none; }
+@media (hover: hover) {
+  .ui-badge.ui-badge--annotation.ui-badge--interactive:not(:disabled):not([data-disabled]):hover { --badge-base-fill: var(--color-blue-200); color: var(--color-blue-600); box-shadow: none; }
+}
+.ui-badge__content { min-width: 0; }
+.ui-badge--object > .ui-badge__content { display: inline-flex; align-items: center; justify-content: center; }
+.ui-badge__icon, .ui-badge--object > .ui-badge__content > :is(svg, img) { display: inline-flex; align-items: center; justify-content: center; width: var(--icon-size-sm); height: var(--icon-size-sm); flex: 0 0 auto; object-fit: contain; }
+.ui-badge__icon > svg { width: 100%; height: 100%; stroke-width: var(--icon-stroke); }
+.ui-badge--object > .ui-badge__content > svg { stroke-width: var(--icon-stroke); }
+.ui-badge--sm .ui-badge__icon, .ui-badge--sm.ui-badge--object > .ui-badge__content > :is(svg, img) { width: var(--font-size-2xs); height: var(--font-size-2xs); }
+.ui-badge__dot { width: var(--space-1); height: var(--space-1); flex: 0 0 auto; border-radius: var(--radius-pill); background: currentColor; }
+.ui-badge.ui-badge--layered { padding-block: 1px; gap: calc(var(--space-1) * 1.5); white-space: normal; }
+.ui-badge.ui-badge--layered:has(> .ui-badge__leading) { padding-inline-start: 1px; }
+.ui-badge.ui-badge--layered:has(> .ui-badge__trailing) { padding-inline-end: 1px; }
+.ui-badge.ui-badge--layered.ui-badge--interactive:has(> .ui-badge__leading) { padding-inline-start: var(--space-1); }
+.ui-badge.ui-badge--layered.ui-badge--interactive:has(> .ui-badge__trailing) { padding-inline-end: var(--space-1); }
+.ui-badge--layered > .ui-badge__content { overflow-wrap: anywhere; }
+.ui-badge__leading, .ui-badge__trailing { display: inline-flex; align-items: center; flex: 0 0 auto; min-height: var(--badge-line-height); }
+.ui-badge__leading > svg, .ui-badge__trailing > svg { width: var(--icon-size-sm); height: var(--icon-size-sm); stroke-width: var(--icon-stroke); }
+.ui-badge--layered > :is(.ui-badge__leading, .ui-badge__trailing) { align-self: flex-start; align-items: flex-start; }
+/* Controls own a fixed height; center slots with the label instead of the first text line. */
+.ui-badge--layered.ui-badge--interactive > :is(.ui-badge__leading, .ui-badge__trailing) { align-self: center; align-items: center; }
+.ui-badge--layered > :is(.ui-badge__leading, .ui-badge__trailing) > svg { height: var(--badge-line-height); }
+.ui-badge.ui-badge--interactive { cursor: pointer; overflow: visible; transform: none; }
+.ui-badge--interactive:focus-visible { border-color: var(--ring); outline: none; }
+.ui-badge--subtle.ui-badge--layered > :is(.ui-badge__leading, .ui-badge__trailing) .ui-badge--subtle {
+  --badge-fill: color-mix(in srgb, var(--badge-ink) var(--surface-hover-opacity), var(--badge-base-fill));
+}
+.ui-badge--interactive[data-popup-open] { background: var(--badge-hover-fill); }
+.ui-badge--interactive.ui-badge--ghost[data-popup-open] { background: var(--quiet-hover); }
+.ui-badge--interactive.ui-badge--outline[data-popup-open] { background: var(--outline-hover); }
+.ui-badge--interactive[data-popup-open] :is(.ui-badge__leading, .ui-badge__trailing) .ui-badge { background: var(--badge-hover-fill); }
+.ui-badge--interactive[data-popup-open] :is(.ui-badge__leading, .ui-badge__trailing) .ui-badge--outline { background: var(--outline-hover); }
+@media (hover: hover) {
+  .ui-badge.ui-badge--interactive:not(:disabled):not([data-disabled]):hover { background: var(--badge-hover-fill); border-color: transparent; box-shadow: none; }
+  .ui-badge--interactive.ui-badge--ghost:not(:disabled):not([data-disabled]):hover { background: var(--quiet-hover); }
+  .ui-badge--interactive.ui-badge--outline:not(:disabled):not([data-disabled]):hover { background: var(--outline-hover); border-color: currentColor; }
+  .ui-badge--interactive.ui-badge--outline.ui-badge--neutral:not(:disabled):not([data-disabled]):hover { border-color: var(--border); }
+  .ui-badge--interactive:not(:disabled):not([data-disabled]):hover :is(.ui-badge__leading, .ui-badge__trailing) .ui-badge { background: var(--badge-hover-fill); }
+  .ui-badge--interactive:not(:disabled):not([data-disabled]):hover :is(.ui-badge__leading, .ui-badge__trailing) .ui-badge--outline { background: var(--outline-hover); }
+}
+:is(.dark, [data-theme="dark"], [data-ui-theme="dark"]) .ui-badge--success { --badge-ink: color-mix(in srgb, var(--color-success) 55%, var(--foreground)); }
+:is(.dark, [data-theme="dark"], [data-ui-theme="dark"]) .ui-badge--warning { --badge-base-fill: color-mix(in srgb, var(--color-warning-soft) 16%, var(--secondary)); --badge-ink: color-mix(in srgb, var(--color-warning-soft) 75%, var(--foreground)); }
+
+.ui-badge-group { display: inline-flex; align-items: flex-start; gap: var(--space-1); vertical-align: middle; min-width: 0; }
+.ui-badge-group--overflow { display: flex; width: 100%; position: relative; }
+.ui-badge-group--unmeasured { overflow: hidden; }
+.ui-badge-group__item { display: inline-flex; flex: 0 0 auto; }
+.ui-badge-group--overlap { --badge-group-overflow-gap: var(--space-1); gap: 0; }
+.ui-badge-group--overlap > .ui-badge-group__item + .ui-badge-group__item { margin-inline-start: -2px; }
+.ui-badge-group--overlap:has(> .ui-badge-group__item:not([data-hidden])) > .ui-badge { margin-inline-start: var(--badge-group-overflow-gap); }
+.ui-badge-group__item[data-hidden], .ui-badge-group__measure { position: absolute; visibility: hidden; pointer-events: none; inset-inline-start: 0; top: 0; }
+.ui-badge-group__measure { display: flex; gap: var(--space-1); }
+.ui-badge-group__popover.ui-badge-group__popover { width: max-content; max-width: min(calc(var(--space-16) * 5), var(--available-width), calc(100dvw - var(--space-8))); padding: var(--space-2); gap: 0; }
+.ui-badge-group__scroll.ui-scroll { width: 100%; height: auto; min-height: 0; }
+.ui-badge-group__viewport.ui-scroll-viewport { height: auto; max-height: min(var(--badge-group-max-height, 100dvh), calc(var(--available-height, 100dvh) - var(--space-5)), calc(100dvh - var(--space-8))); border-radius: var(--radius-sm); }
+.ui-badge-group__viewport:focus-visible { outline: var(--focus-border-width) solid var(--ring); outline-offset: var(--focus-outline-offset); }
+.ui-badge-group__collection { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.ui-badge-group__collection--stack { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+.ui-badge-group__overflow-item { display: inline-flex; max-width: 100%; min-width: 0; flex: 0 0 auto; }
+.ui-badge-group__overflow-item > .ui-badge { white-space: normal; overflow-wrap: anywhere; }

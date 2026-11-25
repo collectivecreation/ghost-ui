@@ -1,0 +1,37 @@
+.ui-transcript { display: grid; gap: var(--space-2); inline-size: 100%; min-inline-size: 0; text-align: start; color: var(--foreground); font: var(--font-size-base)/var(--leading-copy) var(--font-sans); }
+.ui-transcript-segment { display: grid; grid-template-columns: 40px minmax(0, 1fr); min-inline-size: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.ui-transcript-segment[data-variant="timed"], .ui-transcript-segment[data-variant="captions"] { padding: var(--space-2) var(--space-3); border-inline-start: 2px solid transparent; }
+.ui-transcript-segment[data-variant="plain"] { display: block; padding: 0; }
+.ui-transcript-speaker { grid-column: 2; grid-row: 1; color: var(--muted-foreground); font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); }
+.ui-transcript-line { grid-column: 1 / -1; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: baseline; min-inline-size: 0; line-height: var(--leading-copy); }
+.ui-transcript-segment[data-variant="plain"] .ui-transcript-line { display: block; }
+.ui-transcript-time { box-sizing: border-box; display: inline-flex; align-items: baseline; justify-content: flex-start; inline-size: 40px; min-inline-size: 40px; block-size: auto; min-block-size: 0; margin: 0; padding: 0; color: var(--muted-foreground); font: inherit; font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; }
+.ui-transcript-text, .ui-transcript-words { min-inline-size: 0; white-space: inherit; font-size: var(--font-size-base); }
+.ui-transcript-draft { color: var(--muted-foreground); font-size: var(--font-size-base); }
+.ui-transcript .ui-transcript-word-button { display: inline; min-inline-size: 0; min-block-size: 0; block-size: auto; gap: 0; margin: 0; padding: 0; border-radius: 0; color: inherit; font: inherit; line-height: inherit; text-align: start; vertical-align: baseline; white-space: inherit; }
+/* Clone the padded ink backdrop on every wrapped line without moving the text. */
+.ui-transcript-word, .ui-transcript-draft, .ui-transcript-highlight { border-radius: var(--radius-sm); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 2px 1px; transition: background-color 160ms ease; }
+.ui-transcript-word[data-current="true"], .ui-transcript-segment[data-status="partial"] .ui-transcript-draft, .ui-transcript-highlight[data-current="true"] { background-color: var(--text-highlight, color-mix(in oklab, var(--color-blue-200) 55%, transparent)); }
+.ui-transcript-pending { margin-inline-start: 0.2em; color: var(--muted-foreground); }
+.ui-transcript-segment > .ui-transcript-time { grid-column: 1; grid-row: 2; }
+.ui-transcript-segment > .ui-transcript-text { grid-column: 2; grid-row: 2; }
+.ui-transcript-state { display: inline-block; grid-column: 2; margin-block-start: var(--space-1); color: var(--muted-foreground); font-size: var(--font-size-xs); }
+.ui-transcript-empty { color: var(--muted-foreground); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-transcript *, .ui-transcript *::before, .ui-transcript *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.ui-transcript-segment:not([data-has-time]) { grid-template-columns: minmax(0, 1fr); }
+.ui-transcript-segment:not([data-has-time]) > .ui-transcript-speaker,
+.ui-transcript-segment:not([data-has-time]) .ui-transcript-line,
+.ui-transcript-segment:not([data-has-time]) .ui-transcript-state { grid-column: 1; }
+.ui-transcript-segment:not([data-has-time]) .ui-transcript-line { grid-template-columns: minmax(0, 1fr); }
+.ui-transcript-segment:not([data-has-time]) .ui-transcript-text,
+.ui-transcript-segment:not([data-has-time]) .ui-transcript-words { grid-column: 1; }
+
+.ui-message-body .ui-transcript { gap: var(--space-2); color: var(--muted-foreground); font-size: 12px; line-height: 18px; font-weight: var(--font-weight-regular); }
+.ui-message-body .ui-transcript-segment[data-variant="plain"] { padding-inline-start: var(--space-3); border-inline-start: 1px solid var(--border); font-size: 12px; line-height: 18px; font-weight: var(--font-weight-regular); }
+.ui-message-body .ui-transcript-segment[data-variant="plain"] .ui-transcript-line,
+.ui-message-body .ui-transcript-segment[data-variant="plain"] .ui-transcript-text,
+.ui-message-body .ui-transcript-segment[data-variant="plain"] .ui-transcript-words { font-size: 12px; line-height: 18px; font-weight: var(--font-weight-regular); }

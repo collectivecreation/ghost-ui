@@ -1,0 +1,51 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/snippet-preview.mdx#L18",
+    "assetsHref": "",
+    "code": "import { SnippetPreview } from \"@/components/ui/snippet-preview\";\n\nexport default function Example() {\n  return (\n    <SnippetPreview\n      code={\"<p>Inception, but make it a UI component library.</p>\"}\n      filename=\"inception.tsx\"\n      minHeight={120}\n      maxWidth=\"wide\"\n    >\n      <p>Inception, but make it a UI component library.</p>\n    </SnippetPreview>\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-preview-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/snippet-preview.mdx#L53",
+    "assetsHref": "",
+    "code": "import { SnippetPreview } from \"@/components/ui/snippet-preview\";\n\nexport default function Example() {\n  return (\n    <>\n      <SnippetPreview minHeight={0} code=\"<p>A small dream.</p>\">\n        <p>A small dream.</p>\n      </SnippetPreview>\n    </>\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-preview-content-height-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/snippet-preview.mdx#L63",
+    "assetsHref": "",
+    "code": "import { SnippetPreview } from \"@/components/ui/snippet-preview\";\n\nexport default function Example() {\n  return (\n    <>\n      <SnippetPreview\n        minHeight={0}\n        maxHeight={160}\n        code={\n          '<ul style={{ display: \"grid\", gap: 16, margin: 0 }}><li>A preview.</li><li>Another preview.</li><li>One more layer.</li><li>Still dreaming.</li><li>Almost awake.</li><li>Back to the library.</li></ul>'\n        }\n      >\n        <ul\n          style={{\n            display: \"grid\",\n            gap: 16,\n            margin: 0,\n          }}\n        >\n          <li>A preview.</li>\n          <li>Another preview.</li>\n          <li>One more layer.</li>\n          <li>Still dreaming.</li>\n          <li>Almost awake.</li>\n          <li>Back to the library.</li>\n        </ul>\n      </SnippetPreview>\n    </>\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-preview-maximum-height-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/snippet-preview.mdx#L80",
+    "assetsHref": "",
+    "code": "import { SnippetPreview } from \"@/components/ui/snippet-preview\";\n\nexport default function Example() {\n  return (\n    <>\n      <SnippetPreview sizing=\"stage\" code=\"<p>A dream in widescreen.</p>\">\n        <p>A dream in widescreen.</p>\n      </SnippetPreview>\n    </>\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-preview-fixed-stage-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/snippet-preview.mdx#L94",
+    "assetsHref": "",
+    "code": "import { SnippetPreview } from \"@/components/ui/snippet-preview\";\n\nexport default function Example() {\n  return (\n    <>\n      <SnippetPreview\n        code={\"<p style={{ margin: 0 }}>One more layer.</p>\"}\n        filename=\"layer.tsx\"\n        cssCode=\"p { margin: 0; }\"\n        cssFilename=\"layer.css\"\n      >\n        <p\n          style={{\n            margin: 0,\n          }}\n        >\n          One more layer.\n        </p>\n      </SnippetPreview>\n    </>\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-preview-tsx-and-css-source-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/snippet-preview.mdx#L104",
+    "assetsHref": "",
+    "code": "import { SnippetPreview } from \"@/components/ui/snippet-preview\";\n\nexport default function Example() {\n  return (\n    <>\n      <SnippetPreview code=\"\" filename=\"empty.tsx\">\n        <p>A dream without a script.</p>\n      </SnippetPreview>\n    </>\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-preview-empty-tsx-source-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/snippet-preview.mdx#L114",
+    "assetsHref": "",
+    "code": "import { SnippetPreview } from \"@/components/ui/snippet-preview\";\n\nexport default function Example() {\n  return (\n    <>\n      <SnippetPreview\n        minHeight={0}\n        maxHeight={160}\n        code={\n          '<ul style={{ display: \"grid\", gap: 8, margin: 0 }}><li>Overview</li><li>Activity</li><li>Sources</li><li>Usage</li><li>Settings</li></ul>'\n        }\n        cssCode=\"ul { display: grid; gap: 8px; margin: 0; }\"\n        cssFilename=\"sections.css\"\n      >\n        <ul\n          style={{\n            display: \"grid\",\n            gap: 8,\n            margin: 0,\n          }}\n        >\n          <li>Overview</li>\n          <li>Activity</li>\n          <li>Sources</li>\n          <li>Usage</li>\n          <li>Settings</li>\n        </ul>\n      </SnippetPreview>\n    </>\n  );\n}\n",
+    "css": "",
+    "filename": "snippet-preview-long-multi-file-example-7.jsx"
+  }
+}

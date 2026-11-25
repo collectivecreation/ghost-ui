@@ -1,0 +1,77 @@
+import * as React from "react";
+import { Image as ImageIcon } from "lucide-react";
+import { Item } from "@/components/ui/item";
+import { Button } from "@/components/ui/button";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Badge } from "@/components/ui/badge";
+import { Dialog } from "@/components/ui/dialog";
+import { Field } from "@/components/ui/field";
+import { Textarea } from "@/components/ui/textarea";
+import "./item-example.css";
+type PromptReference = {
+    id: string;
+    title: string;
+    description: string;
+    prompt: string;
+    image: string;
+    version: string;
+    style: string;
+    chaos: string;
+};
+const promptReferences: PromptReference[] = [
+    { id: "sunset-companions", title: "Low Tide at Pourville", description: "Paint an open beach at low tide with soft clouds and blue water.", prompt: "Paint an open beach at low tide with soft clouds and blue water.", image: "/examples/item/low-tide.jpg", version: "v6.1", style: "Stylize 700", chaos: "Chaos 30" },
+    { id: "tomatoes-at-sunset", title: "Water Lilies", description: "Paint lily pads and cloud reflections drifting across a quiet pond.", prompt: "Paint lily pads and cloud reflections drifting across a quiet pond.", image: "/examples/item/water-lilies.jpg", version: "v6.1", style: "Stylize 700", chaos: "Chaos 30" },
+];
+function Cover({ src, alt, ratio = 8 / 5 }: {
+    src: string;
+    alt: string;
+    ratio?: number;
+}) {
+    const [failed, setFailed] = React.useState(false);
+    React.useEffect(() => setFailed(false), [src]);
+    return <AspectRatio ratio={ratio} className="four-item-cover">{failed
+            ? <div className="four-item-cover-fallback" role="img" aria-label={alt ? `${alt} unavailable` : "Preview unavailable"}><ImageIcon aria-hidden="true"/><span>Preview unavailable</span></div>
+            : <img src={src} alt={alt} onError={() => setFailed(true)}/>}</AspectRatio>;
+}
+function PromptCard({ reference, onUse }: {
+    reference: PromptReference;
+    onUse: (reference: PromptReference, kind: "prompt" | "image", trigger: HTMLButtonElement) => void;
+}) {
+    return <Item.Root variant="outline" orientation="vertical" align="start" className="four-item-prompt-card">
+    <Item.Header><Cover src={reference.image} alt={`${reference.title} image`} ratio={4 / 3}/></Item.Header>
+    <Item.Content><Item.Title>{reference.title}</Item.Title><p className="four-item-prompt-text">{reference.description}</p></Item.Content>
+    <Item.Footer><div className="four-item-prompt-properties"><Badge variant="subtle" size="sm">{reference.version}</Badge><Badge variant="subtle" size="sm">{reference.style}</Badge><Badge variant="subtle" size="sm">{reference.chaos}</Badge></div>
+      <div className="four-item-prompt-actions"><Button type="button" variant="subtle" size="sm" onClick={(event) => onUse(reference, "prompt", event.currentTarget)}>Use prompt</Button><Button type="button" variant="ghost" size="sm" onClick={(event) => onUse(reference, "image", event.currentTarget)}>Use image</Button></div>
+    </Item.Footer>
+  </Item.Root>;
+}
+function PromptCollection() {
+    const [draftOpen, setDraftOpen] = React.useState(false);
+    const [draft, setDraft] = React.useState("");
+    const [draftTitle, setDraftTitle] = React.useState("");
+    const [draftKind, setDraftKind] = React.useState<"prompt" | "image">("prompt");
+    const [draftImage, setDraftImage] = React.useState<PromptReference | null>(null);
+    const returnFocus = React.useRef<HTMLButtonElement | null>(null);
+    const useReference = (reference: PromptReference, kind: "prompt" | "image", trigger: HTMLButtonElement) => {
+        returnFocus.current = trigger;
+        setDraftTitle(reference.title);
+        setDraftKind(kind);
+        setDraft(kind === "prompt" ? reference.prompt : "");
+        setDraftImage(kind === "image" ? reference : null);
+        setDraftOpen(true);
+    };
+    return <>
+    <div className="four-item-prompt-grid" role="list" aria-label="Saved image prompts">
+      {promptReferences.map((reference) => <div role="listitem" key={reference.id}><PromptCard reference={reference} onUse={useReference}/></div>)}
+    </div>
+    <Dialog.Root open={draftOpen} onOpenChange={setDraftOpen}>
+      {draftOpen && <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup className="four-item-detail" finalFocus={returnFocus}>
+        <Dialog.Header><Dialog.Title>{draftKind === "prompt" ? "Prompt draft" : "Image reference draft"}</Dialog.Title><Dialog.Description>{draftTitle} · Local draft</Dialog.Description></Dialog.Header>
+        <Dialog.Core>{draftImage && <div className="four-item-draft-image"><Cover src={draftImage.image} alt={`${draftImage.title} reference`} ratio={4 / 3}/><span className="ui-hint">{draftImage.title}</span></div>}<Field.Root><Field.Label>{draftKind === "image" ? "Describe changes" : "Draft text"}</Field.Label><Textarea rows={4} value={draft} onChange={(event) => setDraft(event.target.value)}/></Field.Root></Dialog.Core>
+        <Dialog.Footer><Dialog.Close render={<Button type="button" variant="outline"/>}>Close draft</Dialog.Close></Dialog.Footer>
+      </Dialog.Popup></Dialog.Portal>}
+    </Dialog.Root>
+  </>;
+}
+function PromptCollectionExample() { return <div className="four-item-prompt-gallery"><PromptCollection /></div>; }
+export default function Example() { return <PromptCollectionExample />; }

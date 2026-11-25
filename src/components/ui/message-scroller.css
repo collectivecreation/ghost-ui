@@ -1,0 +1,212 @@
+@import "./tokens.css";
+
+.ui-message-scroller {
+  --ui-message-scroller-padding-inline: var(--space-card-x);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--leading-copy);
+}
+
+.ui-message-scroller-viewport {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+}
+
+.ui-message-scroller-viewport:focus-visible {
+  outline: var(--ui-message-scroller-focus-outline, var(--focus-border-width) solid var(--ring));
+  outline-offset: var(--focus-outline-offset);
+}
+
+.ui-message-scroller-content {
+  --conversation-anchor-space: 0px;
+  display: grid;
+  align-content: start;
+  gap: var(--gap-list);
+  min-inline-size: 0;
+  min-block-size: 100%;
+  padding-block: var(--space-3) calc(var(--conversation-edge, var(--space-3)) + var(--conversation-anchor-space));
+  padding-inline: calc(var(--ui-message-scroller-padding-inline) + var(--space-1));
+  overflow-wrap: anywhere;
+  overflow-anchor: none;
+}
+
+.ui-message-scroller-item {
+  flex: 0 0 auto;
+  min-inline-size: 0;
+  overflow-anchor: none;
+}
+
+.ui-message-scroller-item > .ui-message {
+  margin-block-end: 0;
+}
+
+.ui-message-scroller-button {
+  position: absolute;
+  inset-block-end: var(--space-3);
+  z-index: 1;
+  border-radius: var(--radius-pill);
+}
+
+.ui-message-scroller-button[data-direction] { inset-inline-end: var(--space-3); }
+.ui-message-scroller-button.ui-button--glass { border-color: light-dark(var(--palette-200), var(--palette-900)); }
+
+/* Floating controls keep their position while the shared Button changes paint. */
+.ui-message-scroller-button.ui-button:active:not(:disabled):not([data-disabled]) {
+  transform: none;
+}
+
+.ui-message-scroller-button[aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ui-message-scroller-button[data-direction="start"] {
+  inset-block: var(--space-3) auto;
+}
+
+.ui-message-scroller-button svg {
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-message-scroller-viewport {
+    scroll-behavior: auto;
+  }
+}
+
+.ui-message-scroller-navigation {
+  --ui-message-scroller-navigation-step: 8px;
+  --ui-message-scroller-mark-max: min(var(--space-6), var(--ui-message-scroller-padding-inline));
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block: var(--space-12);
+  z-index: 1;
+  inline-size: calc(var(--ui-message-scroller-padding-inline) + var(--space-1));
+  min-block-size: 0;
+  pointer-events: none;
+}
+
+.ui-message-scroller-navigation-list {
+  position: absolute;
+  inset-block-end: max(0px, calc(50% - 3.5 * var(--ui-message-scroller-navigation-step)));
+  inline-size: 100%;
+  max-block-size: calc(100% - max(0px, calc(50% - 3.5 * var(--ui-message-scroller-navigation-step))));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+.ui-message-scroller-navigation-list::-webkit-scrollbar { display: none; }
+
+.ui-message-scroller-navigation-link.ui-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--ui-message-scroller-navigation-step);
+  padding-inline: 2px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.ui-message-scroller-navigation-link.ui-link:focus-visible { outline: none; }
+
+.ui-message-scroller-navigation-mark {
+  display: block;
+  flex: none;
+  inline-size: var(--ui-message-scroller-mark-max);
+  block-size: 1px;
+  border-radius: var(--radius-pill);
+  background: var(--palette-300);
+  --ui-message-scroller-mark-inset: max(0px, calc(var(--ui-message-scroller-mark-max) - var(--space-2)));
+  clip-path: inset(0 0 0 var(--ui-message-scroller-mark-inset) round 999px);
+}
+:dir(rtl) .ui-message-scroller-navigation-mark { clip-path: inset(0 var(--ui-message-scroller-mark-inset) 0 0 round 999px); }
+.ui-message-scroller-navigation-link[data-distance="0"] .ui-message-scroller-navigation-mark {
+  --ui-message-scroller-mark-inset: 0px;
+  background: var(--muted-foreground);
+}
+.ui-message-scroller-navigation-link[data-distance="1"] .ui-message-scroller-navigation-mark { --ui-message-scroller-mark-inset: max(0px, calc((var(--ui-message-scroller-mark-max) - var(--space-2)) / 3)); }
+.ui-message-scroller-navigation-link[data-distance="2"] .ui-message-scroller-navigation-mark { --ui-message-scroller-mark-inset: max(0px, calc((var(--ui-message-scroller-mark-max) - var(--space-2)) * 2 / 3)); }
+.ui-message-scroller-navigation-link[aria-disabled] { opacity: .4; }
+
+.ui-message-scroller-navigation-preview.ui-preview {
+  max-inline-size: min(320px, var(--available-width));
+  transition: none;
+}
+.ui-message-scroller-navigation-excerpt {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  overflow: hidden;
+}
+.ui-message-scroller-navigation-prompt {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-message-scroller-navigation-reply {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--muted-foreground);
+}
+.ui-message-scroller-navigation-meta {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-caption);
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) and (pointer: fine) {
+  /* A clipped capsule keeps round ends without scaling its radius or moving layout. */
+  .ui-message-scroller-navigation-mark { transition: clip-path var(--motion-short) var(--ease-standard); }
+  .ui-message-scroller-navigation:has(.ui-message-scroller-navigation-link:focus-visible) .ui-message-scroller-navigation-mark { transition: none; }
+}
+@media (max-width: 40rem) {
+  .ui-message-scroller { --ui-message-scroller-padding-inline: var(--space-3); }
+  .ui-message-scroller-navigation {
+    --ui-message-scroller-navigation-step: 16px;
+    --ui-message-scroller-mark-max: min(var(--space-8), var(--ui-message-scroller-padding-inline));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-message-scroller-navigation-mark { transition: none; }
+}
+
+.ui-message-scroller-navigation-trigger.ui-button {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: max(0px, calc(50% - 3.5 * var(--ui-message-scroller-navigation-step)));
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  block-size: auto;
+  padding: var(--space-2) 2px;
+  pointer-events: auto;
+}
+.ui-message-scroller-navigation-trigger.ui-button:not(:disabled):not([data-disabled]):is(:hover, :active, :focus-visible, [aria-expanded="true"]) {
+  background: transparent;
+  transform: none;
+  outline: none;
+}
+.ui-message-scroller-navigation-trigger:is(:hover, :active, :focus-visible, [aria-expanded="true"]) .ui-message-scroller-navigation-mark { background: var(--foreground); }
+.ui-message-scroller-navigation-bars { display: grid; gap: 15px; justify-items: end; inline-size: 100%; }
+.ui-message-scroller-turn-toolbar { grid-area: 1 / 2; display: flex; align-items: center; gap: var(--space-1); }
+.ui-message-scroller-turn-search { grid-column: 1 / -1; grid-row: 2; }
+.ui-message-scroller-turn-row.ui-button { inline-size: 100%; min-block-size: 44px; block-size: auto; justify-content: start; align-items: start; padding: var(--space-3); white-space: normal; text-align: start; }
+.ui-message-scroller-turn-number { color: var(--muted-foreground); min-inline-size: 2ch; }
+.ui-message-scroller-turn-text { display: grid; gap: var(--space-1); min-inline-size: 0; overflow-wrap: anywhere; }

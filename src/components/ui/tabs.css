@@ -1,0 +1,39 @@
+/* Ghost owns appearance; Base UI owns selection, focus and panel semantics. */
+/* The list owns the rounded rail; the root also hosts panels and alternate controls. */
+.ui-tabs[data-slot="tabs"] { --tabs-group-radius: var(--radius-control-base); --tabs-control-radius: var(--radius-control-sm); --ui-shared-background-radius: var(--tabs-control-radius); --tabs-list-background: transparent; --tabs-active-background: transparent; --tabs-active-shadow: none; --tabs-tab-height: calc(var(--space-6) + var(--space-1)); --tabs-tab-font-size: var(--font-size-base); --tabs-tab-padding-x: var(--space-control-x); display: inline-flex; flex-direction: column; width: max-content; max-width: 100%; min-width: 0; padding: 0; border-radius: 0; overflow: visible; background: transparent; }
+.ui-tabs[data-width="full"] { width: 100%; }
+.ui-tabs-list { position: relative; box-sizing: border-box; display: inline-flex; flex: 0 0 auto; width: max-content; max-width: 100%; min-width: 0; padding: calc(var(--space-1) / 2); border-radius: var(--tabs-group-radius); gap: 0; overflow-x: auto; scrollbar-width: none; background: var(--tabs-list-background); }
+.ui-tabs-list::-webkit-scrollbar { display: none; }
+.ui-tabs[data-width="full"] > .ui-tabs-list { width: 100%; }
+.ui-tabs-tab { position: relative; z-index: 1; box-sizing: border-box; display: inline-flex; min-width: max-content; min-height: var(--tabs-tab-height); align-items: center; justify-content: center; flex: 0 0 auto; border: 0; border-radius: var(--tabs-control-radius); background: transparent; color: var(--muted-foreground); cursor: pointer; font: var(--font-weight-regular) var(--tabs-tab-font-size)/var(--leading-copy) var(--font-sans); white-space: nowrap; padding: calc(var(--space-1) / 2) var(--tabs-tab-padding-x); }
+.ui-tabs-tab[data-active] { color: var(--foreground); background-color: var(--tabs-active-background); box-shadow: var(--tabs-active-shadow); }
+.ui-tabs-tab:focus-visible { outline: var(--focus-border-width) solid var(--ring); outline-offset: var(--focus-outline-offset); }
+.ui-tabs-tab[data-disabled] { cursor: not-allowed; opacity: .45; }
+.ui-tabs-list[data-item-width="equal"] { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.ui-tabs-list[data-item-width="equal"] > .ui-tabs-tab { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.ui-tabs[data-width="full"] > .ui-tabs-list[data-item-width="equal"] { grid-auto-columns: minmax(0, 1fr); }
+.ui-tabs[data-orientation="vertical"] { flex-direction: row; align-items: flex-start; }
+.ui-tabs[data-orientation="vertical"] > .ui-tabs-list { display: inline-flex; flex-direction: column; align-items: stretch; overflow-x: hidden; overflow-y: auto; }
+.ui-tabs[data-orientation="vertical"] > .ui-tabs-list > .ui-tabs-tab { width: 100%; justify-content: flex-start; text-align: start; }
+.ui-tabs[data-width="full"][data-orientation="vertical"] > .ui-tabs-list { width: auto; flex: 1 1 0; }
+.ui-tabs[data-width="full"][data-orientation="vertical"] > .ui-tabs-list > .ui-tabs-tab { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.ui-tabs[data-variant="segmented"] { --tabs-list-background: var(--secondary); --tabs-active-background: var(--card); --tabs-active-shadow: inset 0 0 0 1px var(--border); }
+.ui-tabs[data-variant="ghost"] { --tabs-list-background: transparent; --tabs-active-background: var(--secondary); }
+.ui-tabs[data-variant="line"] > .ui-tabs-list { border-radius: 0; }
+.ui-tabs[data-variant="line"] > .ui-tabs-list > .ui-tabs-tab { border-radius: 0; }
+@media (hover: hover) { .ui-tabs[data-variant="line"] > .ui-tabs-list > .ui-tabs-tab:hover { color: var(--foreground); } }
+/* The default SharedBackground already owns the persistent selected line. */
+.ui-tabs-list[data-presentation="line-combined"] > .ui-tabs-indicator { display: none; }
+.ui-tabs[data-size="sm"] { --tabs-group-radius: var(--radius-control-sm); --tabs-control-radius: var(--radius-control-xs); --ui-shared-background-radius: var(--tabs-control-radius); --tabs-tab-height: var(--space-6); --tabs-tab-font-size: var(--font-size-caption); --tabs-tab-padding-x: var(--space-2); }
+.ui-tabs-panel { min-width: 0; padding-top: var(--space-3); }
+.ui-tabs[data-orientation="vertical"] > .ui-tabs-panel { padding-top: 0; padding-inline-start: var(--space-3); }
+.ui-tabs[data-width="full"][data-orientation="vertical"] > .ui-tabs-panel { flex: 1 1 0; }
+.ui-tabs-panel[data-ending-style] { display: none; }
+/* Custom list renders can opt into Base UI's measured Indicator. */
+.ui-tabs-indicator { pointer-events: none; position: absolute; z-index: 2; left: var(--active-tab-left); top: calc(var(--active-tab-top) + var(--active-tab-height) - calc(var(--space-1) / 4)); width: var(--active-tab-width); height: calc(var(--space-1) / 4); border-radius: 0; background: var(--primary); }
+/* The measured left and top already include the legacy translation offsets. */
+.ui-tabs-indicator:where([data-slot="tabs-indicator"]) { transform: none; }
+.ui-tabs[data-orientation="vertical"] > .ui-tabs-list > .ui-tabs-indicator { top: var(--active-tab-top); left: calc(var(--active-tab-left) + var(--active-tab-width) - calc(var(--space-1) / 4)); width: calc(var(--space-1) / 4); height: var(--active-tab-height); }
+.ui-tabs[data-orientation="vertical"]:dir(rtl) > .ui-tabs-list > .ui-tabs-indicator { left: var(--active-tab-left); }
+.ui-tabs-list > .ui-tabs-tab[data-active][data-progress]:not([data-disabled]) { background-image: linear-gradient(var(--secondary-hover), var(--secondary-hover)); background-size: calc(var(--tabs-progress) * 1%) 100%; background-repeat: no-repeat; background-position: left center; }
+.ui-tabs-list > .ui-tabs-tab[data-active][data-progress]:not([data-disabled]):dir(rtl) { background-position: right center; }

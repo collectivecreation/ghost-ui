@@ -1,0 +1,99 @@
+---
+title: "Button"
+lede: "Trigger an action with clear emphasis."
+crumb: "Button"
+description: "Trigger an action with clear emphasis."
+---
+
+import ButtonDemo from "@web/demos/ui/button";
+import { ButtonVariantsExample, ButtonSizesExample, ButtonContentExample, ButtonStatesExample, ButtonLinkExample } from "@web/demos/ui/composition-examples";
+
+import buttonCss from "@/components/ui/button.css?raw";
+
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/button.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="button-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="button-preview-1.css">
+<ButtonDemo />
+</Preview>
+
+## Design guidance [#design-guidance]
+
+Use Button to perform an action. Use `variant="solid"` for the main action. Subtle is the default for supporting actions. Use Ghost or Outline for less emphasis. Use `variant="glass"` for floating actions over content. It uses a translucent subtle fill and backdrop blur. Use [Link](/components/link) to navigate and keep native link behavior, such as opening in a new tab. Destructive uses a soft error fill with error text. It signals consequence but does not replace confirmation when one is needed.
+
+## Installation [#installation]
+
+<RegistryInstall item="button" />
+
+
+
+## Basic usage [#usage]
+
+<span id="accessibility"></span>
+
+<CodeBlock code={"import { Plus } from \"lucide-react\";\nimport { Button, IconButton } from \"@/components/ui/button\";\n\nexport function ButtonExample() {\n  return (\n    <>\n      <Button variant=\"solid\">Save changes</Button>\n      <IconButton aria-label=\"Add member\" icon={<Plus />} />\n    </>\n  );\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+<span id="composition"></span>
+
+<Structure items={[{"id":"button","label":"Button","code":true},{"id":"icon-button","label":"IconButton","code":true}]} label="Public controls" />
+
+`Button` and `IconButton` are separate controls. `IconButton` takes its glyph through `icon` and requires `aria-label` or `aria-labelledby`.
+
+## Examples [#examples]
+
+<span id="variants"></span><span id="text"></span>
+
+### Appearance [#appearance]
+
+Compare Solid, Subtle, Ghost, Outline, Text, and Destructive. Each row shows a text button and an icon-only button. The visible name matches the `variant` value, in lower case. Use Text for compact labeled actions. It has zero horizontal padding and underlines the label on hover, keyboard focus, press, and while its popup or panel is open. Destructive uses the shared soft error colors. Solid buttons retain their contrasting fill and text when `aria-pressed="true"` or while physically pressed.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="button-appearance-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="button-appearance-2.css"><ButtonVariantsExample /></Preview>
+
+### Size [#size]
+
+Text and icon controls share one size scale. `touch` is 44px. Sizes stay the same across mouse and touch input.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="button-size-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="button-size-3.css"><ButtonSizesExample /></Preview>
+
+### Content and icons [#icons]
+
+Use `leadingIcon` before the label and `trailingIcon` after it. You can use both. Use `IconButton` for an icon-only control and give it an accessible name with `aria-label` or `aria-labelledby`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="button-content-and-icons-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="button-content-and-icons-4.css"><ButtonContentExample /></Preview>
+
+### Loading and disabled [#loading]
+
+Loading stays focusable but inert and announces busy state. Disabled controls cannot be activated. Destructive keeps its error colors in both states.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="button-loading-and-disabled-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="button-loading-and-disabled-5.css"><ButtonStatesExample /></Preview>
+
+### Navigation link [#as-link]
+
+Use a native anchor styled with `buttonVariants` for navigation. Keep Button for actions; `render` and `asChild` preserve its button behavior.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="button-navigation-link-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="button-navigation-link-6.css"><ButtonLinkExample /></Preview>
+
+<span id="size-xs"></span>
+
+<span id="size-sm"></span>
+
+<span id="size-base"></span>
+
+<span id="size-lg"></span>
+
+<span id="size-touch"></span>
+
+## API reference [#api]
+
+For inherited behavior and additional part properties, see the Base UI [Button API](https://base-ui.com/react/components/button#api-reference).
+
+<ApiTable caption="Button properties" rows={[{"name":"className","type":"string","description":"Adds classes to the button element.","required":false},{"name":"style","type":"React.CSSProperties | ((state: ButtonState) => React.CSSProperties)","description":"Style applied to the element, or a function that\nreturns a style based on the component's state.","required":false},{"name":"children","type":"React.ReactNode","description":"Visible button content, usually a text label.","required":false},{"name":"focusableWhenDisabled","default":"false","type":"boolean","description":"Whether the button should be focusable when disabled.","required":false},{"name":"nativeButton","default":"true","type":"boolean","description":"Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop. Set to `false` for a non-button rendered element.","required":false},{"name":"render","type":"React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState>","description":"Replaces the rendered element or composes Button with another component. The default preserves native button behavior.","required":false},{"name":"variant","default":"\"subtle\"","type":"\"ghost\" | \"text\" | \"subtle\" | \"solid\" | \"glass\" | \"outline\" | \"destructive\" | null","description":"Choose the action emphasis and surface. The examples compare each variant; destructive signals consequence but does not confirm it.","required":false},{"name":"size","default":"\"base\"","type":"\"base\" | \"xs\" | \"sm\" | \"lg\" | \"touch\"","description":"Control height: xs 24px, sm 28px, base 32px, lg 40px, touch 44px. Sizes stay the same across mouse and touch input.","required":false},{"name":"shape","default":"\"base\"","type":"\"base\" | \"circle\" | \"square\" | null","description":"Sets the control shape; circle and square are useful for icon-only controls.","required":false},{"name":"loading","default":"false","type":"boolean","description":"Shows busy feedback, sets `aria-busy`, and prevents activation while keeping the control focusable.","required":false},{"name":"asChild","default":"false","type":"boolean","description":"Composes the child element while retaining Button behavior; use a native anchor and `buttonVariants` for navigation instead.","required":false},{"name":"leadingIcon","type":"React.ReactNode","description":"Places an icon before the label.","required":false},{"name":"trailingIcon","type":"React.ReactNode","description":"Places an icon after the label.","required":false},{"name":"IconButton","type":"Button props; icon required; children forbidden","description":"Separate icon-only control. Requires `aria-label` or `aria-labelledby`; default icon size is 32px and accepted sizes are `icon`, `icon-xs`, `icon-sm`, and `icon-lg`."}]} />

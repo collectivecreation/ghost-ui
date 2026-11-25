@@ -1,0 +1,89 @@
+---
+title: "Node path"
+lede: "Paint a caller routed SVG connection with explicit state."
+crumb: "Node path"
+description: "Paint a caller routed SVG connection with explicit state."
+---
+
+import Demo, { EdgeStates, EdgeCrossing, FlowExamples } from "@web/demos/library/edge-path";
+import examplesCss from "@web/demos/library/graph-creative-demo.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+import { CodeBlock } from "@web/docs/CodeBlock";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/node-path.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="node-path-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="node-path-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#guidance]
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Edge path, Graph edge path, Graph edge, Node flow.
+
+These names describe the connection route painted by `NodePath`. The legacy `EdgePath` module remains a compatibility re-export.
+
+</CharacterLegend>
+
+Use `NodePath` to paint a supplied SVG route. In the preview, either port opens connection settings, including Connect and Disconnect. Pass an optional `action` to place a caller-owned control at half the SVG path length. Omit it for a quiet creative canvas. It does not own connector geometry, graph identity, line editing, markers, bundles or execution policy. Import `getGraphConnectorPath` from `@ghost-ui/core/components/diagram` for common caller-selected routes, and native SVG markers when direction needs an arrow. React Flow remains optional; a custom edge renderer keeps its own transparent interaction path.
+
+## Installation [#installation]
+
+<RegistryInstall item="node-path" />
+
+The `node-path` item includes `node-path.tsx` and its imported `edge-path.css` stylesheet, plus the shared theme and foundation dependencies. The stylesheet retains its existing filename.
+
+
+
+
+## Basic usage [#usage]
+
+<CodeBlock language="tsx" code={`import { NodePath } from "@ghost-ui/core/components/node-path";
+
+<svg viewBox="0 0 240 80">
+  <defs><marker id="prompt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" /></marker></defs>
+  <NodePath d="M 12 40 H 228" status="running" flow="pulse" markerEnd="url(#prompt-arrow)" />
+</svg>`} />
+
+## Structures [#structure]
+
+<Structure label="NodePath structure" items={[{id:"path",label:"NodePath (SVG path)",code:true}]} />
+
+The owner renders an optional casing underlay and one visible path. Pass `dataType` to paint the edge in the matching port color; a connection then shares one color across the edge and both endpoint ports. Its `pulse` flow overlays motion on the existing route; `dash` keeps the existing running dash treatment. Reduced motion and print keep a static running indication. Running is caller supplied; it does not execute work. Use unique IDs for native SVG markers. A cable bundle is several distinct routed paths with a caller-owned tie annotation, not one merged edge.
+
+## Examples [#examples]
+
+### Routes and markers [#line-styles]
+
+Activate the connection menu to change its route, line style and start or end marker. Settings open in a Popover on desktop and a bottom Drawer on mobile. Focus darkens the existing line without increasing its weight.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="node-path-routes-and-markers-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="node-path-routes-and-markers-2.css"><EdgeStates /></Preview>
+
+### Cable bundles [#selected-crossing]
+
+Choose Curve, Elbow or Straight, then drag the zip freely or constrain it to X or Y. Arrow keys follow the same movement constraint; Shift moves faster. Separating the cables preserves their endpoints and identities. The `EdgeCrossing` demo accepts `gripSize` in CSS pixels (default 18; clamped to 8–32px); routing stays demo-owned.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="node-path-cable-bundles-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="node-path-cable-bundles-3.css"><EdgeCrossing /></Preview>
+
+### Running flow [#running-flow]
+
+Choose moving dashes or a short pulse over the solid route. Run and Stop change only the example state. Reduced motion keeps a static indication.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="node-path-running-flow-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="node-path-running-flow-4.css"><FlowExamples /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="NodePath API" rows={[
+ {name:"action",type:"ReactNode",description:"Optional caller-owned control at half the path length. Omit to hide it. A direct Ghost IconButton gets a compact 24×16px face with a 44px target."},
+ {name:"d",type:"string",description:"Required SVG path data supplied by the caller."},
+ {name:"line",type:"'solid' | 'dashed' | 'dotted'",default:"'solid'",description:"Independent line style."},
+ {name:"status",type:"'idle' | 'running' | 'success' | 'error'",default:"'idle'",description:"Explicit paint state; running enables the selected flow treatment."},
+ {name:"flow",type:"'dash' | 'pulse'",default:"'dash'",description:"Dash retains running dashes; pulse moves a short highlight over the authored base line."},
+ {name:"flowColor",type:"string",description:"Optional caller emphasis for the decorative pulse."},
+ {name:"dataType",type:"string",description:"Optional content type that paints the edge in the matching port color so both ends of a connection share one color. Omit for a neutral edge."},
+ {name:"selected",type:"boolean",default:"false",description:"Darkens the visible 1.5px line independently from status."},{name:"casing",type:"boolean",default:"true",description:"Paints a 5px, aria-hidden, pointer-free underlay before the visible path. Set false to omit it; the caller surface is `--graph-edge-surface` or `--background`. Casing clarifies crossings but does not route them."},
+ {name:"native SVG path props and ref",type:"SVGProps<SVGPathElement>; SVGPathElement",description:"Forwards marker options, style, className, aria/data attributes and ref to the visible path. The stroke stays the same width when the SVG scales."}
+]} />

@@ -1,0 +1,29 @@
+@import "./tokens.css";
+@import "./typeset.css";
+
+.ui-markdown {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ui-markdown > :first-child { margin-block-start: 0; }
+.ui-markdown > :last-child { margin-block-end: 0; }
+.ui-markdown.typeset { --typeset-flow: var(--space-4); font-size: var(--font-size-base); line-height: 22px; }
+.ui-markdown.typeset :where(h1, h2, h3, h4, h5, h6) { margin-block: var(--space-4) var(--space-2); font-weight: var(--font-weight-regular); }
+.ui-markdown.typeset h1 { font-size: calc(var(--font-size-lg) + 2px); line-height: var(--space-6); }
+.ui-markdown.typeset h2 { font-size: var(--font-size-lg); line-height: var(--space-6); }
+.ui-markdown.typeset h3 { font-size: calc((var(--font-size-base) + var(--font-size-lg)) / 2); line-height: var(--space-6); }
+.ui-markdown.typeset :where(h4, h5, h6) { font-size: var(--font-size-base); line-height: var(--space-5); color: var(--muted-foreground); }
+.ui-markdown.typeset > :first-child { margin-block-start: 0; }
+.ui-markdown__link-disabled {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--muted-foreground);
+  text-underline-offset: var(--space-1);
+}
+.ui-markdown__image-alt { color: var(--muted-foreground); font-style: italic; }
+.ui-markdown__codeblock { min-width: 0; max-width: 100%; margin-block: var(--space-4); }
+.ui-markdown__code-status { display: block; color: var(--muted-foreground); font-size: var(--font-size-caption); }
+.ui-markdown :where(a):focus-visible { outline: var(--focus-border-width) solid var(--ring); outline-offset: var(--focus-outline-offset); }

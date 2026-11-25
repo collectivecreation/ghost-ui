@@ -1,0 +1,78 @@
+---
+title: "Shared background"
+lede: "Coordinate hover and focus feedback across related rows."
+crumb: "Shared background"
+description: "Coordinate hover and focus feedback across related rows."
+---
+
+import Demo, { HorizontalRowsExample, NestedTargetsExample } from "@web/demos/library/shared-background";
+import sharedbackgroundCss from "@/components/ui/shared-background.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/shared-background.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="shared-background-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="shared-background-preview-1.css">
+  <Demo />
+</Preview>
+
+## Design guidance [#design-guidance]
+
+Use Shared background to connect hover or focus feedback across peers in one container. It paints feedback; the caller still owns item semantics and selection. Keep selection distinguishable from hover. Menus use checkmarks for selected values, with backgrounds for hover, focus and open submenus.
+
+## Installation [#installation]
+
+<RegistryInstall item="shared-background" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { useState } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { SharedBackground } from \"@/components/ui/shared-background\";\n\nexport function MailFolders() {\n  const [folder, setFolder] = useState(\"Inbox\");\n  return (\n    <SharedBackground as=\"ul\" aria-label=\"Mail folders\" inset={0}>\n      {[\"Inbox\", \"Sent\"].map((name) => (\n        <li key={name}>\n          <Button\n            variant=\"ghost\"\n            aria-pressed={folder === name}\n            data-active={folder === name ? \"\" : undefined}\n            onClick={() => setFolder(name)}\n          >\n            {name}\n          </Button>\n        </li>\n      ))}\n    </SharedBackground>\n  );\n}"} language="tsx" />
+
+Use semantic rows and existing controls. The caller owns selection. Ghost Buttons use the ghost variant so the shared layer owns feedback.
+
+## Structures [#structure]
+
+`SharedBackground` is the public component. Its children are caller-owned rows; the injected surface is not a separately imported part.
+
+The root ref points to the container. Direct row children must forward the injected `data-ui-shared-background-row` attribute to their DOM element; custom row components must pass that prop through. Set `targetSelector` to match actual interactive rows nested under other elements. Disabled rows do not receive feedback.
+
+## Examples [#examples]
+
+### Surface feedback
+
+Move one shared surface to the hovered or focused folder.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="shared-background-surface-feedback-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="shared-background-surface-feedback-2.jsx">
+  <Demo />
+</Preview>
+
+### Line feedback
+
+Compare a line that falls back to selection with a combined line that keeps selection visible while hover or focus moves a second line. Choosing a folder moves the selected line. Rows stay transparent.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="shared-background-line-feedback-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="shared-background-line-feedback-3.jsx">
+  <div style={{ display: "grid", gap: 24 }}>
+    <div><p>Line</p><Demo presentation="line" /></div>
+    <div><p>Line combined</p><Demo presentation="line-combined" /></div>
+  </div>
+</Preview>
+
+### Horizontal rows [#horizontal-rows]
+
+Use horizontal orientation for a row of sections. Feedback follows each row's measured height.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="shared-background-horizontal-rows-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="shared-background-horizontal-rows-4.jsx"><HorizontalRowsExample /></Preview>
+
+### Nested and disabled rows [#nested-targets]
+
+Point `targetSelector` at nested interactive rows; disabled controls remain visible without becoming feedback targets.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="shared-background-nested-and-disabled-rows-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="shared-background-nested-and-disabled-rows-5.jsx"><NestedTargetsExample /></Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[{"name":"as","type":"\"div\" | \"ol\" | \"ul\"","default":"\"div\"","description":"Container element. Use list items as children under ul/ol."},{"name":"orientation","type":"\"vertical\" | \"horizontal\"","default":"\"vertical\"","description":"Moves the shared feedback along the row stack or across a horizontal row."},{"name":"presentation","type":"\"surface\" | \"line\" | \"line-combined\"","default":"\"surface\"","description":"Surface follows hover/focus. Line falls back to selection. Line-combined keeps the selected line beside the hover/focus line."},{"name":"surface","type":"\"card\" | \"secondary\" | \"secondary-hover\"","default":"\"card\"","description":"Chooses the shared surface color; it does not change line colors."},{"name":"inset","type":"number","default":"12 vertically; 0 horizontally","description":"Extends the surface past each row in pixels."},{"name":"targetSelector","type":"string","description":"Matches interactive rows among descendants instead of only direct child rows."},{"name":"native element props / ref","type":"React.HTMLAttributes<HTMLElement> / Ref<HTMLElement>","description":"Forwards attributes and a ref to the chosen container element."}]} caption="Shared background properties" />

@@ -1,0 +1,75 @@
+---
+title: Styling
+lede: "One theme, component-owned styles, and examples that own only their task layout."
+crumb: Styling
+description: "Where theme tokens, component CSS, host customization and demo styles belong in Ghost UI."
+---
+
+import { GuideVisual } from "@web/website/GuideVisual";
+import projectTheme from "@web/docs/examples/project-theme.css?raw";
+
+To change the brand, override shared tokens after the installed defaults. To arrange a product feature, use a caller-owned wrapper. Change the component itself when its default structure or interaction is wrong.
+
+## Choose the owner [#ownership]
+
+| Layer | Owns | Example |
+| --- | --- | --- |
+| Theme | Shared semantic colors, typography, spacing, radius and motion scales | Change the brand or light/dark mapping once |
+| Component | Its layout, dimensions, variants, focus and interaction states | Button padding and disabled appearance |
+| Example | Task arrangement, content and local demo state | Place two actions beside a model selector |
+| Block or template | Product layout, workflow, persistence and policy | Save and retry account preferences |
+
+Use a theme token when the meaning repeats across components. Use component CSS for the component's own structure and states. Use an example class for the surrounding task. If a demo needs to fix a component's padding or focus, fix the component owner instead.
+
+## Theme values [#theme]
+
+The authored shared values live in `design-system/tokens.css`. Components consume semantic roles such as `--foreground`, `--border` and `--ring`, plus shared spacing and radius tokens. Hosts can override these roles without editing each component. See [Theme tokens](/docs/primitives) for the actual theme contract.
+
+Raw palette steps are inputs for the theme and deliberate data scales. They should not replace semantic roles in ordinary controls. Preserve readable contrast and visible focus when changing a palette.
+
+The same controls can use a different primary color without a second component implementation:
+
+<CodeBlock language="css" filename="project-theme.css" code={projectTheme} />
+
+Add `project-ui` to a host container and import this stylesheet after the defaults. Only that subtree receives the override. The comparison below illustrates its effect on the same Input and Button owners.
+
+<GuideVisual slug="styling" />
+
+## Component styles [#components]
+
+Keep an owner's TSX and CSS together. The CSS owns geometry, supported variants, state selectors and functional transitions. Shared control typography, focus and composition rules live in `foundation.css`; these are component styling. Button's base, variants and interaction rules live in `button.css`.
+
+Some existing compositions use explicit CSS classes, such as the virtualized Autocomplete window. These are structural recipes even when React does not add the class automatically. Document such a class as part of the composition; keep preview dimensions, thumbnails and task content in example stylesheets.
+
+Registry items install source and styles with their dependencies. Import the React component: its source imports load the shared baseline and its structural CSS automatically, including theme defaults. Add host token overrides after the library defaults. Pure data and adapter entries do not load CSS.
+
+Package JavaScript leaves CSS loading explicit. Import `@ghost-ui/core/styles.css` before `@ghost-ui/core/components.css`, or use `@ghost-ui/core/full.css` for the aggregate. This also lets a server import the JavaScript without a CSS module loader. See [Installation](/docs/installation) for working imports.
+
+The package artifact is `@ghost-ui/core`, with component and CSS subpaths defined in its manifest. This is one package with exports, not a separate published package for every component. See [Installation](/docs/installation) for the source and local package paths.
+
+## Customize deliberately [#customization]
+
+Choose the narrowest useful mechanism:
+
+- Shared token: change the same visual meaning across owners.
+- Component variant: choose a recurring supported presentation with coherent states.
+- Component custom property: adjust a documented local value.
+- `className`, `style` or composition: arrange a particular host use where the owner supports it.
+
+Avoid reaching into another component's private selectors, global element resets or `!important` fixes. Keep native attributes, refs and the supported render composition intact. Do not create a prop for every CSS declaration.
+
+## Examples and copyable CSS [#examples]
+
+An example can own a grid, a width constraint, content styling or fixture state. It must include the CSS needed to reproduce that arrangement. Component styling belongs to the installed owner, not a hidden docs stylesheet. The source shown below a preview should produce that preview with the documented dependencies.
+
+Add rules from an example’s CSS tab to your application stylesheet after the component defaults. The JSX recipe does not add a separate stylesheet import. Keep Ghost’s component style setup. Reusable source must not import demo modules, including through lazy imports or types. Declare dependencies referenced by emitted types as well as runtime code; the consumer needs both.
+
+A small style correction needs a focused live check. A shared token or shared CSS change also needs preservation and identified-consumer checks. Syntax and matching distribution hashes cannot prove unrelated styles survived.
+
+## Why does the component look unstyled? [#troubleshooting]
+
+Check the installed file and its imports first. Registry source imports its CSS dependencies; make sure those files were installed too. Package consumers load the exported styles explicitly, in the order shown in [Installation](/docs/installation#package). Confirm that your bundler includes those imports before adding overrides.
+
+If an override has no effect, inspect the element’s computed style. Check import order, the scope of the selector and whether a host reset wins. Keep token overrides after defaults. Preserve local edits when updating copied source: compare the upstream change before replacing your customized files.
+
+<CharacterLegend character="gosh"><p>Theme values travel across components. Layout stays with the task that needs it.</p></CharacterLegend>

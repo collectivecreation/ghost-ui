@@ -1,0 +1,296 @@
+---
+title: "Activity trace"
+lede: "Inspect the observable steps behind an agent response."
+crumb: "Activity trace"
+description: "Inspect the observable steps behind an agent response."
+---
+
+import Demo, { ActiveProgressDemo, CancelledDemo, ErrorRecoveryDemo, NestedActivityDemo, ReasoningSummaryDemo, MixedExecutionExplanationDemo } from "@web/demos/library/activity";
+import * as Patterns from "@web/demos/library/activity-patterns";
+import * as Workflows from "@web/demos/library/activity-workflows";
+import { AiSdkAgentDemo, TanStackAgentDemo } from "@web/demos/library/agent-runtime";
+import activitySource from "@web/demos/library/activity.tsx?raw";
+import workflowsSource from "@web/demos/library/activity-workflows.tsx?raw";
+import runtimeSource from "@web/demos/library/agent-runtime.tsx?raw";
+import activityCss from "@/components/ui/activity.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/activity.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="activity-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="activity-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Activity for observable work behind an agent response. Start with a row; add disclosure for details and a nested list for child operations. The final answer stays outside the work disclosure.
+
+Icons are optional. Thinking can use a shimmering title alone; a search or document glyph identifies the kind of work when useful. Status, event IDs, ordering and side effects stay caller-owned. See [streaming and runtime](#streaming-runtime) before connecting a live application.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Trace, Agent trace.
+
+Ghost calls this building block Activity. “Trace” describes the observable steps it presents; it is not a separate public component.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="activity" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import {\n  Activity,\n  ActivityLine,\n  ActivityIcon,\n  ActivityTitle,\n  ActivityDescription,\n} from \"@/components/ui/activity\";\nimport { FileText } from \"lucide-react\";\n\nexport function ActivityExample() {\n  return (\n    <Activity>\n      <ActivityLine>\n        <ActivityIcon>\n          <FileText />\n        </ActivityIcon>\n        <ActivityTitle>Compared package changes</ActivityTitle>\n        <ActivityDescription>+48 −12</ActivityDescription>\n      </ActivityLine>\n    </Activity>\n  );\n}"} language="tsx" />
+
+## Streaming and runtime [#streaming-runtime]
+
+`MessageParts` renders the current text and activity parts; `Markdown streaming` handles incomplete text. Feed it the updated message snapshot from your runtime. Do not add a client typewriter over native SDK output: it delays real chunks and can confuse cancellation with completion. Activity preserves caller IDs, ordering, nested events and disclosure state as snapshots change.
+
+The visual examples simulate data timing for inspection. The two SDK examples instead render normalized native SDK chunks immediately through the same `MessageParts` owner. Their transports are local protocol fixtures, not live provider requests. They verify the installed Vercel AI SDK and TanStack AI contracts; they do not establish compatibility with every runtime or SDK version.
+
+For another runtime, pass canonical `ChatMessage` records directly or connect its snapshot/subscription through `createChatRuntimeStore` and `useChatRuntimeStore`. The host owns transport, authentication, persistence, cancellation, late-response filtering and execution. A stopped or errored stream retains partial text; an unknown status or capability must not be treated as success or authorization. See [runtime architecture](/docs/ai-runtime) and [runtime selection](/docs/ai-runtimes).
+
+## Structures [#anatomy]
+
+<Structure items={[{"id":"activity","label":"Activity","code":true,"children":[{"id":"line","label":"ActivityLine","code":true,"children":[{"id":"icon","label":"ActivityIcon (optional)","code":true},{"id":"actor","label":"ActivityActor (avatar glyph, optional)","code":true},{"id":"title","label":"ActivityTitle","code":true},{"id":"description","label":"ActivityDescription (adverbial detail, optional)","code":true},{"id":"affordance","label":"ActivityAffordance (trailing cue, optional)","code":true}]},{"id":"summary","label":"ActivitySummary (alternative to manual trigger)","code":true},{"id":"trigger","label":"ActivityTrigger (optional)","code":true,"children":[{"id":"trigger-line","label":"ActivityLine","code":true}]},{"id":"content","label":"ActivityContent (optional)","code":true,"children":[{"id":"group","label":"ActivityGroup (manual rows)","code":true,"children":[{"id":"manual-line","label":"ActivityLine","code":true}]},{"id":"list","label":"ActivityList (data-driven tree)","code":true,"children":[{"id":"item","label":"ActivityItem (one node)","code":true,"children":[{"id":"event-row","label":"ActivityEventRow (shared row)","code":true},{"id":"children","label":"ActivityList (child nodes, optional)","code":true}]}]},{"id":"explanation","label":"ActivityExplanation (optional)","code":true}]}]}]} label="Activity public parts" />
+
+Start with a plain `ActivityLine`. Add `ActivityTrigger` and `ActivityContent` only when recorded detail should be disclosed; `ActivitySummary` is a convenience run summary. A line is an inline span with no button, link or focus stop. `ActivityTrigger` owns a native disclosure button and one chevron. `ActivityContent` keeps spacing inside its animated panel; `keepMounted` can preserve nested content. `ActivityList` renders an ordered tree of `ActivityItem` nodes from caller events; each node row is an `ActivityEventRow`, and `event.children` becomes one deeper rail. `ActivityGroup as="ol"` requires caller-owned list items.
+
+## Examples [#examples]
+
+Start with line and disclosure composition, then compare state and progress, optional destinations, SDK wiring, and full-turn recipes.
+
+### Rows and nesting [#composition]
+
+Compose one row from an optional icon, a title and optional detail. Pass a React node to `ActivityLine.icon`, `ActivitySummary.icon` or an event’s `icon` to choose a glyph, Progress clock or Avatar. Omit it for the state glyph; pass `null` to hide the leading slot. `ActivityIcon.children` overrides the line icon. Explicit event icons take precedence over automatic progress glyphs; progress text remains visible. Active first-level rows use Shimmer’s shared purple gradient; nested rows use the normal sweep. This applies to direct lines and the first `ActivityGroup` or `ActivityList` level outside disclosed detail. Rows inside `ActivityContent` keep the normal sweep. Use `ActivityContent` and `ActivityGroup` or `ActivityList` to nest multiple rows. These examples show those separate choices.
+
+#### Configurable leading icons [#plain-row]
+
+Choose a task glyph, state glyph, Progress clock, Avatar or no leading slot within the same response.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="activity-configurable-leading-icons-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="activity-configurable-leading-icons-2.css"><Patterns.StaticDemo /></Preview>
+
+#### Rows without icons [#without-icons]
+
+Omit `ActivityIcon` from the row and its child rows. The title begins at the row start; nesting and disclosure still work. State remains available through shimmer and assistive text. The event-list convenience renders state glyphs; use these lower-level parts for text-only work.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="activity-rows-without-icons-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="activity-rows-without-icons-3.css"><Patterns.NoIconDemo /></Preview>
+
+#### Speaker identity [#speaker-activity]
+
+In a known one-to-one human/agent conversation, the roster hides redundant speaker identity. In a shared conversation, compose the actual `MessageHeader` as the Activity title: speaker, action, metadata and disclosure stay in one row. The header inherits the row's type size, line height and color. Replay belongs to that assistant message's footer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="activity-speaker-identity-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="activity-speaker-identity-4.css"><Patterns.SpeakerActivityDemo /></Preview>
+
+#### Expandable detail [#disclosure]
+
+Open the recorded output from the row.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="activity-expandable-detail-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="activity-expandable-detail-5.css"><Patterns.CollapsibleDemo /></Preview>
+
+#### Controlled disclosure [#controlled]
+
+The caller owns open state; data changes do not reset it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="activity-controlled-disclosure-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="activity-controlled-disclosure-6.css"><Patterns.ControlledDemo /></Preview>
+
+#### Emergent task steps [#nested]
+
+Append newly observed steps while keeping caller IDs and order stable. A work history does not invent the pending steps or fixed denominator of a plan.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="activity-emergent-task-steps-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="activity-emergent-task-steps-7.css"><NestedActivityDemo /></Preview>
+
+#### Nested row composition [#group]
+
+Compose a group from individual row parts.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="activity-nested-row-composition-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="activity-nested-row-composition-8.css"><Patterns.GroupDemo /></Preview>
+
+#### Description and tags [#description]
+
+`ActivityDescription` carries a count, duration, result or diff beside the title. It shares the title's type size and uses a lower color hierarchy. Choose the detail that helps interpret that operation.
+
+Use short units for time (`14s`), counts (`2 files`), change (`+48 −12`) and impact (`2.1 GB`). For results, show an outcome (`2 passed`), progress (`60%`) or finality (`retained output`).
+
+Keep details short and lowercase, without a trailing period or a middle dot. Compose the ordinary `Badge` as another child of `ActivityLine` for a classification such as severity; there is no Activity-specific badge part.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="activity-description-and-tags-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="activity-description-and-tags-9.css"><Patterns.DescriptionDemo /></Preview>
+
+### State and progress [#state-progress]
+
+#### Thinking [#thinking]
+
+Before the first observable operation, show a shimmering title without a leading icon. Once work is observable, replace it with the operation; settle that work before streaming the final answer. Adding `ActivityIcon` explicitly opts into the dots Loader for active rows. Shimmer respects reduced motion.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="activity-thinking-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="activity-thinking-10.css"><Patterns.ThinkingDemo /></Preview>
+
+#### Activity statuses [#states]
+
+Pending, active, failed, cancelled and completed work share the same row structure. With `ActivityIcon`, active work uses the dots Loader and pending work uses a dotted circle. State words remain in assistive text; do not repeat them as visible metadata.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="activity-activity-statuses-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="activity-activity-statuses-11.css"><Patterns.StatusDemo /></Preview>
+
+#### Determinate progress [#active-progress]
+
+Render progress only with known finite work and a positive maximum. The `Progress.Clock` circle becomes the row glyph and the percentage counts in the adverbial detail; no extra progress track is needed.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="activity-determinate-progress-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="activity-determinate-progress-12.css"><ActiveProgressDemo /></Preview>
+
+#### Error recovery [#error-recovery]
+
+The caller acknowledges retry through updated event data.
+
+Retry is a compact outline Button in the failed branch, aligned to the branch start. This demo changes local state; Activity does not retry a tool or a network request by itself.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="activity-error-recovery-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="activity-error-recovery-13.css"><ErrorRecoveryDemo /></Preview>
+
+#### Cancelled [#cancelled]
+
+Retain partial history after the operation stops.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="activity-cancelled-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="activity-cancelled-14.css"><CancelledDemo /></Preview>
+
+### Destinations and supporting detail [#destinations]
+
+#### Link [#link]
+
+A native anchor makes the row a navigable reference inside the trace. The trailing affordance keeps the destination visible without adding a second control.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="activity-link-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="activity-link-15.css"><Patterns.LinkDemo /></Preview>
+
+#### Dialog [#dialog]
+
+The canonical Dialog trigger uses the Activity row styling and stays inside the branch.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="activity-dialog-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="activity-dialog-16.css"><Patterns.DialogDemo /></Preview>
+
+#### Drawer [#drawer]
+
+Inspect longer output in the canonical Drawer without leaving the trace.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="activity-drawer-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="activity-drawer-17.css"><Patterns.DrawerDemo /></Preview>
+
+#### Sources [#sources]
+
+Use a search glyph for web discovery and a document glyph for an attachment. Glyphs describe the operation; they do not determine its runtime behavior. The same source IDs link discovered evidence to inline answer citations and the source summary in `MessageActions`.
+
+Compose Citation in the same row. `appearance="inline"` renders the reference number in the title text, so the marker reads as an ID and not as a count chip; the source title and preview stay in the Citation popover.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="activity-sources-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="activity-sources-18.css"><Patterns.SourcesDemo /></Preview>
+
+#### File changes [#changes]
+
+Keep code and diff rendering with Snippet.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="activity-file-changes-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="activity-file-changes-19.css"><Patterns.ChangeDemo /></Preview>
+
+<span id="interpretation"></span>
+
+### Plans, tools and results [#patterns]
+
+#### Reasoning summary [#reasoning-summary]
+
+Only an explicitly classified application summary appears.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-20"].code} filename="activity-reasoning-summary-20.jsx" cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="activity-reasoning-summary-20.css"><Patterns.ReasoningDemo /></Preview>
+
+#### Tool input and result [#tool-result]
+
+Reuse Tool for one operation and Snippet for its output.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-21"].code} filename="activity-tool-input-and-result-21.jsx" cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="activity-tool-input-and-result-21.css"><Patterns.ToolDemo /></Preview>
+
+#### Activity execution and explanation [#mixed]
+
+Observable work and classified explanatory content remain distinct. The explanation is a nested row in the same branch, so it reads as part of the trace rather than a detached block.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-22"].sourcePath} assetsHref={DOC_EXAMPLES["preview-22"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-22"].code} filename="activity-activity-execution-and-explanation-22.jsx" cssCode={DOC_EXAMPLES["preview-22"].css} cssFilename="activity-activity-execution-and-explanation-22.css"><MixedExecutionExplanationDemo /></Preview>
+
+#### Work forecast [#plan]
+
+`TodoList` is the plan node: the summary row is the parent activity and every task is a child row. `AgentTodoList` is an alias of the same owner. The application owns revisions, ordering and any plan approval. This is not a scheduler and it owns no card.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-23"].sourcePath} assetsHref={DOC_EXAMPLES["preview-23"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-23"].code} filename="activity-work-forecast-23.jsx" cssCode={DOC_EXAMPLES["preview-23"].css} cssFilename="activity-work-forecast-23.css"><Patterns.PlanDemo /></Preview>
+
+#### Work queue [#queue]
+
+Partition the caller's snapshot without changing task IDs or treating failed work as completed. The queue is one Activity node; each status group is a child node and each task is a grandchild on its own rail. There is no second progress meter or automatic dispatch.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-24"].sourcePath} assetsHref={DOC_EXAMPLES["preview-24"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-24"].code} filename="activity-work-queue-24.jsx" cssCode={DOC_EXAMPLES["preview-24"].css} cssFilename="activity-work-queue-24.css"><Workflows.QueueDemo /></Preview>
+
+#### Subagent history [#subagents]
+
+The host supplies one identified parent run and its ordered, identified child records, including actor IDs, public Activity events, state and optional result finality. Parent state never aggregates from children; only a completed run with `resultFinal === true` may show a final result. Other output stays a preview, partial or explicitly unknown in finality. Unknown states stay neutral, and mismatched parent IDs are reported. This view does not schedule agents or resolve native cancellation scope.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-25"].sourcePath} assetsHref={DOC_EXAMPLES["preview-25"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-25"].code} filename="activity-subagent-history-25.jsx" cssCode={DOC_EXAMPLES["preview-25"].css} cssFilename="activity-subagent-history-25.css"><Workflows.SubagentsDemo /></Preview>
+
+#### Process output [#terminal]
+
+The stopped process has retained output and no reported exit code. Snippet inspects text; it does not provide a shell, ANSI emulator or executable command input.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-26"].sourcePath} assetsHref={DOC_EXAMPLES["preview-26"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-26"].code} filename="activity-process-output-26.jsx" cssCode={DOC_EXAMPLES["preview-26"].css} cssFilename="activity-process-output-26.css"><Workflows.ProcessOutputDemo /></Preview>
+
+#### Test results [#test-results]
+
+The host supplies an immutable run snapshot with explicit lifecycle/outcome, identified suites and tests, and an optional expected total. Counts are derived from recorded tests; run and suite states remain independent. Contradictory passes and inconsistent IDs/totals are reported, while finished unknown outcomes and skipped/unknown tests stay neutral. Raw payload validation remains the caller's responsibility; this composition does not execute or rerun tests.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-27"].sourcePath} assetsHref={DOC_EXAMPLES["preview-27"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-27"].code} filename="activity-test-results-27.jsx" cssCode={DOC_EXAMPLES["preview-27"].css} cssFilename="activity-test-results-27.css"><Workflows.TestResultsDemo /></Preview>
+
+#### Stack trace [#stack-trace]
+
+Inspect recorded frames with the original error. The host validates/redacts details and supplies any permitted navigation; Activity does not parse or execute arbitrary file paths.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-28"].sourcePath} assetsHref={DOC_EXAMPLES["preview-28"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-28"].code} filename="activity-stack-trace-28.jsx" cssCode={DOC_EXAMPLES["preview-28"].css} cssFilename="activity-stack-trace-28.css"><Workflows.StackTraceDemo /></Preview>
+
+#### Complete turn [#complete-turn]
+
+The decision and final answer stay reachable outside the collapsed work history. Allow records permission; the separate button genuinely runs three local JavaScript checks. This example uses no server, tool executor or model request.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-29"].sourcePath} assetsHref={DOC_EXAMPLES["preview-29"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-29"].code} filename="activity-complete-turn-29.jsx" cssCode={DOC_EXAMPLES["preview-29"].css} cssFilename="activity-complete-turn-29.css"><Workflows.CompleteTurnDemo /></Preview>
+
+## SDK integration [#sdk-integration]
+
+### Vercel AI SDK [#ai-sdk]
+
+The installed SDK hook receives a native approval response and then native output from a deterministic local transport. The same Ghost views consume the adapter's plain data. Replace the transport with your server for live model output.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-30"].sourcePath} assetsHref={DOC_EXAMPLES["preview-30"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-30"].code} filename="activity-vercel-ai-sdk-30.jsx" cssCode={DOC_EXAMPLES["preview-30"].css} cssFilename="activity-vercel-ai-sdk-30.css"><AiSdkAgentDemo /></Preview>
+
+### TanStack AI [#tanstack]
+
+The TanStack v1 hook restores a recorded native pause and resolves its bound tool-approval interrupt. Its deterministic connection consumes the native continuation before returning output. Approval acknowledgement remains distinct from execution; no model, server or filesystem is called. See [v1 lifecycle and migration](/docs/ai-runtime-tanstack#approval).
+
+<Preview sourcePath={DOC_EXAMPLES["preview-31"].sourcePath} assetsHref={DOC_EXAMPLES["preview-31"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-31"].code} filename="activity-tanstack-ai-31.jsx" cssCode={DOC_EXAMPLES["preview-31"].css} cssFilename="activity-tanstack-ai-31.css"><TanStackAgentDemo /></Preview>
+
+Use [plain data or optional native runtime bindings](/docs/ai-runtime). For an existing component library, start with [Migrating to Ghost AI views](/docs/ai-migration); runtime compatibility and source/prop migration are separate decisions.
+
+## API reference [#api]
+
+<ApiTable caption="Activity trace properties" rows={[
+{name:"Activity.status",type:"ActivityState | undefined",description:"Optional aggregate polite announcement and default state for child lines. Does not change disclosure."},
+{name:"open / defaultOpen",type:"boolean",default:"false",description:"Controlled or initial disclosure state."},
+{name:"onOpenChange",type:"(open, details) => void",description:"Receives user disclosure changes."},
+{name:"ActivityLine.state",type:"pending | active | complete | error | cancelled | unknown",description:"Explicit row state overrides Activity.status. Active first-level lines use Shimmer's gradient variant; deeper ActivityGroup/ActivityList rows use the default sweep. Use unknown to keep an unreported row neutral even inside active work. Omit to inherit; without a root status the row stays neutral."},
+{name:"ActivityLine.icon / ActivityIcon.children",type:"ReactNode",description:"Caller glyph; undefined follows row state, null hides the slot. Explicit children override the line icon. Active uses the dots Loader."},
+{name:"ActivityActor",type:"name, seed/src, kind, state",description:"Compact avatar glyph for a sender or subagent. State moves to the avatar status dot: active is green, failed red, attention yellow, done gray. Pulse is added for active, failed and cancelled runs."},
+{name:"ActivityTitle",type:"span props + ref",description:"Wrapping title inside the row-level Shimmer; does not add an independent animation. Carries the stronger title color."},
+{name:"ActivityDescription",type:"span props + ref",description:"Muted adverbial detail beside the title: duration, count, result, impact, outcome or progress. Same type size as the title; no middle-dot separators."},
+{name:"ActivityAffordance",type:"span props + ref",description:"Decorative trailing glyph for a row that opens a link, dialog, drawer or popover. Never carries status; the wrapping control owns the accessible name."},
+{name:"ActivityGroup.as",type:"div | ol",default:"div",description:"Nested logical rail; ol requires li children."},
+{name:"ActivityTrigger",type:"Collapsible.Trigger props + ref",description:"Native trigger with one disclosure chevron. Compose a line inside it."},
+{name:"ActivityContent.keepMounted",type:"boolean",default:"false",description:"Retains nested content while closed. Inherits Collapsible.Panel props."},
+{name:"ActivitySummary",type:"state, statusText, icon, Trigger props",description:"Convenience run summary. state defaults to pending and shows through glyph, color and shimmer only. statusText is caller detail such as 3 of 5 or 14s; it never defaults to a state word."},
+{name:"ActivityList.events",type:"readonly ActivityEventNode[]",description:"Ordered tree nodes with IDs, kind, state, label, optional meta/description/progress/duration/icon/children. Children render as one deeper rail. Progress renders the circle clock glyph and percent detail."},
+{name:"ActivityEventRow",type:"event, title, span props",description:"One canonical event row for ActivityList and MessageParts. Optional title supplies the sender; its verb phrase follows with one word space and a lowercase initial word. Acronyms and internal names keep their case; standalone event labels keep their supplied case."},
+{name:"ActivityEvent.label",type:"string",description:"The accessible, past-tense title. Put the actor first when known and write the action as a sentence."},
+{name:"ActivityEvent.meta",type:"string",description:"Adverbial detail beside the title. Use a numeral plus unit, a diff, a percentage, or an outcome count; do not repeat the state as Error when the title already says failed."},
+{name:"ActivityEvent.description",type:"string",description:"Longer explanation below the row. Keep it out of the adverbial slot."},
+{name:"ActivityEvent.duration",type:"string",description:"Compatibility metadata rendered beside the title. Prefer meta for new data."},
+{name:"ActivityEvent.kind",type:"string",description:"Caller metadata written as data-event-kind. Does not dispatch a renderer or choose behavior."},
+{name:"ActivityEvent.children",type:"readonly ActivityEvent[]",description:"Optional ordered child operations in the SDK-free runtime record. Each child becomes one deeper Activity row; the host supplies stable IDs, order and states."},
+{name:"ActivityExplanation",type:"kind: note | reasoning-summary; source",description:"Nested explanation row. Reasoning summary requires provider-summary or application-summary. Unclassified content stays hidden."}
+]} />

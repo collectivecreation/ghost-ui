@@ -1,0 +1,142 @@
+import * as React2 from "react";
+import { Button as Button2 } from "@/components/ui/button";
+import { Calendar, CalendarEventCard, CalendarEventDetails } from "@/components/ui/calendar";
+import { Card } from "@/components/ui/card";
+
+import * as React from "react";
+import { Button, IconButton } from "@/components/ui/button";
+import { X } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { DatePicker } from "@/components/ui/date-picker";
+import { Dialog } from "@/components/ui/dialog";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { addCalendarDays, calendarDateInZone, resolveCalendarLocalDateTime, validateCalendarData } from "@/components/ui/calendar.utils";
+
+import { addCalendarDays as addCalendarDays2, calendarDateInZone as calendarDateInZone2, changeCalendarEvent } from "@/components/ui/calendar.utils";
+
+var calendarTimeZone = "Asia/Jakarta";
+var participants = {
+  mina: { id: "mina", label: "Mina Patel" },
+  alex: { id: "alex", label: "Alex Rivera" },
+  jo: { id: "jo", label: "Jo Kim" },
+  sam: { id: "sam", label: "Sam Okafor" },
+  lee: { id: "lee", label: "Lee Chen" }
+};
+var calendarPreviewEvents = [
+  {
+    id: "onboarding-review",
+    title: "Onboarding flow review",
+    subtitle: "Product design",
+    start: "2026-10-21T09:00+07:00",
+    end: "2026-10-21T10:30+07:00",
+    location: "Studio 2",
+    href: "https://meet.example.test/onboarding-review",
+    organizer: participants.mina,
+    participants: [participants.alex, participants.jo, participants.sam],
+    notes: "Review the first-run prototype and agree on the handoff to research.",
+    creator: { kind: "contact", id: "mina", label: "Mina Patel" },
+    participation: { participantId: "alex", response: "confirmed", respondedBy: { kind: "user", id: "alex", label: "Alex Rivera" } }
+  },
+  {
+    id: "research-synthesis",
+    title: "Research synthesis",
+    subtitle: "New user interviews",
+    start: "2026-10-21T11:00+07:00",
+    end: "2026-10-21T12:00+07:00",
+    location: "Research room",
+    organizer: participants.jo,
+    participants: [participants.alex, participants.mina, participants.lee],
+    notes: "Bring the interview highlights and open questions.",
+    creator: { kind: "ai", label: "AI assistant" },
+    participation: { participantId: "alex", response: "needs-action" },
+    conflict: { id: "customer-interview", title: "Customer interview", start: "11:30", end: "12:15" }
+  },
+  {
+    id: "customer-interview",
+    title: "Customer interview",
+    start: "2026-10-21T11:30+07:00",
+    end: "2026-10-21T12:15+07:00",
+    location: "Google Meet",
+    organizer: participants.jo,
+    participants: [participants.mina]
+  },
+  {
+    id: "focus-suggestion",
+    title: "Protected focus time",
+    start: "2026-10-21T13:00+07:00",
+    end: "2026-10-21T14:30+07:00",
+    allDay: false,
+    organizer: participants.mina,
+    participants: [participants.mina],
+    proposal: { proposedBy: { kind: "ai", label: "AI assistant" }, state: "proposed", reason: "Keeps the afternoon clear after research synthesis." }
+  },
+  {
+    id: "release-planning",
+    title: "Release planning",
+    subtitle: "October milestone",
+    start: "2026-10-22T10:00+07:00",
+    end: "2026-10-22T11:30+07:00",
+    location: "Project room",
+    href: "https://meet.example.test/release-planning",
+    organizer: participants.alex,
+    participants: [participants.mina, participants.jo, participants.lee],
+    notes: "Confirm owners, launch criteria, and the customer update.",
+    kind: "milestone",
+    status: "confirmed"
+  },
+  {
+    id: "handoff",
+    title: "Prototype handoff",
+    subtitle: "Onboarding",
+    start: "2026-10-23T14:00+07:00",
+    end: "2026-10-23T14:45+07:00",
+    location: "Design room",
+    organizer: participants.alex,
+    participants: [participants.mina, participants.sam]
+  }
+];
+var calendarOverlapEvents = [
+  { id: "overlap-onboarding", title: "Onboarding review", start: "2026-10-21T09:00+07:00", end: "2026-10-21T10:30+07:00", organizer: participants.mina, participants: [participants.alex, participants.jo] },
+  { id: "overlap-research", title: "Research synthesis", start: "2026-10-21T09:00+07:00", end: "2026-10-21T10:00+07:00", organizer: participants.jo, participants: [participants.mina] },
+  { id: "overlap-content", title: "Content review", start: "2026-10-21T09:00+07:00", end: "2026-10-21T09:45+07:00", organizer: participants.lee },
+  { id: "overlap-design", title: "Design critique", start: "2026-10-21T09:15+07:00", end: "2026-10-21T10:15+07:00", organizer: participants.alex },
+  { id: "overlap-metrics", title: "Metrics check-in", start: "2026-10-21T09:30+07:00", end: "2026-10-21T10:30+07:00", organizer: participants.sam },
+  { id: "overlap-adjacent", title: "Customer update", start: "2026-10-21T10:30+07:00", end: "2026-10-21T11:00+07:00", organizer: participants.mina },
+  { id: "overlap-followup", title: "Follow-up notes", start: "2026-10-21T10:00+07:00", end: "2026-10-21T10:15+07:00", organizer: participants.jo }
+];
+var calendarDailyEvents = [
+  ...calendarPreviewEvents,
+  { id: "daily-focus", title: "Write research brief", start: "2026-10-21T14:30+07:00", end: "2026-10-21T16:00+07:00", organizer: participants.mina }
+];
+var calendarWeekEvents = [
+  ...calendarPreviewEvents,
+  { id: "week-launch-prep", title: "Release preparation", allDay: true, start: "2026-10-21", end: "2026-10-24", kind: "milestone" },
+  { id: "week-kickoff", title: "Design team kickoff", start: "2026-10-19T09:00+07:00", end: "2026-10-19T09:45+07:00", organizer: participants.alex },
+  { id: "week-demo", title: "Prototype demo", start: "2026-10-20T15:00+07:00", end: "2026-10-20T16:00+07:00", organizer: participants.jo },
+  { id: "week-retro", title: "Sprint retro", start: "2026-10-26T13:00+07:00", end: "2026-10-26T14:00+07:00", organizer: participants.sam }
+];
+var calendarMonthEvents = [
+  { id: "month-planning", title: "October planning", allDay: true, start: "2026-10-01", end: "2026-10-02", kind: "milestone" },
+  { id: "month-launch-prep", title: "Release preparation", allDay: true, start: "2026-10-27", end: "2026-11-02", kind: "milestone" },
+  { id: "month-research", title: "Interview synthesis", start: "2026-10-21T11:00+07:00", end: "2026-10-21T12:00+07:00", organizer: participants.jo },
+  { id: "month-release", title: "Release planning", start: "2026-10-22T10:00+07:00", end: "2026-10-22T11:30+07:00", kind: "milestone" },
+  { id: "month-demo", title: "Release candidate demo", start: "2026-10-15T14:00+07:00", end: "2026-10-15T15:00+07:00" },
+  { id: "month-launch", title: "October release", allDay: true, start: "2026-10-22", end: "2026-10-23", kind: "milestone" },
+  { id: "month-retro", title: "Monthly retro", start: "2026-10-30T15:00+07:00", end: "2026-10-30T16:00+07:00" }
+];
+var calendarResourceEvents = [
+  ...calendarPreviewEvents.filter((event) => !event.allDay).map((event) => ({ ...event, resourceId: event.organizer?.id ?? "mina" })),
+  { id: "alex-pairing", title: "Pairing: release notes", resourceId: "alex", start: "2026-10-21T13:00+07:00", end: "2026-10-21T14:00+07:00", organizer: participants.alex },
+  { id: "jo-review", title: "Interview review", resourceId: "jo", start: "2026-10-21T13:30+07:00", end: "2026-10-21T14:30+07:00", organizer: participants.jo }
+];
+
+var startDate = "2026-10-21";
+function CalendarInvalidDemo() {
+  return <Calendar events={[{ id: "invalid", title: "Invalid event", start: "2026-02-31T09:00" }]} date={startDate} timeZone={calendarTimeZone} view="day" />;
+}
+export {
+  CalendarInvalidDemo as default
+};

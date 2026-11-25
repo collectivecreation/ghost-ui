@@ -1,0 +1,70 @@
+---
+title: "Tooltip"
+lede: "Explain an unfamiliar control with a short hint."
+crumb: "Tooltip"
+description: "Explain an unfamiliar control with a short hint."
+---
+
+import Demo, { ContentExamples, PlacementExample, DisabledTriggerExample, InputTipExample } from "@web/demos/library/tooltip";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/tooltip.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="tooltip-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="tooltip-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use a brief, noninteractive hint for hover or focus. Put controls and longer content in Popover. Icon-only triggers need their own accessible name. Wrap a disabled control in a focusable element when its tooltip explains why it is unavailable.
+
+## Installation [#installation]
+
+<RegistryInstall item="tooltip" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock language="tsx" code={"import { Copy } from \"lucide-react\";\n\nimport { IconButton } from \"@/components/ui/button\";\nimport { Tooltip, TooltipContent } from \"@/components/ui/tooltip\";\n\nexport function TooltipExample() {\n  return (\n    <Tooltip.Root>\n      <Tooltip.Trigger\n        render={\n          <IconButton\n            aria-label=\"Copy answer\"\n            variant=\"ghost\"\n            icon={<Copy />}\n          />\n        }\n      />\n\n      <TooltipContent>Copy answer</TooltipContent>\n    </Tooltip.Root>\n  );\n}"} />
+
+## Structures [#structure]
+
+`Tooltip.Provider` wraps related `Tooltip.Root` instances when they share delay behavior. It sits outside the per-tooltip composition.
+
+<Structure items={[{"id": "tooltip-root", "label": "Tooltip.Root", "code": true, "children": [{"id": "tooltip-trigger", "label": "Tooltip.Trigger", "code": true}, {"id": "tooltip-portal", "label": "Tooltip.Portal", "code": true, "children": [{"id": "tooltip-positioner", "label": "Tooltip.Positioner", "code": true, "children": [{"id": "tooltip-popup", "label": "Tooltip.Popup", "code": true, "children": [{"id": "tooltip-arrow", "label": "Tooltip.Arrow", "code": true}, {"id": "tooltip-content", "label": "Caller-owned hint"}]}]}]}]}]} label="Tooltip composition" />
+
+Compose these parts directly, or use `TooltipContent` for the Portal, Positioner, Popup and Arrow. Keep the named trigger in the same `Tooltip.Root`.
+
+## Examples [#examples]
+
+### Content composition [#example-content]
+
+<span id="example-basic" /><span id="example-shortcut" /><span id="example-multiline" />
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="tooltip-content-composition-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="tooltip-content-composition-2.css"><ContentExamples /></Preview>
+
+### Positioning [#example-positioning]
+
+<span id="example-top" /><span id="example-right" /><span id="example-bottom" /><span id="example-left" />
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="tooltip-positioning-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="tooltip-positioning-3.css"><PlacementExample /></Preview>
+
+### Use cases [#example-use-cases]
+
+#### Disabled control [#example-disabled]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="tooltip-disabled-control-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="tooltip-disabled-control-4.css"><DisabledTriggerExample /></Preview>
+
+#### Form field [#example-form-field]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="tooltip-form-field-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="tooltip-form-field-5.css"><InputTipExample /></Preview>
+
+`TooltipHint` is a short composition for one element and a text hint. Pass the element as `children` and the hint as `content`. It includes the arrow and forwards trigger props and its ref, so it can compose with another trigger. Use `open` and `onOpenChange` for caller-owned state. Input and Textarea use this owner for native validation messages; native validity still blocks invalid form submission.
+
+## API reference [#api]
+
+<ApiTable rows={[{"name":"Root.open","type":"boolean","description":"Controlled open state. Update it in onOpenChange."},{"name":"Root.defaultOpen","type":"boolean","default":"false","description":"Initial open state when uncontrolled."},{"name":"Root.onOpenChange","type":"React.ComponentProps<typeof Tooltip.Root>[\"onOpenChange\"]","description":"Reports the next open state and the Base UI reason/event details."},{"name":"Trigger.render / ref","type":"ReactElement | render function / ref","default":"ghost Button","description":"Caller render wins. The ref accepts HTMLElement, including focusable wrapper elements."},{"name":"Positioner.side / align","type":"Side / \"start\" | \"center\" | \"end\"","default":"\"top\" / \"center\"","description":"The resolved side can change to avoid collisions."},{"name":"Positioner.sideOffset / alignOffset / arrowPadding","type":"number or supported offset function / number","default":"8 / 0 / 5","description":"Positioner owns placement and the arrow gap."},{"name":"Popup.className / style / ref","type":"Base UI popup props","description":"State callbacks, refs and render composition remain available."},{"name":"Arrow","type":"Base UI Arrow props","description":"Renders a real arrow and follows the resolved side. Custom children/render are supported."},{"name":"Popup.role","type":"ARIA role","default":"\"tooltip\"","description":"May be explicitly overridden."},{"name":"Provider.delay / closeDelay","type":"number","description":"Shared hover delays in milliseconds. When omitted, triggers use 600ms open and 0ms close; focus opens immediately."},{"name":"Provider.timeout","type":"number","default":"400","description":"Group interval in milliseconds after a tooltip closes during which another opens without the initial delay."},{"name":"TooltipProvider.delay / delayDuration","type":"number","default":"0","description":"Convenience provider retains immediate hover. Explicit delay wins over delayDuration."},{"name":"TooltipTrigger / TooltipContent","type":"convenience wrappers","description":"Content includes Portal, Positioner, Popup and Arrow. Placement props go to Positioner; popup props/ref go to Popup."}]} caption="Tooltip properties" />
+
+Advanced handles, detached triggers and additional parts follow [Base UI Tooltip](https://base-ui.com/react/components/tooltip#api-reference).

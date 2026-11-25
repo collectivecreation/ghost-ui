@@ -1,0 +1,153 @@
+---
+title: "Date input"
+lede: "Type a date or choose one from a calendar."
+crumb: "Date input"
+description: "Type a date or choose one from a calendar."
+---
+
+import { DateInputPreviewDemo, DateInputNumericDemo, DateInputLocaleDemo, DateInputIsoDemo, DateInputLanguageDemo, DateInputRangeDemo, DateInputIftaDemo, DateInputReadOnlyDemo, DateInputDisabledDemo, DateInputCustomParserDemo, DateInputShortYearDemo } from "@web/demos/ui/date-input";
+import dateInputCss from "@/components/ui/date-input.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import { SubtleDateInputDemo } from "@web/demos/ui/calendar-input-variants";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/date-input.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="date-input-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="date-input-preview-1.css"><DateInputPreviewDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Date input for a known date that is faster to type, or a relative date such as tomorrow. Use [Date picker](/components/date-picker) when the calendar is the primary control. Both use the same date selection owner and ISO date-only contract.
+
+Numeric typing follows one configured order. It never guesses whether an ambiguous date means month/day or day/month. Invalid text stays visible for correction. Natural-language entry supports a small English vocabulary; use `parseDate` for another language or application terms.
+
+## Installation [#installation]
+
+<RegistryInstall item="date-input" />
+
+
+
+## Basic usage [#usage]
+
+```tsx
+import { DateInput } from "@/components/ui/date-input";
+
+export function DateInputExample() {
+  return <DateInput label="Due date" name="due-date" />;
+}
+```
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="date-input-basic-usage-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="date-input-basic-usage-2.jsx"><DateInputNumericDemo /></Preview>
+
+## Structures [#structure]
+
+`DateInput` composes Field, `InputGroup`, IconButton, Popover and `DatePicker`. With the default `display="popover"`, the calendar opens in a dimmed bottom drawer with a grip at viewport widths up to 639px. Wider screens use the anchored popover. Use `inputProps` to pass native input attributes to the text control. Draft text can be incomplete or invalid. Committed form values use an ISO date string, or a start and end pair in range mode.
+
+### Styling [#styling]
+
+Use `variant="subtle"` when the field belongs inside a quiet editor. It forwards to the shared `InputGroup` appearance; the default remains `outline`.
+
+```tsx
+import * as React from "react";
+import { DateInput } from "@/components/ui/date-input";
+
+export function SubtleDateInput() {
+  const [date, setDate] = React.useState<string | null>("2026-10-21");
+  return <DateInput label="Start date" value={date} variant="subtle" onValueChange={value => setDate(typeof value === "string" ? value : null)} />;
+}
+```
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} code={DOC_EXAMPLES["preview-3"].code} filename="date-input-styling-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="date-input-styling-3.css" language="jsx"><SubtleDateInputDemo /></Preview>
+
+## Examples [#examples]
+
+### Typing and parsing [#typing-parsing]
+
+#### Natural language [#natural-language]
+
+Type `today`, `yesterday`, `tomorrow`, `next week`, `last week`, `in 3 days`, `in 2 weeks`, or `next Monday`. Enter or blur resolves a valid phrase to the numeric display. These examples fix `referenceDate` to 20 October 2026; omit it to use the local date at commit time.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="date-input-natural-language-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="date-input-natural-language-4.jsx"><DateInputLanguageDemo /></Preview>
+
+#### Custom parsing [#custom-parser]
+
+Add a caller-owned term without replacing calendar selection or numeric parsing. A custom parser returns an ISO date or null; its result still passes the same date, bounds and availability validation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="date-input-custom-parsing-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="date-input-custom-parsing-5.jsx"><DateInputCustomParserDemo /></Preview>
+
+### Date ranges [#range-review]
+
+#### Date range review [#range]
+
+Edit both endpoints or choose them in the calendar, then Apply. Cancel, Escape and dismissing the popup discard private edits. Invalid or reversed dates stay editable and cannot be applied.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="date-input-date-range-review-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="date-input-date-range-review-6.jsx"><DateInputRangeDemo /></Preview>
+
+### Locale and format [#format]
+
+#### Locale formatting [#locale]
+
+The default is day/month/year (`en-GB`). This example uses month/day/year. Eight compact digits and numeric typing receive the matching separators.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="date-input-locale-formatting-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="date-input-locale-formatting-7.jsx"><DateInputLocaleDemo /></Preview>
+
+#### ISO formatting [#iso]
+
+Use an explicit format when your application needs year/month/day entry. Stored values always use ISO, regardless of display format.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="date-input-iso-formatting-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="date-input-iso-formatting-8.jsx"><DateInputIsoDemo /></Preview>
+
+#### Two-digit year [#short-year]
+
+`YY` limits entry to two digits and resolves to 2000–2099. Dates outside that century retain their ISO display to avoid silently changing the year. Use `YYYY` for four-digit years across the full supported date range. Numeric entry caps each token; an incomplete year stays invalid.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} code={DOC_EXAMPLES["preview-9"].code} filename="date-input-two-digit-year-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="date-input-two-digit-year-9.css" language="jsx"><DateInputShortYearDemo /></Preview>
+
+### Label placement [#placement]
+
+#### IFTA placement [#ifta]
+
+Use the persistent label inside the existing Field surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="date-input-ifta-placement-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="date-input-ifta-placement-10.jsx"><DateInputIftaDemo /></Preview>
+
+### Date input states [#states]
+
+#### Read only [#read-only]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="date-input-read-only-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="date-input-read-only-11.jsx"><DateInputReadOnlyDemo /></Preview>
+
+#### Disabled [#disabled]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="date-input-disabled-12.css" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="date-input-disabled-12.jsx"><DateInputDisabledDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Date input properties" rows={[
+{ name: "value / defaultValue / onValueChange", type: "DateInputValue / (value: DateInputValue) => void", description: "ISO date-only string, { start, end }, or null for single/range text entry. Only valid committed changes emit. Use DatePicker multiple mode for independent date arrays." },
+{ name: "mode", type: "single | range", default: "single", description: "One date field or two endpoints with a shared calendar." },
+{ name: "label / fieldPlacement", type: "ReactNode / top | ifta | left | placeholder", description: "Caller-owned Field label and placement. Default top; IFTA keeps its persistent label." },
+{ name: "dateFormat", type: "locale | DD/MM/YYYY | MM/DD/YYYY | YYYY-MM-DD | DD/MM/YY | MM/DD/YY | YY-MM-DD", default: "locale", description: "Mask, placeholder, display and strict numeric parsing use the same order. YY accepts two digits; YYYY accepts four." },
+{ name: "locale", type: "string", default: "en-GB", description: "Numeric Gregorian order/separators and calendar labels. Does not translate the English parser." },
+{ name: "naturalLanguage", type: "boolean", default: "true", description: "Enable the documented bounded English phrases. False keeps numeric entry." },
+{ name: "referenceDate", type: "string", description: "Optional ISO reference for relative phrases; otherwise local today at commit time." },
+{ name: "parseDate", type: "(text, context) => string | null", description: "Optional custom date parser. Returned values must be valid ISO dates. Errors or unsupported text remain invalid." },
+{ name: "commitMode", type: "immediate | explicit", description: "Immediate for single by default; explicit for range. Typed explicit drafts require Apply." },
+{ name: "display", type: "popover | inline", default: "popover", description: "Trailing calendar popover or an inline field-and-calendar composition." },
+{ name: "min / max / isDateDisabled", type: "string / string / (date: string) => boolean", description: "Shared calendar and typed-entry constraints." },
+{ name: "disabled / readOnly / invalid", type: "boolean", default: "false", description: "Interaction and validation state. Read only preserves the submitted value." },
+{ name: "variant", type: '"outline" | "subtle"', default: '"outline"', description: "Shared InputGroup appearance for the date text field and calendar action." },
+{ name: "numberOfMonths", type: "1 | 2", description: "One for single by default, two for range; narrow calendars show one month." },
+{ name: "onValidityChange", type: "(valid: boolean) => void", description: "Current draft validity for an outer form." },
+{ name: "name", type: "string", description: "Committed ISO form fields. Ranges use name-start and name-end." },
+{ name: "open / defaultOpen / onOpenChange", type: "boolean / boolean / (open: boolean) => void", description: "Controlled or initial popover state and changes." },
+{ name: "placeholder / inputProps", type: "string / native input properties", description: "Field prompt and native input attributes. Value and parsing remain component-owned." },
+{ name: "className / ref", type: "string / React.Ref<HTMLDivElement>", description: "Root layout escape and root ref." }
+]} />
+
+`parseDisplayDate` and `formatDisplayDate` remain strict numeric helpers. `parseDateInput` is the separate helper for numeric and natural-language entry. Neither uses timezone-dependent string date parsing.
+
+Migration: replace field-based `DatePicker` usage with `DateInput`. Replace `showInput` inline compositions with `DateInput display="inline"`. The calendar-only `DatePicker` remains available for custom overlays and Booking.

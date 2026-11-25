@@ -1,0 +1,403 @@
+---
+title: "Table"
+lede: "Present tabular data with sortable, selectable, and scrollable rows."
+crumb: "Table"
+description: "Present tabular data with sortable, selectable, and scrollable rows."
+---
+
+import { TablePageSelectionDemo, TableRefreshErrorDemo, TableFilterEmptyDemo } from "@web/demos/ui/table-sources";
+import CursorDemo, { TableCursorErrorDemo } from "@web/demos/ui/table-cursor";
+import cursorSource from "@web/demos/ui/table-cursor.tsx?raw";
+import filtersSource from "@web/demos/ui/table-grid-filters.tsx?raw";
+import sourceData from "@web/demos/ui/table-source-data.ts?raw";
+import sourcesSource from "@web/demos/ui/table-sources.tsx?raw";
+import { TableStackedDemo, TableNarrowDemo, TableTreeDemo, TableTreeTrailingDemo, TableHoursEditingDemo, TableToolbarDemo, TableWrappingDemo } from "@web/demos/ui/table-content";
+import contentSource from "@web/demos/ui/table-content.tsx?raw";
+import { TableFilterCompactDemo, TableFilterTagsDemo, TableFilterConditionsDemo, TableFilterNestedDemo } from "@web/demos/ui/table-filter-examples";
+import filterExamplesSource from "@web/demos/ui/table-filter-examples.tsx?raw";
+import { TableColumnControlsDemo } from "@web/demos/ui/table-column-controls";
+import columnControlsSource from "@web/demos/ui/table-column-controls.tsx?raw";
+import PeopleDemo from "@web/demos/ui/table-people";
+import EmptyDemo from "@web/demos/ui/table-empty";
+import OverflowDemo from "@web/demos/ui/table-overflow";
+import { TableVariantDemo } from "@web/demos/ui/table-variants";
+import { TableDensityDemo } from "@web/demos/ui/table-density";
+import FrozenRowsDemo, { TableErrorDemo, TableLoadingDemo } from "@web/demos/ui/table-states";
+import GroupedDemo from "@web/demos/ui/table-grouped";
+import SortingDemo from "@web/demos/ui/table-data";
+import ColumnsDemo from "@web/demos/ui/table-columns";
+import { TableResizableColumnsDemo, TableResizableRowsDemo, TableColumnWidthsDemo, TableFrozenEdgesDemo } from "@web/demos/ui/table-columns";
+import { TableSelectionDemo, TableActionsDemo, TableEditingDemo, TableAggregateDemo, TableDetailsDemo } from "@web/demos/ui/table-feature-examples";
+import peopleSource from "@web/demos/ui/table-people.tsx?raw";
+import emptySource from "@web/demos/ui/table-empty.tsx?raw";
+import overflowSource from "@web/demos/ui/table-overflow.tsx?raw";
+import variantsSource from "@web/demos/ui/table-variants.tsx?raw";
+import densitySource from "@web/demos/ui/table-density.tsx?raw";
+import statesSource from "@web/demos/ui/table-states.tsx?raw";
+import groupedSource from "@web/demos/ui/table-grouped.tsx?raw";
+import sortingSource from "@web/demos/ui/table-data.tsx?raw";
+import columnsSource from "@web/demos/ui/table-columns.tsx?raw";
+import featureSource from "@web/demos/ui/table-feature-examples.tsx?raw";
+
+import controlsSource from "@web/demos/ui/table-grid-controls.tsx?raw";
+import controlsCss from "@web/demos/ui/table-grid-controls.css?raw";
+import tableCss from "@/components/ui/table.css?raw";
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/table.json";
+
+## Preview [#preview]
+
+Search, filter, and manage knowledge sources. Status and recovery actions follow caller data.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="table-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="table-preview-1.css"><TableVariantDemo variant="outline" /></Preview>
+
+## Design guidance [#design]
+
+Use Table for read-only records, reports, and lists with ordinary table navigation, even when callers add sorting, selection, or row actions. Use [Data grid](/components/data-grid) when people need spreadsheet-style cell navigation, range selection, editing, or row reordering. For many columns, keep the table in its labelled horizontal scroll region and retain identifying columns where the data supports it; narrow screens do not make a wide table readable by shrinking every column. Use `layout="wrap"` when long non-leading text should reflow, or a separate narrow composition when readers need a small subset of columns. Table provides native table semantics; callers own row data, responsive choices, and interactive controls.
+
+### Keyboard and semantics [#accessibility]
+
+Give each table a programmatic accessible name and use `Table.Head` for column and row headers. The overflow wrapper is a keyboard-reachable labelled region. Sort, selection, expansion, and editing controls are real buttons, checkboxes, and inputs. `Table` does not add a grid role or keyboard model, so callers keep native table navigation and own row data/state.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Data table.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="table" />
+
+The registry installs Table, its CSS, shared ResizeGrip source/CSS, tokens, and TanStack Table 9.2.8. The source preview also composes Badge, Button, Checkbox, `InputGroup`, `DropdownMenu`, Popover, Select, Pagination, Field, and Input. Copy the local table-grid-filters.tsx and table-source-data.ts helpers shown below alongside table-sources.tsx. The people example uses Avatar, Pagination, and Select. Row action examples also use `DropdownMenu`. Split details composes a contained desktop Drawer and a responsive bottom Drawer, with Card and Checkbox. Filtering examples use Select, `TagGroup` and `TagItem`; rich column actions use `DropdownMenu` and Dialog. Numeric validation uses Tooltip. Install those library components when copying that preview.
+
+<Snippet variant="block" title="Install" icon={<Terminal size={16} />} sources={[{"id":"npm","label":"npm","value":"npm install @base-ui/react@1.8.0 @fontsource/ibm-plex-sans@5.3.0 lucide-react@0.561.0 clsx@2.1.1 tailwind-merge@3.0.2 class-variance-authority@0.7.1 @tanstack/react-table@9.2.8","language":"bash"},{"id":"pnpm","label":"pnpm","value":"pnpm add @base-ui/react@1.8.0 @fontsource/ibm-plex-sans@5.3.0 lucide-react@0.561.0 clsx@2.1.1 tailwind-merge@3.0.2 class-variance-authority@0.7.1 @tanstack/react-table@9.2.8","language":"bash"},{"id":"yarn","label":"yarn","value":"yarn add @base-ui/react@1.8.0 @fontsource/ibm-plex-sans@5.3.0 lucide-react@0.561.0 clsx@2.1.1 tailwind-merge@3.0.2 class-variance-authority@0.7.1 @tanstack/react-table@9.2.8","language":"bash"},{"id":"bun","label":"bun","value":"bun add @base-ui/react@1.8.0 @fontsource/ibm-plex-sans@5.3.0 lucide-react@0.561.0 clsx@2.1.1 tailwind-merge@3.0.2 class-variance-authority@0.7.1 @tanstack/react-table@9.2.8","language":"bash"}]} value={"npm install @base-ui/react@1.8.0 @fontsource/ibm-plex-sans@5.3.0 lucide-react@0.561.0 clsx@2.1.1 tailwind-merge@3.0.2 class-variance-authority@0.7.1 @tanstack/react-table@9.2.8"} language="bash" />
+
+<Snippet variant="block" title="Source files" icon={<Terminal size={16} />} value={"src/components/ui/table.tsx\nsrc/components/ui/table.css"} contentType="text" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Table } from \"@/components/ui/table\";\n\nexport function TableExample() {\n  return (\n    <Table aria-label=\"Projects\" tableProps={{ className: \"projects-table\" }}>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>Project</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        <Table.Row>\n          <Table.Cell>Northstar</Table.Cell>\n        </Table.Row>\n      </Table.Body>\n    </Table>\n  );\n}"} language="tsx" />
+
+For data-backed rendering, create the TanStack v9 instance in the caller and pass that instance to `Table.Data`:
+
+<CodeBlock code={"import { tableFeatures, useTable } from \"@tanstack/react-table\";\nimport { Table } from \"@/components/ui/table\";\n\nconst features = tableFeatures({});\nconst columns = [{ accessorKey: \"name\", header: \"Name\" }];\nconst data = [{ name: \"Northstar\" }];\n\nexport default function ProjectsTable() {\n  const table = useTable({ features, columns, data });\n  return (\n    <Table aria-label=\"Projects\">\n      <Table.Data table={table} />\n    </Table>\n  );\n}"} language="tsx" />
+
+
+`Table` keeps data and feature state in the caller. Native props on `Table` target the labelled, keyboard-reachable overflow region; pass native `<table>` attributes and its ref through `tableProps`. Use `alignment="numeric"` for numbers and explicit `pinned="left"` or `pinned="right"` on native parts. `headerHeight`, `rowHeight`, and `cellPaddingInline` adjust a composition without repair CSS. For data-backed tables, pass a typed TanStack v9 instance to `Table.Data`; TanStack owns sorting, filters, pagination, visibility, selection, grouping, and row models.
+
+`Table.Data` accepts `getRowProps`, `getHeaderProps`, and `getCellProps` callbacks. Each receives its TanStack row, header, or cell and returns native part attributes and handlers. Column metadata supplies alignment; TanStack sizing and pinning supply cell geometry.
+
+## Structures [#structure]
+
+<Structure items={[{"id":"table-root","label":"Table.Root","code":true,"children":[{"id":"table-caption","label":"Table.Caption (optional)","code":true},{"id":"table-header","label":"Table.Header (optional)","code":true,"children":[{"id":"table-header-row","label":"Table.Row","code":true,"children":[{"id":"table-head","label":"Table.Head","code":true,"children":[{"id":"table-resize-header","label":"Table.ResizeHandle (optional)","code":true}]}]}]},{"id":"table-body","label":"Table.Body","code":true,"children":[{"id":"table-row","label":"Table.Row","code":true,"children":[{"id":"table-cell","label":"Table.Cell","code":true,"children":[{"id":"table-resize-cell","label":"Table.ResizeHandle (optional)","code":true}]}]},{"id":"table-empty","label":"Table.EmptyRow (optional)","code":true}]},{"id":"table-footer","label":"Table.Footer (optional)","code":true,"children":[{"id":"table-footer-row","label":"Table.Row","code":true,"children":[{"id":"table-footer-cell","label":"Table.Cell","code":true}]}]}]}]} label="Table composition" />
+
+Use `Table.Data` as an alternate data-backed body inside `Table.Root`; it creates the header, body, rows, and cells from a caller-created TanStack table instance.
+
+## Examples [#examples]
+
+Start with [Basic usage](#usage) for the smallest semantic table. These examples then cover presentation, data interaction, layout, and states.
+
+### Appearance and density [#appearance-density]
+
+#### Ghost [#ghost]
+
+Use row dividers for a quiet list.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="table-ghost-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="table-ghost-2.css"><TableVariantDemo variant="ghost" /></Preview>
+
+#### Outline [#outline]
+
+Use a bounded surface when the table stands alone.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="table-outline-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="table-outline-3.css"><TableVariantDemo variant="outline" /></Preview>
+
+#### Zebra [#zebra]
+
+Use alternating surfaces to follow adjacent rows.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="table-zebra-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="table-zebra-4.css"><TableVariantDemo variant="zebra" /></Preview>
+
+#### Dense [#dense]
+
+Use compact spacing for short values.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="table-dense-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="table-dense-5.css"><TableDensityDemo density="dense" /></Preview>
+
+#### Table default density [#default-density]
+
+Use standard spacing for everyday lists.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="table-table-default-density-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="table-table-default-density-6.css"><TableDensityDemo density="default" /></Preview>
+
+#### Relaxed [#relaxed]
+
+Use extra space when each row needs more attention.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="table-relaxed-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="table-relaxed-7.css"><TableDensityDemo density="relaxed" /></Preview>
+
+### Sorting and filtering [#sorting-filtering-selection]
+
+#### Sorting [#sorting]
+
+Sort from the relevant column heading. TanStack v9 owns sort state and sorted row models.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="table-sorting-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="table-sorting-8.css"><SortingDemo /></Preview>
+
+#### Search and filtering [#filter]
+
+The search field filters names, emails, roles, teams, locations, and status values. The result count follows the filtered rows.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="table-search-and-filtering-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="table-search-and-filtering-9.css"><PeopleDemo /></Preview>
+
+#### Compact filter count [#filter-count]
+
+Show the number of applied attribute filters in the trigger. Each attribute can contain more than one value. Copy the shared filter helper below with these examples.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="table-compact-filter-count-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="table-compact-filter-count-10.css"><TableFilterCompactDemo /></Preview>
+
+#### Separate applied filters [#filter-tags]
+
+Keep compact removable conditions to the right of the Filter trigger. The trigger stays fixed while the single chip row scrolls horizontally, including on mobile. All filter examples use the same nested multi-select picker. Values within one attribute match any value; different attributes must all match.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="table-separate-applied-filters-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="table-separate-applied-filters-11.css"><TableFilterTagsDemo /></Preview>
+
+#### Integrated sort and filters [#filter-conditions]
+
+Keep sort, field, operator and values together. Changes apply immediately in this example. Each condition can be changed or removed. The caller owns predicate and sort state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="table-integrated-sort-and-filters-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="table-integrated-sort-and-filters-12.css"><TableFilterConditionsDemo /></Preview>
+
+#### Nested filter picker [#filter-nested]
+
+Open an attribute to select multiple values. Each selection updates the rows immediately. A small badge sits before the submenu chevron. Closing the picker keeps its selections; Clear filters removes them.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="table-nested-filter-picker-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="table-nested-filter-picker-13.css"><TableFilterNestedDemo /></Preview>
+
+#### Column actions [#column-actions]
+
+Use one menu when a column supports several actions. Sort, move, rename and hide update caller-owned columns. Restore hidden columns from Columns.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="table-column-actions-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="table-column-actions-14.css"><TableColumnControlsDemo /></Preview>
+
+### Selection and row actions [#selection-actions]
+
+#### Selection [#selection]
+
+Use the header checkbox to select all rows. Each row checkbox updates the same TanStack state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="table-selection-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="table-selection-15.css"><TableSelectionDemo /></Preview>
+
+#### Checked page scope [#page-selection]
+
+The header checkbox selects this page. Assign owner updates only the checked records; opening row details elsewhere does not check a row.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="table-checked-page-scope-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="table-checked-page-scope-16.css"><TablePageSelectionDemo /></Preview>
+
+#### Row actions [#row-actions]
+
+Keep actions in caller-owned cells and announce the selected row details.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="table-row-actions-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="table-row-actions-17.css"><TableActionsDemo /></Preview>
+
+#### Split details [#details]
+
+Inspect an account while keeping its identity visible. The recipe keeps Company and Primary contact by default; `retainedColumnCount` changes the number of retained business columns. The checkbox column is separate. A trailing chevron opens a contained Drawer. A 16px gap separates it from the retained table. The Drawer fills the released column space and stays inside the original table height. Small windows use a bottom Drawer. Checked and open-record states use the same inset bounds as hover, with separate fill and outline. Closing returns focus to the record trigger. Filtering that record away closes its details.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="table-split-details-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="table-split-details-18.css"><TableDetailsDemo /></Preview>
+
+#### Toolbar [#toolbar]
+
+Compose search and its result count without inventing a separate table engine.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="table-toolbar-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="table-toolbar-19.css"><TableToolbarDemo /></Preview>
+
+### Layout and frozen regions [#layout-frozen]
+
+#### Column resizing [#column-resizing]
+
+Drag a column boundary or focus its handle and use the arrow keys to adjust its width. The active boundary becomes a one-pixel dashed guide. Enter commits a keyboard resize; Escape restores its starting width.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} maxWidth="wide" code={DOC_EXAMPLES["preview-20"].code} filename="table-column-resizing-20.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="table-column-resizing-20.css"><TableResizableColumnsDemo /></Preview>
+
+#### Row resizing [#row-resizing]
+
+Drag a row’s lower handle to adjust its height. The dashed guide marks the active edge; the caller keeps the chosen height.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} maxWidth="wide" code={DOC_EXAMPLES["preview-21"].code} filename="table-row-resizing-21.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="table-row-resizing-21.css"><TableResizableRowsDemo /></Preview>
+
+#### Column widths [#column-widths]
+
+Use `meta.widthMode: "fit"` for content width and `"fill"` for remaining space. The first visible data column fills by default; other columns fit. Selection and action columns stay compact. Authored TanStack `size` and sizing state take precedence, and keep frozen or resizable offsets exact.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-22"].sourcePath} assetsHref={DOC_EXAMPLES["preview-22"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-22"].code} filename="table-column-widths-22.jsx" cssCode={DOC_EXAMPLES["preview-22"].css} cssFilename="table-column-widths-22.css"><TableColumnWidthsDemo /></Preview>
+
+#### Column visibility and frozen columns [#columns]
+
+Use TanStack column visibility, sizing, and pinning features. `Table.Data` uses the instance's column sizing offsets for multiple frozen columns. The scroll boundary stays visible around the native table.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-23"].sourcePath} assetsHref={DOC_EXAMPLES["preview-23"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-23"].code} filename="table-column-visibility-and-frozen-columns-23.jsx" cssCode={DOC_EXAMPLES["preview-23"].css} cssFilename="table-column-visibility-and-frozen-columns-23.css"><ColumnsDemo /></Preview>
+
+#### Frozen edges [#frozen-edges]
+
+Keep both identifying and numeric columns at their logical edges. Pinning suspends when it would hide the remaining columns.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-24"].sourcePath} assetsHref={DOC_EXAMPLES["preview-24"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-24"].code} filename="table-frozen-edges-24.jsx" cssCode={DOC_EXAMPLES["preview-24"].css} cssFilename="table-frozen-edges-24.css"><TableFrozenEdgesDemo /></Preview>
+
+#### Frozen rows [#frozen-rows]
+
+Keep a header or edge row visible while the native table scrolls.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-25"].sourcePath} assetsHref={DOC_EXAMPLES["preview-25"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-25"].code} filename="table-frozen-rows-25.jsx" cssCode={DOC_EXAMPLES["preview-25"].css} cssFilename="table-frozen-rows-25.css"><FrozenRowsDemo /></Preview>
+
+#### Stacked cells [#stacked]
+
+Compose project identity, supporting text, avatars, and tags inside ordinary cells.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-26"].sourcePath} assetsHref={DOC_EXAMPLES["preview-26"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-26"].code} filename="table-stacked-cells-26.jsx" cssCode={DOC_EXAMPLES["preview-26"].css} cssFilename="table-stacked-cells-26.css"><TableStackedDemo /></Preview>
+
+#### Grouped rows [#grouped]
+
+Group labels use muted text on a subtle surface. Members start to the left of the group label and retain their normal body text. The disclosure button exposes `aria-expanded`, and the caller owns expansion.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-27"].sourcePath} assetsHref={DOC_EXAMPLES["preview-27"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-27"].code} filename="table-grouped-rows-27.jsx" cssCode={DOC_EXAMPLES["preview-27"].css} cssFilename="table-grouped-rows-27.css"><GroupedDemo /></Preview>
+
+#### Tree rows [#tree]
+
+Tree parents are data rows with the same text style as their children. The caller owns expansion. The trigger has no retained open background by default in this recipe; `expandedBackground` can opt in.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-28"].sourcePath} assetsHref={DOC_EXAMPLES["preview-28"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-28"].code} filename="table-tree-rows-28.jsx" cssCode={DOC_EXAMPLES["preview-28"].css} cssFilename="table-tree-rows-28.css"><TableTreeDemo /></Preview>
+
+#### Trailing tree disclosure [#tree-trailing]
+
+Keep the disclosure immediately after its label with a 4px gap. Leading connectors use the same 20px lane as the leading-tree disclosure. A nested connector starts at the parent label. Nested parents have their own inline trailing disclosure.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-29"].sourcePath} assetsHref={DOC_EXAMPLES["preview-29"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-29"].code} filename="table-trailing-tree-disclosure-29.jsx" cssCode={DOC_EXAMPLES["preview-29"].css} cssFilename="table-trailing-tree-disclosure-29.css"><TableTreeTrailingDemo /></Preview>
+
+#### Aggregate footer [#footer]
+
+Use a semantic footer for a derived total. The caller owns the aggregate calculation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-30"].sourcePath} assetsHref={DOC_EXAMPLES["preview-30"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-30"].code} filename="table-aggregate-footer-30.jsx" cssCode={DOC_EXAMPLES["preview-30"].css} cssFilename="table-aggregate-footer-30.css"><TableAggregateDemo /></Preview>
+
+### Pagination [#pagination-modes]
+
+#### Pagination and page size [#pagination]
+
+Choose a page size and keep the visible range and total count accurate.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-31"].sourcePath} assetsHref={DOC_EXAMPLES["preview-31"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-31"].code} filename="table-pagination-and-page-size-31.jsx" cssCode={DOC_EXAMPLES["preview-31"].css} cssFilename="table-pagination-and-page-size-31.css"><PeopleDemo /></Preview>
+
+#### Cursor pagination [#cursor-pagination]
+
+Previous and Next follow available cursors without inventing a total or a last-page action. This local fixture keeps a known ordinal and simulates a short request.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-32"].sourcePath} assetsHref={DOC_EXAMPLES["preview-32"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-32"].code} filename="table-cursor-pagination-32.jsx" cssCode={DOC_EXAMPLES["preview-32"].css} cssFilename="table-cursor-pagination-32.css"><CursorDemo /></Preview>
+
+### Cell editing [#editing-states]
+
+#### Editable text cells [#editing]
+
+Use caller-owned cell renderers and update row data through the application state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-33"].sourcePath} assetsHref={DOC_EXAMPLES["preview-33"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-33"].code} filename="table-editable-text-cells-33.jsx" cssCode={DOC_EXAMPLES["preview-33"].css} cssFilename="table-editable-text-cells-33.css"><TableEditingDemo /></Preview>
+
+#### Numeric editing [#numeric-editing]
+
+Click an Hours cell or press Enter. Invalid drafts retain the saved value and page total. Enter commits a valid value; Escape cancels.
+
+The error icon floats 8px from the cell's trailing edge. It uses the same help cursor as Grid validation, with detail on hover or focus. It adds no permanent icon slot or validation row.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-34"].sourcePath} assetsHref={DOC_EXAMPLES["preview-34"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-34"].code} filename="table-numeric-editing-34.jsx" cssCode={DOC_EXAMPLES["preview-34"].css} cssFilename="table-numeric-editing-34.css"><TableHoursEditingDemo /></Preview>
+
+### Long and narrow content [#content-boundaries]
+
+#### Long content [#long-content]
+
+Let the caller's identifying content wrap inside its cell. Rows grow to preserve the complete description.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-35"].sourcePath} assetsHref={DOC_EXAMPLES["preview-35"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-35"].code} filename="table-long-content-35.jsx" cssCode={DOC_EXAMPLES["preview-35"].css} cssFilename="table-long-content-35.css"><TableStackedDemo long /></Preview>
+
+#### Retained labels [#narrow]
+
+Keep labels with their values in a narrow caller composition. Pagination uses actual rows.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-36"].sourcePath} assetsHref={DOC_EXAMPLES["preview-36"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-36"].code} filename="table-retained-labels-36.jsx" cssCode={DOC_EXAMPLES["preview-36"].css} cssFilename="table-retained-labels-36.css"><TableNarrowDemo /></Preview>
+
+#### More columns [#more-columns]
+
+Long content stays in a keyboard reachable scroll region.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-37"].sourcePath} assetsHref={DOC_EXAMPLES["preview-37"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-37"].code} filename="table-more-columns-37.jsx" cssCode={DOC_EXAMPLES["preview-37"].css} cssFilename="table-more-columns-37.css"><OverflowDemo /></Preview>
+
+#### Wrapping [#wrapping]
+
+Keep the identifying column intact while long descriptions and URLs wrap.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-38"].sourcePath} assetsHref={DOC_EXAMPLES["preview-38"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-38"].code} filename="table-wrapping-38.jsx" cssCode={DOC_EXAMPLES["preview-38"].css} cssFilename="table-wrapping-38.css"><TableWrappingDemo /></Preview>
+
+### Loading, empty, and error [#loading-empty-error]
+
+#### Loading [#loading]
+
+Expose pending state with aria-busy and skeleton rows. Do not show a false zero total.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-39"].sourcePath} assetsHref={DOC_EXAMPLES["preview-39"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-39"].code} filename="table-loading-39.jsx" cssCode={DOC_EXAMPLES["preview-39"].css} cssFilename="table-loading-39.css"><TableLoadingDemo /></Preview>
+
+#### Empty [#empty]
+
+Place an empty row inside the table body.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-40"].sourcePath} assetsHref={DOC_EXAMPLES["preview-40"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-40"].code} filename="table-empty-40.jsx" cssCode={DOC_EXAMPLES["preview-40"].css} cssFilename="table-empty-40.css"><EmptyDemo /></Preview>
+
+#### Error [#error]
+
+Expose a failed load as an alert. The caller owns retry behavior.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-41"].sourcePath} assetsHref={DOC_EXAMPLES["preview-41"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-41"].code} filename="table-error-41.jsx" cssCode={DOC_EXAMPLES["preview-41"].css} cssFilename="table-error-41.css"><TableErrorDemo /></Preview>
+
+#### Applied filters and zero matches [#applied-filters]
+
+The popover edits a draft. Apply commits it; removing Status preserves the Source predicate. Search, sort and filter changes reset the local page and checked scope.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-42"].sourcePath} assetsHref={DOC_EXAMPLES["preview-42"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-42"].code} filename="table-applied-filters-and-zero-matches-42.jsx" cssCode={DOC_EXAMPLES["preview-42"].css} cssFilename="table-applied-filters-and-zero-matches-42.css"><TableFilterEmptyDemo /></Preview>
+
+#### Retained results after a failed request [#refresh-error]
+
+A refresh failure retains the last good rows and timestamp. Retry clears the warning after the local fixture finishes. A cursor request failure likewise preserves the current page and retries that request.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-43"].sourcePath} assetsHref={DOC_EXAMPLES["preview-43"].assetsHref} exampleLabel="Page refresh failure" maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-43"].code} filename="table-retained-results-after-a-failed-request-43.jsx" cssCode={DOC_EXAMPLES["preview-43"].css} cssFilename="table-retained-results-after-a-failed-request-43.css"><TableRefreshErrorDemo /></Preview>
+
+<Preview sourcePath={DOC_EXAMPLES["preview-44"].sourcePath} assetsHref={DOC_EXAMPLES["preview-44"].assetsHref} exampleLabel="Cursor request failure" maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-44"].code} filename="table-retained-results-after-a-failed-request-44.jsx" cssCode={DOC_EXAMPLES["preview-44"].css} cssFilename="table-retained-results-after-a-failed-request-44.css"><TableCursorErrorDemo /></Preview>
+
+#### Single-line tags [#single-line-tags]
+
+Keep tags on one line. BadgeGroup shows a +N counter for tags that do not fit; open the counter to read them.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-45"].sourcePath} assetsHref={DOC_EXAMPLES["preview-45"].assetsHref} code={DOC_EXAMPLES["preview-45"].code} filename="table-single-line-tags-45.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-45"].css} cssFilename="table-single-line-tags-45.css" maxWidth="wide"><TableStackedDemo overflowTags /></Preview>
+
+### Local data and filter helpers [#source-helpers]
+
+Copy these files next to the source and cursor examples. They hold fixture data and caller-owned filter state; they are not public Table APIs or remote data services.
+
+<Snippet variant="block" title="table-source-data.ts" language="typescript" value={sourceData} />
+
+<Snippet variant="block" title="table-grid-filters.tsx" language="tsx" value={filtersSource} />
+
+<Snippet variant="block" title="table-grid-controls.tsx" language="tsx" value={controlsSource} />
+
+<Snippet variant="block" title="table-grid-controls.css" language="css" value={controlsCss} />
+
+### Workflow recipes [#workflow-recipes]
+
+[Source management](/docs/blocks#table-preview)
+
+## API reference [#api]
+
+<ApiTable rows={[{"name":"variant","type":"TableVariant = \"ghost\" | \"outline\" | \"zebra\"","description":"Defaults to ghost. Selects the row surface treatment."},{"name":"density","type":"TableDensity = \"dense\" | \"default\" | \"relaxed\"","description":"Defaults to default. Uses 32px, 40px, or 52px body row height."},{"name":"layout","type":"TableLayout = \"scroll\" | \"wrap\"","description":"Defaults to scroll. Wrap lets long non-leading cells reflow."},{"name":"headerHeight / rowHeight / cellPaddingInline","type":"number | string | undefined","description":"Optional per-composition sizing. Defaults are 40px header, 40px rows, and 16px horizontal inset."},{"name":"headerFontSize / headerFontWeight","type":"number | string / number | undefined","description":"Optional heading typography. Defaults are 12px and regular weight. Body text stays regular14px."},{"name":"tableProps","type":"React.ComponentPropsWithRef<\"table\">","description":"Native table attributes, class, style, children, and ref target the inner table."},{"name":"Table.Data table","type":"ReactTable<TFeatures, TData>","description":"Caller-created TanStack v9 React table instance; narrow useTable state selectors are supported. Caller owns data, column definitions, features, controlled state, and controls."},{"name":"Table.Data showFooter / emptyContent","type":"boolean / React.ReactNode","description":"Defaults to false and \"No rows to show.\". Renders footer groups or an empty row spanning visible columns."},{"name":"Table.Head/Table.Cell alignment","type":"TableAlignment | undefined","description":"Numeric alignment uses end alignment and tabular numerals."},{"name":"Table.Head/Table.Cell pinned","type":"TablePinned | undefined","description":"Pins a cell to the logical scroll edge. `pinnedOffset` overrides the computed static offset."},{"name":"TableColumnMeta.widthMode / Table.Head widthMode","type":"TableColumnWidthMode = \"fit\" | \"fill\"","description":"First visible data column fills by default; other columns fit. Explicit TanStack numeric sizes take precedence. Native markup defaults to its first column filling."},{"name":"Table.Row selected","type":"boolean | undefined","description":"Exposes checkbox selection with a persistent secondary surface. It is independent of detail focus."},{"name":"Table.Row focused","type":"boolean | undefined","description":"Outlines the row whose details are open without changing checkbox selection."},{"name":"Table.Row height","type":"number | string | undefined","description":"Optional row height. The caller owns row data and any persisted size."},{"name":"Table.Row frozen / frozenOffset","type":"\"top\" | \"bottom\" / number | undefined","description":"Optionally freezes a row at the top or bottom edge with a pixel offset. Native pinned props remain available for cells."},{"name":"Table.ResizeHandle axis / value / min / max / step / onValueChange","type":"\"column\" | \"row\" / number / number? / number? / number? / (value: number) => void","description":"Controlled resize separator. Defaults: column 40–1200px, row 32–240px, and 8px step. The caller owns saved sizes; TanStack owns column sizing."},{"name":"Table.Row hover","type":"boolean | undefined","description":"Defaults to true. Set false to disable the row hover treatment."},{"name":"className","type":"string | undefined","description":"Sets class name on the overflow wrapper."},{"name":"tabIndex / role / aria-label / aria-labelledby","type":"number / string / string | undefined","description":"Configure the keyboard scroll region. A supplied aria-labelledby takes priority over the generic Table label."}]} caption="Table properties" />
+

@@ -1,0 +1,25 @@
+.ui-graph-edge-path{--graph-edge-color:var(--border);stroke:var(--graph-edge-color);stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ui-graph-edge-path[data-line="dashed"]{stroke-dasharray:5 4}
+.ui-graph-edge-path[data-line="dotted"]{stroke-dasharray:2 4}
+.ui-graph-edge-path[data-type="text"]{--graph-edge-color:light-dark(var(--color-data-indigo-strong),var(--color-data-indigo))}
+.ui-graph-edge-path[data-type="image"]{--graph-edge-color:light-dark(var(--color-data-emerald-strong),var(--color-data-emerald))}
+.ui-graph-edge-path[data-type="model"]{--graph-edge-color:light-dark(var(--color-data-sky-strong),var(--color-data-sky))}
+.ui-graph-edge-path[data-type="audio"],.ui-graph-edge-path[data-type="music"]{--graph-edge-color:light-dark(var(--color-data-amber-strong),var(--color-data-amber))}
+.ui-graph-edge-path[data-type="video"]{--graph-edge-color:light-dark(var(--color-data-rose-strong),var(--color-data-rose))}
+.ui-graph-edge-path[data-status="success"]{--graph-edge-color:var(--color-success)}
+.ui-graph-edge-path[data-status="error"]{--graph-edge-color:var(--destructive)}
+.ui-graph-edge-path[data-selected]{stroke:color-mix(in srgb,var(--graph-edge-color),var(--foreground) 40%)}
+@media(hover:hover) and (pointer:fine){.ui-graph-edge-path:hover{stroke:color-mix(in srgb,var(--graph-edge-color),var(--foreground) 40%)}}
+.ui-graph-edge-path[data-status="running"][data-flow="dash"]{stroke:var(--foreground);stroke-dasharray:8 8;animation:ui-graph-edge-flow 1200ms linear infinite}
+@keyframes ui-graph-edge-flow{to{stroke-dashoffset:-16}}
+.ui-graph-edge-path__pulse,.ui-graph-edge-path__pulse-glow{stroke-dashoffset:0;stroke-linecap:round;vector-effect:non-scaling-stroke;animation:ui-graph-edge-travel 1800ms linear infinite}
+.ui-graph-edge-path__pulse{opacity:1}
+.ui-graph-edge-path__pulse-glow{opacity:.4}
+@keyframes ui-graph-edge-travel{to{stroke-dashoffset:-100}}
+@media(prefers-reduced-motion:reduce){.ui-graph-edge-path[data-status="running"],.ui-graph-edge-path__pulse,.ui-graph-edge-path__pulse-glow{animation:none}}
+@media print{.ui-graph-edge-path[data-status="running"],.ui-graph-edge-path__pulse,.ui-graph-edge-path__pulse-glow{animation:none}}
+
+.ui-node-path-action-host{overflow:visible;pointer-events:none}
+.ui-node-path-action{display:flex;align-items:center;justify-content:center;width:44px;height:44px;pointer-events:none}
+.ui-node-path-action>.ui-button.ui-button{position:relative;align-self:center;width:24px;height:16px;min-height:16px;padding:0;overflow:visible;touch-action:manipulation;-webkit-user-select:none;user-select:none;pointer-events:auto}
+.ui-node-path-action>.ui-button::before{content:"";position:absolute;inset:-14px -10px}

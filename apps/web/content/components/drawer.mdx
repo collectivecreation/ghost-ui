@@ -1,0 +1,226 @@
+---
+title: "Drawer"
+lede: "Show a task in a panel that opens from a page edge."
+crumb: "Drawer"
+description: "Show a task in a panel that opens from a page edge."
+---
+
+import Demo, {ResponsivePresentationDemo, FullOverlayDemo, BackdropAppearanceDemo} from "@web/demos/library/drawer";
+import FilterDemo from "@web/demos/library/drawer-filters";
+import { StateDemo, TopPlacementDemo, OptionalGripDemo, NestedDemo, SnapDemo, IndentDemo, NonModalDemo, MobileNavigationDemo, SwipeOpenDemo, KeyboardDraftDemo, CloseConfirmationDemo, ActionSheetDemo, DetachedDemo, ResponsiveDemo } from "@web/demos/library/drawer-variants";
+import drawerSource from "@web/demos/library/drawer.tsx?raw";
+import variantsSource from "@web/demos/library/drawer-variants.tsx?raw";
+import filtersSource from "@web/demos/library/drawer-filters.tsx?raw";
+import drawerCss from "@/components/ui/drawer.css?raw";
+import demoCss from "@web/demos/library/drawer-demo.css?raw";
+import sharedCss from "@/components/ui/foundation.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/drawer.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="drawer-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="drawer-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use a drawer to create an object, apply filters, open workspace navigation, inspect details, or review a collection while keeping the current page in view. Placement, size, and modality are separate choices. Use a title that names the task, or an accessible Popup label for a button-only action sheet. Add a description only when it helps the user complete that task. Backdrop dims by default; set `dimmed={false}` to keep modal behavior with a transparent scrim. For a non-modal drawer, omit the Backdrop so the page stays interactive.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Sheet, Slide-over.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+Install Drawer. The examples also compose Button, `ButtonGroup`, Field, Input, `InputGroup`, Item, Combobox, `DatePicker`, Textarea, Select, `AlertDialog`, Skeleton, Conversation, Message, and Composer. Install those owners when you copy an example; campaign data and state stay in the caller.
+
+<RegistryInstall item="drawer" />
+
+
+## Basic usage [#usage]
+
+Give Popup an accessible name through Title or `aria-label`. Top and bottom drawers include a grip; set `grip={false}` on Popup to hide it. The composition below separates the header, scrolling body and actions.
+
+<CodeBlock code={"import { Button } from \"@/components/ui/button\";\nimport { Drawer } from \"@/components/ui/drawer\";\n\nexport function DrawerExample() {\n  return (\n    <Drawer.Root>\n      <Drawer.Trigger render={<Button variant=\"outline\" />}>\n        Source details\n      </Drawer.Trigger>\n      <Drawer.Portal>\n        <Drawer.Viewport>\n          <Drawer.Backdrop />\n          <Drawer.Popup>\n            <Drawer.Content>\n              <Drawer.Header>\n                <Drawer.Title>Trailpack launch brief</Drawer.Title>\n              </Drawer.Header>\n              <Drawer.Core>\n                <p>\n                  Create the Fieldwork launch copy from the approved product\n                  facts.\n                </p>\n              </Drawer.Core>\n              <Drawer.Footer>\n                <Drawer.Close render={<Button variant=\"solid\" />}>\n                  Done\n                </Drawer.Close>\n              </Drawer.Footer>\n            </Drawer.Content>\n          </Drawer.Popup>\n        </Drawer.Viewport>\n      </Drawer.Portal>\n    </Drawer.Root>\n  );\n}"} language="tsx" />
+
+## Structures [#structures]
+
+`Drawer.Provider` can wrap related roots when coordinating nested drawers. It is outside the individual `Drawer.Root` composition.
+
+`Drawer.Root` owns open state and modal behavior. `Drawer.Trigger` opens it. `Drawer.Portal` places the overlay outside the page layout. `Drawer.Viewport` owns placement and the screen-edge gap; it contains `Drawer.Backdrop` for modal use and `Drawer.Popup`. Add one `Drawer.Content` inside Popup. Top and bottom Popups include a grip by default; `grip={false}` disables it. Bottom Header owns the grip, while top Footer owns it. Add `Drawer.Grip` inside a region for an optional side grip or to customize its native attributes/ref. Its transparent surface shows the region background. Keep it in Header or Footer so Base UI can own the native gesture. Side drawers inset all three regions together along the opening edge. All three regions share the Dialog and `AlertDialog` spacing rules: 16px outer insets, 16px between Header and Core, and 16px before the footer separator. Footer has its own 16px padding. Compose `Drawer.Header` for the title, optional description, and close control; `Drawer.Core` owns padded, scrollable task content; and `Drawer.Footer` holds stacked full-width actions, with the primary action first. Side drawers pin the footer while the Core scrolls. Top and bottom drawers hug their content until the available height requires Core scrolling. `Drawer.Close` can wrap a canonical Button or IconButton.
+
+Nested `Drawer.Root` instances belong inside the parent Content; the examples place the child Trigger in the parent Footer as its primary CTA. Base UI keeps the parent mounted and restores focus when the child closes. Its native nested depth and frontmost-height values drive the stacked presentation. `Drawer.VirtualKeyboardProvider` manages keyboard-aware focus and scroll for form drawers. `Drawer.SwipeArea` can open a drawer by touch; always keep a visible trigger as an alternative. `Drawer.IndentBackground` and `Drawer.Indent` are an opt-in page treatment. They do not constrain a portal. For a contained panel, pass the positioned scene element to `Drawer.Portal container={scene}` and add `ui-drawer-viewport--contained` to its Viewport. The inset example keeps its backdrop and drawer inside that scene; its non-modal state leaves the rest of this page available.
+
+<Structure items={[{ id: "drawer-root", label: "Drawer.Root", code: true, children: [
+  { id: "drawer-trigger", label: "Drawer.Trigger", code: true },
+  { id: "drawer-portal", label: "Drawer.Portal", code: true, children: [
+    { id: "drawer-viewport", label: "Drawer.Viewport", code: true, children: [
+      { id: "drawer-backdrop", label: "Drawer.Backdrop", code: true },
+      { id: "drawer-popup", label: "Drawer.Popup", code: true, children: [
+        { id: "drawer-content", label: "Drawer.Content", code: true, children: [
+          { id: "drawer-header", label: "Drawer.Header", code: true, children: [
+            { id: "drawer-handle", label: "Drawer.Grip (optional)", code: true },
+            { id: "drawer-title", label: "Drawer.Title", code: true },
+            { id: "drawer-description", label: "Drawer.Description (optional)", code: true },
+            { id: "drawer-close", label: "Drawer.Close", code: true },
+          ] },
+          { id: "drawer-core", label: "Drawer.Core", code: true },
+          { id: "drawer-footer", label: "Drawer.Footer (optional)", code: true },
+        ] },
+      ] },
+    ] },
+  ] },
+] }]} label="Drawer composition" />
+
+## Examples [#examples]
+
+Placement, modality, Grip, snap points, and content are independent choices. Each example combines these properties for a task; campaign data and state belong to the caller.
+
+For a bottom drawer with search results, set `search` on `Drawer.Root`. When `snapPoints` is omitted, it supplies `[0.7]` and starts at `0.7` (70% of the available height). Supplying `snapPoints` disables this automatic point; the caller then owns the snap configuration. Put results in `Drawer.Core` so the list scrolls inside the drawer.
+
+| Property | Example | Owner or state |
+| --- | --- | --- |
+| Placement | Left navigation, right filters, top saved prompts, bottom source details | Caller content and `swipeDirection` |
+| Grip | Default top/bottom and optional left/right grips | Header or Footer region |
+| Snap points | Compact and expanded image collection | Base UI gesture and snap state |
+| Containment | Indented source details | Local portal container |
+| Modality | Non-modal assistant and modal task drawers | `modal` and Backdrop |
+
+### Placement [#placement]
+
+The swipe direction matches the edge where each drawer opens. The right, left, top, and bottom previews use independent content and state. Navigation uses canonical Button controls. Base UI owns Drawer gesture and snap state; each caller owns collection changes such as adding and removing images.
+
+#### Right · Task filters [#task-filters]
+
+Filter campaign tasks by search, status, assignee, due date, and priority. Apply updates the results. Cancel keeps the applied filters. Reset edits the draft back to its defaults.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="drawer-right-task-filters-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="drawer-right-task-filters-2.css"><FilterDemo /></Preview>
+
+#### Left · Navigation [#navigation]
+
+Open workspace sections and recent campaigns. Canonical Button controls use fixed icon lanes, mark the current destination, close the drawer, and retain the current destination. This example uses a 280px panel.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="drawer-left-navigation-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="drawer-left-navigation-3.css"><MobileNavigationDemo /></Preview>
+
+#### Top · Saved prompts [#saved-prompts]
+
+Select one of three saved instructions and insert it into the read-only preview. Cancel and Close keep the previous inserted text.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="drawer-top-saved-prompts-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="drawer-top-saved-prompts-4.css"><TopPlacementDemo /></Preview>
+
+#### Bottom · Controlled source [#controlled-state]
+
+Open the full launch brief, then show its contents in the page. This is a controlled bottom drawer with local result state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="drawer-bottom-controlled-source-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="drawer-bottom-controlled-source-5.css"><StateDemo side="bottom" /></Preview>
+
+### Optional grip [#optional-grip]
+
+Top and bottom drawers include a grip by default. Bottom drawers place it in Header; top drawers place it in Footer. Side grips are optional. Set `grip={false}` on Popup to hide the default. Keep a custom Grip inside Header or Footer so Base UI owns dragging while Core text remains selectable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="drawer-optional-grip-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="drawer-optional-grip-6.css"><OptionalGripDemo /></Preview>
+
+### Snap points [#snap-points]
+
+Keep this non-modal image collection open while browsing. Its count, order, and contents update together. The Core grows between the header and pinned footer, which stays at the visible bottom. Base UI owns Drawer gesture and snap state; the caller owns adding and removing images. Use in campaign carries the current selection into the page. Images are local example assets.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="drawer-snap-points-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="drawer-snap-points-7.css"><SnapDemo /></Preview>
+
+### Nested drawers [#nested-settings]
+
+Each placement opens four levels: Preferences → Security settings → Session settings → Trusted device. The full-width footer action opens the next level. Back closes one level and restores the previous panel. Top and bottom keep an 8px parent strip.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="drawer-nested-drawers-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="drawer-nested-drawers-8.css"><NestedDemo /></Preview>
+
+### Indented page [#indent]
+
+The contained portal shows source file facts and one Done action. Its short content leaves the page indent visible around the sheet.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="drawer-indented-page-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="drawer-indented-page-9.css"><IndentDemo /></Preview>
+
+### Modality and related behavior [#modality]
+
+#### Non-modal assistant [#non-modal]
+
+Edit the email while chatting in a non-modal side drawer. Conversation owns the message list and Composer accepts revision requests. Replies are deterministic local demo responses; no AI service is connected. The drawer has no Footer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="drawer-non-modal-assistant-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="drawer-non-modal-assistant-10.css"><NonModalDemo /></Preview>
+
+#### Keyboard-aware draft [#keyboard-aware-draft]
+
+The virtual keyboard provider keeps the focused field and action in reach.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="drawer-keyboard-aware-draft-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="drawer-keyboard-aware-draft-11.css"><KeyboardDraftDemo /></Preview>
+
+#### Swipe to open [#swipe-to-open]
+
+The edge gesture has a visible button alternative.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="drawer-swipe-to-open-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="drawer-swipe-to-open-12.css"><SwipeOpenDemo /></Preview>
+
+#### Unsaved changes [#close-confirmation]
+
+Saving keeps the text in the saved result. Discard clears it. Keep editing retains the input.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="drawer-unsaved-changes-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="drawer-unsaved-changes-13.css"><CloseConfirmationDemo /></Preview>
+
+#### Action sheet [#action-sheet]
+
+Use a vertical Button group with outline Buttons. Nest groups to separate related actions, conversation management, and Cancel. This sheet has no grip, header, or footer; `aria-label` names the dialog. Copy failure closes the sheet and shows an error on the page.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="drawer-action-sheet-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="drawer-action-sheet-14.css"><ActionSheetDemo /></Preview>
+
+#### Detached triggers [#detached-triggers]
+
+Detached triggers open the same panel from separate caller locations.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="drawer-detached-triggers-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="drawer-detached-triggers-15.css"><DetachedDemo /></Preview>
+
+### Backdrop appearance [#backdrop-appearance]
+
+Backdrop dims the page by default. Set `dimmed={false}` for a transparent backdrop while keeping focus trapping, scroll lock, and outside-interaction behavior controlled by Root.
+
+<Preview code={DOC_EXAMPLES["preview-16"].code} filename="drawer-backdrop-appearance-16.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="drawer-backdrop-appearance-16.css" sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} exampleId="drawer-backdrop-dimming" exampleLabelHidden><BackdropAppearanceDemo/></Preview>
+
+### Mobile responsiveness [#mobile-responsiveness]
+
+Keep the drawer on the right on wide screens and place it at the bottom on narrow screens.
+
+Choose the screen-edge treatment on Viewport. `gap="flush"` attaches the opening edge and removes its corner radii. `mobileSize="full"` lets mobile snap content use the full available height. The defaults are `gap="inset"` and `mobileSize="peek"`; peek keeps space at the opposite edge. These options are independent, and full does not stretch short content.
+
+When a popover or dialog becomes a drawer on mobile, share the content and layout styles between the surfaces. Let each Popup draw its own frame. Drawer draws its own inset border; keep any desktop-specific frame styles on the desktop Popup.
+
+Drawer handles the slide from the chosen edge. Its viewport fits within the screen's safe-area gutters, and its Popup can shrink to fit. Set `--drawer-width` for a preferred width. If the drawer opens with a text field, focus the panel during entry. Move focus to the field after opening completes if the user has yet to choose a control.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="drawer-mobile-responsiveness-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="drawer-mobile-responsiveness-17.css" exampleLegacyId="responsive" exampleId="drawer-edge-placement" exampleLabel="Edge placement" exampleHeadingDepth={4}><ResponsiveDemo /></Preview>
+
+Use both options independently when a narrow side panel must reach the screen edge while leaving room across from a compact sheet:
+
+<CodeBlock code={'<Drawer.Viewport gap="flush" mobileSize="full">\n  <Drawer.Backdrop />\n  <Drawer.Popup aria-label="Campaign filters">...</Drawer.Popup>\n</Drawer.Viewport>\n\n<Drawer.Viewport gap="inset" mobileSize="peek">\n  <Drawer.Backdrop />\n  <Drawer.Popup aria-label="Source details">...</Drawer.Popup>\n</Drawer.Viewport>'} language="tsx" />
+
+The responsive source panel uses flush edges and full mobile size:
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="drawer-mobile-responsiveness-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="drawer-mobile-responsiveness-18.css" exampleId="drawer-adaptive-source-surface" exampleLabel="Adaptive source surface" exampleHeadingDepth={4}><ResponsivePresentationDemo /></Preview>
+
+Use `gap="flush"` and `mobileSize="full"` to let the maximum snap point reach every screen edge on mobile. This example opens at `1` and can snap down to half height. Short drawers without snap points still fit their content.
+
+<Preview cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="drawer-mobile-responsiveness-19.css" sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="drawer-mobile-responsiveness-19.jsx" exampleLegacyId="mobile-full-overlay" exampleId="drawer-full-mobile-coverage" exampleLabel="Full mobile coverage" exampleHeadingDepth={4}><FullOverlayDemo/></Preview>
+
+## API reference [#api]
+
+Popup fits the available viewport with safe-area and keyboard insets. Top/bottom panels default to a 460px cap; side panels default to 400px. Set `--drawer-width` on Popup to change width. Set `--drawer-footer-background` or Footer’s native `style.background` to change its surface.
+
+<CodeBlock code={'<Drawer.Footer style={{ background: "transparent" }}>\n  <Drawer.Close render={<Button variant="outline" />}>Done</Drawer.Close>\n</Drawer.Footer>'} language="tsx" />
+
+Header, Core, and Footer share their spacing, title alignment, subtle footer surface, and top separator with Dialog and `AlertDialog`. Only grip placement adds an edge inset. Drawer actions stack at full width; Dialog and `AlertDialog` use content-width actions by default.
+
+
+<ApiTable caption="Drawer regions" rows={[{name:"Viewport",type:'Base UI Viewport props and ref; gap?: "inset" | "flush"; mobileSize?: "peek" | "full"',default:'gap="inset"; mobileSize="peek"',description:"Inset keeps the screen-edge gutters and default corner radius. Flush attaches the opening and adjacent screen edges, removes radii at attached corners, and keeps safe-area padding inside the surface. Peek leaves space at the opposite screen edge; full removes that limit on mobile. Options are independent; full does not expand short content."},{name:"Backdrop",type:"Base UI Backdrop props and ref; dimmed?: boolean",default:"dimmed=true",description:"Renders by default, including inside a closed outer Drawer.Root. Set dimmed=false to keep modal behavior with a transparent scrim; omit Backdrop for non-modal use."},{name:"Popup",type:"Base UI Popup props and ref; grip?: boolean",default:"grip=true",description:"Includes a visible grip on top/bottom panels; side grips remain opt-in. Set grip=false to omit the automatic grip."},{name:"Grip",type:"HTML div props and ref",description:"Default in Header for bottom panels and Footer for top panels; opt out with Popup grip=false. Optional for side panels. Transparent so its region background shows through; hidden from assistive technology by default. Keep custom grips inside Header or Footer so Base UI owns dragging."},{name:"Header",type:"HTML header props and ref",description:"Optional title and close control centered in one row, with a description below. Owns the default bottom grip. Uses shared 16px outer insets and an 8px description gap; Core owns the single 16px gap below the header. Height follows content. Supports direct titles and plain title/description div wrappers. Shares the grip-edge inset with Core and Footer."},{name:"Core",type:"HTML div props and ref",description:"Owns body scrolling and native text selection; fills side drawers and grows between Header and pinned Footer in snap drawers."},{name:"Footer",type:"HTML footer props and ref",description:"Optional stacked full-width actions; stays at the visible bottom in snap and side drawers. Owns the default top grip. Background defaults to the shared subtle surface; override --drawer-footer-background or native style.background."}]} />
+
+Drawer composes the installed Base UI parts and keeps its modal, focus, swipe, nested, and snap behavior. Portal creates a stacking context so nested Select, Combobox, and Popover portals can appear above the viewport without changing their shared layers. Popup adds the default vertical grip and accepts `grip={false}`. Header, Core, and Footer are forwarded native HTML regions with their matching HTML attributes and refs. All three are optional; a button-only action sheet can place `ButtonGroup` directly inside Content. Grip forwards native div attributes and its ref, is hidden from assistive technology by default, and provides no separate gesture engine. Keep it inside Header or Footer so mouse drags reach Base UI Viewport. Core preserves mouse text selection; touch swipes and scroll arbitration remain Base UI behavior. See the Base UI [Drawer API](https://base-ui.com/react/components/drawer#api-reference) for inherited props and state.
+
+<ApiTable caption="Drawer.Root properties" rows={[{"name":"open","type":"boolean","description":"Whether the drawer is open."},{"name":"defaultOpen","default":"false","type":"boolean","description":"Whether the drawer starts open."},{"name":"modal","default":"true","type":"boolean | \"trap-focus\"","description":"Controls focus trapping, page scroll lock, and outside interaction."},{"name":"swipeDirection","default":"\"down\"","type":"\"up\" | \"down\" | \"left\" | \"right\"","description":"The direction used to dismiss the drawer."},{"name":"snapPoints","type":"DrawerSnapPoint[]","description":"Snap offsets as viewport fractions, numeric pixel values, or px/rem strings."},{"name":"snapPoint","type":"DrawerSnapPoint | null","description":"The controlled active snap point."},{"name":"search","type":"boolean","description":"Wrapper option for bottom search drawers. When true and `snapPoints` is omitted, supplies `[0.7]` and initializes the active point to `0.7`. An explicit `snapPoints` array takes precedence; `search` does not override its points or active point."},{"name":"handle","type":"Drawer.Handle<Payload>","description":"Connects a Root with detached triggers."},{"name":"onOpenChange","type":"(open, eventDetails) => void","description":"Called when open state changes. The event details can cancel a close."}]} />

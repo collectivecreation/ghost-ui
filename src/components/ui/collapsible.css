@@ -1,0 +1,17 @@
+.ui-collapsible:where([data-variant="plain"]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* Opt out of persistent expanded feedback without changing existing defaults.
+   Direct ownership prevents a parent opt-out from overriding nested roots. */
+.ui-collapsible[data-expanded-background="false"] > .ui-disclosure-surface > .ui-disclosure-item > .ui-disclosure[data-panel-open] > .ui-disclosure-indicator,
+.ui-collapsible[data-expanded-background="false"] > .ui-disclosure[data-panel-open] > .ui-disclosure-indicator {
+  background: transparent;
+}
+.ui-collapsible[data-expanded-background="false"] > .ui-disclosure-surface > .ui-disclosure-item > .ui-disclosure[data-panel-open]:is(:hover, :focus-visible) > .ui-disclosure-indicator,
+.ui-collapsible[data-expanded-background="false"] > .ui-disclosure[data-panel-open]:is(:hover, :focus-visible) > .ui-disclosure-indicator {
+  background: var(--ui-disclosure-open-icon-hover, var(--control-selected-hover));
+}

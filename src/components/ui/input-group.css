@@ -1,0 +1,184 @@
+/* Explicit group size wins over inferred control size, including rendered controls. */
+/* Direct selector actions use the same inset and geometry as addon actions. */
+.ui-text-input-group:not([data-layout]):has(> .ui-button[data-icon-only="true"]) { gap: var(--space-1); }
+.ui-text-input-group:not([data-layout]):has(> .ui-button[data-icon-only="true"]:first-child) { padding-inline-start: var(--ui-input-group-inset); }
+.ui-text-input-group:not([data-layout]):has(> .ui-button[data-icon-only="true"]:last-child) { padding-inline-end: var(--ui-input-group-inset); }
+.ui-text-input-group:not([data-layout]) > .ui-button[data-icon-only="true"] {
+  align-self: center;
+  box-sizing: border-box;
+  width: calc(var(--ui-input-group-height) - var(--space-1));
+  min-width: calc(var(--ui-input-group-height) - var(--space-1));
+  height: calc(var(--ui-input-group-height) - var(--space-1));
+  min-height: 0;
+  border-radius: calc(var(--ui-input-group-radius) - var(--space-1) / 2);
+}
+/* Text shares the input baseline; controls and icons keep their own center lane. */
+.ui-text-input-group:not([data-layout]):not(:has(> .ui-text-input-group-addon :is(button, select, svg, img, label, .ui-kbd))) { align-items: baseline; }
+.ui-text-input-group:not([data-layout]):not(:has(> .ui-text-input-group-addon :is(button, select, svg, img, label, .ui-kbd))) > .ui-text-input-group-addon { align-self: baseline; align-items: baseline; }
+
+.ui-text-input-group[data-layout="floating"] {
+  position: relative;
+  height: auto;
+  min-height: min-content;
+  resize: vertical;
+  overflow: hidden;
+  align-items: stretch;
+  padding: var(--space-2);
+}
+.ui-text-input-group[data-layout="floating"] > .ui-textarea.ui-text-input-group-control {
+  min-height: calc(var(--ui-textarea-rows, 4) * 1lh + var(--space-10));
+  padding-block-end: var(--space-10);
+  mask-image: linear-gradient(to bottom, black calc(100% - var(--space-10)), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - var(--space-10)), transparent);
+}
+.ui-text-input-group[data-layout="floating"] > .ui-text-input-group-addon {
+  position: absolute;
+  inset-inline-end: var(--space-2);
+  inset-block-end: var(--space-2);
+  align-self: auto;
+  width: auto;
+  border-radius: var(--radius-control-sm);
+  background: transparent;
+}
+.ui-text-input-group[data-control-size="xs"] { --ui-input-group-height: 24px; --ui-input-group-radius: var(--radius-control-xs); padding-inline: 6px; gap: 4px; }
+.ui-text-input-group[data-control-size="sm"] { --ui-input-group-height: 28px; --ui-input-group-radius: var(--radius-control-sm); padding-inline: 8px; gap: 4px; }
+.ui-text-input-group[data-control-size="base"] { --ui-input-group-height: 32px; --ui-input-group-radius: var(--radius-control-base); }
+.ui-text-input-group[data-control-size="lg"] { --ui-input-group-height: 40px; --ui-input-group-radius: var(--radius-control-lg); }
+
+.ui-text-input-group[data-variant="ghost"] {
+  border-color: transparent;
+  background: transparent;
+}
+.ui-text-input-group[data-variant="ghost"]:is(:hover, :focus-within):where(:has(> .ui-input:enabled:not([readonly]))) {
+  border-color: transparent;
+  background: var(--ui-input-group-ghost-hover, var(--quiet-hover));
+}
+.ui-text-input-group[data-variant="ghost"] > .ui-input.ui-text-input-group-control:is(:hover, :focus) {
+  background: transparent;
+}
+/* Preserve the error boundary when a ghost group contains an invalid control. */
+.ui-text-input-group[data-variant="ghost"]:has(> .ui-input:is([aria-invalid="true"], [data-invalid])) {
+  border-color: var(--destructive, var(--color-warning));
+}
+/* Emoji and image addons use the same glyph geometry as other group icons. */
+.ui-text-input-group[data-variant="ghost"] .ui-icon-button-icon { font-size: var(--icon-size); line-height: 1; }
+.ui-text-input-group[data-variant="ghost"] .ui-text-input-group-addon img { width: var(--icon-size); height: var(--icon-size); }
+
+/* Actions sit one level above the group's hover surface, across all ghost groups. */
+.ui-text-input-group[data-variant="ghost"] > .ui-text-input-group-addon :is(.ui-button--ghost, .ui-input[data-variant="ghost"], select):is(:hover, :focus-visible, [aria-expanded="true"], [data-popup-open]:not([data-popup-open="false"])):not(:disabled):not([data-disabled]) {
+  background: var(--ui-input-group-action-hover, var(--quiet-active));
+}
+
+@media (pointer: coarse) {
+  .ui-text-input-group-addon select { font-size: max(16px, 1em); }
+}
+
+
+/* One search-header recipe. Existing popup input groups adopt it automatically. */
+:is(.ui-text-input-group.ui-text-input-group-search[data-control-size], .ui-command-search,
+  .ui-combobox-popup > .ui-combobox-input-group,
+  .ui-autocomplete-popup > .ui-autocomplete-input-group,
+  .ui-combobox-popup > .ui-input,
+  .ui-autocomplete-popup > .ui-input):not([data-layout="multiline"]) {
+  --ui-input-group-height: var(--search-control-height);
+  --ui-input-group-inset: var(--ui-search-padding-inline, var(--search-padding-inline));
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--search-gap);
+  width: var(--ui-search-width, 100%);
+  min-width: 0;
+  height: auto;
+  min-height: calc(var(--search-control-height) + 2 * var(--search-padding-block) + 1px);
+  padding: var(--search-padding-block) var(--ui-search-padding-inline, var(--search-padding-inline));
+  border-style: solid;
+  border-width: var(--ui-search-divider-width, 0 0 1px);
+  border-color: var(--border);
+  border-radius: 0;
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+  font-size: var(--font-size-base);
+}
+:is(.ui-text-input-group-search, .ui-command-search,
+  .ui-combobox-popup > .ui-combobox-input-group,
+  .ui-autocomplete-popup > .ui-autocomplete-input-group):not([data-layout="multiline"]) > .ui-input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: var(--search-control-height);
+  min-height: var(--search-control-height);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+  color: var(--foreground);
+  font: inherit;
+}
+:is(.ui-text-input-group-search, .ui-command-search,
+  .ui-combobox-popup > .ui-combobox-input-group,
+  .ui-autocomplete-popup > .ui-autocomplete-input-group) > svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex: none;
+  color: var(--muted-foreground);
+  stroke-width: var(--icon-stroke);
+}
+:is(.ui-text-input-group-search, .ui-command-search,
+  .ui-combobox-popup > .ui-combobox-input-group,
+  .ui-autocomplete-popup > .ui-autocomplete-input-group,
+  .ui-combobox-popup > .ui-input,
+  .ui-autocomplete-popup > .ui-input):not([data-layout="multiline"]):focus-within:where(:not([aria-invalid="true"], [data-invalid], :has([aria-invalid="true"], [data-invalid]))) {
+  border-color: var(--input-focus-border-color);
+}
+:is(.ui-text-input-group-search, .ui-command-search,
+  .ui-combobox-popup > .ui-combobox-input-group,
+  .ui-autocomplete-popup > .ui-autocomplete-input-group,
+  .ui-combobox-popup > .ui-input,
+  .ui-autocomplete-popup > .ui-input):not([data-layout="multiline"]):is([aria-invalid="true"], [data-invalid], :has([aria-invalid="true"], [data-invalid])) {
+  border-color: var(--destructive, var(--color-warning));
+}
+/* Only an explicit Search part or a known search primitive bleeds into a popup. */
+.ui-popup > .ui-text-input-group-search,
+.ui-combobox-popup > :is(.ui-input, .ui-combobox-input-group),
+.ui-autocomplete-popup > :is(.ui-input, .ui-autocomplete-input-group) {
+  --ui-search-padding-inline: calc(var(--ui-popup-padding, var(--popup-padding)) + var(--ui-popup-item-padding-inline, var(--menu-item-padding-inline)));
+  margin: calc(-1 * var(--ui-popup-padding, var(--popup-padding))) calc(-1 * var(--ui-popup-padding, var(--popup-padding))) var(--ui-popup-padding, var(--popup-padding));
+  --ui-search-width: calc(100% + 2 * var(--ui-popup-padding, var(--popup-padding)));
+}
+
+@media (pointer: coarse) {
+  :is(.ui-text-input-group.ui-text-input-group-search[data-control-size], .ui-command-search,
+    .ui-combobox-popup > .ui-combobox-input-group,
+    .ui-autocomplete-popup > .ui-autocomplete-input-group,
+    .ui-combobox-popup > .ui-input,
+    .ui-autocomplete-popup > .ui-input):not([data-layout="multiline"]) { font-size: max(16px, 1em); }
+}
+
+
+/* Addon text and selectors share the value's type size, across all group surfaces. */
+.ui-text-input-group { font-size:var(--font-size-base); }
+.ui-text-input-group > .ui-text-input-group-addon { font-size:inherit; }
+.ui-text-input-group > .ui-text-input-group-addon > .ui-button[aria-haspopup="menu"]:not([data-icon-only="true"]) {
+  font-size: inherit;
+}
+.ui-text-input-group:not([data-layout]) > .ui-text-input-group-addon > .ui-select-trigger {
+  flex:0 1 auto;width:auto;min-width:0;height:calc(var(--ui-input-group-height) - var(--space-1));min-height:0;
+  border-radius:calc(var(--ui-input-group-radius) - var(--space-1) / 2);font-size:inherit;
+}
+.ui-text-input-group > .ui-text-input-group-addon > .ui-select-trigger[data-variant="ghost"] {
+  --quiet-hover:var(--secondary-hover);--quiet-active:var(--secondary-active,var(--secondary-hover));
+}
+@media (any-pointer:coarse) { .ui-text-input-group { font-size:max(16px,1em); } }
+
+
+
+.ui-text-input-group > .ui-input.ui-text-input-group-control { font-size:inherit; }
+/* Two selectors retain one boundary and wrap inside it when their labels need room. */
+.ui-text-input-group:has(> .ui-select-trigger.ui-text-input-group-control) { flex-wrap:wrap;height:auto;padding-inline:var(--ui-input-group-inset); }
+.ui-text-input-group:has(> .ui-select-trigger.ui-text-input-group-control) > .ui-text-input-group-addon { flex:1 1 96px; }
+.ui-text-input-group:has(> .ui-select-trigger.ui-text-input-group-control) > .ui-text-input-group-addon > .ui-select-trigger { width:100%; }
+.ui-text-input-group > .ui-select-trigger.ui-text-input-group-control[data-variant="ghost"] { flex:1 1 120px;width:auto;height:calc(var(--ui-input-group-height) - var(--space-1));border:0;border-radius:calc(var(--ui-input-group-radius) - var(--space-1) / 2);padding-inline:var(--space-2);font-size:inherit;background:transparent; }

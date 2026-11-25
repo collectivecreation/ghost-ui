@@ -1,0 +1,86 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/date-input.mdx#L19",
+    "assetsHref": "",
+    "code": "import * as React from \"react\";\nimport { DateInput } from \"@/components/ui/date-input\";\n\nexport default function Example() {\n  const [value, setValue] = React.useState(\"2026-10-21\");\n  return (\n    <DateInput\n      label=\"Due date\"\n      name=\"due-date\"\n      value={value}\n      onValueChange={setValue}\n      referenceDate=\"2026-10-20\"\n      placeholder=\"DD/MM/YYYY or tomorrow\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-input-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/date-input.mdx#L43",
+    "assetsHref": "",
+    "code": "import { DateInput } from \"@/components/ui/date-input\";\n\nexport default function Example() {\n  return (\n    <DateInput\n      label=\"Review date\"\n      naturalLanguage={false}\n      defaultValue=\"2026-10-21\"\n      name=\"review-date\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-input-basic-usage-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/date-input.mdx#L63",
+    "assetsHref": "",
+    "code": "import * as React from \"react\";\nimport { DateInput } from \"@/components/ui/date-input\";\n\nexport default function Example() {\n  const [value, setValue] = React.useState(\"2026-11-17\");\n  return (\n    <DateInput\n      label=\"Starts\"\n      variant=\"subtle\"\n      value={value}\n      onValueChange={(next) => setValue(typeof next === \"string\" ? next : null)}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-input-styling-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/date-input.mdx#L73",
+    "assetsHref": "",
+    "code": "import { DateInput } from \"@/components/ui/date-input\";\n\nexport default function Example() {\n  return (\n    <DateInput\n      label=\"Reminder date\"\n      name=\"reminder-date\"\n      referenceDate=\"2026-10-20\"\n      placeholder=\"Tomorrow or next Monday\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-input-natural-language-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/date-input.mdx#L79",
+    "assetsHref": "",
+    "code": "import { DateInput } from \"@/components/ui/date-input\";\n\nexport default function Example() {\n  return (\n    <DateInput\n      label=\"Planning date\"\n      placeholder=\"DD/MM/YYYY or sprint end\"\n      parseDate={(text) =>\n        text.trim().toLowerCase() === \"sprint end\" ? \"2026-10-30\" : null\n      }\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-input-custom-parsing-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/date-input.mdx#L87",
+    "assetsHref": "",
+    "code": "import { DateInput } from \"@/components/ui/date-input\";\n\nexport default function Example() {\n  return (\n    <DateInput\n      label=\"Review period\"\n      mode=\"range\"\n      name=\"review-period\"\n      defaultValue={{\n        start: \"2026-10-21\",\n        end: \"2026-11-05\",\n      }}\n      referenceDate=\"2026-10-20\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-input-date-range-review-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/date-input.mdx#L95",
+    "assetsHref": "",
+    "code": "import { DateInput } from \"@/components/ui/date-input\";\n\nexport default function Example() {\n  return (\n    <DateInput label=\"Review date\" locale=\"en-US\" defaultValue=\"2026-10-21\" />\n  );\n}\n",
+    "css": "",
+    "filename": "date-input-locale-formatting-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/date-input.mdx#L101",
+    "assetsHref": "",
+    "code": "import { DateInput } from \"@/components/ui/date-input\";\n\nexport default function Example() {\n  return (\n    <DateInput\n      label=\"Review date\"\n      dateFormat=\"YYYY-MM-DD\"\n      defaultValue=\"2026-10-21\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-input-iso-formatting-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/date-input.mdx#L107",
+    "assetsHref": "",
+    "code": "import { DateInput } from \"@/components/ui/date-input\";\n\nexport default function Example() {\n  return (\n    <DateInput\n      label=\"Review date\"\n      dateFormat=\"DD/MM/YY\"\n      defaultValue=\"2026-10-21\"\n      naturalLanguage={false}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-input-two-digit-year-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/date-input.mdx#L115",
+    "assetsHref": "",
+    "code": "import { DateInput } from \"@/components/ui/date-input\";\n\nexport default function Example() {\n  return (\n    <DateInput\n      label=\"Review date\"\n      fieldPlacement=\"ifta\"\n      defaultValue=\"2026-10-21\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-input-ifta-placement-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/date-input.mdx#L121",
+    "assetsHref": "",
+    "code": "import { DateInput } from \"@/components/ui/date-input\";\n\nexport default function Example() {\n  return <DateInput label=\"Review date\" readOnly defaultValue=\"2026-10-21\" />;\n}\n",
+    "css": "",
+    "filename": "date-input-read-only-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/date-input.mdx#L125",
+    "assetsHref": "",
+    "code": "import { DateInput } from \"@/components/ui/date-input\";\n\nexport default function Example() {\n  return <DateInput label=\"Review date\" disabled defaultValue=\"2026-10-21\" />;\n}\n",
+    "css": "",
+    "filename": "date-input-disabled-12.jsx"
+  }
+}

@@ -1,0 +1,42 @@
+---
+title: Blocks
+lede: "Compose components into a working product task."
+crumb: Blocks
+description: "Manage sources and review enrichment results with composed Ghost components."
+---
+
+import { Accordion } from "@/components/ui/accordion";
+import SourceEnrichmentDemo from "@web/demos/ui/data-grid-enrichment";
+import SourceManagementDemo from "@web/demos/ui/table-sources";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/blocks.json";
+
+A block assembles components with the content, state and actions for a complete product task. Copy it into an existing application and adapt its choices. A template adds the surrounding application structure and setup. See [UI architecture](/docs/ui-architecture) for the object relationships.
+
+These examples use local state. To connect a service or save changes across reloads, replace the local actions with your application's calls and persistence.
+
+## Preview [#preview]
+
+<Accordion.Root variant="inline" hoverBackground={false} className="web-blocks-accordion">
+<Accordion.Item value="data-grid-preview" id="data-grid-preview">
+<Accordion.Header><Accordion.Trigger>Source enrichment</Accordion.Trigger></Accordion.Header>
+<Accordion.Panel>
+
+Select companies, run enrichment and review the resulting values. The example includes local progress, cancellation and retry.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} cssCode={DOC_EXAMPLES["preview-1"].css} filename="blocks-preview-1.jsx" cssFilename="blocks-preview-1.css"><SourceEnrichmentDemo /></Preview>
+</Accordion.Panel>
+</Accordion.Item>
+<Accordion.Item value="table-preview" id="table-preview">
+<Accordion.Header><Accordion.Trigger>Source management</Accordion.Trigger></Accordion.Header>
+<Accordion.Panel>
+
+Add a source URL, filter the collection and assign owners. URL validation and refresh feedback belong to the example.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} cssCode={DOC_EXAMPLES["preview-2"].css} filename="blocks-preview-2.jsx" cssFilename="blocks-preview-2.css"><SourceManagementDemo /></Preview>
+</Accordion.Panel>
+</Accordion.Item>
+</Accordion.Root>
+
+## Basic usage [#usage]
+
+Copy the example’s JSX and styles, then install its imported components. Replace its fixtures and local actions with your application’s data and service calls. See [Data grid](/components/data-grid) and [Table](/components/table) for their component contracts and smaller examples.

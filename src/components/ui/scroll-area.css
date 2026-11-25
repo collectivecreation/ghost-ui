@@ -1,0 +1,16 @@
+.ui-scroll-fade > .ui-scroll-viewport {
+  mask-image: linear-gradient(to bottom, transparent, black 18px, black calc(100% - 18px), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 18px, black calc(100% - 18px), transparent);
+}
+
+.ui-scroll-corner {
+  background: var(--background);
+}
+
+.ui-scroll[data-scrollbar="thumb"] > :is(.ui-scrollbar, .ui-scroll-corner) {
+  background: transparent;
+}
+
+.ui-scroll[data-scrollbar="hidden"] > :is(.ui-scrollbar, .ui-scroll-corner) {
+  display: none;
+}

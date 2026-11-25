@@ -1,0 +1,141 @@
+---
+title: "Diagram"
+lede: "Read and edit organizations and strategy maps with shared relationships."
+crumb: "Diagram"
+description: "Read and edit organizations and strategy maps with shared relationships."
+---
+
+import Demo, { EditableOrganization, StrategyMap, HumanAgents, SharedParents, SaveFailure, EmptyOrganization, NodeCards, NodeCardSurfaces, ViewportOrganization, ConnectorVariants, AlignmentOrganization, ConditionalWorkflow } from "@web/demos/library/diagram";
+import examplesCss from "@web/demos/library/diagram-demo.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/diagram.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="diagram-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="diagram-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#guidance]
+
+Use Diagram for organizations, reporting relationships, strategy and request branches inside an ordinary page, profile or dashboard. Its embedded view measures and fits the graph width while preserving readable text and contained scrolling for large branches. Set `align="start"` for a top-left tree: the first card starts at the left, and descendants follow in indented rows. Pass the `GraphViewport` renderer as `viewport` when a large map needs pan, zoom or drag-to-reparent. The base item ships no canvas engine. Use [Node canvas](/components/node-canvas) when users own spatial placement and typed workflow ports. Use [Tree view](/components/tree-view) for compact hierarchical navigation.
+
+Both views accept caller-owned nodes and explicit edges. Stable IDs identify a person, goal or agent even when several parents connect to it. Edge `role` distinguishes reporting, alignment and taskforce relationships. Reporting and alignment edges point from parent to child; connection forms let you choose both endpoints. Geometry, disclosure and selection remain separate view state.
+
+Enable editing with both `editable` and `onChange`. Apply accepted proposals to the latest application value with `applyGraphChange`. A rejected promise keeps the draft and reports the error; persistence, undo and business permissions belong to your application. `getChangePermission` returns `{ allowed: false, reason }` to deny an otherwise valid change.
+
+## Installation [#installation]
+
+<RegistryInstall item="diagram" />
+
+Install the optional canvas renderer only for `viewport`:
+
+<RegistryInstall item="graph-viewport" />
+
+Examples compose real Ghost owners; install Avatar, Progress or Button when the copied example imports them.
+
+Package consumers import views from `@ghost-ui/core/graphs`, or the individual `@ghost-ui/core/components/diagram` entry. Load `@ghost-ui/core/styles.css`, `@ghost-ui/core/components.css` and `@ghost-ui/core/graphs.css`. The optional graph entry uses `@xyflow/react@12.12.1`; Diagram's default layout also uses `@dagrejs/dagre@3.1.3`. The pure `@ghost-ui/core/graph-model` entry needs neither engine nor React.
+
+
+## Basic usage [#usage]
+
+<CodeBlock language="tsx" code={"import { useState } from \"react\";\nimport { Diagram, applyGraphChange, type GraphValue } from \"@/components/ui/diagram\";\n\nexport function Example() {\n  const [value, setValue] = useState<GraphValue>({\n    nodes: [{ id: \"lead\", label: \"Product lead\" }, { id: \"research\", label: \"Research agent\" }],\n    edges: [{ id: \"delegation\", source: \"lead\", target: \"research\", role: \"reporting\" }],\n  });\n  return <Diagram aria-label=\"Product team\" value={value} editable\n    onChange={change => setValue(current => applyGraphChange(current, change))} />;\n}"} />
+
+## Structures [#structure]
+
+For standalone card examples, `NodeCard.Root` contains `NodeCard.Content` and an optional `NodeCard.Footer`; `NodeCard.Title` belongs in `NodeCard.Header`. Within `Diagram.renderNode`, compose these content parts without another root, because Diagram supplies the card shell.
+
+<Structure label="Diagram structure" items={[{id:"diagram",label:"Diagram",code:true,children:[{id:"content",label:"Caller content from renderNode or default label",code:false},{id:"edges",label:"Relationships from value.edges",code:false},{id:"disclosure",label:"Disclosure from collapsedIds or local state",code:false}]}]} />
+
+The slot labels describe inputs; they are not additional exports.
+
+`renderNode` supplies content inside Diagram’s canonical card shell; compose `NodeCard.Header`, `Title`, `Description`, `Content`, `Footer` and `Actions` there. Do not add another Root inside the renderer. The default view supplies selection, menus, responsive editors, ports and disclosure. Empty data uses the shared `EmptyState` with a first-position action when editing is enabled. Never use a spatial container ID as a reporting parent.
+
+Search temporarily reveals matching ancestor paths without overwriting stored collapse state. `collapsedIds` controls disclosure; omit it for local disclosure. Pair controlled disclosure with `onCollapsedIdsChange`; local creation expands its parent automatically. Supply `layout` to replace default geometry while keeping graph facts and editing intact. The default measured layout preserves ordinary sibling input order. A shared node cannot occupy contradictory positions under several parents at once.
+
+## Examples [#examples]
+
+### Node cards [#node-cards]
+
+Compose the same Card-backed parts with an inline avatar, a smaller avatar, a separate avatar row or centered content. Keep the name and role together. Contractor details and human pairing belong in a full-width metadata row below the identity.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="diagram-node-cards-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="diagram-node-cards-2.css"><NodeCards /></Preview>
+
+### Node card surfaces [#node-card-surfaces]
+
+Outline, subtle and ghost reuse Card's variants. Subtle has no border at rest; hover and focus darken its existing border. Layout and surface style are independent choices; keep the corner clear for the view's contextual actions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} code={DOC_EXAMPLES["preview-3"].code} filename="diagram-node-card-surfaces-3.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="diagram-node-card-surfaces-3.css" maxWidth="wide"><NodeCardSurfaces /></Preview>
+
+### Edit an organization [#edit-an-organization]
+
+Hover or focus a card edge to reveal its attached add/connect actions. Node and connection editors use a Popover on desktop and a bottom Drawer with a grip below 640px. Edit details includes the name, role, avatar seed and parent. Shared children keep their other parents and descendants. Collapse counts show all descendants; the tooltip also gives the direct-child count.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="diagram-edit-an-organization-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="diagram-edit-an-organization-4.css"><EditableOrganization /></Preview>
+
+### OKR strategy [#okr-strategy]
+
+Use an alignment role for ancestry. Progress, ownership and objective type are caller content.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="diagram-okr-strategy-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="diagram-okr-strategy-5.css"><StrategyMap /></Preview>
+
+### People and agents [#people-and-agents]
+
+Keep agents explicit and pair them with humans through a named relationship. A dotted taskforce link does not create reporting ancestry.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="diagram-people-and-agents-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="diagram-people-and-agents-6.css"><HumanAgents /></Preview>
+
+### Shared parents and skip levels [#shared-parents-and-skip-levels]
+
+The same node can have two reporting parents. Collapsing one route preserves a shared descendant reached through another expanded route.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="diagram-shared-parents-and-skip-levels-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="diagram-shared-parents-and-skip-levels-7.css"><SharedParents /></Preview>
+
+### Diagram viewport [#diagram-viewport]
+
+Choose a viewport for spatial navigation and drag-to-reparent. Embedded content remains the default. Set its height through native styles or a host class.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="diagram-diagram-viewport-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="diagram-diagram-viewport-8.css"><ViewportOrganization /></Preview>
+
+### Diagram connectors [#diagram-connectors]
+
+Elbow is the default. Choose straight or bezier for a different reading pattern. Line style (`solid`, `dashed`, `dotted`) belongs to each relationship independently.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="diagram-diagram-connectors-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="diagram-diagram-connectors-9.css"><ConnectorVariants /></Preview>
+
+### Save failure [#save-failure]
+
+The first edit rejects locally. The retained draft can be submitted again.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="diagram-save-failure-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="diagram-save-failure-10.css"><SaveFailure /></Preview>
+
+### Start empty [#start-empty]
+
+Create the first root before growing its branch.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="diagram-start-empty-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="diagram-start-empty-11.css"><EmptyOrganization /></Preview>
+
+### Hierarchy alignment [#outline-hierarchy]
+
+Top center uses an organization chart. Top left places the first card at the top left and shows descendants in indented, depth-first rows. The caller-owned `ToggleGroup` changes `align`; node identities and relationships stay the same.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="diagram-hierarchy-alignment-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="diagram-hierarchy-alignment-12.css"><AlignmentOrganization /></Preview>
+
+### Conditional workflow [#conditional-workflow]
+
+Use embedded Diagram when a rule and its outcomes need to be read inline. Configure rule opens a caller-owned Popover and Field; Save updates the displayed condition and branch labels. `collapsible={false}` removes disclosure controls and collapsed projection. This example edits presentation data only; it does not execute a workflow.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="diagram-conditional-workflow-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="diagram-conditional-workflow-13.css"><ConditionalWorkflow /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Diagram properties" rows={[{"name":"align","type":"'center' | 'start'","default":"center","description":"Center uses an organization chart; start uses indented, depth-first tree rows. A custom layout receives align and owns its geometry."},{"name":"fit","type":"'width' | 'none'","default":"width","description":"Width scales the measured embedded scene down to fit, with a 0.65 floor and contained scrolling below it. None preserves intrinsic size."},{"name":"collapsible","type":"boolean","default":"true","description":"When false, removes disclosure controls/counts and collapsed projection."},{"name":"viewport","type":"ComponentType<GraphViewportProps>","description":"Injected canvas renderer. Pass GraphViewport from the graph-viewport item for a bounded pan/zoom surface with drag-to-reparent. When omitted, Diagram renders measured embedded content with native overflow. The injected renderer owns its viewport; embedded fit/alignment settings do not control its zoom."},{"name":"connector","type":"'elbow' | 'straight' | 'bezier'","default":"elbow","description":"Connector geometry, independent of each edge line style."},{"name":"routes","type":"Readonly<Record<string, readonly GraphPoint[]>>","description":"Optional interior waypoints keyed by public edge ID. Geometry stays outside graph facts; update routes when spatial positions change. Elbow routes remain orthogonal. Dense obstacle avoidance belongs to the supplied layout/routes."},{"name": "value", "type": "GraphValue<N,E>", "description": "Required readonly node and edge arrays. Nodes have id, label, optional data and ports. Edges have id, source, target and role; label, ports, line and data are optional."}, {"name": "editable / onChange", "type": "boolean; (change: GraphChange<N,E>) => void | Promise<void>", "default": "false", "description": "Both are required for mutation. Changes are proposals; the caller accepts and persists them. A pending callback prevents duplicate mutation."}, {"name": "getChangePermission", "type": "(change) => GraphPermission", "description": "Returns allowed true, or allowed false with a reason. Receives neutral public IDs."}, {"name": "renderNode / nodeWidth", "type": "(node, {selected}) => ReactNode; number | (node) => number", "default": "224", "description": "Custom card content and width. Measured heights follow the content."}, {"name": "createNode / createEdge", "type": "(context) => GraphNode<N>; (connection & {id}) => GraphEdge<E>", "description": "Factories preserve caller metadata when creating nodes and relationships."}, {"name": "nodeTemplates / relationshipTypes", "type": "readonly GraphNodeTemplate<N>[]; readonly {value,label}[]", "description": "Creation choices and named relation roles. Templates may constrain compatible output types."}, {"name": "selectedNodeId / onSelectedNodeIdChange", "type": "string | null; (id: string | undefined) => void", "description": "Optional controlled node selection; null clears selection."}, {"name": "onEditNode", "type": "(node: GraphNode<N>) => void", "description": "Replaces the default responsive node editor for richer domain details."}, {"name": "Native attributes and ref", "type": "div attributes; HTMLDivElement ref", "description": "Set a meaningful accessible name. Embedded height follows content; set a height when viewport is enabled."}, {"name": "hierarchyRole / connectionRole", "type": "string", "default": "reporting", "description": "Role used for hierarchy projection and new structural relationships."}, {"name": "collapsedIds / defaultCollapsedIds / onCollapsedIdsChange", "type": "readonly string[]; (ids) => void", "description": "Controlled or initial branch disclosure. Shared descendants survive through expanded alternate paths."}, {"name": "search / onSearchChange", "type": "string; (query: string) => void", "description": "Filters to matches and their ancestor paths. A viewport supplies a search field; embedded hosts can supply their own."}, {"name": "direction / nodeGap / levelGap", "type": "'down' | 'right'; number; number", "default": "'down'; 56; 64", "description": "Org chart defaults: down, 56px sibling gap, 64px level gap. Start tree defaults: 32px indentation and 24px row gap."}, {"name": "layout", "type": "GraphLayoutFunction<N,E>", "default": "layoutDiagram", "description": "Receives graph, measured sizes and layout options. Returns positions and optional routed edge points."}]} />
+
+`GraphChange` includes insert, rename, update-node, connect, reconnect, move, reorder, reorder-root, update-edge, disconnect, remove and position. Insert can place a sibling before a stable edge ID. `applyGraphChange` returns the original value for invalid, stale or unchanged proposals; an invalid original graph throws. Reconnect preserves ID, metadata and edge order. Remove deletes only the node and incident edges, retaining its descendants. `getGraphChangeError`, `assertGraphValue`, `getGraphProjection`, `getGraphDescendants` and `applyGraphPositions` are also exported.
+
+Use card and edge menus as alternatives to dragging. F2 edits the selected node; Shift+F10 opens its actions; Escape cancels the current draft. Keep domain loading, fetching, execution, undo and authorization in the caller. The examples use local state; Generate demonstrates local feedback rather than a model service.
+
+`NodeCard.Root` accepts Card's `variant` (`outline`, `subtle`, `ghost`) and `density` (`default`, `compact`; default `compact`), plus `selected`, `interactive` and `stagedParent` visual states. Parts retain the canonical Card native props, render composition and refs. The graph view supplies focus and selection semantics; standalone integrations own theirs.
+
+Embedded diagrams measure the host and complete scene. `fit="width"` scales down only, to a minimum of 0.65, then keeps horizontal overflow inside the diagram; `fit="none"` keeps intrinsic size. `align="start"` selects indented rows in the default layout and keeps the scene at its left scroll origin. Shared descendants appear once; use a custom layout and routes for dense cross-links. Optional viewports own their fit controls and zoom. The renderer installs `@xyflow/react`; pass `GraphViewport` only where the app needs it. `getGraphConnectorPath` is also exported for custom SVG renderers; it returns a path and label position without a canvas engine.

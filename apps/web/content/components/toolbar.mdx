@@ -1,0 +1,72 @@
+---
+title: "Toolbar"
+lede: "Navigate related controls with one keyboard region."
+crumb: "Toolbar"
+description: "Navigate related controls with one keyboard region."
+---
+
+import { ToolbarPreview, ToolbarOutline, ToolbarMixed, ToolbarVertical, ToolbarDisabled } from "@web/demos/library/toolbar";
+import source from "@web/demos/library/toolbar.tsx?raw";
+import css from "@/components/ui/toolbar.css?raw";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/toolbar.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="toolbar-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="toolbar-preview-1.css"><ToolbarPreview /></Preview>
+
+## Design guidance [#guidance]
+
+Give the toolbar an accessible name. Use Toolbar.Button, Link and Input so Base UI can manage roving focus. In a horizontal toolbar, put a single text input last: arrow keys also move its text cursor. Text buttons should compose a normal Button with render.
+
+The default surface is ghost. Font size uses the existing Combobox without a visible label. Choose a preset or enter a custom integer from 8 to 72px. Enter or blur commits the value; values outside the range are clamped. These limits belong to this example.
+
+## Installation [#installation]
+
+<RegistryInstall item="toolbar" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock language="tsx" code={"import { Toolbar } from \"@/components/ui/toolbar\";\nimport { Button } from \"@/components/ui/button\";\n\nexport function ToolbarExample() {\n  return (\n    <Toolbar.Root aria-label=\"Document actions\">\n      <Toolbar.Button render={<Button variant=\"ghost\" />}>\n        Rewrite\n      </Toolbar.Button>\n    </Toolbar.Root>\n  );\n}"} />
+
+## Structures [#structure]
+
+<Structure items={[{"id": "toolbar-root", "label": "Toolbar.Root", "code": true, "children": [{"id": "toolbar-group", "label": "Toolbar.Group (optional)", "code": true, "children": [{"id": "toolbar-button", "label": "Toolbar.Button (render Button or Toggle)", "code": true}]}, {"id": "toolbar-separator", "label": "Toolbar.Separator (optional)", "code": true}, {"id": "toolbar-link", "label": "Toolbar.Link (optional)", "code": true}, {"id": "toolbar-input", "label": "Toolbar.Input (optional; last in horizontal layouts)", "code": true}]}]} label="Toolbar composition" />
+
+Root coordinates keyboard navigation across the controls. Group is optional; compose Toggle for pressed state and keep its value in the caller. Formatting uses Toggle’s `pressedAppearance="background"`. Size short numeric inputs to their maximum digit count plus the composed trigger; the font-size example reserves three tabular digits.
+
+## Examples [#examples]
+
+### Outline [#outline]
+
+Add a boundary around the toolbar with variant="outline".
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="toolbar-outline-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="toolbar-outline-2.css"><ToolbarOutline /></Preview>
+
+### Mixed controls [#mixed]
+
+Combine a Select for Paragraph, H1, H2 and H3, a Bold toggle, and a Reset action. Reset restores Paragraph and clears Bold.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="toolbar-mixed-controls-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="toolbar-mixed-controls-3.css"><ToolbarMixed /></Preview>
+
+### Vertical tools [#vertical]
+
+Combine document commands with a persistent grid toggle. Zoom and Rotate change the document view. The separator turns with the toolbar.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="toolbar-vertical-tools-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="toolbar-vertical-tools-4.css"><ToolbarVertical /></Preview>
+
+### Disabled group [#disabled]
+
+Disable related formatting controls while keeping other actions available.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="toolbar-disabled-group-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="toolbar-disabled-group-5.css"><ToolbarDisabled /></Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[{"name":"Root.variant","type":"\"ghost\" | \"outline\"","default":"\"ghost\"","description":"Transparent toolbar or an optional outline around the controls."}, {"name": "Root.orientation / loopFocus", "type": "\"horizontal\" | \"vertical\" / boolean", "default": "\"horizontal\" / true", "description": "Sets navigation direction and wrapping focus."}, {"name": "Root.disabled / Group.disabled", "type": "boolean", "default": "false", "description": "Disables all controls in the relevant region."}, {"name": "Button.render", "type": "ReactElement | render function", "default": "square ghost Button", "description": "Compose a normal Button for text, a Toggle for persistent choices, or a Select.Trigger."}, {"name": "Input.render", "type": "ReactElement | render function", "default": "Input", "description": "Keeps text input behavior inside toolbar navigation."}, {"name": "Link.render", "type": "ReactElement | render function", "default": "canonical Link", "description": "Use an actual href for navigation."}, {"name": "Separator.orientation", "type": "\"horizontal\" | \"vertical\"", "default": "perpendicular to Root", "description": "Explicit orientation overrides the automatic direction."}, {"name": "ref / className / style", "type": "Base UI part props", "default": "\u2014", "description": "Refs, state callbacks and render composition are forwarded."}]} caption="Toolbar properties" />
+
+Behavior and advanced props follow [Base UI Toolbar](https://base-ui.com/react/components/toolbar#api-reference).

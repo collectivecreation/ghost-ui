@@ -1,0 +1,70 @@
+---
+title: "Scroll area"
+lede: "Keep long content in a bounded, scrollable region."
+crumb: "Scroll area"
+description: "Keep long content in a bounded, scrollable region."
+---
+
+import Demo from "@web/demos/library/scroll-area";
+import scrollareaSource from "@web/demos/library/scroll-area.tsx?raw";
+
+import scrollareaCss from "@/components/ui/scroll-area.css?raw";
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/scroll-area.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="scroll-area-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="scroll-area-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Scroll area for content that needs a bounded viewport. Prefer ordinary page scrolling when the content can flow naturally. Keep a useful visible region and ensure focused content can be reached; a hidden scrollbar should not be the only clue that more content exists.
+
+## Installation [#installation]
+
+<RegistryInstall item="scroll-area" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { ScrollArea } from \"@/components/ui/scroll-area\";\nexport function ScrollAreaExample() {\n  return (\n    <ScrollArea.Root style={{ height: 160 }}>\n      <ScrollArea.Viewport aria-label=\"Reading content\">\n        <ScrollArea.Content>\n          {Array.from({ length: 20 }, (_, index) => (\n            <p key={index}>Note {index + 1}</p>\n          ))}\n        </ScrollArea.Content>\n      </ScrollArea.Viewport>\n      <ScrollArea.Scrollbar>\n        <ScrollArea.Thumb />\n      </ScrollArea.Scrollbar>\n    </ScrollArea.Root>\n  );\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+<Structure items={[{"id":"part-41","label":"ScrollArea.Root","code":true,"children":[{"id":"part-37","label":"ScrollArea.Viewport","code":true,"children":[{"id":"part-36","label":"ScrollArea.Content","code":true,"children":[{"id":"part-35","label":"Caller-owned content","code":false}]}]},{"id":"part-39","label":"ScrollArea.Scrollbar (one per scroll axis)","code":true,"children":[{"id":"part-38","label":"ScrollArea.Thumb","code":true}]},{"id":"part-40","label":"ScrollArea.Corner (optional, two-axis scrolling)","code":true}]}]} label="Scroll area structure" />
+
+`Viewport` contains `Content`. Each sibling `Scrollbar` contains its `Thumb`; add `Corner` when both axes can scroll.
+
+## Examples [#examples]
+
+### Both scrollbars [#both-scrollbars]
+
+Use a corner when content overflows in both directions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="scroll-area-both-scrollbars-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="scroll-area-both-scrollbars-2.css"><Demo variant="both-scrollbars" /></Preview>
+
+### Gradient scroll fade [#gradient-fade]
+
+Use a quiet edge fade when a reading surface needs a softer boundary.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="scroll-area-gradient-scroll-fade-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="scroll-area-gradient-scroll-fade-3.css"><Demo variant="gradient-fade" /></Preview>
+
+### Combining with Tabs [#combining-with-tabs]
+
+Keep each tab panel independently scrollable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="scroll-area-combining-with-tabs-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="scroll-area-combining-with-tabs-4.css"><Demo variant="tabs" /></Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[{"name":"className","type":"string | ((state: BaseUI.ScrollAreaRootState) => string | undefined) | undefined","description":"CSS class applied to the element, or a function that\nreturns a class based on the component's state."},{"name":"style","type":"React.CSSProperties | ((state: BaseUI.ScrollAreaRootState) => React.CSSProperties | undefined) | undefined","description":"Style applied to the element, or a function that\nreturns a style object based on the component's state."},{"name":"render","type":"React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | BaseUI.ComponentRenderFn<BaseUI.HTMLProps, BaseUI.ScrollAreaRootState> | undefined","description":"Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render."},{"name":"overflowEdgeThreshold","type":"number | Partial<{ xStart: number; xEnd: number; yStart: number; yEnd: number; }> | undefined","description":"The threshold in pixels that must be passed before the overflow edge attributes are applied.\nAccepts a single number for all edges or an object to configure them individually."}]} caption="Scroll area properties" />
+
+This component wraps [Base UI scroll-area](https://base-ui.com/react/components/scroll-area#api-reference) for its behavior.
+
+Set `scrollbar="thumb"` on `ScrollArea.Root` to give the track and corner a transparent background while keeping the draggable thumb. Use `scrollbar="hidden"` to hide the track and thumb. The viewport still scrolls by wheel, touch, and keyboard. Keep the scrollbar visible when users rely on dragging it or need a cue that more content is available.

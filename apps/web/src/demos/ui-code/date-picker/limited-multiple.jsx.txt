@@ -1,0 +1,15 @@
+// apps/web/src/demos/ui/date-picker-variants.tsx
+import * as React from "react";
+import { DatePicker as DatePicker2 } from "@/components/ui/date-picker";
+import { TimeInput } from "@/components/ui/time-input";
+
+// apps/web/src/demos/ui/date-picker-presets.tsx
+import { DatePicker } from "@/components/ui/date-picker";
+
+// apps/web/src/demos/ui/date-picker-variants.tsx
+function DatePickerLimitedMultipleDemo() {
+  return <DatePicker2 mode="multiple" name="limited-dates" min="2026-10-19" max="2026-10-30" minSelectedDates={2} maxSelectedDates={4} defaultValue={["2026-10-21", "2026-10-24", "2026-10-28"]} />;
+}
+export {
+  DatePickerLimitedMultipleDemo as default
+};

@@ -1,0 +1,4 @@
+.ui-toggle-group { display: inline-flex; align-items: center; width: max-content; max-width: 100%; gap: var(--space-1); flex-wrap: wrap; }
+.ui-toggle-group > .ui-toggle { align-self: center; }
+.ui-toggle-group[data-orientation="vertical"] { flex-direction: column; flex-wrap: nowrap; }
+.ui-toggle-group[data-orientation="vertical"] > .ui-toggle:not([data-content="icon"]) { align-self: stretch; justify-content: flex-start; width: 100%; }

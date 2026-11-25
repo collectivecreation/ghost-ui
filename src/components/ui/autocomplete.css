@@ -1,0 +1,77 @@
+.ui-popup.ui-autocomplete-popup {
+  width: var(--anchor-width);
+  min-width: 0;
+  max-width: var(--available-width, calc(100vw - 2 * var(--space-3)));
+}
+
+.ui-popup.ui-autocomplete-popup:has(> .ui-autocomplete-list) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ui-autocomplete-popup > .ui-autocomplete-list {
+  flex: 0 1 auto;
+  align-content: start;
+  min-height: 0;
+  max-height: calc(var(--available-height, 70vh) - 2 * var(--popup-padding));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ui-autocomplete-group {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.ui-autocomplete-group-label {
+  padding-block: var(--space-1);
+}
+
+.ui-autocomplete-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.ui-autocomplete-row > .ui-menu-item {
+  min-width: 0;
+  justify-content: center;
+  text-align: center;
+}
+
+.ui-autocomplete-window {
+  max-height: 240px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ui-autocomplete-window-track {
+  position: relative;
+  min-height: 1px;
+}
+
+.ui-autocomplete-window-item {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+}
+
+.ui-autocomplete-inline-list {
+  margin-block-start: var(--space-2);
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+}
+
+.ui-autocomplete-result {
+  margin: var(--space-2) 0 0;
+  color: var(--foreground);
+  font-size: var(--font-size-caption, 12px);
+}
+
+@media (max-width: 480px) {
+  .ui-autocomplete-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,71 @@
+---
+title: "Menubar"
+lede: "Group persistent application commands into keyboard-navigable menus."
+crumb: "Menubar"
+description: "Group persistent application commands into keyboard-navigable menus."
+---
+
+import Demo from "@web/demos/library/menubar";
+import menubarSource from "@web/demos/library/menubar.tsx?raw";
+import menubarCss from "@/components/ui/menubar.css?raw";
+import menuCss from "@/components/ui/dropdown-menu.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/menubar.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="menubar-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="menubar-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use a menubar for persistent application commands. Keep each menu focused and let the bar own keyboard navigation. Provide a meaningful `aria-label`. Use the vertical orientation only when the surrounding layout calls for a vertical command lane.
+
+## Installation [#installation]
+
+<RegistryInstall item="menubar" />
+
+
+## Basic usage [#usage]
+
+Menubar owns the command bar and keyboard movement. Each menu uses the canonical Dropdown menu parts for its popup and items. Import Kbd into the item composition for shortcut labels, and implement the binding on the owning action or application scope. Set `aria-keyshortcuts` on that owner only when the shortcut exists.
+
+<CodeBlock code={"import { Menubar } from \"@/components/ui/menubar\";\nimport { DropdownMenu } from \"@/components/ui/dropdown-menu\";\nimport { Kbd, KbdGroup } from \"@/components/ui/kbd\";\n\nexport function MenubarExample() {\n  return (\n    <Menubar aria-label=\"Document commands\">\n      <DropdownMenu.Root>\n        <DropdownMenu.Trigger>Edit</DropdownMenu.Trigger>\n        <DropdownMenu.Portal>\n          <DropdownMenu.Positioner>\n            <DropdownMenu.Popup aria-label=\"Edit commands\">\n              <DropdownMenu.Item disabled>\n                <span>Undo</span>\n                <KbdGroup>\n                  <Kbd variant=\"plain\" keyName=\"Command\" />\n                  <Kbd variant=\"plain\">Z</Kbd>\n                </KbdGroup>\n              </DropdownMenu.Item>\n            </DropdownMenu.Popup>\n          </DropdownMenu.Positioner>\n        </DropdownMenu.Portal>\n      </DropdownMenu.Root>\n    </Menubar>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+Menubar is the behavior container. Each child `DropdownMenu.Root` contributes one top-level trigger and its own portal, positioner and popup. The dropdown owns menu item semantics; Menubar owns orientation and roving focus across triggers.
+
+<Structure items={[{"id":"menubar-part-16","label":"Menubar","code":true,"children":[{"id":"menubar-part-15","label":"DropdownMenu.Root","code":true,"children":[{"id":"menubar-part-1","label":"DropdownMenu.Trigger","code":true},{"id":"menubar-part-14","label":"DropdownMenu.Portal","code":true,"children":[{"id":"menubar-part-13","label":"DropdownMenu.Positioner","code":true,"children":[{"id":"menubar-part-12","label":"DropdownMenu.Popup","code":true,"children":[{"id":"menubar-part-2","label":"DropdownMenu.Item","code":true},{"id":"menubar-part-3","label":"DropdownMenu.CheckboxItem (optional)","code":true},{"id":"menubar-part-5","label":"DropdownMenu.RadioGroup (optional)","code":true,"children":[{"id":"menubar-part-4","label":"DropdownMenu.RadioItem","code":true}]},{"id":"menubar-part-11","label":"DropdownMenu.SubmenuRoot (optional)","code":true,"children":[{"id":"menubar-part-6","label":"DropdownMenu.SubmenuTrigger","code":true},{"id":"menubar-part-10","label":"DropdownMenu.Portal","code":true,"children":[{"id":"menubar-part-9","label":"DropdownMenu.Positioner","code":true,"children":[{"id":"menubar-part-8","label":"DropdownMenu.Popup","code":true,"children":[{"id":"menubar-part-7","label":"DropdownMenu.Item","code":true}]}]}]}]}]}]}]}]}]}]} label="Menubar structure" />
+
+## Examples [#examples]
+
+### Item composition [#item-composition]
+
+Open each menu to inspect its composition. Shortcut labels compose Kbd and KbdGroup with `variant="plain"`; they are labels only and add no keyboard handler. Checkbox and radio state belongs to the demo and remains visible when menus reopen.
+
+### Configuration [#configuration]
+
+#### Vertical orientation [#example-vertical]
+
+A vertical command lane moves through its triggers on the vertical axis.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="menubar-vertical-orientation-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="menubar-vertical-orientation-2.css"><Demo example="vertical" /></Preview>
+
+### Menu states [#states]
+
+#### Disabled menu [#example-disabled]
+
+Each menu stays unavailable while the bar is disabled.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="menubar-disabled-menu-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="menubar-disabled-menu-3.css"><Demo example="disabled" /></Preview>
+
+## API reference [#api]
+
+Menubar forwards the installed Base UI Menubar props. Its default orientation is horizontal; `vertical` changes the roving focus axis. Use `DropdownMenu` public parts for each menu and its content.
+
+<ApiTable caption="Menubar properties" rows={[{"name":"orientation","default":"horizontal","type":"'horizontal' | 'vertical'","description":"Sets the command lane and keyboard movement axis."},{"name":"disabled","default":"false","type":"boolean","description":"Disables the whole menubar."},{"name":"loopFocus","default":"true","type":"boolean","description":"Loops roving focus at the end of the lane."},{"name":"modal","default":"true","type":"boolean","description":"Controls modal menu behavior."}]} />
+
+See the [Base UI Menubar API](https://base-ui.com/react/components/menubar#api-reference) and [Dropdown menu API](https://base-ui.com/react/components/menu#api-reference) for inherited props.

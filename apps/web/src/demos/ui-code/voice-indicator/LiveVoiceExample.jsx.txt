@@ -1,0 +1,99 @@
+import "./voice-compositions.css";
+import * as React from "react";
+import { Mic, MicOff, PhoneOff, Play, RotateCcw, Square } from "lucide-react";
+import { Button, IconButton } from "@/components/ui/button";
+import { VoiceIndicator } from "@/components/ui/voice-indicator";
+import { Transcript } from "@/components/ui/transcript";
+import { MessageScroller, MessageScrollerProvider, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem, MessageScrollerButton } from "@/components/ui/message-scroller";
+var reply = "Keep the first screen focused on one task. Move the optional settings into the next step.".split(" ");
+var question = "Can you help me simplify the onboarding flow?";
+function LiveVoiceExample({ layout = "full", history = false }) {
+  const [time, setTime] = React.useState(0);
+  const [running, setRunning] = React.useState(false);
+  const [muted, setMuted] = React.useState(false);
+  const [ended, setEnded] = React.useState(false);
+  const [interruptedAt, setInterruptedAt] = React.useState(null);
+  const inputAtMute = React.useRef(0);
+  React.useEffect(() => {
+    if (!running) return;
+    let previous = performance.now();
+    const timer = window.setInterval(() => {
+      const now = performance.now(), delta = Math.min(0.25, (now - previous) / 1e3);
+      previous = now;
+      setTime((value) => Math.min(22, value + delta));
+    }, 80);
+    return () => window.clearInterval(timer);
+  }, [running]);
+  React.useEffect(() => {
+    if (time >= 22) setRunning(false);
+  }, [time]);
+  const interrupted = interruptedAt !== null || time >= 15.5;
+  const speaking = running && time >= 7 && time < 15.5 && interruptedAt === null;
+  const phase = !running ? "idle" : speaking ? "speaking" : time >= 5.2 && time < 7 || time >= 19.5 ? "thinking" : muted ? "muted" : "listening";
+  const inputTime = muted ? inputAtMute.current : time;
+  const input = inputTime < 1.2 ? "" : inputTime < 2.4 ? "Can you help me" : inputTime < 3.6 ? "Can you help me simplify" : inputTime < 5.2 ? "Can you help me simplify the" : question;
+  const draft = inputTime >= 1.2 && inputTime < 2.4 ? " simplify" : inputTime >= 2.4 && inputTime < 3.6 ? " the onboarding" : inputTime >= 3.6 && inputTime < 5.2 ? " onboarding flow?" : void 0;
+  const spokenTime = Math.min(time, interruptedAt ?? 15.5);
+  const count = spokenTime < 7 ? 0 : Math.min(reply.length, Math.floor((spokenTime - 7) / 0.52) + 1);
+  const words = reply.slice(0, count).map((text, index) => ({ id: `reply-word-${index}`, text: `${index ? " " : ""}${text}`, start: 7 + index * 0.52, end: 7 + (index + 1) * 0.52 }));
+  const segments = [
+    ...history ? Array.from({ length: 6 }, (_, index) => ({ id: `history-${index}`, speaker: index % 2 ? "Assistant" : "You", text: index % 2 ? "Keep the main task clear. Move extra settings to the next step." : "Let's review the current product flow.", status: "final" })) : [],
+    ...input ? [{ id: "user-1", speaker: "You", start: 1.2, text: input, draftText: draft, status: draft ? "partial" : "final" }] : [],
+    ...words.length ? [{ id: "reply-1", speaker: "Assistant", start: 7, text: words.map((word) => word.text).join(""), words, status: interrupted ? "interrupted" : void 0 }] : [],
+    ...interrupted && time >= 16 ? [{ id: "user-2", speaker: "You", start: 16, text: "Keep the preview", draftText: time >= 18 ? ", though." : void 0, status: "partial" }] : []
+  ];
+  const activeId = phase === "listening" ? time >= 16 ? "user-2" : "user-1" : speaking ? "reply-1" : void 0;
+  const level = running && !ended ? 0.2 + 0.5 * Math.sin(time * (speaking ? 6.7 : 4.6)) ** 2 : 0;
+  const begin = () => {
+    setTime(0);
+    setEnded(false);
+    setInterruptedAt(null);
+    setMuted(false);
+    setRunning(true);
+  };
+  const controls = running ? <>
+    <IconButton type="button" variant="ghost" size="icon" aria-label={muted ? "Unmute microphone" : "Mute microphone"} aria-pressed={muted} icon={muted ? <MicOff /> : <Mic />} onClick={() => {
+    if (!muted) inputAtMute.current = time;
+    setMuted((value) => !value);
+  }} />
+    {speaking && <IconButton type="button" variant="ghost" size="icon" aria-label="Stop reply" icon={<Square />} onClick={() => setInterruptedAt(time)} />}
+    <IconButton type="button" variant="ghost" size="icon" aria-label="End voice" icon={<PhoneOff />} onClick={() => {
+    setEnded(true);
+    setRunning(false);
+  }} />
+  </> : <Button type="button" variant="outline" size="sm" leadingIcon={time ? <RotateCcw /> : <Play />} onClick={begin}>{time ? "Replay" : "Start voice"}</Button>;
+  if (layout === "compact") {
+    const current = segments.at(-1);
+    return <section data-preview-wide className="voice-call-bar" aria-label="Compact voice call">
+      <div className="voice-call-bar__header">
+        <VoiceIndicator state={phase} size="sm" orientation="horizontal" label="Design review" inputLevel={phase === "listening" ? level : 0} outputLevel={speaking ? level : 0} />
+        <div className="voice-call-bar__controls">{controls}</div>
+      </div>
+      <div className="voice-call-bar__caption" aria-label="Current caption">
+        {current ? <Transcript.Root variant="plain" currentTime={speaking ? time : void 0}><Transcript.Segment segment={{ ...current, start: void 0, status: current.status === "interrupted" ? "interrupted" : void 0 }} /></Transcript.Root> : <p>Talk through the next step in your design.</p>}
+      </div>
+    </section>;
+  }
+  return <section data-preview-wide className="voice-session-demo" data-layout={layout} aria-label="Design review voice chat">
+    <header className="voice-session-demo__header"><div><h3>Design review</h3><p>{ended ? "Voice chat ended" : "Voice chat"}</p></div><time className="voice-session-demo__time" dateTime={`PT${Math.floor(time)}S`}>{`00:${String(Math.floor(time)).padStart(2, "0")}`}</time></header>
+    <div className="voice-session-demo__body">
+      <div className="voice-session-demo__presence"><VoiceIndicator state={phase} size="lg" inputLevel={phase === "listening" ? level : 0} outputLevel={speaking ? level : 0} /></div>
+      <div className="voice-session-demo__transcript">
+        <MessageScrollerProvider autoScroll defaultScrollPosition="end">
+          <MessageScroller className="voice-session-demo__messages">
+            <MessageScrollerViewport label="Live transcript"><MessageScrollerContent>
+              <Transcript.Root variant="timed" currentTime={time} activeSegmentId={activeId}>
+                {segments.length ? segments.map((segment) => <MessageScrollerItem key={segment.id} messageId={segment.id}><Transcript.Segment segment={segment} /></MessageScrollerItem>) : <div className="voice-session-demo__empty"><span>Ready when you are</span><p>Ask how to simplify your onboarding flow.</p></div>}
+              </Transcript.Root>
+            </MessageScrollerContent></MessageScrollerViewport>
+            <MessageScrollerButton size="sm">Jump to live</MessageScrollerButton>
+          </MessageScroller>
+        </MessageScrollerProvider>
+      </div>
+    </div>
+    <footer className="voice-session-demo__footer"><span>{running && muted ? "Microphone off" : ended ? "Transcript kept" : ""}</span><div className="voice-session-demo__controls">{controls}</div></footer>
+  </section>;
+}
+export {
+  LiveVoiceExample as default
+};

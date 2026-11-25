@@ -1,0 +1,121 @@
+---
+title: "Rating"
+lede: "Collect one response on a visual or numeric scale."
+crumb: "Rating"
+description: "Collect one response on a visual or numeric scale."
+---
+
+import { RatingStates } from "@web/demos/ui/inputs-examples";
+
+import Demo, { BasicStarDemo, NumberDemo, CustomIconDemo, EmojiDemo, NpsDemo, LinearScaleDemo, OpinionScaleDemo, CsatDemo, HalfStarDemo, HalfHeartDemo, InlineDescriptionDemo, OutlineNumberDemo, OutlineEmojiDemo } from "@web/demos/library/rating";
+import ratingSource from "@web/demos/library/rating.tsx?raw";
+import ratingCss from "@/components/ui/rating.css?raw";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/rating.json";
+
+## Preview [#preview]
+
+
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="rating-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="rating-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+<span id="accessibility"></span>
+
+Rating uses Base UI's radio group and hidden native radio inputs. Tab enters the group, Arrow keys move between options, and Space selects. Hover previews glyph fill without committing the value. Provide a clear group label with `aria-label` or an owning Field. Use `readOnly` for review states and `disabled` when the answer cannot be changed.
+
+Use Rating when one response belongs on a visual or numeric rating scale. Use [Radio group](/components/radio-group) when people are choosing among named options rather than rating along a scale.
+
+## Installation [#installation]
+
+<RegistryInstall item="rating" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Rating } from \"@/components/ui/rating\";\n\nexport function RatingExample() {\n  return (\n    <Rating.Root\n      name=\"delivery\"\n      defaultValue={3}\n      aria-label=\"How was your delivery?\"\n    />\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+<span id="anatomy"></span>
+
+<Structure items={[{"id":"part-50","label":"Rating.Root (generates and owns its radio options)","code":true},{"id":"part-51","label":"Rating.Option (lower-level styled part)","code":true},{"id":"part-52","label":"Rating.Glyph (lower-level styled part)","code":true}]} label="rating public parts" />
+
+`Rating.Root` is the selectable owner: it generates its radio options from `variant` and `options`. Do not pass `Option` or `Glyph` as its children; these exported styled parts do not act as selectable options.
+
+## Examples [#examples]
+
+### Scale [#scale]
+
+#### Star rating [#basic-star]
+Choose one of five scores. Stars fill through the selected value.
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="rating-star-rating-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="rating-star-rating-2.css"><BasicStarDemo /></Preview>
+
+#### Number [#number]
+Choose a score from one to five.
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="rating-number-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="rating-number-3.css"><NumberDemo /></Preview>
+
+#### Emoji [#emoji]
+Choose the face that best matches your response.
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="rating-emoji-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="rating-emoji-4.css"><EmojiDemo /></Preview>
+
+#### Custom icon [#custom-icon]
+Use a custom icon for each score and caller-owned response text.
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="rating-custom-icon-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="rating-custom-icon-5.css"><CustomIconDemo /></Preview>
+
+### Scale presets [#presets]
+
+#### NPS 0–10 [#nps]
+Zero is a real answer. Leave the group unanswered with `value={null}` when no response exists.
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="rating-nps-0-10-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="rating-nps-0-10-6.css"><NpsDemo /></Preview>
+
+#### Seven-point linear scale [#linear]
+Choose confidence from one to seven.
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="rating-seven-point-linear-scale-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="rating-seven-point-linear-scale-7.css"><LinearScaleDemo /></Preview>
+
+#### Five-point opinion scale [#opinion]
+Rate agreement with a statement from one to five.
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="rating-five-point-opinion-scale-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="rating-five-point-opinion-scale-8.css"><OpinionScaleDemo /></Preview>
+
+#### CSAT satisfaction emoji [#csat]
+Choose a satisfaction emoji. Hover or focus to see its meaning in a tooltip.
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="rating-csat-satisfaction-emoji-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="rating-csat-satisfaction-emoji-9.css"><CsatDemo /></Preview>
+
+### Precision [#precision]
+
+#### Half star [#half-star]
+Choose half-point scores. Each half has its own accessible radio value, selectable with the arrow keys. Half ratings use 48px cells on all devices so each half has a 24px target.
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="rating-half-star-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="rating-half-star-10.css"><HalfStarDemo /></Preview>
+
+#### Half custom icon [#half-custom]
+Use the same half-point behavior with a caller-owned icon.
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="rating-half-custom-icon-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="rating-half-custom-icon-11.css"><HalfHeartDemo /></Preview>
+
+### Description and appearance [#appearance]
+
+#### Visible description [#visible-description]
+Descriptions appear in a Tooltip by default. Set `showDescription` to keep feedback visible beside the choices on larger screens and below them on small screens.
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="rating-visible-description-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="rating-visible-description-12.css"><InlineDescriptionDemo /></Preview>
+
+#### Outlined choices [#outlined-choices]
+Add a subtle boundary to each number or emoji. Selection keeps its small inner surface.
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} exampleLabel="Number scale" language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="rating-outlined-choices-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="rating-outlined-choices-13.css"><OutlineNumberDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} exampleLabel="Emoji scale" language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="rating-outlined-choices-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="rating-outlined-choices-14.css"><OutlineEmojiDemo /></Preview>
+
+### Unanswered, read-only and disabled [#states]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="rating-unanswered-read-only-and-disabled-15.css" language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="rating-unanswered-read-only-and-disabled-15.jsx"><RatingStates /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Rating properties" rows={[{"name":"precision","type":"1 | 0.5","default":"1","description":"Half increments for built-in star/custom scales. Explicit options stay authoritative; categorical variants retain their choices."},{"name": "icon / renderIcon", "type": "ReactNode / (option, state) => ReactNode", "description": "Custom glyph or per-option renderer. State exposes selected and previewed."},{"name": "getDescription", "type": "(option) => ReactNode", "description": "Caller response text for Tooltips or opted-in inline feedback."},{"name": "required", "type": "boolean", "default": "false", "description": "Requires a selected answer for native form validation."},{"name":"variant","type":"\"star\" | \"number\" | \"custom\" | \"emoji\" | \"nps\" | \"linear\" | \"opinion\" | \"csat\"","default":"\"star\"","description":"Selects the built-in scale."},{"name":"value / defaultValue","type":"number | null","default":"defaultValue: null","description":"Controlled or initial answer. Null is unanswered; NPS 0 remains selected."},{"name":"appearance","type":"\"ghost\" | \"outline\"","default":"\"ghost\"","description":"Outline adds a subtle edge to individual categorical choices; stars and custom glyphs stay borderless."},{"name":"startLabel / endLabel","type":"ReactNode","description":"Endpoint labels for numeric scales. Defaults match the built-in question; pass null to omit."},{"name":"showDescription","type":"boolean","default":"false","description":"Use a Tooltip on each option by default; visible feedback moves below the items on small screens when enabled."},{"name":"options","type":"readonly RatingOption[]","description":"Replaces the built-in options with caller-owned values and labels."},{"name":"readOnly / disabled","type":"boolean","default":"false","description":"Keeps the native radio semantics while preventing changes when true."},{"name":"name / form","type":"string","description":"Connects the hidden native radio inputs to FormData."},{"name":"onValueChange","type":"(value, eventDetails) => void","description":"Runs after a user selects an option."}]} />
+
+
+The ref points to the outer div. `RadioGroup` attributes and events are forwarded to the group. Explicit empty options render no answers. Unknown values remain unanswered. Labels and business validation belong to the caller.
+
+For inherited group props and event details, see the [Radio group API](/components/radio-group#api).

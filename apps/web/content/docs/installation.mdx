@@ -1,0 +1,72 @@
+---
+title: Installation
+lede: "Install the source you need, keep the styles with it, and own your changes."
+crumb: Installation
+description: "Install Ghost UI from a source registry or use the repository's local package artifact."
+---
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+## Prerequisites [#dependencies]
+
+Use a React 19 project with TypeScript and the component path alias your installer configures, normally `@/components/ui`. If the project does not have `components.json`, initialize the registry consumer first:
+
+<Snippet label="terminal" value="npx shadcn@latest init" />
+
+Follow the [shadcn setup instructions](https://ui.shadcn.com/docs/cli#init) for your framework and review the generated paths. Keep an existing configuration when you already have one. The registry records the runtime dependencies for each item; do not copy a list of versions from an unrelated example.
+
+Base UI supplies behavior where used; Ghost owns its public composition and styling. Optional charts, AI SDK adapters, emoji/icon providers and audio features have their own dependencies. Install only the layers your task needs.
+
+## Install a component [#copy-source]
+
+From your configured project, add Button and its declared dependencies:
+
+<RegistryInstall item="button" />
+
+Use a component page’s Installation control for its current registry command. Install individual items as needed; `ghost-kit` is the deliberate full-source option. The registry brings composed owners, shared tokens and styles with it.
+
+Import the installed component and use it in your application:
+
+<CodeBlock language="tsx" filename="app.tsx" code={'import { Button } from "@/components/ui/button";\n\nexport function App() {\n  return <Button onClick={() => alert("Connected")}>Try Button</Button>;\n}'} />
+
+Run your application. You should see a styled Button; activating it shows “Connected”. If the import fails, check the configured alias and installed file targets. If it is unstyled, check that the installed CSS imports resolve and that host resets do not override them.
+
+Ghost also provides a buildable `@ghost-ui/core` package artifact for local use, described below. The root repository package is private tooling. A local package build does not establish npm publication; the source registry is the direct installation path shown here.
+
+## Shared styles [#tokens]
+
+Copied React components import their structural styles and shared baseline automatically. The registry installs those CSS dependencies and generated theme defaults. Put host token overrides after the defaults; no documentation stylesheet is required.
+
+The generated tokens include the font dependencies. Repository `src/components/ui/tokens.css` imports the authored `design-system/tokens.css`; registry/package builders turn this into portable output. Do not copy that repository-relative import into an application unchanged. See [Styling](/docs/styling) for theme, component and example ownership.
+
+## Optional repository workflows [#repository]
+
+The following sections require access to a Ghost source checkout. They are useful for maintainers and local package consumers; a normal source-registry installation is already usable after the steps above.
+
+### Local registry [#local-registry]
+
+From this repository, prepare the payloads for your local documentation origin:
+
+<Snippet label="terminal" value={'npm run web:release:prepare -- --mode local --origin http://localhost:3110\nnpm run web:dev -- --port 3110 --strictPort'} />
+
+Keep the server running while installing from its component pages. The development server localizes registry dependency URLs to its actual origin. A production host must stage registry payloads for its own HTTPS origin; see [Registry](/docs/registry#release).
+
+### Local package artifact [#package]
+
+Build and pack the component package from the repository:
+
+<Snippet label="terminal" value={'npm run build:ghost-package\nnpm pack ./packages/ghost-ui'} />
+
+Install the resulting archive into a separate React project. Use the actual package exports and styles:
+
+<CodeBlock language="tsx" filename="app.tsx" code={'import "@ghost-ui/core/styles.css";\nimport "@ghost-ui/core/components.css";\nimport { Button } from "@ghost-ui/core/components/button";\n\nexport function Save() {\n  return <Button>Save note</Button>;\n}'} />
+
+Use `@ghost-ui/core/components/<name>` to import one component and its parts. This keeps unrelated optional libraries out of its dependency graph. The broad `@ghost-ui/core/components` entry remains available when adopting the full family; its re-exported features may require their optional peers during bundling.
+
+`styles.css` supplies shared tokens and foundational styles; `components.css` supplies the component styles. Dedicated exported sheets cover optional families such as charts, Markdown and Postcard. `full.css` is the aggregate option. Check `packages/ghost-ui/package.json` for the available entries instead of importing private build files.
+
+## Copying and maintaining source [#artifacts]
+
+If copying files manually, include transitive local imports, required CSS and dependencies. Prefer generated registry output for portable token and import paths. Keep your local customizations, and promote reusable corrections back as focused diffs rather than overwriting your app with a later bulk copy.
+
+To add your own components, follow [Extend the library](/docs/extending). [Skills](/docs/skill/overview) installs the agent instructions for craft and writing; it is separate from component installation.

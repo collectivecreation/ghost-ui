@@ -1,0 +1,34 @@
+.ui-message-scroller-demo {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 24rem;
+}
+
+.ui-message-scroller-demo--preview {
+  block-size: 26rem;
+}
+
+.ui-message-scroller-demo--thumbnail {
+  block-size: 12rem;
+}
+
+.ui-message-scroller-demo--empty {
+  block-size: 18rem;
+}
+
+.ui-message-scroller-demo .ui-message-scroller {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  block-size: auto;
+}
+
+.ui-message-scroller-empty {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  color: var(--muted-foreground);
+  text-align: center;
+  min-block-size: 10rem;
+}

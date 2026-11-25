@@ -1,0 +1,74 @@
+---
+title: "Aspect ratio"
+lede: "Keep media inside a predictable frame."
+crumb: "Aspect ratio"
+description: "Keep media inside a predictable frame."
+---
+
+import Demo, { RatioComparisonExample, MediaFitExample, ResponsiveContainerExample } from "@web/demos/ui/aspect-ratio";
+import css from "@/components/ui/aspect-ratio.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/aspect-ratio.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="aspect-ratio-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="aspect-ratio-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use `ratio` to choose the frame shape and `fit` to choose how a direct image, video, or canvas fills it. The wrapper does not add a layout system around its children.
+
+| Fit | Behavior |
+| --- | --- |
+| `cover` | Fill the frame without distortion. Crop the excess. |
+| `contain` | Show the whole image without distortion. Leave space where needed. |
+| `fill` | Stretch the image to the frame, which can distort it. |
+| `none` | Keep the image's natural size. Clip any overflow. |
+| `scale-down` | Show the whole image, shrinking only when needed. Never enlarge it. |
+
+## Installation [#installation]
+
+<RegistryInstall item="aspect-ratio" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { AspectRatio } from \"@/components/ui/aspect-ratio\";\n\nexport function AspectRatioExample() {\n  return (\n    <AspectRatio ratio={16 / 9}>\n      <img\n        src=\"/images/postcard_frontcover.webp\"\n        alt=\"Fog drifting over forested hills\"\n      />\n    </AspectRatio>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+`AspectRatio` is one wrapper for caller-owned media or other content. Its child content and accessible name remain caller-owned.
+
+The frame has 2px of internal padding. Direct `img`, `video`, and `canvas` children fill the inset box and use `fit`. Set `objectPosition` on the media child to change its focal point. A `picture` wrapper needs caller-owned sizing for its nested image.
+
+Direct inline `svg` and `iframe` children fill the inset box. Inline SVG uses its own `preserveAspectRatio`; iframe content owns its internal layout. `fit` does not change these behaviors. Other children retain normal document flow.
+
+## Examples [#examples]
+
+### Compare ratios [#ratio-comparison]
+
+Choose a frame shape that matches the media's role.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="aspect-ratio-compare-ratios-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="aspect-ratio-compare-ratios-2.jsx"><RatioComparisonExample /></Preview>
+
+### Fit media [#media-fit]
+
+Use `cover` to fill the frame or `contain` to keep the whole image visible; the tabs compare the supported fit values.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="aspect-ratio-fit-media-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="aspect-ratio-fit-media-3.jsx"><MediaFitExample /></Preview>
+
+### Responsive container [#responsive-container]
+
+The frame follows the width of its container while preserving the selected ratio.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="aspect-ratio-responsive-container-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="aspect-ratio-responsive-container-4.jsx"><ResponsiveContainerExample /></Preview>
+
+<span id="widescreen" /><span id="square" /><span id="standard" /><span id="portrait" />
+
+## API reference [#api]
+
+<ApiTable caption="Aspect ratio properties" rows={[{name:"ratio",type:"number",default:"16 / 9",description:"Positive finite width-to-height ratio. Invalid, zero, or negative values use 16 / 9."},{name:"fit",type:'"cover" | "contain" | "fill" | "none" | "scale-down"',default:'"cover"',description:"Native object-fit for direct img, video and canvas children. Media defaults to centered alignment. Exported as AspectRatioFit."},{name:"ref / native props / className / style",type:"React div props",description:"Forwarded to the frame. Inline style is merged after the computed aspect ratio."}]} />
+
+The image in the code example is credited in the [Postcard media notes](/images/README.txt).

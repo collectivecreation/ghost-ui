@@ -1,0 +1,215 @@
+---
+title: "Tree view"
+lede: "Navigate and select items in a nested list."
+crumb: "Tree view"
+description: "Navigate and select items in a nested list."
+---
+
+import { Preview } from "@web/docs/Preview";
+import { TreeViewPreviewDemo, FileTreeViewDemo, FileTreeSelectionDemo, FileTreeArrowDemo, TrailingTreeIndicatorDemo, LeadingTreeIndicatorDemo, LinkedBranchTreeDemo, CodeTreeViewDemo, OutlineTreeViewDemo, NoRailTreeViewDemo, TrunkTreeViewDemo, BranchRailTreeViewDemo, LabelIndentTreeViewDemo, StepIndentTreeViewDemo, NoCounterTreeViewDemo, CounterTreeViewDemo, ContentWidthTreeViewDemo, RowWidthTreeViewDemo, DisabledTreeViewDemo, EmptyTreeViewDemo, MobileTableOfContentsDemo } from "@web/demos/ui/tree-view";
+import treeViewSource from "@web/demos/ui/tree-view.tsx?raw";
+import treeViewCss from "@/components/ui/tree-view.css?raw";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { treeViewExamples } from "@web/demos/ui-code/tree-view";
+import treeViewDemoCss from "@web/demos/ui/tree-view-demo.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/tree-view.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="tree-view-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="tree-view-preview-1.css"><TreeViewPreviewDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Tree view when nested relationships matter to finding or acting on an item. Use a flat list for a small set of peers and [Table of contents](/components/table-of-contents) for headings in one document. Keep each level visibly distinct and preserve item identity when children are expanded or reordered.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+File tree.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="tree-view" />
+
+
+## Basic usage [#composition]
+
+<CodeBlock code={"import { TreeView } from \"@/components/ui/tree-view\";\n\nconst items = [\n  {\n    id: \"projects\",\n    label: \"Projects\",\n    children: [{ id: \"roadmap\", label: \"Roadmap\", href: \"/projects/roadmap\" }],\n  },\n];\n\nexport function TreeViewExample() {\n  return (\n    <TreeView\n      items={items}\n      defaultExpandedIds={[\"projects\"]}\n      activeId=\"roadmap\"\n    />\n  );\n}"} language="tsx" />
+
+Keep labels, navigation and state in the consuming application. `TreeView` owns the nested list; `Collapsible` owns each branch disclosure.
+
+<span id="usage" />
+
+Branch controls support Tab, Enter and Space through Collapsible. Links preserve native navigation and modified clicks. Branch rows expand or collapse by default. Set an item’s `action` to `"navigate"` when its label must open a destination; that branch keeps a separate disclosure control. This is a semantic navigation list, not a tree widget with arrow-key navigation.
+
+Use `expandedIds` and `onExpandedIdsChange` to control expansion. Closing a branch returns focus from a hidden descendant to its disclosure control. Use `activeId` and `onActiveIdChange` to control the active item. Row mode fills its container. Long labels truncate with an ellipsis; hover or focus reveals the full label in a tooltip.
+
+
+## Structures [#structure]
+
+`TreeView` renders caller-supplied nested items as a navigation list. Stable IDs identify active and expanded items; each label can navigate, toggle, select, or stay inert, while disclosure controls remain separate.
+
+## Examples [#examples]
+
+### Use cases [#use-cases]
+
+#### Menu [#menu]
+
+Click any branch row to expand or collapse its children. The basic menu places its indicator on the right. Leaf links open their destinations; explicit `action="navigate"` also supports linked branches.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="tree-view-menu-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="tree-view-menu-2.css"><TreeViewPreviewDemo /></Preview>
+
+#### File tree [#file-tree]
+
+Click a folder row to expand or collapse it. The basic file tree uses its closed or open folder icon as the indicator, without an extra arrow. Files can open their content or be selected for an operation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="tree-view-file-tree-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="tree-view-file-tree-3.css"><FileTreeViewDemo /></Preview>
+
+#### Folder selection [#folder-selection]
+
+Set the item’s `action` to `"select"` when a folder represents an operation such as choosing a working directory. Its label selects the folder, while its separate disclosure control expands or collapses the children.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="tree-view-folder-selection-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="tree-view-folder-selection-4.css"><FileTreeSelectionDemo /></Preview>
+
+#### Code structure [#code-structure]
+
+Read nested component composition in monospace. Branches start expanded. Click a branch row to collapse or expand it. The basic code variant includes a vertical trunk with horizontal branch arms. Rows are compact and transparent. A host such as Snippet can supply a panel surface. Leaf labels have no action by default. Code labels have no decorative icons.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="tree-view-code-structure-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="tree-view-code-structure-5.css"><CodeTreeViewDemo /></Preview>
+
+#### Table of contents [#table-of-contents]
+
+Navigate page sections with a reading-progress rail. TOC headings stay expanded without arrows by default. See [Table of contents](/components/table-of-contents) for heading depth, compact mode and navigation configuration.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="tree-view-table-of-contents-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="tree-view-table-of-contents-6.css"><OutlineTreeViewDemo /></Preview>
+
+### Disclosure indicator [#disclosure-indicator]
+
+#### Folder icon [#folder-indicator]
+
+The basic file tree uses a folder icon that changes when the branch opens. The whole folder row controls disclosure.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="tree-view-folder-icon-7.css" code={DOC_EXAMPLES["preview-7"].code} filename="tree-view-folder-icon-7.jsx"><FileTreeViewDemo /></Preview>
+
+#### Arrow [#arrow-indicator]
+
+Use `disclosureIndicator="arrow"` to add a separate visual arrow to the file row. Default branch rows still use one action.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="tree-view-arrow-8.css" code={DOC_EXAMPLES["preview-8"].code} filename="tree-view-arrow-8.jsx"><FileTreeArrowDemo /></Preview>
+
+### Indicator position [#indicator-position]
+
+#### Leading [#leading-indicator]
+
+Place the branch arrow before the label. Code structure uses this position by default.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="tree-view-leading-9.css" code={DOC_EXAMPLES["preview-9"].code} filename="tree-view-leading-9.jsx"><LeadingTreeIndicatorDemo /></Preview>
+
+#### Trailing [#trailing-indicator]
+
+Place the arrow at the row’s end. Trailing arrows and counts share the container’s right edge at every depth. Long labels truncate before those controls.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="tree-view-trailing-10.css" code={DOC_EXAMPLES["preview-10"].code} filename="tree-view-trailing-10.jsx"><TrailingTreeIndicatorDemo /></Preview>
+
+### Linked branch [#linked-branch]
+
+Set `action="navigate"` when a branch has its own page. Its label opens that page and its separate disclosure control expands or collapses its children.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="tree-view-linked-branch-11.css" code={DOC_EXAMPLES["preview-11"].code} filename="tree-view-linked-branch-11.jsx"><LinkedBranchTreeDemo /></Preview>
+
+### Rail [#rail]
+
+#### None [#rail-none]
+
+Menu and file defaults use indentation without a trunk. Set `rail="none"` to remove the code variant’s default branches.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="tree-view-none-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="tree-view-none-12.css"><NoRailTreeViewDemo /></Preview>
+
+#### Trunk [#rail-trunk]
+
+A quiet line connects each expanded branch.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="tree-view-trunk-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="tree-view-trunk-13.css"><TrunkTreeViewDemo /></Preview>
+
+#### Branches [#rail-branches]
+
+Use `rail="branches"` for a vertical trunk with horizontal arms to each child. The trunk aligns with the leading arrow tip. The last segment stops at the final child. Code structure uses this style by default.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="tree-view-branches-14.css" code={DOC_EXAMPLES["preview-14"].code} filename="tree-view-branches-14.jsx"><BranchRailTreeViewDemo /></Preview>
+
+### Indentation [#indentation]
+
+#### Parent label [#indent-label]
+
+The default `indent="label"` places the first child arrow, icon or text character under the first character of its parent label. Leading controls and custom icons count toward this position. Parents without leading content use a 24px nesting step so the hierarchy remains visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="tree-view-parent-label-15.css" code={DOC_EXAMPLES["preview-15"].code} filename="tree-view-parent-label-15.jsx"><LabelIndentTreeViewDemo /></Preview>
+
+#### Fixed step [#indent-step]
+
+Use `indent="step"` for a consistent nesting step independent of leading content. Tree view and Table of contents both default to parent-label indentation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="tree-view-fixed-step-16.css" code={DOC_EXAMPLES["preview-16"].code} filename="tree-view-fixed-step-16.jsx"><StepIndentTreeViewDemo /></Preview>
+
+### Indicators [#indicators]
+
+#### No counter [#no-counter]
+
+Labels stand on their own unless an item supplies a count.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="tree-view-no-counter-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="tree-view-no-counter-17.css"><NoCounterTreeViewDemo /></Preview>
+
+#### Child count [#child-count]
+
+Show the number of direct children beside a branch label. An explicit item count takes precedence.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="tree-view-child-count-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="tree-view-child-count-18.css"><CounterTreeViewDemo /></Preview>
+
+#### Mobile reading progress [#mobile-reading-progress]
+
+A compact section selector and a clock follow the article as you read. Scroll the article or select a section. The clock shows the actual reading fraction without a numeric counter.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="tree-view-mobile-reading-progress-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="tree-view-mobile-reading-progress-19.css"><MobileTableOfContentsDemo /></Preview>
+
+### Highlight width [#highlight-width]
+
+#### Content [#content-width]
+
+Set `itemWidth="content"` to keep hover feedback close to the label.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-20"].code} filename="tree-view-content-20.jsx" cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="tree-view-content-20.css"><ContentWidthTreeViewDemo /></Preview>
+
+#### Row [#row-width]
+
+The default menu, file and code variants use the full row, including the empty leading area.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-21"].code} filename="tree-view-row-21.jsx" cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="tree-view-row-21.css"><RowWidthTreeViewDemo /></Preview>
+
+### Tree view states [#states]
+
+#### Active and focus [#active-focus]
+
+Menu selection uses the shared menu highlight. File and outline selection use foreground text without a fill or border. Code branches keep a transparent resting background when open. Hover identifies the row without an underline. Keyboard focus keeps a separate ring.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-22"].sourcePath} assetsHref={DOC_EXAMPLES["preview-22"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-22"].code} filename="tree-view-active-and-focus-22.jsx" cssCode={DOC_EXAMPLES["preview-22"].css} cssFilename="tree-view-active-and-focus-22.css"><TreeViewPreviewDemo /></Preview>
+
+#### Disabled [#disabled]
+
+Disabled items cannot activate. Their labels remain visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-23"].sourcePath} assetsHref={DOC_EXAMPLES["preview-23"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-23"].code} filename="tree-view-disabled-23.jsx" cssCode={DOC_EXAMPLES["preview-23"].css} cssFilename="tree-view-disabled-23.css"><DisabledTreeViewDemo /></Preview>
+
+#### Empty [#empty]
+
+An empty tree shows the supplied label.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-24"].sourcePath} assetsHref={DOC_EXAMPLES["preview-24"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-24"].code} filename="tree-view-empty-24.jsx" cssCode={DOC_EXAMPLES["preview-24"].css} cssFilename="tree-view-empty-24.css"><EmptyTreeViewDemo /></Preview>
+
+Destination links accept `renderLink` for a router or `NavigationMenu.Link` composition. The tree retains its href and navigation events.
+
+## API reference [#api]
+
+<ApiTable rows={[{"name": "items", "type": "TreeViewItem[]", "description": "Nested items. Each item has an id and label, with optional children, href, action, icon, count, disabled and code."}, {"name": "TreeViewItem.action", "type": "\"navigate\" | \"toggle\" | \"select\" | \"none\"", "description": "Controls the label action and overrides inference. Omit it to toggle branches first, including branches with hrefs. Leaves use native href navigation or non-code selection when onActiveIdChange is supplied. Code leaves are inert by default. Navigate without href and toggle without children are inert. The arrow only toggles expansion."}, {"name": "variant", "type": "\"menu\" | \"file\" | \"code\" | \"outline\"", "description": "Use-case styling. Default: menu. TableOfContents composes outline."}, {"name": "rail", "type": "\"none\" | \"trunk\" | \"branches\"", "description": "Expanded-branch guide. Default: branches for code, none for menu/file/outline."}, {"name": "indent", "type": "label | step", "description": "Aligns to the parent label when it has leading content; otherwise uses a 24px nesting step. Step always uses a fixed distance. Default: label."}, {"name": "itemWidth", "type": "\"content\" | \"row\"", "description": "Width of hover feedback. Row feedback fills the caller’s container. Long labels truncate before the trailing controls and show their full text in a tooltip. Trailing disclosure indicators align at the row edge. Default: row for menu/file/code, content for outline."}, {"name": "disclosureIndicator", "type": "\"arrow\" | \"folder\"", "description": "Branch indicator. Default: folder for file, arrow for menu/code/outline."}, {"name": "disclosurePosition", "type": "\"start\" | \"end\"", "description": "Indicator position. Default: end for menu/outline, start for file/code."}, {"name": "counter", "type": "\"none\" | \"children\"", "description": "Optional direct-child count. Default: none. Item count takes precedence."}, {"name": "collapsible", "type": "boolean", "description": "Enables branch controls. Default: true. TableOfContents passes false by default to keep every heading visible without arrows."}, {"name": "expandedIds", "type": "string[]", "description": "Caller-owned expanded branch IDs."}, {"name": "defaultExpandedIds", "type": "string[]", "description": "Initial expanded branch IDs. An explicit empty array keeps every branch closed; omitted defaults expand code branches only."}, {"name": "onExpandedIdsChange", "type": "(ids: string[]) => void", "description": "Called when a disclosure changes expansion."}, {"name": "activeId", "type": "string", "description": "Caller-owned active item ID."}, {"name": "onActiveIdChange", "type": "(id: string) => void", "description": "Called when a link or select action selects an item."}, {"name": "onNavigate", "type": "(id: string, event: React.MouseEvent<HTMLAnchorElement>) => void", "description": "Called for ordinary link clicks. Modified clicks preserve browser behavior."}, {"name": "renderLink", "type": "LinkRender", "description": "Optional leaf renderer. Compose a router or navigation link while retaining href, events and labels. Branch disclosure stays owned by TreeView."}, {"name": "aria-label", "type": "string", "description": "Accessible name of the navigation list. Default: Tree view."}, {"name": "emptyLabel", "type": "string", "description": "Text shown when there are no items. Default: No items."}, {"name": "className", "type": "string", "description": "Additional class on the navigation root."}]} caption="Tree View properties" />

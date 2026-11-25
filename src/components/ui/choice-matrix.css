@@ -1,0 +1,111 @@
+.ui-choice-matrix {
+  --choice-matrix-column-count: 3;
+  --choice-matrix-label-column: calc(var(--space-16) * 2.5);
+  --choice-matrix-option-column: var(--space-16);
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--leading-copy);
+}
+
+.ui-choice-matrix__header,
+.ui-choice-matrix__row {
+  display: grid;
+  grid-template-columns: minmax(var(--choice-matrix-label-column), 2fr) repeat(var(--choice-matrix-column-count, 3), minmax(var(--choice-matrix-option-column), 1fr));
+  min-width: calc(var(--choice-matrix-label-column) + var(--choice-matrix-column-count, 3) * var(--choice-matrix-option-column));
+}
+
+.ui-choice-matrix__header {
+  min-height: 40px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.ui-choice-matrix__row {
+  min-height: 40px;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+}
+
+.ui-choice-matrix__label-cell,
+.ui-choice-matrix__column-cell {
+  min-width: 0;
+  padding: var(--space-2) var(--choice-matrix-cell-inset, var(--space-4));
+  overflow-wrap: anywhere;
+}
+
+.ui-choice-matrix__column-cell {
+  padding-inline: var(--choice-matrix-cell-inset, var(--space-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ui-choice-matrix__row > .ui-choice-matrix__label-cell {
+  color: var(--foreground);
+}
+
+.ui-choice-matrix__answer-cell,
+.ui-choice-matrix .ui-choice-matrix__options {
+  display: contents;
+}
+
+.ui-choice-matrix .ui-choice-matrix__options .ui-choice-matrix__choice {
+  display: flex;
+  position: relative;
+  min-width: 0;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  margin: var(--space-1);
+  padding: var(--space-1) var(--choice-matrix-choice-inset, var(--space-3));
+  border-radius: calc(var(--radius) * 1.125);
+}
+
+.ui-choice-matrix__choice:not([data-disabled="true"]):focus-within,
+.ui-choice-matrix__choice:not([data-disabled="true"]):hover {
+  background: var(--secondary);
+}
+
+.ui-choice-matrix__choice[data-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ui-choice-matrix__row[data-disabled="true"] > .ui-choice-matrix__label-cell {
+  color: var(--muted-foreground);
+}
+
+.ui-choice-matrix[data-invalid="true"] .ui-choice-matrix__row[data-incomplete="true"] > .ui-choice-matrix__label-cell,
+.ui-choice-matrix[data-invalid="true"]:not([data-required="true"]) .ui-choice-matrix__row > .ui-choice-matrix__label-cell {
+  color: var(--destructive);
+}
+
+.ui-choice-matrix__description {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-xs);
+  line-height: var(--leading-tight);
+}
+
+.ui-choice-matrix__empty {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: var(--space-4);
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 44rem) {
+  .ui-choice-matrix {
+    --choice-matrix-label-column: calc(var(--space-16) * 2.5);
+    --choice-matrix-option-column: calc(var(--space-12) * 2);
+  }
+}
+
+.ui-choice-matrix__label-cell { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--background); }

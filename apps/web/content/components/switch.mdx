@@ -1,0 +1,97 @@
+---
+title: "Switch"
+lede: "Turn a setting on or off."
+crumb: "Switch"
+description: "Turn a setting on or off."
+---
+
+import Demo, { AppearanceSwitchDemo, VariantComparisonDemo, ControlledPendingFailureDemo } from "@web/demos/library/switch";
+import { LongLabelSwitchDemo, DisabledSwitchDemo, SwitchFormDemo } from "@web/demos/library/switch-states";
+import GroupDemo from "@web/demos/library/switch-group";
+
+import switchCss from "@/components/ui/foundation.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/switch.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="switch-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="switch-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use a Switch for a setting that takes effect at once. Keep its label stable as the value changes. A thumb position and track fill communicate state; optional icons use the muted foreground and fade further when inactive. Keep keyboard focus visible.
+
+<span id="accessibility" />
+
+Give each switch a label or accessible name. Base UI owns boolean state, keyboard activation, disabled behavior and the hidden form input. Focus remains visible; reduced motion removes thumb movement animation.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Toggle switch.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="switch" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Switch } from \"@/components/ui/switch\";\n\nexport function SwitchExample() {\n  return (\n    <Switch.Root aria-label=\"Notifications\">\n      <Switch.Thumb />\n    </Switch.Root>\n  );\n}"} language="tsx" />
+
+Add `data-icon="check-x"` to `Switch.Root` to show state icons in the thumb. Use the exported component in the composition shown above. Keep labels, data, and callbacks in the consuming application.
+
+## Structures [#structure]
+
+<Structure items={[{"id":"switch-row","label":"Switch.Row","code":true,"children":[{"id":"switch-root","label":"Switch.Root","code":true,"children":[{"id":"switch-part-1","label":"Switch.Thumb","code":true}]}]}]} label="Switch composition" />
+
+Use `Switch.Row` when the control and its visible value text share a label row. It uses the shared choice-row typography and layout. `Switch.Root` and `Switch.Thumb` retain their own switch behavior and appearance. A fieldset/legend around several switches remains a caller composition.
+
+## Examples [#examples]
+
+### Appearance [#solid]
+
+Compare the default solid track with the subtle secondary setting.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="switch-appearance-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="switch-appearance-2.css"><VariantComparisonDemo /></Preview>
+
+### Labels and icons [#icons]
+
+Keep the label stable while the value changes. Optional check/X glyphs add a second cue; the label remains the accessible name.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="switch-labels-and-icons-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="switch-labels-and-icons-3.css"><AppearanceSwitchDemo /></Preview>
+
+### Long label [#long-label]
+
+The control aligns with the first line while the label wraps.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="switch-long-label-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="switch-long-label-4.css"><LongLabelSwitchDemo /></Preview>
+
+### Grouped settings [#switch-group]
+
+A fieldset and legend name the collection; each row still needs its own label.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="switch-grouped-settings-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="switch-grouped-settings-5.css"><GroupDemo /></Preview>
+
+### Controlled save with failure [#controlled-save]
+
+The caller owns the checked value and keeps it unchanged when saving fails; the status and retry action belong to the host.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="switch-controlled-save-with-failure-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="switch-controlled-save-with-failure-6.css"><ControlledPendingFailureDemo /></Preview>
+
+### Disabled and form value [#disabled]
+
+Disabled settings cannot change. The form example shows how the native value is submitted.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} exampleLabel="Disabled state" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="switch-disabled-and-form-value-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="switch-disabled-and-form-value-7.css"><DisabledSwitchDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} exampleLabel="Form submission" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="switch-disabled-and-form-value-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="switch-disabled-and-form-value-8.css"><SwitchFormDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[{"name":"className","type":"string | ((state: BaseUI.SwitchRootState) => string | undefined) | undefined","description":"CSS class applied to the element, or a function that\nreturns a class based on the component's state."},{"name":"defaultChecked","type":"boolean | undefined","description":"Whether the switch is initially active.\n\nTo render a controlled switch, use the `checked` prop instead."},{"name":"style","type":"React.CSSProperties | ((state: BaseUI.SwitchRootState) => React.CSSProperties | undefined) | undefined","description":"Style applied to the element, or a function that\nreturns a style object based on the component's state."},{"name":"form","type":"string | undefined","description":"Identifies the form that owns the hidden input.\nUseful when the switch is rendered outside the form."},{"name":"disabled","type":"boolean | undefined","description":"Whether the component should ignore user interaction."},{"name":"name","type":"string | undefined","description":"Identifies the field when a form is submitted."},{"name":"value","type":"string | undefined","description":"The value submitted with the form when the switch is on.\nBy default, switch submits the \"on\" value, matching native checkbox behavior."},{"name":"id","type":"string | undefined","description":"The id of the hidden input element.\n\nWhen `nativeButton` is `true`, the id is applied to the root element."},{"name":"nativeButton","type":"boolean | undefined","description":"Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button."},{"name":"render","type":"React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | BaseUI.ComponentRenderFn<BaseUI.HTMLProps, BaseUI.SwitchRootState> | undefined","description":"Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render."},{"name":"checked","type":"boolean | undefined","description":"Whether the switch is currently active.\n\nTo render an uncontrolled switch, use the `defaultChecked` prop instead."},{"name":"readOnly","type":"boolean | undefined","description":"Whether the user should be unable to activate or deactivate the switch."},{"name":"required","type":"boolean | undefined","description":"Whether the user must activate the switch before submitting a form."},{"name":"inputRef","type":"React.Ref<HTMLInputElement> | undefined","description":"A ref to access the hidden `<input>` element."},{"name":"onCheckedChange","type":"((checked: boolean, eventDetails: BaseSwitch.Root.ChangeEventDetails) => void) | undefined","description":"Event handler called when the switch is activated or deactivated."},{"name":"uncheckedValue","type":"string | undefined","description":"The value submitted with the form when the switch is off.\nBy default, unchecked switches do not submit any value, matching native checkbox behavior."}]} caption="Switch properties" />
+
+This component wraps [Base UI switch](https://base-ui.com/react/components/switch#api-reference) for its behavior.

@@ -1,0 +1,5 @@
+.web-breadcrumb-example { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; min-width: 0; padding: 16px; }
+.web-breadcrumb-constrained { width: 360px; max-width: 100%; }
+.web-breadcrumb-result { min-height: 0; font: 400 10px/16px var(--font-sans); color: var(--muted-foreground); }
+.web-breadcrumb-result:empty { display: none; }
+.web-breadcrumb-search.ui-combobox-popup { width: 260px; max-width: calc(100vw - 32px); }

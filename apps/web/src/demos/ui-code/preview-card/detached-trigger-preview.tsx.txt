@@ -1,0 +1,33 @@
+import * as React from "react";
+import { PreviewCard } from "@/components/ui/preview-card";
+import "./preview-card-example.css";
+type Source = {
+    title: string;
+    description: string;
+    href: string;
+    domain: string;
+};
+const interview: Source = {
+    title: "User Interviews 101",
+    description: "Plan interviews, ask useful questions, and follow up on what you learn.",
+    href: "https://www.nngroup.com/articles/user-interviews/",
+    domain: "nngroup.com",
+};
+const usability: Source = {
+    title: "Usability Testing 101",
+    description: "Observe people as they use a design to complete realistic tasks.",
+    href: "https://www.nngroup.com/articles/usability-testing-101/",
+    domain: "nngroup.com",
+};
+function SourceContent({ source = interview, compact = false }: {
+    source?: Source;
+    compact?: boolean;
+}) {
+    return <div className="four-preview-card-content"><span>{source.title}</span><span className="ui-hint">{source.domain}</span>{!compact && <p>{source.description}</p>}</div>;
+}
+function MultipleSourcesPreview() {
+    const handle = React.useMemo(() => PreviewCard.createHandle<Source>(), []);
+    return <div className="four-preview-card-preview"><p className="four-preview-card-prose">Combine <PreviewCard.Trigger handle={handle} payload={interview} href={interview.href}>interviews</PreviewCard.Trigger> with <PreviewCard.Trigger handle={handle} payload={usability} href={usability.href}>usability tests</PreviewCard.Trigger> to study the problem and the design.</p><PreviewCard.Root handle={handle}>{({ payload }) => <PreviewCard.Portal><PreviewCard.Positioner side="bottom" align="start" sideOffset={8} collisionPadding={12}><PreviewCard.Popup className="four-preview-card-popup"><PreviewCard.Arrow />{payload && <SourceContent source={payload}/>}</PreviewCard.Popup></PreviewCard.Positioner></PreviewCard.Portal>}</PreviewCard.Root></div>;
+}
+function DetachedTriggerPreview() { return <MultipleSourcesPreview />; }
+export default function Example() { return <DetachedTriggerPreview />; }

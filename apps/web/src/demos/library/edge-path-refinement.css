@@ -1,0 +1,27 @@
+.creative-edge-scene>.creative-edge-scene__source,.creative-cable-scene>.ui-card:first-child{padding-inline-end:36px}
+.creative-edge-scene>.creative-edge-scene__target,.creative-cable-scene>.ui-card:last-child{padding-inline-start:36px}
+.creative-cable-scene>.ui-card{min-height:88px;justify-content:center}
+.creative-cable-scene .creative-cable-grip{border-radius:0;z-index:2}
+.creative-cable-scene .creative-cable-grip[data-movement="x"]{cursor:ew-resize}
+.creative-cable-scene .creative-cable-grip[data-movement="y"]{cursor:ns-resize}
+.creative-cable-controls{gap:12px}
+.creative-cable-controls>.ui-field[data-placement="left"]{display:flex;flex-direction:row;align-items:center;gap:8px}
+.creative-cable-controls .ui-label{white-space:nowrap}
+.creative-cable-controls .ui-select-trigger{height:calc(var(--space-6) + var(--space-1));min-height:calc(var(--space-6) + var(--space-1));border-radius:var(--radius-control-sm);padding-inline:var(--space-2);font-size:var(--font-size-caption)}
+.creative-edge-example:has([data-stacked])>.creative-cable-controls{flex-direction:column;align-items:stretch}
+.creative-edge-example:has([data-stacked])>.creative-cable-controls>.ui-field{width:100%;flex-direction:column;align-items:stretch}
+.creative-edge-example:has([data-stacked])>.creative-cable-controls .ui-label{width:100%;text-align:left}
+.creative-edge-example:has([data-stacked])>.creative-cable-controls .ui-select-trigger,.creative-edge-example:has([data-stacked])>.creative-cable-controls>.ui-button{box-sizing:border-box;width:100%}
+.creative-edge-scene[data-stacked],.creative-cable-scene[data-stacked]{grid-template-columns:minmax(0,1fr);justify-items:center}
+.creative-edge-scene[data-stacked]>.ui-card,.creative-cable-scene[data-stacked]>.ui-card{box-sizing:border-box;width:100%;max-width:320px;padding:16px;transform:none}
+.creative-edge-scene[data-stacked]>.ui-card:first-child,.creative-cable-scene[data-stacked]>.ui-card:first-child{padding-bottom:40px}
+.creative-edge-scene[data-stacked]>.ui-card:last-child,.creative-cable-scene[data-stacked]>.ui-card:last-child{padding-top:40px}
+.creative-edge-scene[data-stacked]>.creative-edge-scene__route,.creative-cable-scene[data-stacked]>.creative-cable-scene__route{width:160px;height:144px}
+.creative-edge-scene[data-stacked] .creative-edge-scene__route>svg,.creative-cable-scene[data-stacked] .creative-cable-scene__route>svg{height:144px}
+.creative-cable-scene[data-stacked] .creative-cable-grip::before{transform:rotate(90deg)}
+
+.creative-cable-grip{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.creative-cable-grip:active{cursor:grabbing}
+@media(pointer:coarse){.creative-edge-hit{stroke-width:44}}
+
+.creative-edge-hit{vector-effect:non-scaling-stroke;touch-action:manipulation}

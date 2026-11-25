@@ -1,0 +1,18 @@
+/* Caller-owned Card composition layouts. */
+.card-demo-width { width: min(100%, 360px); }
+.card-demo-thumbnail { width: min(100%, 280px); }
+.card-demo-openable { cursor: pointer; text-align: left; width: 100%; }
+.card-demo-icon { display: block; width: var(--icon-size); height: var(--icon-size); stroke-width: var(--icon-stroke); color: var(--foreground); flex-shrink: 0; }
+.card-demo-object-heading { display: flex; flex-direction: column; gap: var(--space-6); }
+.card-demo-copy { display: flex; flex-direction: column; gap: var(--space-2); }
+.card-demo-object-meta { padding-top: var(--space-2); }
+.card-demo-eyebrow { color: var(--muted-foreground); font-size: var(--font-size-xs); }
+.card-demo-author { align-items: center; display: inline-flex; gap: 8px; }
+.card-demo-editorial { max-width: 360px; }
+.card-demo-horizontal { align-items: center; display: grid; grid-template-columns: 96px minmax(0, 1fr); max-width: 520px; }
+.card-demo-horizontal > .ui-aspect-ratio { grid-row: span 2; }
+.card-demo-horizontal > .ui-card__footer { grid-column: 2; }
+@media (max-width: 420px) {
+  .card-demo-horizontal { grid-template-columns: 72px minmax(0, 1fr); }
+  .card-demo-editorial .ui-card__footer { align-items: flex-start; flex-wrap: wrap; }
+}

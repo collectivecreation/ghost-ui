@@ -1,0 +1,51 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/checkbox.mdx#L30",
+    "assetsHref": "",
+    "code": "import { Checkbox } from \"@/components/ui/checkbox\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        minWidth: 0,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Checkbox.Row variant={\"default\"}>\n        <Checkbox.Root defaultChecked>\n          <Checkbox.Indicator />\n        </Checkbox.Root>\n        Enable notifications\n      </Checkbox.Row>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "checkbox-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/checkbox.mdx#L67",
+    "assetsHref": "",
+    "code": "import { Checkbox } from \"@/components/ui/checkbox\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: 10,\n        minWidth: 0,\n      }}\n    >\n      <Checkbox.Row>\n        <Checkbox.Root>\n          <Checkbox.Indicator />\n        </Checkbox.Root>\n        Unchecked\n      </Checkbox.Row>\n      <Checkbox.Row>\n        <Checkbox.Root defaultChecked>\n          <Checkbox.Indicator />\n        </Checkbox.Root>\n        Checked\n      </Checkbox.Row>\n      <Checkbox.Row>\n        <Checkbox.Root indeterminate>\n          <Checkbox.Indicator />\n        </Checkbox.Root>\n        Mixed\n      </Checkbox.Row>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "checkbox-checked-and-mixed-states-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/checkbox.mdx#L73",
+    "assetsHref": "",
+    "code": "import { Checkbox } from \"@/components/ui/checkbox\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        minWidth: 0,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Checkbox.Row variant={\"interactive\"}>\n        <Checkbox.Root defaultChecked>\n          <Checkbox.Indicator />\n        </Checkbox.Root>\n        Enable notifications\n      </Checkbox.Row>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "checkbox-interactive-style-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/checkbox.mdx#L81",
+    "assetsHref": "",
+    "code": "import { Checkbox } from \"@/components/ui/checkbox\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  return (\n    <Field.Root>\n      <Checkbox.Row>\n        <Checkbox.Root>\n          <Checkbox.Indicator />\n        </Checkbox.Root>\n        <span className=\"ui-checkbox-field-copy\">\n          <Field.Label nativeLabel={false} render={<span />}>\n            Send weekly updates\n          </Field.Label>\n          <Field.Description render={<span />}>\n            Receive the Monday summary by email.\n          </Field.Description>\n        </span>\n      </Checkbox.Row>\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "checkbox-with-a-field-label-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/checkbox.mdx#L87",
+    "assetsHref": "",
+    "code": "import { Checkbox } from \"@/components/ui/checkbox\";\n\nexport default function Example() {\n  return (\n    <Checkbox.Row>\n      <Checkbox.Root\n        id=\"native-notifications\"\n        nativeButton\n        render={<button type=\"button\" />}\n      >\n        <Checkbox.Indicator />\n      </Checkbox.Root>\n      Enable notifications\n    </Checkbox.Row>\n  );\n}\n",
+    "css": "",
+    "filename": "checkbox-native-button-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/checkbox.mdx#L97",
+    "assetsHref": "",
+    "code": "import { Checkbox } from \"@/components/ui/checkbox\";\n\nexport default function Example() {\n  return (\n    <Checkbox.Row>\n      <Checkbox.Root defaultChecked disabled>\n        <Checkbox.Indicator />\n      </Checkbox.Root>\n      Saved preference\n    </Checkbox.Row>\n  );\n}\n",
+    "css": "",
+    "filename": "checkbox-disabled-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/checkbox.mdx#L103",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Checkbox } from \"@/components/ui/checkbox\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  const [checked, setChecked] = useState(false);\n  return (\n    <Field.Root invalid={!checked}>\n      <Checkbox.Row>\n        <Checkbox.Root\n          checked={checked}\n          onCheckedChange={setChecked}\n          aria-invalid={!checked}\n        >\n          <Checkbox.Indicator />\n        </Checkbox.Root>\n        <span className=\"ui-checkbox-field-copy\">\n          <Field.Label nativeLabel={false} render={<span />}>\n            I have permission to share this file\n          </Field.Label>\n          {!checked && (\n            <Field.Error match render={<span />}>\n              Confirm permission before sharing.\n            </Field.Error>\n          )}\n        </span>\n      </Checkbox.Row>\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "checkbox-invalid-state-7.jsx"
+  }
+}

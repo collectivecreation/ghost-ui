@@ -1,0 +1,9 @@
+{
+  "definitions": {
+    "stackedBarsDefinition": "const stackedBarsDefinition = defineChart({\n  marks: [barY(spendRows, { x: \"day\", y: \"spend\", z: \"model\", color: \"model\", layout: stack({ order: modelNames }) })],\n",
+    "stackedAreaDefinition": "const stackedAreaDefinition = defineChart({\n  marks: [areaY(areaRows, { x: \"week\", y: \"requests\", z: \"model\", color: \"model\", layout: stack({ order: modelNames }) })],\n",
+    "normalizedDefinition": "const normalizedDefinition = defineChart({\n  marks: [areaY(areaRows, { x: \"week\", y: \"requests\", z: \"model\", color: \"model\", layout: stack({ order: modelNames, offset: \"normalize\" }) })],\n",
+    "streamDefinition": "const streamDefinition = defineChart({\n  marks: [areaY(areaRows, { x: \"week\", y: \"requests\", z: \"model\", color: \"model\", layout: stack({ order: \"inside-out\", offset: \"wiggle\" }) })],\n"
+  },
+  "violin": "const violinDefinition = defineChart({\n  marks: [violinX(profiles, { y: \"model\", x: \"x\", width: \"width\", span: 0.74, color: \"model\" })],\n  scales: {\n    x: { scale: scaleLinear().domain([0, 3.2]), grid: true, axis: { label: \"Response time (seconds)\" } },\n    y: { scale: scalePoint<string>().domain([\"GPT-5.4 mini\", \"Claude Sonnet 4.6\", \"Claude Haiku 4.5\"]).padding(0.5) },\n  }, color: { domain: [\"GPT-5.4 mini\", \"Claude Sonnet 4.6\", \"Claude Haiku 4.5\"], range: colors.slice(0, 3) },\n}, { tooltip: { use: tooltip } });\nexport function ViolinExample"
+}

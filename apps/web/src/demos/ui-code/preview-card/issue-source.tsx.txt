@@ -1,0 +1,9 @@
+import "./preview-card-example.css"
+
+function IssueContent() {
+  return <div className="four-preview-card-content"><span className="four-preview-card-eyebrow ui-hint">Agent plan · Issue</span><strong>APP-184 · Preserve source context in handoff</strong><div className="four-preview-card-pills"><span className="ui-hint">In progress</span><span className="ui-hint">High priority</span></div><span className="four-preview-card-domain ui-hint">Assigned to Maya Chen · Platform</span></div>;
+}
+
+function IssueSource() { return <article className="four-preview-card-destination" id="app-184"><IssueContent /><p>Keep the source link with the agent’s next-step handoff.</p></article>; }
+
+export default function Example() { return <IssueSource /> }

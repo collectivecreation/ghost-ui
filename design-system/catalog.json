@@ -1,0 +1,996 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "ghost-ui",
+  "version": "0.1.0",
+  "foundation": {
+    "brand": {
+      "name": "Ghost UI",
+      "shortName": "ghost",
+      "publicPackage": "@ghost-ui/core",
+      "tokenNamespace": "shadcn"
+    },
+    "behavior": "Base UI",
+    "upstream": {
+      "name": "@base-ui/react",
+      "version": "1.8.0",
+      "url": "https://base-ui.com/",
+      "license": "MIT"
+    },
+    "taxonomy": {
+      "components": "Reusable behavior or display contracts with stable props and states.",
+      "blocks": "Page-level compositions that are copied and customized for a product workflow."
+    },
+    "sourceOfTruth": "src/components/ui/component-manifest.json",
+    "rendererBoundary": "React DOM now; Expo renderer later"
+  },
+  "sections": [
+    "primitives",
+    "typeset",
+    "components",
+    "blocks"
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "slug": "button",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/button.tsx",
+      "variants": {
+        "shape": [
+          "base",
+          "square",
+          "circle"
+        ],
+        "size": [
+          "xs",
+          "sm",
+          "base",
+          "lg"
+        ],
+        "variant": [
+          "ghost",
+          "subtle",
+          "solid",
+          "outline",
+          "destructive"
+        ],
+        "state": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "loading"
+        ]
+      }
+    },
+    {
+      "name": "ButtonGroup",
+      "slug": "button-group",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/button-group.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Tabs",
+      "slug": "tabs",
+      "category": "navigation",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/tabs.tsx",
+      "variants": {
+        "variant": [
+          "segmented",
+          "line",
+          "ghost"
+        ],
+        "size": [
+          "base",
+          "sm"
+        ],
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ],
+        "width": [
+          "content",
+          "full"
+        ],
+        "itemWidth": [
+          "content",
+          "equal"
+        ]
+      }
+    },
+    {
+      "name": "Tag Input",
+      "slug": "tag-input",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/tag-input.tsx",
+      "variants": {
+        "variant": [
+          "default",
+          "error"
+        ]
+      }
+    },
+    {
+      "name": "Avatar",
+      "slug": "avatar",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/avatar.tsx",
+      "variants": {
+        "tone": [
+          "neutral",
+          "blue",
+          "green",
+          "orange",
+          "coral",
+          "indigo",
+          "slate"
+        ]
+      }
+    },
+    {
+      "name": "Date Strip",
+      "slug": "date-strip",
+      "category": "navigation",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/date-strip.tsx",
+      "variants": {
+        "selected": [
+          "string"
+        ],
+        "days": [
+          "DateStripDay[]"
+        ]
+      }
+    },
+    {
+      "name": "Empty State",
+      "slug": "empty-state",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/empty-state.tsx",
+      "variants": {
+        "description": [
+          "string"
+        ],
+        "action": [
+          "ReactNode"
+        ]
+      }
+    },
+    {
+      "name": "Banner",
+      "slug": "banner",
+      "category": "feedback",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/banner.tsx",
+      "variants": {
+        "tone": [
+          "neutral",
+          "primary",
+          "success",
+          "warning",
+          "danger"
+        ],
+        "title": [
+          "ReactNode"
+        ],
+        "icon": [
+          "ReactNode",
+          "null"
+        ],
+        "actions": [
+          "ReactNode"
+        ],
+        "dismiss": [
+          "onDismiss"
+        ],
+        "iconPosition": [
+          "left",
+          "top"
+        ],
+        "actionPosition": [
+          "right",
+          "bottom"
+        ],
+        "width": [
+          "content",
+          "fill"
+        ],
+        "placement": [
+          "inline",
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "SharedBackground",
+      "slug": "shared-background",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/shared-background.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Link",
+      "slug": "link",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/link.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Schedule Calendar",
+      "slug": "schedule-calendar",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/calendar.tsx",
+      "variants": {
+        "members": [
+          "string[]"
+        ],
+        "events": [
+          "CalendarEvent[]"
+        ],
+        "hours": [
+          "string[]"
+        ]
+      }
+    },
+    {
+      "name": "Day Calendar",
+      "slug": "day-calendar",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/calendar.tsx",
+      "variants": {
+        "dateLabel": [
+          "string"
+        ],
+        "events": [
+          "CalendarEvent[]"
+        ]
+      }
+    },
+    {
+      "name": "Layer Card",
+      "slug": "layer-card",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/layer-card.tsx",
+      "variants": {
+        "variant": [
+          "default",
+          "compact",
+          "stacked"
+        ]
+      }
+    },
+    {
+      "name": "Postcard",
+      "slug": "postcard",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/postcard.tsx",
+      "variants": {
+        "interactive": [
+          "boolean"
+        ],
+        "activeFace": [
+          "front",
+          "back"
+        ]
+      }
+    },
+    {
+      "name": "Breadcrumb",
+      "slug": "breadcrumb",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/breadcrumb.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Table",
+      "slug": "table",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/table.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Accordion",
+      "slug": "accordion",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/accordion.tsx",
+      "variants": {}
+    },
+    {
+      "name": "AlertDialog",
+      "slug": "alert-dialog",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/alert-dialog.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Autocomplete",
+      "slug": "autocomplete",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/autocomplete.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Checkbox",
+      "slug": "checkbox",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/checkbox.tsx",
+      "variants": {}
+    },
+    {
+      "name": "CheckboxGroup",
+      "slug": "checkbox-group",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/checkbox-group.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Collapsible",
+      "slug": "collapsible",
+      "category": "layout",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/collapsible.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Combobox",
+      "slug": "combobox",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/combobox.tsx",
+      "variants": {}
+    },
+    {
+      "name": "ContextMenu",
+      "slug": "context-menu",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/context-menu.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Dialog",
+      "slug": "dialog",
+      "category": "feedback",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/dialog.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Drawer",
+      "slug": "drawer",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/drawer.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Field",
+      "slug": "field",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/field.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Fieldset",
+      "slug": "fieldset",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/fieldset.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Form",
+      "slug": "form",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/form.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Input",
+      "slug": "input",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/input.tsx",
+      "variants": {}
+    },
+    {
+      "name": "InputGroup",
+      "slug": "input-group",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/input-group.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "DropdownMenu",
+      "slug": "dropdown-menu",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/dropdown-menu.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Menu Bar",
+      "slug": "menubar",
+      "category": "navigation",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/menubar.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Meter",
+      "slug": "meter",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/meter.tsx",
+      "variants": {
+        "variant": [
+          "bar",
+          "background"
+        ]
+      }
+    },
+    {
+      "name": "NavigationMenu",
+      "slug": "navigation-menu",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/navigation-menu.tsx",
+      "variants": {}
+    },
+    {
+      "name": "NumberField",
+      "slug": "number-field",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/number-field.tsx",
+      "variants": {}
+    },
+    {
+      "name": "OTPField",
+      "slug": "otp-field",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/otp-field.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Popover",
+      "slug": "popover",
+      "category": "feedback",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/popover.tsx",
+      "variants": {}
+    },
+    {
+      "name": "PreviewCard",
+      "slug": "preview-card",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/preview-card.tsx",
+      "variants": {}
+    },
+    {
+      "name": "SnippetPreview",
+      "slug": "snippet-preview",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/snippet-preview.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Progress",
+      "slug": "progress",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/progress.tsx",
+      "variants": {
+        "variant": [
+          "bar",
+          "circle",
+          "clock",
+          "background"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      }
+    },
+    {
+      "name": "RadioGroup",
+      "slug": "radio-group",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/radio-group.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Sankey Chart",
+      "slug": "sankey-chart",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/components.tsx",
+      "variants": {}
+    },
+    {
+      "name": "ScrollArea",
+      "slug": "scroll-area",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/scroll-area.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Select",
+      "slug": "select",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/select.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Separator",
+      "slug": "separator",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/separator.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Slider",
+      "slug": "slider",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/slider.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Switch",
+      "slug": "switch",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/switch.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Timeseries Chart",
+      "slug": "timeseries-chart",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/components.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Toast",
+      "slug": "toast",
+      "category": "feedback",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/toast.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Toggle",
+      "slug": "toggle",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/toggle.tsx",
+      "variants": {}
+    },
+    {
+      "name": "ToggleGroup",
+      "slug": "toggle-group",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/toggle-group.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Toolbar",
+      "slug": "toolbar",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/toolbar.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Tooltip",
+      "slug": "tooltip",
+      "category": "feedback",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/tooltip.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Vertical Calendar",
+      "slug": "vertical-calendar",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/vertical-calendar.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Badge",
+      "slug": "badge",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/badge.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Command",
+      "slug": "command",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/command.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Calendar",
+      "slug": "calendar",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/calendar-next.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Snippet",
+      "slug": "snippet",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/snippet.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "TreeView",
+      "slug": "tree-view",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/tree-view.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "TableOfContents",
+      "slug": "table-of-contents",
+      "category": "components",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/table-of-contents.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Message",
+      "slug": "message",
+      "category": "conversational",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/message.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Marker",
+      "slug": "marker",
+      "category": "conversational",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/marker.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Attachment",
+      "slug": "attachment",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/attachment.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Composer",
+      "slug": "composer",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/composer.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Textarea",
+      "slug": "textarea",
+      "category": "actions-inputs",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/textarea.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Activity",
+      "slug": "activity",
+      "category": "conversational",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/activity.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Citation",
+      "slug": "citation",
+      "category": "conversational",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/citation.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Conversation",
+      "slug": "conversation",
+      "category": "conversational",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/conversation.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Questionnaire",
+      "slug": "questionnaire",
+      "category": "conversational",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/questionnaire.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Tool",
+      "slug": "tool",
+      "category": "conversational",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/tool.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Markdown",
+      "slug": "markdown",
+      "category": "conversational",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/markdown.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Chat",
+      "slug": "chat",
+      "category": "conversational",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/chat.tsx",
+      "variants": {
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Pagination",
+      "slug": "pagination",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/pagination.tsx",
+      "variants": {}
+    },
+    {
+      "name": "DatePicker",
+      "slug": "date-picker",
+      "category": "forms",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/date-picker.tsx",
+      "variants": {}
+    },
+    {
+      "name": "DataGrid",
+      "slug": "data-grid",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/data-grid.tsx",
+      "variants": {}
+    },
+    {
+      "name": "Kbd",
+      "slug": "kbd",
+      "category": "data-display",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/kbd.tsx",
+      "variants": {
+        "composition": [
+          "keys",
+          "text",
+          "groups"
+        ]
+      }
+    },
+    {
+      "name": "Sidebar",
+      "slug": "sidebar",
+      "category": "layout",
+      "kind": "component",
+      "parity": "owned",
+      "source": "src/components/ui/sidebar.tsx",
+      "variants": {
+        "state": [
+          "expanded",
+          "collapsed"
+        ],
+        "control": [
+          "controlled",
+          "uncontrolled"
+        ]
+      }
+    }
+  ],
+  "blocks": []
+}

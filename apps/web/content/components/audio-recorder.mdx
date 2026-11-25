@@ -1,0 +1,89 @@
+---
+title: "Audio recorder"
+lede: "Record a voice note and review it before sending."
+crumb: "Audio recorder"
+description: "Record a voice note and review it before sending."
+---
+
+import { VoiceComposerDemo } from "@web/demos/library/voice-composer";
+import voiceSource from "@web/demos/library/voice-composer.tsx?raw";
+import Demo, { CustomControlsDemo, PermissionRecoveryDemo } from "@web/demos/ui/audio-recorder";
+import source from "@web/demos/ui/audio-recorder.tsx?raw";
+import css from "@web/demos/ui/audio-examples.css?raw";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { exampleModuleSource } from "@web/docs/example-source";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/audio-recorder.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="audio-recorder-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="audio-recorder-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Record requests microphone access after the user acts. Pause preserves the current take. Finish waits for the final nonempty Blob and opens a local Audio player preview. Discard releases the capture and its preview URL. Permission is never requested on mount.
+
+The official WaveSurfer Record plugin owns capture, pause, resume, and live rendering. Ghost supplies the controls and state presentation. The caller owns Send, upload, transcription, retention, and service errors. A completed local capture is not a delivery acknowledgment.
+
+## Installation [#installation]
+
+<RegistryInstall item="audio-recorder" />
+
+Package consumers can install `wavesurfer.js`, `@fix-webm-duration/fix` and `@fix-webm-duration/parser`, then import from `@ghost-ui/core/audio`. Basic component imports keep the audio dependencies optional.
+
+Recording needs a secure context, browser MediaRecorder support, a microphone, and permission. The browser selects the recording format unless the application provides a supported MIME type.
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { AudioRecorder } from \"@/components/ui/audio-recorder\";\n\nexport function AudioRecorderExample() {\n  return (\n    <AudioRecorder\n      label=\"Product feedback\"\n      onRecordingComplete={(blob, durationSeconds, details) => {\n        // Keep or upload this Blob in the application.\n        console.log(blob.type, durationSeconds, details.reason);\n      }}\n    />\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+`AudioRecorder` is the convenience composition. `AudioRecorder.Root` and the control parts below support custom layouts through the same recording context.
+
+<Structure items={[{"id":"audio-recorder-part-7","label":"AudioRecorder.Root","code":true,"children":[{"id":"audio-recorder-part-1","label":"AudioRecorder.RecordButton","code":true},{"id":"audio-recorder-part-2","label":"AudioRecorder.PauseResume","code":true},{"id":"audio-recorder-part-3","label":"AudioRecorder.StopButton","code":true},{"id":"audio-recorder-part-4","label":"AudioRecorder.DiscardButton","code":true},{"id":"audio-recorder-part-5","label":"AudioRecorder.Time","code":true},{"id":"audio-recorder-part-6","label":"AudioRecorder.Preview","code":true}]}]} label="Audio recorder structure" />
+
+`AudioRecorder.Root` provides context to `RecordButton`, `PauseResume`, `StopButton`, `DiscardButton`, `Time`, and `Preview`. Use `useAudioRecorder()` for state and commands such as `cancel`; there is no exported `CancelButton`. `appearance="embedded"` removes the border and padding inside a host surface.
+
+The convenience root supplies the complete idle, permission, capture, paused, finalizing, review, and error composition. Use `useAudioRecorder()` and the same parts for an embedded composer. The hook exposes state, `previewSrc`, `record`, `cancel`, `pauseResume`, `stop`, and `discard`.
+
+## Examples [#examples]
+
+### Record, pause, stop, and discard [#feedback]
+
+The default controls preserve the current take while paused, finalize it for review, and discard both capture and preview.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="audio-recorder-record-pause-stop-and-discard-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="audio-recorder-record-pause-stop-and-discard-2.css"><Demo /></Preview>
+
+### Custom controls [#custom-controls]
+
+Compose the exported parts under `AudioRecorder.Root`; the same context drives the capture and preview.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="audio-recorder-custom-controls-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="audio-recorder-custom-controls-3.css"><CustomControlsDemo /></Preview>
+
+### Permission, device, and capture errors [#states]
+
+Click Record and deny microphone access, or disconnect the device, to see the recovery state. Permission is requested only after the action; try again after restoring access.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="audio-recorder-permission-device-and-capture-errors-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="audio-recorder-permission-device-and-capture-errors-4.css"><PermissionRecoveryDemo /></Preview>
+
+Record moves from `idle` through `requesting` to `recording`. Pause and Resume preserve the take. Finish enters `stopping`, then `ready` after final data arrives. Cancel during permission and Discard during capture invalidate pending work. Late permission results cannot publish a recording after cancellation.
+
+Denied permission, unsupported capture, unavailable devices, and empty final data show an error. An externally ended microphone preserves available audio for review and marks the completion reason `device-ended`. The application can decide whether to retain that partial take. Discard and unmount stop microphone use and revoke only the preview URLs this root owns. A Blob already passed to the caller remains caller-owned.
+
+### Embedded capture [#embedded]
+
+Use the host Composer surface and preserve the typed draft while recording or removing a clip. Finish produces a local review; Send remains explicit.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="audio-recorder-embedded-capture-5.css" code={DOC_EXAMPLES["preview-5"].code} filename="audio-recorder-embedded-capture-5.jsx"><VoiceComposerDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="AudioRecorder.Root" rows={[{name:"appearance",type:"'standalone' | 'embedded'",default:"'standalone'",description:"Use embedded inside an existing Composer surface."},{name:"label",type:"string",default:"'Voice note'",description:"Visible and accessible capture name."},{name:"mimeType",type:"string",description:"Optional recording MIME type supported by the browser."},{name:"audioBitsPerSecond",type:"number",description:"Optional requested recording bitrate."},{name:"constraints",type:"MediaTrackConstraints",description:"Optional constraints passed to the microphone request."},{name:"onRecordingComplete",type:"(blob: Blob, durationSeconds: number, details: AudioRecordingDetails) => void",description:"Reports a nonempty finalized capture. reason is stopped or device-ended."},{name:"onStateChange",type:"(state: AudioRecorderState) => void",description:"Reports status, duration in seconds, message, and actual MIME type."},{name:"onError",type:"(error: Error) => void",description:"Reports recording setup or finalization errors."},{name:"children",type:"React.ReactNode",description:"Optional caller composition using the same context and parts."}]} />
+
+Root accepts native div attributes and forwards its ref. RecordButton accepts Button appearance and disabled props. Time accepts native span props. Preview uses `AudioPlayer` with the owned local recording URL, compact Seek, PlayPause, Time and Mute. It accepts `AudioPlayer` props and custom children except src, label and measured capture duration, which remain recorder-owned. Live capture stays read-only; only the completed result has seek controls. Hooks and state types have no AI SDK dependency.
+
+Recorder measures the completed file from decoded audio samples, then writes that measured length into WebM duration metadata before it creates the preview URL or calls onRecordingComplete. It replaces stale duration placeholders as well as missing values. Audio frames stay unchanged. Other recording formats keep their original bytes. The stopping state covers this local work; discard or unmount cancels publication of a late result. During capture, duration reports elapsed capture time. After finalization, duration and the completion callback report the playable file length.

@@ -1,0 +1,27 @@
+{
+  "name": "node-card",
+  "type": "registry:ui",
+  "title": "Graph Node",
+  "description": "A Card-backed node shell with header, content and footer parts.",
+  "files": [
+    {
+      "path": "src/components/ui/node-card.tsx",
+      "type": "registry:component",
+      "target": "@ui/node-card.tsx",
+      "content": "import * as React from \"react\";\nimport { Card, type CardRootProps } from \"./card\";\nimport \"./node-card.css\";\nimport { styled } from \"./base-styled\";\n\nexport interface NodeCardRootProps extends Omit<CardRootProps, \"ref\"> {\n  selected?: boolean;\n  interactive?: boolean;\n  stagedParent?: boolean;\n  disabled?: boolean;\n  dragging?: boolean;\n  status?: \"idle\" | \"running\" | \"success\" | \"error\";\n}\nconst Root = React.forwardRef<HTMLDivElement, NodeCardRootProps>(function Root(\n  {\n    selected,\n    interactive,\n    stagedParent,\n    disabled = false,\n    dragging = false,\n    status = \"idle\",\n    className,\n    density = \"compact\",\n    ...props\n  },\n  ref,\n) {\n  return (\n    <Card.Root\n      {...props}\n      ref={ref}\n      className={[\"ui-graph-node\", className].filter(Boolean).join(\" \")}\n      data-selected={selected || undefined}\n      data-interactive={interactive || undefined}\n      data-staged-parent={stagedParent || undefined}\n      data-disabled={disabled || undefined}\n      data-dragging={dragging || undefined}\n      data-status={status !== \"idle\" ? status : undefined}\n      density={density}\n    />\n  );\n});\nRoot.displayName = \"NodeCard.Root\";\n\nexport const NodeCard = {\n  Root,\n  Header: styled(Card.Header, \"ui-graph-node__header\"),\n  Title: styled(Card.Title, \"ui-graph-node__title\"),\n  Description: styled(Card.Description, \"ui-graph-node__description\"),\n  Content: styled(Card.Content, \"ui-graph-node__content\"),\n  Footer: styled(Card.Footer, \"ui-graph-node__footer\"),\n  Actions: styled(Card.Action, \"ui-graph-node__actions\"),\n};\n\nexport namespace NodeCard {\n  export type RootProps = React.ComponentProps<typeof Root>;\n}\n\nexport default NodeCard;\n"
+    },
+    {
+      "path": "src/components/ui/node-card.css",
+      "type": "registry:file",
+      "target": "@ui/node-card.css",
+      "content": ".ui-graph-node.ui-card{position:relative;overflow:visible;border-radius:var(--radius-surface);box-shadow:none;transition:border-color 120ms ease}\n.ui-graph-node[data-interactive]{cursor:pointer}\n.ui-graph-node[data-interactive]:active{border-color:var(--muted-foreground)}\n@media(hover:hover) and (pointer:fine){.ui-graph-node:hover{border-color:var(--muted-foreground)}}\n.ui-graph-node[data-selected],.ui-graph-node[data-staged-parent]{border-color:var(--muted-foreground)}\n.ui-graph-node[data-dragging]{border-color:var(--muted-foreground);cursor:grabbing;transition:none}\n.ui-graph-node[data-disabled]{color:var(--muted-foreground)}\n.ui-graph-node[data-status=running]{border-color:var(--muted-foreground);animation:ui-graph-node-running 1800ms ease-in-out infinite}\n@keyframes ui-graph-node-running{0%,100%{border-color:var(--muted-foreground)}50%{border-color:var(--foreground)}}\n.ui-graph-node[data-status=success]{border-color:var(--color-success)}\n.ui-graph-node[data-status=error]{border-color:var(--destructive)}\n.ui-graph-node:focus-within{border-color:var(--muted-foreground)}\n.ui-graph-node:focus-visible{border-color:var(--muted-foreground);outline:none;box-shadow:none}\n.ui-graph-node__header{display:flex;align-items:flex-start;min-width:0;padding-inline-end:24px}\n.ui-graph-node__title{margin:0;font-size:14px;font-weight:var(--font-weight-regular,400);line-height:20px;overflow-wrap:anywhere}\n.ui-graph-node__content{min-width:0}\n.ui-graph-node__footer{display:flex;min-height:24px;align-items:center;justify-content:space-between;gap:8px;color:var(--muted-foreground);font-size:12px}\n.ui-graph-node__actions{display:flex;align-items:center;gap:4px}\n@media(prefers-reduced-motion:reduce){.ui-graph-node.ui-card{transition:none}.ui-graph-node[data-status=running]{animation:none}}\n@media print{.ui-graph-node[data-status=running]{animation:none}}\n\n.ui-graph-node .ui-button svg.lucide{width:var(--icon-size-sm);height:var(--icon-size-sm);stroke-width:var(--icon-stroke)}\n.ui-graph-node__actions svg.lucide{width:var(--icon-size-sm);height:var(--icon-size-sm);stroke-width:var(--icon-stroke)}\n"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "ghost-tokens",
+    "card",
+    "base-styled"
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

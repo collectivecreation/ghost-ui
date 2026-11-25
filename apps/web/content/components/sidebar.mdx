@@ -1,0 +1,181 @@
+---
+title: "Sidebar"
+lede: "Keep navigation close, with room to focus."
+crumb: "Sidebar"
+description: "Keep navigation close, with room to focus."
+---
+
+import Demo, {ExpandedDemo, CollapsedDemo, ClosedDemo, InsideTriggerDemo, HoverDemo, RightHoverDemo, SwipeDemo, ResizableDemo, ResponsiveDemo, ResponsivePeekDemo, ExpandedCollapsedDemo, ThreeStateDemo} from "@web/demos/library/sidebar";
+import {RegistryInstall} from "@web/docs/RegistryInstall";
+import {Structure} from "@web/docs/Structure";
+import {ApiTable} from "@web/docs/ApiTable";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/sidebar.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="sidebar-preview-1.css" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="sidebar-preview-1.jsx" maxWidth="wide"><Demo/></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Sidebar for navigation beside a working area. Keep creation and search near the top, related destinations in the scrolling Core, and account or usage information in Footer. Let recent conversations scroll without pushing the account out of reach.
+
+### Disclosure states [#disclosure-states]
+
+Disclosure describes how much navigation is visible. **Expanded** shows labels and groups. **Collapsed** keeps an icon rail. **Hidden** gives the working area the full width.
+
+| Disclosure path | Use it when | Configuration |
+| --- | --- | --- |
+| Expanded ↔ Hidden | Destinations need labels or space is limited | `collapseTo="hidden"` (default) |
+| Expanded ↔ Collapsed | Navigation must remain available as icons | `collapseTo="collapsed"`; map controlled hide requests back to collapsed |
+| Expanded, Collapsed and Hidden | Navigation can become an icon rail or leave the page | `collapseTo="collapsed"`; use `targetState="hidden"` for Hide |
+
+Use `defaultState` for the initial disclosure state, or `state` and `onStateChange` when your application controls it. The ordinary trigger requests `collapseTo` from expanded, and expanded from either lower state. It keeps the sidebar icon in every state. Provide a reachable trigger outside the panel whenever it can hide. An inside trigger can collapse navigation while an outside trigger opens it again.
+
+For the three-state path, place a close button in Footer, visible only while collapsed. Keep it above account or settings controls. The resize edge also lets users collapse or hide navigation.
+
+An icon rail needs accessible names. Wrap link text in `Sidebar.ItemLabel`, and use `Sidebar.ExpandedOnly` for groups, banners or cards that cannot fit the rail. Both keep their content mounted. Hidden content is not deleted data.
+
+Sidebar uses [Drawer](/components/drawer) for modal navigation on small screens by default. Drawer owns focus, dismissal and swipe gestures. Edge-hover reveal is a separate, nonmodal peek: it temporarily floats over the working area and keeps the persistent disclosure state unchanged. Always keep a visible button as a touch and keyboard alternative.
+
+Root presents its expanded Panel as a modal Drawer on small screens. The breakpoint defaults to 639px; set `mobileBreakpoint` for the width your application uses. Mobile exposes expanded and hidden states. A collapse request maps to hidden, while the desktop state remains intact when the viewport changes.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Side navigation, Sidepanel, Side panel. Compose [Drawer](/components/drawer) directly for a custom overlay outside Sidebar.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="sidebar"/>
+
+Sidebar includes [Drawer](/components/drawer) for mobile navigation and [Resizable](/components/resizable) for the three-state path.
+
+## Basic usage [#usage]
+
+<CodeBlock language="tsx" code={'import { Sidebar } from "@/components/ui/sidebar";\nimport { Folder } from "lucide-react";\n\nexport function Workspace() {\n  return (\n    <Sidebar.Root defaultState="expanded" collapseTo="hidden">\n      <Sidebar.Panel aria-label="Workspace navigation">\n        <Sidebar.Core>\n          <Sidebar.Navigation aria-label="Workspace">\n            <Sidebar.Item href="/projects" title="Projects">\n              <Folder aria-hidden="true" />\n              <Sidebar.ItemLabel>Projects</Sidebar.ItemLabel>\n            </Sidebar.Item>\n          </Sidebar.Navigation>\n        </Sidebar.Core>\n      </Sidebar.Panel>\n      <Sidebar.Inset>\n        <Sidebar.Trigger aria-label="Toggle navigation" />\n        {/* Current page */}\n      </Sidebar.Inset>\n    </Sidebar.Root>\n  );\n}'}/>
+
+Set a height on Root or its containing layout so Core can scroll. Use `--sidebar-width` for expanded width and `--sidebar-collapsed-width` for the rail. The application owns routes, responsive breakpoints and saved preferences.
+
+## Structures [#structure]
+
+<Structure label="Public parts" items={[{id:"sidebar-root",label:"Sidebar.Root",code:true,children:[{id:"sidebar-panel",label:"Sidebar.Panel",code:true,children:[{id:"sidebar-header",label:"Sidebar.Header (optional)",code:true},{id:"sidebar-core",label:"Sidebar.Core",code:true,children:[{id:"sidebar-navigation",label:"Sidebar.Navigation",code:true,children:[{id:"sidebar-list",label:"Sidebar.List (optional)",code:true,children:[{id:"sidebar-li",label:"Caller-owned li",children:[{id:"sidebar-item",label:"Sidebar.Item",code:true,children:[{id:"sidebar-label",label:"Sidebar.ItemLabel (optional)",code:true}]}]}]},{id:"sidebar-expanded",label:"Sidebar.ExpandedOnly (optional)",code:true,children:[{id:"sidebar-group",label:"Sidebar.Group (optional)",code:true,children:[{id:"sidebar-group-trigger",label:"Sidebar.GroupTrigger",code:true},{id:"sidebar-group-content",label:"Sidebar.GroupContent",code:true}]}]}]}]},{id:"sidebar-footer",label:"Sidebar.Footer (optional)",code:true}]},{id:"sidebar-inset",label:"Sidebar.Inset",code:true,children:[{id:"sidebar-trigger",label:"Sidebar.Trigger",code:true},{id:"sidebar-page",label:"Caller-owned page content"}]},{id:"sidebar-edge",label:"Sidebar.EdgeTrigger (optional)",code:true}]}]}/>
+
+Header and Footer stay outside the scrolling Core. Header places its children in one row with vertical center alignment; use `className` or `style` to stack them when needed. Item composes [Link](/components/link); Group, GroupTrigger and GroupContent compose [Collapsible](/components/collapsible). Put each list entry inside a native `li`. GroupContent can contain another Group for nested navigation. A group trigger opens children; a destination link navigates.
+
+## Examples [#examples]
+
+### Expanded and hidden [#controlled]
+
+The two-state path switches between a full sidebar and a hidden sidebar. Keep a toggle inside the panel for closing it and in the page header for reopening it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="sidebar-expanded-and-hidden-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="sidebar-expanded-and-hidden-2.jsx" maxWidth="wide"><ExpandedDemo/></Preview>
+
+<CodeBlock language="tsx" code={"import { Sidebar } from \"@/components/ui/sidebar\";\n\nexport function Navigation() {\n  return (\n    <Sidebar.Root collapseTo=\"hidden\" defaultState=\"expanded\">\n      <Sidebar.Panel aria-label=\"Workspace navigation\">\n        <Sidebar.Header>\n          <Sidebar.Trigger aria-label=\"Toggle navigation\" />\n        </Sidebar.Header>\n        <Sidebar.Core>\n          <Sidebar.Item href=\"/projects\">Projects</Sidebar.Item>\n        </Sidebar.Core>\n      </Sidebar.Panel>\n      <Sidebar.Inset>\n        <Sidebar.Trigger aria-label=\"Toggle navigation\" />\n      </Sidebar.Inset>\n    </Sidebar.Root>\n  );\n}"}/>
+
+### Expanded and collapsed [#expanded-and-collapsed]
+
+Keep navigation available as icons. The main trigger switches expanded and collapsed; this controlled example maps hide requests back to collapsed and omits the footer close action.
+
+<Preview code={DOC_EXAMPLES["preview-3"].code} filename="sidebar-expanded-and-collapsed-3.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="sidebar-expanded-and-collapsed-3.css" sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} maxWidth="wide"><ExpandedCollapsedDemo/></Preview>
+
+### Three disclosure states [#three-states]
+
+The main trigger collapses expanded navigation and expands either lower state. In the icon rail, use the footer close action to hide. Drag the resize edge below the expanded minimum to collapse, then inward again to hide. Account controls stay below the close action.
+
+<Preview code={DOC_EXAMPLES["preview-4"].code} filename="sidebar-three-disclosure-states-4.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="sidebar-three-disclosure-states-4.css" sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} maxWidth="wide"><ThreeStateDemo/></Preview>
+
+Set `collapseTo="collapsed"` to include the icon rail and resize edge. Keep Panel as a direct child of Root, optionally inside a fragment. `minWidth` and `maxWidth` bound expanded width in pixels. The main trigger restores the last expanded width.
+
+<CodeBlock language="tsx" code={"import { useState } from \"react\";\nimport { Folder, X } from \"lucide-react\";\nimport { Sidebar, type SidebarState } from \"@/components/ui/sidebar\";\nimport { Avatar } from \"@/components/ui/avatar\";\n\nexport function Navigation() {\n  const [state, setState] = useState<SidebarState>(\"expanded\");\n  return (\n    <Sidebar.Root state={state} onStateChange={setState}\n      collapseTo=\"collapsed\" minWidth={240} maxWidth={360}>\n      <Sidebar.Panel aria-label=\"Workspace navigation\">\n        <Sidebar.Header>\n          <Sidebar.Trigger aria-label=\"Toggle navigation\" />\n        </Sidebar.Header>\n        <Sidebar.Core>\n          <Sidebar.Item href=\"/projects\" title=\"Projects\">\n            <Folder aria-hidden=\"true\" />\n            <Sidebar.ItemLabel>Projects</Sidebar.ItemLabel>\n          </Sidebar.Item>\n        </Sidebar.Core>\n        <Sidebar.Footer>\n          {state === \"collapsed\" && (\n            <Sidebar.Trigger targetState=\"hidden\" shape=\"square\" aria-label=\"Hide navigation\">\n              <X aria-hidden=\"true\" />\n            </Sidebar.Trigger>\n          )}\n          <Avatar name=\"Alex Morgan\" kind=\"human\" seed=\"alex\" size=\"sm\" />\n        </Sidebar.Footer>\n      </Sidebar.Panel>\n      <Sidebar.Inset>\n        <Sidebar.Trigger aria-label=\"Toggle navigation\" />\n      </Sidebar.Inset>\n    </Sidebar.Root>\n  );\n}"}/>
+
+### Initially collapsed [#initially-collapsed]
+
+Start with an icon rail. The same destinations and accessible labels remain available; groups and long-form content return on expansion.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="sidebar-initially-collapsed-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="sidebar-initially-collapsed-5.jsx" maxWidth="wide"><CollapsedDemo/></Preview>
+
+### Initially hidden [#initially-hidden]
+
+Start with the current task. `defaultState="hidden"` sets the initial uncontrolled value; this demo uses controlled state so its trigger can also live inside the panel in other configurations.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="sidebar-initially-hidden-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="sidebar-initially-hidden-6.jsx" maxWidth="wide"><ClosedDemo/></Preview>
+
+### Trigger inside the panel [#inside-trigger]
+
+Place the collapse control in Header. Keep an outside control for reopening, including when the rail is visible. Use the same toggle to restore the sidebar from the page header.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="sidebar-trigger-inside-the-panel-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="sidebar-trigger-inside-the-panel-7.jsx" maxWidth="wide"><InsideTriggerDemo/></Preview>
+
+### Temporary edge reveal [#edge-reveal]
+
+Hover over the left edge to peek without changing the saved disclosure state. Use the panel header to keep the sidebar open or dismiss it. Leaving the edge and panel closes the peek unless focus is inside. Escape closes a focused peek and returns focus to EdgeTrigger; activating EdgeTrigger expands the persistent panel. The visible toolbar trigger works without hover.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="sidebar-temporary-edge-reveal-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="sidebar-temporary-edge-reveal-8.jsx" maxWidth="wide"><HoverDemo/></Preview>
+
+### Right-side navigation [#right-side]
+
+`side="right"` places the panel and its edge trigger on the right. Hover reveal stays inside Root; ancestor overflow can clip it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="sidebar-right-side-navigation-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="sidebar-right-side-navigation-9.jsx" maxWidth="wide"><RightHoverDemo/></Preview>
+
+### Swipe navigation [#swipe-navigation]
+
+Compose Drawer with the same navigation when it should temporarily cover the page. Swipe right from the left edge or use the visible button. Drawer handles the gesture, modal focus and dismissal. Use the header to dock or close navigation. Selecting a destination closes the drawer. This example contains the drawer within its preview.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="sidebar-swipe-navigation-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="sidebar-swipe-navigation-10.jsx" maxWidth="wide"><SwipeDemo/></Preview>
+
+<span id="responsive" />
+
+### Mobile responsiveness [#mobile-responsiveness]
+
+Use the same Sidebar parts on desktop and mobile. The mobile Panel uses Drawer for focus, backdrop dismissal, swipe, and focus return. Set `mobileSize="peek"` to leave the opposite edge visible.
+
+<Preview cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="sidebar-mobile-responsiveness-11.css" sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="sidebar-mobile-responsiveness-11.jsx"><ResponsiveDemo/></Preview>
+
+<span id="responsive-peek" />
+
+#### Peeking mobile navigation
+
+Set `mobileSize="peek"` to keep the page visible beside the floating mobile panel. The desktop sidebar uses the same navigation.
+
+<Preview cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="sidebar-peeking-mobile-navigation-12.css" sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="sidebar-peeking-mobile-navigation-12.jsx"><ResponsivePeekDemo/></Preview>
+
+### Bounded resizing [#bounded-resizing]
+
+Resizable owns pointer and keyboard resizing. Drag the divider toward the edge to show an icon rail, then continue past the rail to hide it. This example limits expanded width to 240–360px with `minWidth` and `maxWidth`. Crossing below 240px snaps the layout to the 48px icon rail; it cannot rest at an intermediate width. Use the toggle in the page header to return to the last expanded width.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="sidebar-bounded-resizing-13.css" language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="sidebar-bounded-resizing-13.jsx" maxWidth="wide"><ResizableDemo/></Preview>
+
+## API reference [#api-reference]
+
+<ApiTable caption="Sidebar.Root properties" rows={[
+ {name:"state",type:'"expanded" | "collapsed" | "hidden"',default:"—",description:"Controlled disclosure state. Update it in onStateChange to commit a request."},
+ {name:"defaultState",type:"SidebarState",default:"—",description:"Initial uncontrolled disclosure state. When omitted, defaultOpen determines the initial value."},
+ {name:"onStateChange",type:"(state: SidebarState) => void",default:"—",description:"Requests the next persistent disclosure state. The caller commits a controlled value."},
+ {name:"collapseTo",type:'"hidden" | "collapsed"',default:'"hidden"',description:"State requested by an ordinary Trigger when expanded."},
+ {name:"minWidth",type:"number",default:"200",description:"Minimum expanded width in pixels for collapseTo=collapsed. Resizing below it snaps to the icon rail."},
+ {name:"maxWidth",type:"number",default:"400",description:"Maximum expanded width in pixels for collapseTo=collapsed. Values below minWidth use minWidth."},
+ {name:"side",type:'"left" | "right"',default:'"left"',description:"Panel placement and the edge used by EdgeTrigger."},
+ {name:"mobilePresentation",type:'"drawer" | "inline"',default:'"drawer"',description:"At mobileBreakpoint and below, present an expanded Panel in an accessible modal Drawer or keep it inline."},
+ {name:"mobileSize",type:'"full" | "peek"',default:'"full"',description:"Full attaches the mobile Drawer to the screen edges. Peek keeps an inset and leaves space opposite the opening edge."},
+ {name:"mobileBreakpoint",type:"number",default:"639",description:"Maximum viewport width in CSS pixels for mobilePresentation. Set this for the application shell breakpoint."},
+ {name:"open",type:"boolean",default:"—",description:"Legacy controlled visibility. Use the state family for an icon rail; avoid combining the two state families."},
+ {name:"defaultOpen",type:"boolean",default:"true",description:"Legacy initial visibility. true starts expanded; false starts hidden."},
+ {name:"onOpenChange",type:"(open: boolean) => void",default:"—",description:"Requests a visibility change. Collapsed counts as open, so expanded↔collapsed does not call it."},
+ {name:"--sidebar-width",type:"CSS length",default:"260px",description:"Expanded panel and temporary peek width."},
+ {name:"--sidebar-collapsed-width",type:"CSS length",default:"48px",description:"Collapsed icon rail width."}
+]}/>
+
+Supplying `state` or `defaultState` selects the state family and takes precedence over legacy `open` and `defaultOpen`. `onStateChange` reports state requests; `onOpenChange` reports only transitions between hidden and visible. `defaultState` and `defaultOpen` apply at mount, not on later prop changes. Temporary hover reveal calls neither callback.
+
+<ApiTable caption="Sidebar.Trigger properties" rows={[
+ {name:"targetState",type:"SidebarState",default:"—",description:"Requests this exact state. Otherwise toggles expanded and collapseTo."},
+ {name:"children",type:"ReactNode",default:"PanelLeft icon",description:"Optional visible label or custom icon. Give icon-only controls an accessible name."}
+]}/>
+
+Trigger and EdgeTrigger accept [Button](/components/button) props and forward their button refs. Both default to a small ghost button; a cancelled click leaves state unchanged. Panel owns its generated ID, hidden and inert attributes. Root and layout parts forward native attributes and refs.
+
+`Sidebar.ItemLabel` forwards span attributes. It becomes visually hidden in the collapsed rail and remains part of the accessible name. `Sidebar.ExpandedOnly` forwards div attributes and keeps children mounted while hiding them outside expanded or temporary-peek presentation. Keep a destination's icon outside ItemLabel.
+
+`Sidebar.useSidebar()` is available inside Root. Use `state`, `setState(next)`, `open`, `setOpen(next)` and `panelId` for custom controls. `open` means the persistent panel is not hidden; `setOpen(true)` expands and `setOpen(false)` hides. `peek` and `setPeek(next)` expose temporary presentation. No part adds a global shortcut, saves preferences, changes routes or executes business actions.

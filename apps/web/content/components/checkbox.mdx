@@ -1,0 +1,111 @@
+---
+title: "Checkbox"
+lede: "Select an independent option or confirm a choice."
+crumb: "Checkbox"
+description: "Select an independent option or confirm a choice."
+---
+
+import Demo, { InteractiveDemo } from "@web/demos/library/checkbox";
+import CheckboxField, { InvalidCheckboxDemo } from "@web/demos/library/checkbox-field";
+import CheckboxNative from "@web/demos/library/checkbox-native";
+import CheckboxStates, { DisabledExample } from "@web/demos/library/checkbox-states";
+import checkboxSource from "@web/demos/library/checkbox.tsx?raw";
+import checkboxFieldSource from "@web/demos/library/checkbox-field.tsx?raw";
+import checkboxNativeSource from "@web/demos/library/checkbox-native.tsx?raw";
+import checkboxStatesSource from "@web/demos/library/checkbox-states.tsx?raw";
+
+import checkboxCss from "@/components/ui/foundation.css?raw";
+
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { Table } from "@/components/ui/table";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/checkbox.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="checkbox-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="checkbox-preview-1.css">
+  <Demo />
+</Preview>
+
+## Design guidance [#design-guidance]
+
+<p>Use Checkbox for an independent boolean. Use Radio group for one choice from a set and Switch for an immediate setting.</p>
+
+
+## Installation [#installation]
+
+<RegistryInstall item="checkbox" />
+
+
+## Basic usage [#usage]
+
+<span id="labeling"></span>
+
+<span id="accessibility"></span>
+
+<CodeBlock code={"import { Checkbox } from \"@/components/ui/checkbox\";\n\nexport function CheckboxExample() {\n  return (\n    <Checkbox.Root aria-label=\"Receive updates\">\n      <Checkbox.Indicator />\n    </Checkbox.Root>\n  );\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+<span id="composition"></span>
+
+<Structure items={[{"id":"checkbox-row","label":"Checkbox.Row (optional)","code":true,"children":[{"id":"checkbox-root","label":"Checkbox.Root","code":true,"children":[{"id":"checkbox-indicator","label":"Checkbox.Indicator (optional)","code":true}]}]}]} label="Public parts" />
+
+Use `Checkbox.Root` alone with an accessible name, or wrap it in `Checkbox.Row` when its visible label should toggle the control. Include `Checkbox.Indicator` for the default check or mixed-state mark, or supply your own indicator.
+
+## Examples [#examples]
+
+### Checked and mixed states [#control-states]
+
+Checked and unchecked are submitted values. Indeterminate represents a partially selected parent; it is not another selected value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="checkbox-checked-and-mixed-states-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="checkbox-checked-and-mixed-states-2.css"><CheckboxStates /></Preview>
+
+### Interactive style [#interactive-style]
+
+Use `variant="interactive"` to add row hover feedback and an inner control fill. Both styles fill the core control on hover. The default keeps the row and text unchanged. Set the variant on `Checkbox.Row` to style the control and its companion text. `Checkbox.Root` can override the control style. Keyboard focus remains visible in both styles.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="checkbox-interactive-style-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="checkbox-interactive-style-3.jsx"><InteractiveDemo /></Preview>
+
+<span id="basic-checkbox"></span>
+
+### With a field label [#labeling-field]
+
+Field connects the label and description to the checkbox. The control stays beside the label, and the whole row remains clickable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="checkbox-with-a-field-label-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="checkbox-with-a-field-label-4.css"><CheckboxField /></Preview>
+
+### Native button [#native-form]
+
+Render the checkbox as a native button with `nativeButton` and `render`. The button still behaves as a checkbox.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="checkbox-native-button-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="checkbox-native-button-5.css"><CheckboxNative /></Preview>
+
+<span id="states"></span>
+
+<CodeBlock code={checkboxStatesSource} language="tsx" filename="checkbox-states.tsx" />
+
+### Disabled [#disabled]
+
+Keep a saved selection visible while preventing changes.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="checkbox-disabled-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="checkbox-disabled-6.css"><DisabledExample /></Preview>
+
+### Invalid state [#invalid]
+
+Keep validation below the label in the text column, associate it with the checkbox, and clear it when the choice becomes valid.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="checkbox-invalid-state-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="checkbox-invalid-state-7.jsx"><InvalidCheckboxDemo /></Preview>
+
+## API reference [#api]
+
+`variant` accepts `"default" | "interactive"` and defaults to `"default"`. `Checkbox.Row` sets the row and control style; `Checkbox.Root` can override the control. Both inherit a containing `CheckboxGroup` style when unset.
+
+For inherited behavior and additional part properties, see the Base UI [Checkbox API](https://base-ui.com/react/components/checkbox#api-reference).
+
+<ApiTable caption="Checkbox.Root properties" rows={[{"name":"className","type":"string | ((state: CheckboxRootState) => string)","description":"CSS class applied to the element, or a function that\nreturns a class based on the component's state.","required":false},{"name":"defaultChecked","default":"false","type":"boolean","description":"Whether the checkbox is initially ticked.\n\nTo render a controlled checkbox, use the `checked` prop instead.","required":false},{"name":"style","type":"CSSProperties | ((state: CheckboxRootState) => React.CSSProperties)","description":"Style applied to the element, or a function that\nreturns a style object based on the component's state.","required":false},{"name":"form","type":"string","description":"Identifies the form that owns the hidden input.\nUseful when the checkbox is rendered outside the form.","required":false},{"name":"disabled","default":"false","type":"boolean","description":"Whether the component should ignore user interaction.","required":false},{"name":"name","default":"undefined","type":"string","description":"Identifies the field when a form is submitted.","required":false},{"name":"value","type":"string","description":"The checkbox's value. Identifies it within a [Checkbox Group](https://base-ui.com/react/components/checkbox-group), falling back to `name` when omitted.\nWhen submitting a form, a checked box submits `value`; with no `value`, it submits the native \"on\".","required":false},{"name":"id","type":"string","description":"The id of the input element.","required":false},{"name":"nativeButton","default":"false","type":"boolean","description":"Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.","required":false},{"name":"render","type":"ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, CheckboxRootState>","description":"Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.","required":false},{"name":"checked","default":"undefined","type":"boolean","description":"Whether the checkbox is currently ticked.\n\nTo render an uncontrolled checkbox, use the `defaultChecked` prop instead.","required":false},{"name":"readOnly","default":"false","type":"boolean","description":"Whether the user should be unable to tick or untick the checkbox.","required":false},{"name":"required","default":"false","type":"boolean","description":"Whether the user must tick the checkbox before submitting a form.","required":false},{"name":"inputRef","type":"Ref<HTMLInputElement>","description":"A ref to access the hidden `<input>` element.","required":false},{"name":"onCheckedChange","type":"((checked: boolean, eventDetails: CheckboxRootChangeEventDetails) => void)","description":"Event handler called when the checkbox is ticked or unticked.","required":false},{"name":"indeterminate","default":"false","type":"boolean","description":"Whether the checkbox is in a mixed state: neither ticked, nor unticked.","required":false},{"name":"parent","default":"false","type":"boolean","description":"Whether the checkbox controls a group of child checkboxes.\n\nMust be used in a [Checkbox Group](https://base-ui.com/react/components/checkbox-group).","required":false},{"name":"uncheckedValue","type":"string","description":"The value submitted with the form when the checkbox is unchecked.\nBy default, unchecked checkboxes do not submit any value, matching native checkbox behavior.","required":false}]} />

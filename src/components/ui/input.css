@@ -1,0 +1,102 @@
+.ui-input-surface:where(:not(.ui-text-input-group-control)) {
+  --focus-outline: none;
+  box-sizing: border-box;
+  background: var(--background);
+  border: 1px solid var(--input);
+  border-radius: var(--radius-control-base);
+}
+.ui-input-surface:where(:not(.ui-text-input-group-control)):is(:focus, :focus-within) {
+  border-color: var(--input-focus-border-color);
+}
+:is(.ui-input-surface, .ui-text-input-group)[data-variant="subtle"]:where(:not(.ui-text-input-group-control)) {
+  --ui-input-subtle-fill: var(--secondary);
+  --ui-input-subtle-edge: color-mix(in oklab, var(--secondary) 50%, var(--input));
+  background: var(--ui-input-subtle-fill);
+  border-color: transparent;
+}
+/* Color-scheme follows the host theme; light150 and dark750 share one recipe. */
+@supports (color: light-dark(white, black)) {
+  :is(.ui-input-surface, .ui-text-input-group)[data-variant="subtle"] {
+    --ui-input-subtle-edge: light-dark(
+      color-mix(in oklab, var(--palette-100) 50%, var(--palette-200)),
+      color-mix(in oklab, var(--palette-800) 50%, var(--palette-700))
+    );
+  }
+}
+@media (hover: hover) {
+  :is(.ui-input-surface, .ui-text-input-group)[data-variant="subtle"]:hover:where(:not(.ui-text-input-group-control):not(:focus):not(:focus-within):not(:disabled):not([data-disabled]):not([readonly]):not([aria-invalid="true"]):not([data-invalid]):not(:has([aria-invalid="true"], [data-invalid], :disabled, [readonly]))) {
+    background: var(--ui-input-subtle-edge);
+  }
+}
+:is(.ui-input-surface, .ui-text-input-group)[data-variant="subtle"]:is(:focus, :focus-within):where(:not(.ui-text-input-group-control):not(:disabled):not([data-disabled]):not(:has(:disabled))) {
+  background: var(--ui-input-subtle-fill);
+  border-color: var(--ui-input-subtle-edge);
+  outline: none;
+  box-shadow: none;
+}
+:is(.ui-input-surface, .ui-text-input-group)[data-variant]:is([aria-invalid="true"], [data-invalid]):where(:not(.ui-text-input-group-control)),
+:is(.ui-input-surface, .ui-text-input-group)[data-variant]:has([aria-invalid="true"], [data-invalid]):where(:not(.ui-text-input-group-control)) {
+  border-color: var(--destructive, var(--color-warning));
+}
+
+/* Disabled controls retain their variant's boundary and opaque surface. */
+:is(.ui-field, .ui-fieldset, .ui-input, .ui-input-surface, .ui-text-input-group) {
+  --ui-input-disabled-background: var(--secondary);
+  --ui-input-disabled-subtle-background: var(--input);
+  --ui-input-disabled-border: var(--input);
+  --ui-input-disabled-foreground: var(--muted-foreground);
+}
+@supports (color: light-dark(white, black)) {
+  :is(.ui-field, .ui-fieldset, .ui-input, .ui-input-surface, .ui-text-input-group) {
+    --ui-input-disabled-background: light-dark(var(--palette-100), var(--palette-900));
+    --ui-input-disabled-subtle-background: light-dark(var(--palette-200), var(--palette-800));
+    --ui-input-disabled-border: light-dark(var(--palette-300), var(--palette-700));
+    --ui-input-disabled-foreground: light-dark(var(--palette-500), var(--palette-400));
+  }
+}
+:is(.ui-input, .ui-input-surface, .ui-text-input-group):is(:disabled, [data-disabled]),
+.ui-text-input-group:has(> .ui-input:disabled) {
+  color: var(--ui-input-disabled-foreground);
+  opacity: 1;
+  cursor: not-allowed;
+}
+:is(.ui-input, .ui-input-surface, .ui-text-input-group)[data-variant="outline"]:is(:disabled, [data-disabled], :has(> .ui-input:disabled)):where(:not(.ui-text-input-group-control)) {
+  background: var(--ui-input-disabled-background);
+  border-color: var(--ui-input-disabled-border);
+}
+:is(.ui-input, .ui-input-surface, .ui-text-input-group)[data-variant="subtle"]:is(:disabled, [data-disabled], :has(> .ui-input:disabled)):where(:not(.ui-text-input-group-control)) {
+  background: var(--ui-input-disabled-subtle-background);
+  border-color: transparent;
+}
+
+.ui-input[data-variant="underline"],
+.ui-input[data-variant="underline"][data-control-size] {
+  --input-underline-color: var(--input);
+  background: transparent;
+  border-width: 0 0 1px;
+  border-color: var(--input-underline-color);
+  border-radius: 0;
+  padding-inline: 0;
+}
+@media (hover: hover) {
+  .ui-input[data-variant="underline"]:enabled:hover:where(:not(:focus):not(:focus-visible):not([aria-invalid="true"]):not([data-invalid]):not([data-disabled]):not([readonly])) {
+    --input-underline-color: var(--muted-foreground);
+    border-bottom-color: var(--input-underline-color);
+  }
+}
+.ui-input[data-variant="underline"][readonly] {
+  background: transparent;
+}
+.ui-input[data-variant="underline"]:enabled:is(:focus, :focus-visible) {
+  --input-underline-color: var(--input-focus-border-color);
+  border-bottom-color: var(--input-underline-color);
+}
+.ui-input[data-variant="underline"]:is([aria-invalid="true"], [data-invalid]),
+.ui-input[data-variant="underline"]:is([aria-invalid="true"], [data-invalid]):is(:hover, :focus, :focus-visible) {
+  --input-underline-color: var(--destructive, var(--color-warning));
+  border-bottom-color: var(--input-underline-color);
+}
+
+@media (any-pointer: coarse) {
+  :is(input, textarea, select).ui-input { font-size: max(16px, 1em); }
+}

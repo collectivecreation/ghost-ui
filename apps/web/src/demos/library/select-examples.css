@@ -1,0 +1,19 @@
+.select-demo__item-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.select-demo__description,
+.select-demo__summary {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-caption);
+  line-height: var(--space-4);
+}
+.select-demo__summary { margin: var(--space-2) 0 0; }
+.select-demo__wide-trigger { width: min(100%, 280px); }
+.select-demo__trigger { width: min(100%, 240px); }
+.select-demo__field { width: min(100%, 280px); }
+.select-demo__empty { display: grid; justify-items: start; }

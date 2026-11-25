@@ -1,0 +1,11 @@
+import { Meter } from "@/components/ui/meter";
+import "./meter-example.css";
+function Thumbnail() {
+    return <Meter.Root value={2.4} max={10} aria-valuetext="2.4 of 10 GB used; 7.6 GB available" style={{ width: "min(100%, 260px)", gap: "var(--space-2)" }}>
+    <Meter.Label>Workspace storage</Meter.Label>
+    <Meter.Value>{() => "2.4 / 10 GB"}</Meter.Value>
+    <Meter.Track><Meter.Indicator /></Meter.Track>
+    <span className="ui-hint">7.6 GB available</span>
+  </Meter.Root>;
+}
+export default function Example() { return <Thumbnail />; }

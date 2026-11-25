@@ -1,0 +1,131 @@
+---
+title: "Tag group"
+lede: "Select one or more labels from a visible set."
+crumb: "Tag group"
+description: "Select one or more labels from a visible set."
+---
+
+import Demo, { SubtleTags, BottomBorderTags, SingleTag, LimitedTags, CustomTags, MoreOptions, LeadingIcons, TrailingIcons, WithoutIcons, DisabledTags, LongTags, ScrollableTags } from "@web/demos/ui/tag-group";
+import css from "@/components/ui/tag-group.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/tag-group.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="tag-group-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="tag-group-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Tag group for a compact set of visible options, such as project labels, content filters, assistant capabilities, onboarding preferences or survey answers. It owns collection selection and limits through Ghost Checkbox group or Radio group. Each item delegates to `TagItem.Selectable`; custom entry is the same `TagItem.Input` owner. The shared Tag item view owns appearance. Tag group uses its outline variant at the 32px base size; tags inside an input use the extra-small size with the input host’s selected colors. Use Tag input when users enter or search for values, and Badge for passive metadata. Give the group an accessible name. The application owns the option list, selected values and any selection limit.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Chips, Filter chips.
+
+Use Tag group for selectable chips. Use [Tag input](/components/tag-input) to enter values and [Badge](/components/badge) for passive metadata.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="tag-group" />
+
+Install `field` as well when using the labelled example composition.
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { TagGroup } from \"@/components/ui/tag-group\";\n\nexport function TagGroupExample() {\n  return (\n    <TagGroup aria-label=\"Labels\" defaultValue={[\"research\"]}>\n      <TagGroup.Item value=\"research\">Research</TagGroup.Item>\n      <TagGroup.Item value=\"design\">Product design</TagGroup.Item>\n    </TagGroup>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+<Structure items={[{"id":"tag-group-root","label":"TagGroup.Root","code":true,"children":[{"id":"tag-group-item","label":"TagGroup.Item","code":true},{"id":"tag-group-input","label":"TagGroup.Input (optional sibling entry)","code":true}]}]} label="TagGroup composition" />
+
+Each `TagGroup.Item` requires a value and owns one selectable option. `TagGroup.Input` is an optional entry control; the caller owns its draft, custom option list, insertion, and uniqueness. Use [Tag item](/components/tag-item) for the lower-level icon, label, and removal parts.
+
+## Examples [#examples]
+
+### Single and multiple selection [#single]
+
+The Preview uses the default multiple selection. Use single selection when users choose one starting point.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="tag-group-single-and-multiple-selection-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="tag-group-single-and-multiple-selection-2.jsx"><SingleTag /></Preview>
+
+### Selection limit [#limit]
+
+Selected tags remain removable when the maximum is reached.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="tag-group-selection-limit-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="tag-group-selection-limit-3.jsx"><LimitedTags /></Preview>
+
+### Appearance [#appearance]
+
+The Preview uses outline tags. Set `variant` on the group to change its items together; an explicit item variant overrides the group.
+
+#### Subtle [#subtle]
+
+Set the group variant once. Each item can override it.
+
+<Preview code={DOC_EXAMPLES["preview-4"].code} filename="tag-group-subtle-4.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="tag-group-subtle-4.css" sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref}><SubtleTags /></Preview>
+
+#### Bottom border [#bottom-border]
+
+Use `variant="underline"` for bottom boundaries with the same selection behavior.
+
+<Preview code={DOC_EXAMPLES["preview-5"].code} filename="tag-group-bottom-border-5.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="tag-group-bottom-border-5.css" sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref}><BottomBorderTags /></Preview>
+
+### Leading plus and check [#leading-icons]
+
+The plus changes to a check when selected.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="tag-group-leading-plus-and-check-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="tag-group-leading-plus-and-check-6.jsx"><LeadingIcons /></Preview>
+
+### Trailing plus and check [#trailing-icons]
+
+Keep the same state feedback after the label.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="tag-group-trailing-plus-and-check-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="tag-group-trailing-plus-and-check-7.jsx"><TrailingIcons /></Preview>
+
+### Without icons [#without-icons]
+
+Use selection styling alone for compact labels.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="tag-group-without-icons-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="tag-group-without-icons-8.jsx"><WithoutIcons /></Preview>
+
+### Custom entry [#custom]
+
+Enter a value with Enter or the Arrow Up button. The caller owns insertion and uniqueness.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="tag-group-custom-entry-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="tag-group-custom-entry-9.jsx"><CustomTags /></Preview>
+
+### More options [#more-options]
+
+Reveal another batch of options with a standard 32px outline Button. The caller owns the list and loading policy; the action does not change selection.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="tag-group-more-options-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="tag-group-more-options-10.jsx"><MoreOptions /></Preview>
+
+### Unavailable tags [#disabled]
+
+Keep unavailable options visible without accepting changes.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="tag-group-unavailable-tags-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="tag-group-unavailable-tags-11.jsx"><DisabledTags /></Preview>
+
+### Long labels [#long]
+
+Long content wraps within the available width.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="tag-group-long-labels-12.css" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="tag-group-long-labels-12.jsx"><LongTags /></Preview>
+
+### Horizontal scroll [#scroll]
+
+Use `layout="scroll"` to keep options in one row. Scroll to reach more options; keyboard focus brings each option into view.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="tag-group-horizontal-scroll-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="tag-group-horizontal-scroll-13.css"><ScrollableTags /></Preview>
+
+## API reference [#api]
+
+See [Tag item](/components/tag-item) for standalone selection, icon placement, removal and custom entry.
+
+<ApiTable rows={[{"name":"variant","type":"filled | outline | subtle | underline = outline","description":"Default item surface. An explicit item variant overrides the group."},{"name":"layout","type":"\"wrap\" | \"scroll\" = \"wrap\"","description":"Wrap options by default or keep one horizontal row with native scrolling."},{"name": "type", "type": "\"single\" | \"multiple\" = \"multiple\"", "description": "Use radio semantics for one value or checkbox semantics for several."}, {"name": "value / defaultValue", "type": "string | null (single); string[] (multiple)", "description": "Controlled selection or initial uncontrolled selection."}, {"name": "onValueChange", "type": "(value) => void", "description": "Receives the next selection; business policy and custom option insertion stay caller-owned."}, {"name": "max", "type": "number (multiple only)", "description": "A non-negative whole-number cap. It blocks new selections and preserves deselection."}, {"name": "name / form", "type": "string", "description": "Forwarded to the semantic controls for native form submission."}, {"name": "disabled / readOnly", "type": "boolean = false", "description": "Blocks changes; disabled values are omitted from submission; readOnly values remain included."}, {"name": "className / style / ref", "type": "native attributes", "description": "Customize layout and connect the root. Content, labels and descriptions remain caller-owned."}, {"name": "TagGroup.Item", "type": "value: string; disabled?: boolean; size?: \"xs\" | \"sm\" | \"base\"; variant?: \"filled\" | \"outline\" | \"subtle\" | \"underline\"", "description": "Delegates to TagItem.Selectable. Defaults to outline/base, leading check and hover removal; the group owns selection."}, {"name": "indicator / indicatorPlacement", "type": "check | plus | none / leading | trailing", "description": "Item options. Defaults to a leading selected check. Plus switches to a check when selected; placement changes the icon side."}, {"name": "TagGroup.Input", "type": "Input props; onSubmit?: () => void; submitLabel?: string", "description": "Dashed content-sized entry composed from InputGroup and Input. onSubmit adds an Arrow Up action and Enter submission; caller owns draft and insertion policy."}, {"name": "onRemove / removeLabel", "type": "() => void / string (Item)", "description": "Marks an option removable. Its width hugs content at rest, then grows to reveal a separate Remove button on hover or keyboard focus; touch devices show it directly. The caller removes its option and selection."}]} />

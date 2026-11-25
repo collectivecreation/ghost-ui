@@ -1,0 +1,101 @@
+---
+title: "Card"
+lede: "Group related content in a bounded surface."
+crumb: "Card"
+description: "Group related content in a bounded surface."
+---
+
+import { OutlineExample, SubtleExample, GhostExample, CompactExample, MediaExample, HorizontalExample, LinkExample, OverflowExample } from "@web/demos/ui/card";
+import source from "@web/demos/ui/card.tsx?raw";
+import css from "@web/demos/ui/card-examples.css?raw";
+import { exampleModuleSource } from "@web/docs/example-source";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/card.json";
+
+## Preview [#preview]
+
+This saved notebook opens its local source list. Use a native anchor when the card navigates to a real route; use a Dialog trigger when it opens local content in place.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="card-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="card-preview-1.css"><SubtleExample /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Card to group related content and actions as one surface. Use [Layer card](/components/layer-card) when a task needs a separate supporting region. Keep independent actions as named controls; a card does not make its contents interactive.
+
+For custom padding, set `--ui-card-padding` so nested corner geometry follows the inset.
+
+## Installation [#installation]
+
+<RegistryInstall item="card" />
+
+The compositions below also use Button, Dialog, Item, Chart, Aspect ratio, and Avatar. Install those owners when you use their examples.
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Card } from \"@/components/ui/card\";\n\nexport function CardExample() {\n  return (\n    <Card.Root>\n      <Card.Header>\n        <Card.Title>Customer research</Card.Title>\n        <Card.Description>\n          Interviews and support themes for the October launch.\n        </Card.Description>\n      </Card.Header>\n      <Card.Footer>\n        <span>14 sources</span>\n        <span>Edited today</span>\n      </Card.Footer>\n    </Card.Root>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+<Structure label="Public parts" items={[{id:"root",label:"Card.Root",code:true,children:[{id:"header",label:"Card.Header (optional)",code:true,children:[{id:"title",label:"Card.Title (optional)",code:true},{id:"description",label:"Card.Description (optional)",code:true},{id:"action",label:"Card.Action (optional)",code:true}]},{id:"content",label:"Card.Content (optional)",code:true},{id:"footer",label:"Card.Footer (optional)",code:true}]}]} />
+
+`Card.Root` is a neutral container. Put caller-owned content in its parts. A linked root should render as an anchor and contain no buttons or other nested interactive controls. For an in-place open action, use a Dialog trigger and keep its content in the Dialog.
+
+## Examples [#examples]
+
+### Appearance [#appearance]
+
+#### Subtle surface [#subtle]
+
+Use a quiet fill when the parent view already supplies structure.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="card-subtle-surface-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="card-subtle-surface-2.css"><SubtleExample /></Preview>
+
+#### Ghost surface [#ghost]
+
+Keep content open when the surrounding layout supplies separation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="card-ghost-surface-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="card-ghost-surface-3.css"><GhostExample /></Preview>
+
+### Density [#density]
+
+#### Compact density [#compact]
+
+Reduce container spacing without changing content typography.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="card-compact-density-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="card-compact-density-4.css"><CompactExample /></Preview>
+
+### Card composition [#composition]
+
+#### Horizontal layout [#horizontal]
+
+Keep the same media and text in a compact row.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="card-horizontal-layout-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="card-horizontal-layout-5.css"><HorizontalExample /></Preview>
+
+### Navigation [#navigation]
+
+#### Native navigation [#link]
+
+Use an anchor when the whole card opens an existing route. Keep nested actions outside the linked root.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="card-native-navigation-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="card-native-navigation-6.css"><LinkExample /></Preview>
+
+### Content boundaries [#content]
+
+#### Long content [#overflow]
+
+Keep long titles readable within the available width.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="card-long-content-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="card-long-content-7.css"><OverflowExample /></Preview>
+
+<span id="editorial"></span>
+
+## API reference [#api]
+
+<ApiTable caption="Card.Root properties" rows={[{name:"variant",type:'"outline" | "subtle" | "ghost"',default:'"outline"',description:"Selects the surface treatment. When omitted, a Card inside an AI review inherits its nested surface default; standalone defaults to outline. Explicit variants override that context."},{name:"density",type:'"default" | "compact"',default:'"default"',description:"Sets container padding and part spacing independently of variant."},{name:"render",type:"Base UI useRender render prop",description:"Renders a native div by default; compose a native anchor for navigation."},{name:"ref / native props / className / style",type:"React div props",description:"Forwarded to the root element."}]} />
+
+<ApiTable caption="Card parts" rows={[{name:"Header",type:"div",description:"Optional heading region. Place Title and Description directly inside Header; Action can occupy the trailing column."},{name:"Title",type:"h2",description:"Heading content. Change the rendered heading level when page hierarchy requires it."},{name:"Description",type:"p",description:"Supporting text."},{name:"Content",type:"div",description:"Main caller-owned content."},{name:"Footer",type:"div",description:"Optional metadata or actions."},{name:"Action",type:"div",description:"Aligns a caller-owned action."}]} />

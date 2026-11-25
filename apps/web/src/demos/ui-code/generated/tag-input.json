@@ -1,0 +1,72 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/tag-input.mdx#L20",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label htmlFor=\"knowledge-labels\">Knowledge labels</Field.Label>\n      <TagInput\n        id=\"knowledge-labels\"\n        name=\"labels\"\n        defaultValue={[\"Product\", \"Research\"]}\n        placeholder=\"Add a label…\"\n      />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-input-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/tag-input.mdx#L54",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label htmlFor=\"suggested-labels\">Knowledge labels</Field.Label>\n      <TagInput\n        id=\"suggested-labels\"\n        defaultValue={[\"Product\"]}\n        suggestions={[\n          \"Product\",\n          \"Research\",\n          \"Engineering\",\n          \"Design systems\",\n          \"Roadmap\",\n        ]}\n        placeholder=\"Search or create a label…\"\n      />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-input-suggestions-and-creation-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/tag-input.mdx#L64",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label htmlFor=\"subtle-labels\">Knowledge labels</Field.Label>\n      <TagInput\n        id=\"subtle-labels\"\n        surfaceVariant=\"subtle\"\n        defaultValue={[\"Product\", \"Research\"]}\n        placeholder=\"Add a label…\"\n      />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-input-subtle-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/tag-input.mdx#L70",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label htmlFor=\"bottom-border-labels\">Knowledge labels</Field.Label>\n      <TagInput\n        id=\"bottom-border-labels\"\n        surfaceVariant=\"underline\"\n        defaultValue={[\"Product\", \"Research\"]}\n        placeholder=\"Add a label…\"\n      />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-input-bottom-border-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/tag-input.mdx#L76",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label htmlFor=\"limited-labels\">Knowledge labels</Field.Label>\n      <TagInput\n        id=\"limited-labels\"\n        name=\"limited-labels\"\n        defaultValue={[\"Product\", \"Research\"]}\n        maxValues={2}\n        placeholder=\"Add a label…\"\n        description={\n          <Field.Description>Choose up to 2 labels.</Field.Description>\n        }\n      />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-input-selection-limit-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/tag-input.mdx#L82",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Field } from \"@/components/ui/field\";\nimport { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  const [query, setQuery] = useState(\"\");\n  return (\n    <Field.Root\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label htmlFor=\"validated-labels\">Workspace labels</Field.Label>\n      <TagInput\n        id=\"validated-labels\"\n        defaultValue={[\"Product\"]}\n        query={query}\n        onQueryChange={setQuery}\n        invalid={Array.from(query).length > 20}\n        validateValue={(tag) => Array.from(tag).length <= 20}\n        placeholder=\"Add a label…\"\n        description={\n          <Field.Description>Up to 20 characters per label.</Field.Description>\n        }\n      />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-input-validate-new-values-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/tag-input.mdx#L88",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Field } from \"@/components/ui/field\";\nimport { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  const [labels, setLabels] = useState([\"Product\"]);\n  const [query, setQuery] = useState(\"\");\n  return (\n    <Field.Root\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label htmlFor=\"controlled-labels\">Workspace labels</Field.Label>\n      <TagInput\n        id=\"controlled-labels\"\n        name=\"labels\"\n        value={labels}\n        onValueChange={setLabels}\n        query={query}\n        onQueryChange={setQuery}\n        placeholder=\"Add a label…\"\n      />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-input-controlled-values-and-query-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/tag-input.mdx#L94",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      disabled\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label htmlFor=\"disabled-labels\">Knowledge labels</Field.Label>\n      <TagInput\n        id=\"disabled-labels\"\n        defaultValue={[\"Product\", \"Research\"]}\n        disabled\n      />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-input-disabled-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/tag-input.mdx#L100",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      style={{\n        width: 392,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label htmlFor=\"readonly-labels\">Knowledge labels</Field.Label>\n      <TagInput\n        id=\"readonly-labels\"\n        name=\"labels\"\n        defaultValue={[\"Product\", \"Research\"]}\n        readOnly\n      />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-input-read-only-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/tag-input.mdx#L106",
+    "assetsHref": "",
+    "code": "import * as React from \"react\";\nimport { Avatar } from \"@/components/ui/avatar\";\nimport { TagInput } from \"@/components/ui/tag-input\";\nimport { Toggle } from \"@/components/ui/toggle\";\nimport { UserRound, UserRoundMinus } from \"lucide-react\";\n\nexport default function Example() {\n  const [participants, setParticipants] = React.useState([\n    {\n      ...participantOptions[0],\n    },\n    {\n      ...participantOptions[1],\n      optional: true,\n    },\n  ]);\n  return (\n    <TagInput\n      placeholder=\"Search people\"\n      aria-label=\"Participants\"\n      layout=\"vertical\"\n      surfaceVariant=\"subtle\"\n      suggestions={participantOptions.map((person) => person.id)}\n      value={participants.map((person) => person.id)}\n      getValueLabel={(id) =>\n        participantOptions.find((person) => person.id === id)?.label ?? id\n      }\n      renderLeading={(id) => (\n        <Avatar\n          name={\n            participantOptions.find((person) => person.id === id)?.label ?? id\n          }\n          seed={id}\n          kind=\"human\"\n          size=\"sm\"\n          aria-hidden=\"true\"\n        />\n      )}\n      validateValue={(id) =>\n        participantOptions.some((person) => person.id === id)\n      }\n      onValueChange={(ids) =>\n        setParticipants(\n          ids.flatMap((id) => {\n            const current = participants.find((person) => person.id === id);\n            const known = participantOptions.find((person) => person.id === id);\n            return current ? [current] : known ? [known] : [];\n          }),\n        )\n      }\n      renderActions={(id) => {\n        const person = participants.find((item) => item.id === id);\n        return (\n          person && (\n            <Toggle\n              type=\"button\"\n              size=\"xs\"\n              icon={<UserRound />}\n              pressedIcon={<UserRoundMinus />}\n              aria-label={`Optional attendee: ${person.label}`}\n              pressed={person.optional ?? false}\n              pressedAppearance=\"background\"\n              onPressedChange={(optional) =>\n                setParticipants((current) =>\n                  current.map((item) =>\n                    item.id === id\n                      ? {\n                          ...item,\n                          optional,\n                        }\n                      : item,\n                  ),\n                )\n              }\n            />\n          )\n        );\n      }}\n    />\n  );\n}\n\nvar participantOptions = [\n  {\n    id: \"mina\",\n    label: \"Mina Patel\",\n  },\n  {\n    id: \"alex\",\n    label: \"Alex Rivera\",\n  },\n  {\n    id: \"jo\",\n    label: \"Jo Kim\",\n  },\n];\n",
+    "css": "",
+    "filename": "tag-input-composition-people-with-optional-status-10.jsx"
+  }
+}

@@ -1,0 +1,6 @@
+import { Meter } from "@/components/ui/meter";
+import "./meter-example.css";
+function InlineExample() {
+    return <Meter.Root className="four-meter-inline" value={64} max={100} aria-valuetext="64 percent context capacity used"><Meter.Label>Context usage</Meter.Label><Meter.Track className="four-meter-inline__track"><Meter.Indicator /></Meter.Track><Meter.Value /></Meter.Root>;
+}
+export default function Example() { return <InlineExample />; }

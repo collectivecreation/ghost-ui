@@ -1,0 +1,180 @@
+---
+title: "Item"
+lede: "Compose media, text, and actions for one row or card."
+crumb: "Item"
+description: "Compose media, text, and actions for one row or card."
+---
+
+import Demo, { ChatCollectionExample, SkillsExample, ArtifactExample, ImagePromptExample, GhostExample, OutlineExample, SubtleExample, CompactExample, TitleOnlyExample, TextOnlyExample, MediaExample, HeaderExample, FooterExample, TrailingMetadataExample, LinkExample, OrientationExample, FocusExample, DisabledExample, ActionsExample, GroupExample, GridExample, OverflowExample } from "@web/demos/ui/item";
+import css from "@web/demos/four-item-examples.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/item.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="item-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="item-preview-1.css"><Demo /></Preview>
+
+<span id="thumbnail"></span>
+
+## Design guidance [#guidance]
+
+Item owns the appearance and layout of one entry. The caller owns collections, data, empty states, selection, navigation, and actions. Use a neutral Item root for separate primary and menu controls. Render the root as a native anchor for one destination, or a native button for one in-place action. Do not place independent controls inside a linked or button root. Group adds visual stacking only and does not imply list semantics.
+
+`Item.Header` and `Item.Footer` are optional full-width lanes. Use Header with `AspectRatio` for a cover image; use the fixed `Item.Media` lane for an icon, brand, or avatar. Horizontal is the default. Vertical roots center content by default; choose `align="start"` when text and actions should share a leading edge.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+List item.
+
+“List item” describes a common use of Item. Item supplies layout, not list semantics or selection behavior; compose it within the appropriate list or control.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="item" />
+
+The collection demos use example cover images; [download the Item example assets](/examples/item/item-example-assets.zip) or replace their `src` values with your own images.
+
+
+## Basic usage [#usage]
+
+```tsx
+import { Item } from "@/components/ui/item";
+
+export function ItemExample() {
+  return (
+    <div role="list" aria-label="Recent conversations">
+      <Item.Root role="listitem">
+        <Item.Content>
+          <Item.Title>Interview synthesis</Item.Title>
+          <Item.Description>Last message 2 minutes ago</Item.Description>
+        </Item.Content>
+      </Item.Root>
+      <Item.Root role="listitem">
+        <Item.Content>
+          <Item.Title>Onboarding flow review</Item.Title>
+          <Item.Description>Last message 1 hour ago</Item.Description>
+        </Item.Content>
+      </Item.Root>
+    </div>
+  );
+}
+```
+
+## Structures [#structure]
+
+<Structure label="Item parts" items={[{id:"group",label:"Item.Group",code:true,children:[{id:"root",label:"Item.Root",code:true,children:[{id:"header",label:"Item.Header",code:true},{id:"media",label:"Item.Media",code:true},{id:"content",label:"Item.Content",code:true,children:[{id:"title",label:"Item.Title",code:true},{id:"description",label:"Item.Description",code:true}]},{id:"actions",label:"Item.Actions",code:true},{id:"footer",label:"Item.Footer",code:true}]},{id:"separator",label:"Item.Separator",code:true}]}]} />
+
+`Header` and `Footer` are optional siblings of the central `Media`, `Content`, and `Actions` row. Put `Title` and `Description` inside `Content`; `Separator` belongs between roots in a caller-owned group. Description includes helper appearance by default. Item has no collection state or implicit list semantics.
+
+## Examples [#examples]
+
+<span id="collections" />
+<span id="conversations" />
+
+Compare each configuration using neighboring entries. The five collection patterns appear in the part examples below.
+
+### Appearance [#appearance]
+
+Variant and density are independent of content and composition. The root defaults to `variant="ghost"`, `size="default"`, `orientation="horizontal"`, and `align="center"`.
+
+#### Ghost [#ghost]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="item-ghost-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="item-ghost-2.css"><GhostExample /></Preview>
+
+#### Outline [#outline]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="item-outline-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="item-outline-3.css"><OutlineExample /></Preview>
+
+#### Subtle [#subtle]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="item-subtle-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="item-subtle-4.css"><SubtleExample /></Preview>
+
+### Size [#size]
+
+#### Compact [#compact]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="item-compact-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="item-compact-5.css"><CompactExample /></Preview>
+
+### Parts [#parts]
+
+#### Title only [#title-only]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="item-title-only-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="item-title-only-6.css"><TitleOnlyExample /></Preview>
+
+#### Title and description [#text-only]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="item-title-and-description-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="item-title-and-description-7.css"><TextOnlyExample /></Preview>
+
+#### Media [#media]
+
+Use an icon for a skill, an avatar for a person, or a contained brand mark for a connected app.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="item-media-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="item-media-8.css"><MediaExample /></Preview>
+
+<span id="skills" /><span id="avatar" /><span id="brand-media" /><span id="apps" /><span id="image-media" /><span id="artifacts" />
+
+#### Image header [#header]
+
+Use `Item.Header` with `AspectRatio` for actual artifact previews; the collection stays horizontally browsable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="item-image-header-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="item-image-header-9.css"><HeaderExample /></Preview>
+
+<span id="prompts" />
+
+#### Footer [#footer]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="item-footer-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="item-footer-10.css"><FooterExample /></Preview>
+
+#### Trailing metadata [#trailing-metadata]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="item-trailing-metadata-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="item-trailing-metadata-11.css"><TrailingMetadataExample /></Preview>
+
+### Orientation and grouping [#orientation]
+
+Horizontal is the default. Vertical composition stacks Header, Media, Content, Actions, and Footer. Choose `align="start"` for copy-heavy cards. Group is only a visual stack; add `role="list"` and `role="listitem"` when the collection needs list semantics.
+
+#### Orientation [#orientation-example]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="item-orientation-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="item-orientation-12.css"><OrientationExample /></Preview>
+
+#### Group [#group]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="item-group-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="item-group-13.css"><GroupExample /></Preview>
+
+#### Two-column artifact grid [#grid]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="item-two-column-artifact-grid-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="item-two-column-artifact-grid-14.css"><GridExample /></Preview>
+
+### Navigation and states [#states]
+
+#### Link root [#link]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="item-link-root-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="item-link-root-15.css"><LinkExample /></Preview>
+
+#### Independent actions [#actions]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="item-independent-actions-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="item-independent-actions-16.css"><ActionsExample /></Preview>
+
+#### Keyboard focus [#focus]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="item-keyboard-focus-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="item-keyboard-focus-17.css"><FocusExample /></Preview>
+
+#### Disabled native destination [#disabled]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="item-disabled-native-destination-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="item-disabled-native-destination-18.css"><DisabledExample /></Preview>
+
+#### Long text at narrow width [#overflow]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="item-long-text-at-narrow-width-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="item-long-text-at-narrow-width-19.css"><OverflowExample /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Item.Root properties" rows={[{name:"variant",type:'"ghost" | "outline" | "subtle"',default:'"ghost"',description:"Sets the entry surface."},{name:"size",type:'"sm" | "default"',default:'"default"',description:"Sets spacing and fixed media size."},{name:"orientation",type:'"horizontal" | "vertical"',default:'"horizontal"',description:"Arranges the central row or stacks all parts."},{name:"align",type:'"center" | "start"',default:'"center"',description:"Aligns vertical content; horizontal roots align their parts."},{name:"render",type:"Base UI useRender render prop",description:"Render a native anchor or button when the entry has one primary destination or action."},{name:"ref / native props / className / style",type:"React div props",description:"Forwarded to the selected root."}]} />
+
+<ApiTable caption="Item parts" rows={[{name:"Header / Footer",type:"div",description:"Optional full-width lanes for covers or trailing properties and actions."},{name:"Media",type:'div; variant="icon" | "avatar" | "image"',description:"Optional fixed-size leading lane. Compose Avatar or a brand mark within it."},{name:"Content",type:"div",description:"Flexible text lane with min-width zero."},{name:"Title / Description",type:"div",description:"Primary text and helper description. Description applies ui-hint by default."},{name:"Actions",type:"div",description:"Caller-owned metadata and controls. Keep independent controls outside interactive roots."},{name:"Group",type:"div",description:"Visual stack without implied list semantics."},{name:"Separator",type:"div",description:"Visual divider between grouped entries."}]} />

@@ -1,0 +1,185 @@
+---
+title: "Banner"
+lede: "Keep an important notice beside the task it affects."
+crumb: "Banner"
+description: "Keep an important notice beside the task it affects."
+---
+
+import Demo, { NeutralBannerDemo, PrimaryBannerDemo, SuccessBannerDemo, WarningBannerDemo, DangerBannerDemo, WithActionBannerDemo, GhostActionBannerDemo, TopIconBannerDemo, BottomActionBannerDemo, TopBottomBannerDemo, MultipleActionsBannerDemo, WithoutIconBannerDemo, DismissibleBannerDemo, CloseOnlyBannerDemo, DismissedBannerDemo, DescriptionOnlyBannerDemo, LongBannerDemo, TextOnlyBannerDemo, ContentWidthBannerDemo, FillWidthBannerDemo, AnnouncementBannerDemo } from "@web/demos/ui/banner";
+import source from "@web/demos/ui/banner.tsx?raw";
+import css from "@/components/ui/banner.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/banner.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} cssFilename="banner-preview-1.css" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="banner-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css}><Demo /></Preview>
+
+## Design guidance [#guidance]
+
+Use a banner for a notice that affects the current task. Keep its message short. Set the tone to match the message. Keep action results and dismissal state in the caller.
+
+Banners fit their content by default. Use `width="fill"` to span the available container width while keeping rounded corners. For an announcement, use `placement="top"` or `placement="bottom"`. Announcement placement sets full width and square corners, and sticks to that edge of the nearest scroll container. Place it in a container that spans the page to reach both screen edges. Use native `style` or `className` for a sticky offset below an existing header.
+
+Use `Button variant="solid"` for a status-colored action or `variant="ghost"` for a quiet action. Banner supplies context through the shared theme roles. Ghost hover and pressed fills stay transparent; the theme controls their strength through `--surface-hover-opacity` and `--surface-active-opacity`. Button owns focus, disabled, loading, and input behavior.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Notification bar, Announcement bar, Callout, Admonition.
+
+“Callout” and “admonition” describe an inline note that adds context to nearby text. Our documentation composes Banner with a character and `role="note"` for this reading pattern. “Notification bar” and “announcement bar” describe Banner placed at the top or bottom of a container. Use [Toast](/components/toast) for a brief floating notification.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="banner" />
+
+
+## Basic usage [#usage]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="banner-basic-usage-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="banner-basic-usage-2.jsx"><NeutralBannerDemo /></Preview>
+
+## Structures [#structure]
+
+<Structure items={[{"id":"banner-part-11","label":"Banner","code":true,"children":[{"id":"banner-part-5","label":"BannerContent (rendered content)","code":false,"children":[{"id":"banner-part-1","label":"BannerIcon (icon prop, optional)","code":false},{"id":"banner-part-4","label":"BannerCopy (rendered text)","code":false,"children":[{"id":"banner-part-2","label":"BannerTitle (title prop, optional)","code":false},{"id":"banner-part-3","label":"BannerDescription (children slot)","code":false}]}]},{"id":"banner-part-10","label":"BannerControls (rendered controls, optional)","code":false,"children":[{"id":"banner-part-7","label":"BannerActions (actions prop)","code":false,"children":[{"id":"banner-part-6","label":"Button (caller action)","code":true}]},{"id":"banner-part-9","label":"BannerDismiss (onDismiss control)","code":false,"children":[{"id":"banner-part-8","label":"IconButton","code":true}]}]}]}]} label="Banner structure" />
+
+`BannerTitle`, `BannerDescription`, and the other prefixed slot labels describe rendered regions, not additional exports. Set the matching props on `Banner`; use the real `Button` and `IconButton` owners for controls.
+
+`Banner` is one notice container with title, body, and caller-owned actions slots. Its computed role is `alert` for danger tone and `status` for other tones unless the caller supplies a role. Dismissal and action results remain caller-owned.
+
+The icon sits on the left by default. `iconPosition="top"` places it above the text. Actions sit on the right by default. `actionPosition="bottom"` moves them below the text and puts the close button at the end of the same row. A close-only banner keeps its close button at the top right.
+
+## Examples [#examples]
+
+### Tone [#tone]
+
+#### Banner content [#basic-banner]
+
+##### Text only banner [#neutral]
+
+Use a title and message without a leading icon or controls.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="banner-text-only-banner-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="banner-text-only-banner-3.jsx"><TextOnlyBannerDemo /></Preview>
+
+##### Removable banner [#dismiss]
+
+Add a close icon button. It aligns with the first title line. The caller removes the notice after dismissal.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="banner-removable-banner-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="banner-removable-banner-4.jsx"><DismissibleBannerDemo /></Preview>
+
+##### Action banner [#action]
+
+Add a Button in the action slot. Its result remains caller-owned.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="banner-action-banner-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="banner-action-banner-5.jsx"><WithActionBannerDemo /></Preview>
+
+##### Description only [#description-only]
+
+Omit the title for a short message. The leading icon and message align vertically at the center.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="banner-description-only-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="banner-description-only-6.jsx"><DescriptionOnlyBannerDemo /></Preview>
+
+##### Close without actions [#close-only]
+
+A close-only notice keeps the close control beside the first text line, including when `actionPosition="bottom"` is set.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="banner-close-without-actions-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="banner-close-without-actions-7.jsx"><CloseOnlyBannerDemo /></Preview>
+
+##### Dismissed state [#dismissed]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="banner-dismissed-state-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="banner-dismissed-state-8.jsx"><DismissedBannerDemo /></Preview>
+
+#### Status banner [#status-banner]
+
+##### Warning [#warning]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="banner-warning-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="banner-warning-9.jsx"><WarningBannerDemo /></Preview>
+
+##### Success [#success]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="banner-success-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="banner-success-10.jsx"><SuccessBannerDemo /></Preview>
+
+##### Danger [#danger]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="banner-danger-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="banner-danger-11.jsx"><DangerBannerDemo /></Preview>
+
+##### Primary [#primary]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="banner-primary-12.css" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="banner-primary-12.jsx"><PrimaryBannerDemo /></Preview>
+
+##### Ghost action [#ghost-action]
+
+Use a ghost Button for less emphasis. Its transparent hover fill lets the status background show through.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="banner-ghost-action-13.css" language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="banner-ghost-action-13.jsx"><GhostActionBannerDemo /></Preview>
+
+### Content and action placement [#content-actions]
+
+#### Layout variation [#layout-variation]
+
+##### Bottom actions [#bottom-actions]
+
+Place the action and close control below the text. Keyboard order follows the action, then the close control.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="banner-bottom-actions-14.css" language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="banner-bottom-actions-14.jsx"><BottomActionBannerDemo /></Preview>
+
+##### Top icon [#top-icon]
+
+Place the icon above the text and keep the actions on the right when space permits.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="banner-top-icon-15.css" language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="banner-top-icon-15.jsx"><TopIconBannerDemo /></Preview>
+
+##### Top icon and bottom actions [#top-bottom]
+
+Combine both placement options with a ghost action.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="banner-top-icon-and-bottom-actions-16.css" language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="banner-top-icon-and-bottom-actions-16.jsx"><TopBottomBannerDemo /></Preview>
+
+##### Multiple actions [#multiple-actions]
+
+Compose Buttons in `actions`. They wrap when space is limited.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="banner-multiple-actions-17.css" language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="banner-multiple-actions-17.jsx"><MultipleActionsBannerDemo /></Preview>
+
+##### Without leading icon [#without-icon]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="banner-without-leading-icon-18.css" language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="banner-without-leading-icon-18.jsx"><WithoutIconBannerDemo /></Preview>
+
+##### Long content [#long-content]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="banner-long-content-19.css" language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="banner-long-content-19.jsx"><LongBannerDemo /></Preview>
+
+### Width and placement [#placement]
+
+#### Width behavior [#width-behavior]
+
+##### Content width [#content-width]
+
+The default banner fits its message and controls. Long content wraps within the available width.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="banner-content-width-20.css" language="jsx" code={DOC_EXAMPLES["preview-20"].code} filename="banner-content-width-20.jsx"><ContentWidthBannerDemo /></Preview>
+
+##### Fill width [#fill-width]
+
+Fill the containing area and keep the banner's rounded corners. This setting does not change its position.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="banner-fill-width-21.css" language="jsx" code={DOC_EXAMPLES["preview-21"].code} filename="banner-fill-width-21.jsx"><FillWidthBannerDemo /></Preview>
+
+### Dismissal and recovery [#recovery]
+
+#### Special use cases [#special-use-cases]
+
+##### Header and footer announcements [#announcements]
+
+The header announcement stays at the top. The footer announcement stays at the bottom. Both span the preview with square corners. Skeleton represents the page content between them. Scroll inside the preview or dismiss either banner independently.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-22"].sourcePath} assetsHref={DOC_EXAMPLES["preview-22"].assetsHref} cssCode={DOC_EXAMPLES["preview-22"].css} cssFilename="banner-header-and-footer-announcements-22.css" language="jsx" code={DOC_EXAMPLES["preview-22"].code} filename="banner-header-and-footer-announcements-22.jsx"><AnnouncementBannerDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Banner properties" rows={[{name:"tone",default:"neutral",type:"'neutral' | 'primary' | 'success' | 'warning' | 'danger'",description:"Sets the notice tone and solid action color."},{name:"title",type:"ReactNode",description:"Optional regular-weight notice heading."},{name:"children",type:"ReactNode",description:"Notice message, set at 12px by default."},{name:"icon",type:"ReactNode | null",description:"Overrides the tone icon; null hides its slot."},{name:"iconPosition",default:"left",type:"'left' | 'top'",description:"Places the leading icon beside or above the text."},{name:"actions",type:"ReactNode",description:"Caller-owned actions. Compose canonical Button with solid or ghost variants."},{name:"actionPosition",default:"right",type:"'right' | 'bottom'",description:"Places actions beside or below the text. When actions are supplied, bottom placement includes the close control."},{name:"width",default:"content",type:"'content' | 'fill'",description:"Fits the content by default. Fill spans the container and keeps rounded corners."},{name:"placement",default:"inline",type:"'inline' | 'top' | 'bottom'",description:"Top and bottom create sticky announcements: full width, square corners, and the chosen scroll-container edge. Overrides content width."},{name:"onDismiss",type:"() => void",description:"Enables a dismiss IconButton. Caller removes the notice."},{name:"dismissLabel",default:"Dismiss",type:"string",description:"Accessible name for the close control."},{name:"role",type:"'status' | 'alert' | 'note'",description:"Sets the root role; danger defaults to alert, other tones to status."},{name:"id and div attributes",type:"HTMLAttributes<HTMLDivElement>",description:"Forwarded to the root element."}]} />

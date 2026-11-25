@@ -1,0 +1,26 @@
+{
+  "message-renderer.tsx": {
+    "size": 88,
+    "sha256": "c1dd743f9254ccbfe9f399308c0614369dd64f941e0eab3b94e1b561631da4ae"
+  },
+  "desk.jpg": {
+    "size": 108433,
+    "sha256": "9b6e8e1c9deb3a6d4b251df0eb6065814e3483034ad944660930a7d6eccc26a8"
+  },
+  "briefing-notes.pdf": {
+    "size": 679,
+    "sha256": "2d7a3ebcbe56e4769212c0d1e818633317950163d21c77738a2e870d48cc87f7"
+  },
+  "office.jpg": {
+    "size": 94388,
+    "sha256": "7989d8b3bd30cef1ee5847aeb75de9e657043f06fab59d7fbca5b29f6e78a0ef"
+  },
+  "workspace.jpg": {
+    "size": 85154,
+    "sha256": "5f1f95810af0a046a9d561624a66bbf6eaa90c000dc3445fe62c41f6bd119290"
+  },
+  "workspace-notes.csv": {
+    "size": 77,
+    "sha256": "06cfc85eb5f8d04992aec24b8d92c1a56b6bd2dd83b89f7ed6c914c136d04312"
+  }
+}

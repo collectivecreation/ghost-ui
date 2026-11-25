@@ -1,0 +1,98 @@
+.ui-snippet { --snippet-text-size: var(--font-size-mono-caption); --snippet-scroll-lines: 24; --snippet-copy-size: var(--space-6); position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; min-width: 0; overflow: hidden; color: var(--foreground); }
+.ui-snippet:not(.ui-snippet--inline) { border: var(--snippet-surface-border-width, 0px) solid var(--snippet-surface-border, var(--border)); border-radius: var(--radius-lg); background: var(--snippet-surface-background, var(--secondary)); }
+.ui-snippet[data-appearance="subtle"]:not(.ui-snippet--inline) { border: 0; background: var(--secondary); }
+.ui-snippet[data-appearance="outline"]:not(.ui-snippet--inline) { border: 1px solid var(--border); background: transparent; }
+.ui-snippet-header { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--space-3); min-width: 0; min-height: var(--space-8); padding: var(--space-2) var(--space-3); border-bottom: 0; background: transparent; font-family: var(--font-sans); }
+.ui-snippet-header-leading { display: inline-flex; align-items: center; flex-wrap: nowrap; flex: 1 1 auto; gap: var(--space-3); min-width: 0; }
+.ui-snippet-header-leading > .ui-snippet-heading { flex: none; }
+.ui-snippet-header-leading > .ui-tabs { flex: 0 1 auto; overflow: hidden; }
+.ui-snippet-header-leading .ui-tabs-list { min-width: 0; }
+.ui-snippet-heading, .ui-snippet-actions { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.ui-snippet-heading { color: var(--muted-foreground); font-size: var(--font-size-caption); line-height: calc(var(--font-size-caption) * 1.5); font-weight: var(--font-weight-regular); }
+.ui-snippet-body { position: relative; min-width: 0; }
+/* Clip the content itself so viewport padding cannot reveal the next code line. */
+.ui-snippet[data-collapsed] .ui-snippet-content { max-height: calc(var(--snippet-scroll-lines) * var(--snippet-text-size) * var(--leading-copy)); overflow-y: clip; }
+.ui-snippet-scroll.ui-scroll { height: auto; min-width: 0; width: 100%; }
+/* Let page scrolling continue at the first and last code lines. */
+.ui-snippet-scroll > .ui-snippet-viewport { overscroll-behavior-y: auto; }
+.ui-snippet-viewport { box-sizing: border-box; max-height: calc(var(--snippet-scroll-lines) * var(--snippet-text-size) * var(--leading-copy) + var(--space-3) * 2); min-width: 0; padding: var(--space-3); overflow-x: auto; }
+.ui-snippet-text { display: block; min-width: max-content; font: var(--snippet-text-size)/var(--leading-copy) var(--font-mono); white-space: pre; }
+.ui-snippet-empty { display: block; color: var(--muted-foreground); font-family: var(--font-sans); font-size: var(--font-size-sm); line-height: calc(var(--font-size-caption) * var(--leading-copy)); font-style: italic; }
+.ui-snippet--text { --snippet-text-size: var(--font-size-caption); }
+.ui-snippet--text .ui-snippet-text { font-family: var(--font-sans); white-space: pre-wrap; min-width: 0; }
+.ui-snippet-copy { position: absolute; top: var(--space-2); inset-inline-end: var(--space-3); z-index: 1; display: inline-flex; }
+.ui-snippet-body > .ui-snippet-copy { top: max(0px, calc(var(--space-3) + (var(--snippet-text-size) * var(--leading-copy) - var(--snippet-copy-size)) / 2)); }
+.ui-snippet--inline { --snippet-text-size: var(--font-size-mono-inline); display: inline; vertical-align: baseline; max-width: 100%; overflow: visible; border: 0; border-radius: 0; background: transparent; font-family: var(--font-mono); }
+.ui-snippet-inline-value { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.ui-snippet--inline .ui-snippet-text { display: inline; min-width: 0; white-space: pre-wrap; }
+.ui-snippet--inline .ui-button.ui-snippet-inline-trigger { position: relative; display: inline; width: auto; height: auto; min-height: 0; padding: 0; border: 0; border-radius: var(--radius-sm); overflow: visible; background: transparent; color: inherit; font: inherit; line-height: inherit; text-align: inherit; white-space: normal; vertical-align: baseline; transform: none; }
+.ui-snippet--inline .ui-button.ui-snippet-inline-trigger:is(:hover, :focus-visible, :active) { padding: 0; background: transparent; outline: none; transform: none; }
+.ui-snippet-inline-trigger:is(:hover, :focus-visible) .ui-snippet-inline-value { text-decoration-line: underline; text-decoration-thickness: var(--focus-border-width); text-underline-offset: 3px; }
+.ui-snippet-inline-icon { display: inline-flex; align-items: center; justify-content: center; width: var(--snippet-copy-size); height: var(--snippet-copy-size); margin-inline-start: var(--space-1); vertical-align: middle; line-height: 0; }
+.ui-snippet-inline-icon svg { width: var(--icon-size-sm); height: var(--icon-size-sm); stroke-width: var(--icon-stroke); }
+.ui-snippet[data-inline-copy="floating"] .ui-snippet-inline-icon { position: absolute; inset-inline-start: 100%; top: 50%; transform: translateY(-50%); margin: 0; border-radius: var(--radius-control-xs); background: color-mix(in oklab, var(--secondary) 80%, transparent); color: var(--secondary-foreground); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.ui-snippet[data-copy-visibility="hover"] > .ui-snippet-body > .ui-snippet-copy,
+.ui-snippet[data-copy-visibility="hover"][data-inline-copy="floating"] .ui-snippet-inline-icon { opacity: 0; pointer-events: none; }
+.ui-snippet[data-copy-visibility="hover"]:is(:focus-within, [data-copy-revealed="true"]) > .ui-snippet-body > .ui-snippet-copy,
+.ui-snippet[data-copy-visibility="hover"][data-inline-copy="floating"]:is(:focus-within, [data-copy-status="copied"]) .ui-snippet-inline-icon { opacity: 1; pointer-events: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .ui-snippet[data-copy-visibility="hover"]:hover > .ui-snippet-body > .ui-snippet-copy,
+  .ui-snippet[data-copy-visibility="hover"][data-inline-copy="floating"]:hover .ui-snippet-inline-icon { opacity: 1; pointer-events: auto; }
+}
+.ui-snippet-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.ui-snippet-actions { margin-inline-start: auto; flex-shrink: 0; }
+.ui-snippet-actions > a.ui-button { color: var(--foreground); text-decoration: none; }
+
+.ui-snippet-heading svg, .ui-snippet-actions svg { width: var(--icon-size); height: var(--icon-size); stroke-width: var(--icon-stroke); flex: none; }
+
+
+.ui-snippet[data-header-separator="true"]:not([data-content-hidden]) .ui-snippet-header { border-bottom: 1px solid var(--border); }
+.ui-snippet-source-tab { font-family: var(--font-mono); font-size: var(--font-size-mono-caption); font-weight: var(--font-weight-regular); }
+
+.ui-snippet-heading-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; line-height: 0; }
+
+/* Action feedback adapts to the snippet surface in both color modes. */
+.ui-snippet-actions > .ui-button,
+.ui-snippet-copy > .ui-button,
+.ui-snippet > .ui-button {
+  --quiet-hover: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --quiet-active: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --control-selected-background: transparent;
+}
+
+/* Glass copy controls need their own contrast against the Snippet surface. */
+@media (hover: hover) and (pointer: fine) {
+  .ui-snippet-copy > .ui-button--glass:hover:not(:disabled):not([data-disabled]) {
+    --ui-button-glass-fill: color-mix(in oklab, var(--foreground) 8%, var(--secondary));
+  }
+}
+.ui-snippet-copy > .ui-button--glass:active:not(:disabled):not([data-disabled]) {
+  --ui-button-glass-fill: color-mix(in oklab, var(--foreground) 12%, var(--secondary));
+}
+
+/* Disclosure stays unfilled when idle, including while expanded. */
+@media (hover: hover) {
+  .ui-snippet-actions > .ui-button:hover,
+  .ui-snippet > .ui-button:hover {
+    --control-selected-background: var(--quiet-hover);
+  }
+}
+
+.ui-snippet-actions > .ui-button:active,
+.ui-snippet > .ui-button:active {
+  --control-selected-background: var(--quiet-active);
+}
+
+.ui-snippet-status[role="alert"] {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  padding: var(--space-2) var(--space-3);
+  color: var(--destructive);
+  font: var(--font-size-caption)/var(--leading-copy) var(--font-sans);
+}
+.ui-snippet--inline:has(> .ui-snippet-status[role="alert"]) { flex-wrap: wrap; }
+.ui-snippet--inline > .ui-snippet-status[role="alert"] { flex-basis: 100%; padding: var(--space-1) 0 0; }

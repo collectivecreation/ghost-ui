@@ -1,0 +1,72 @@
+---
+title: "Ranking field"
+lede: "Set an order for options with drag, keyboard, or move controls."
+crumb: "Ranking field"
+description: "Set an order for options with drag, keyboard, or move controls."
+---
+
+import Demo, { ControlledOrderDemo, CustomOptionsDemo, DisabledFormDemo, SortableListDemo } from "@web/demos/library/ranking-field";
+import rankingSource from "@web/demos/library/ranking-field.tsx?raw";
+import rankingCss from "@/components/ui/ranking-field.css?raw";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/ranking-field.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="ranking-field-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="ranking-field-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Ranking field when relative order is the answer. Use [Radio group](/components/radio-group) when the task needs one preferred option. Keep stable item identities and distinct labels so an order change cannot be confused with replacing an item.
+
+## Installation [#installation]
+
+<RegistryInstall item="ranking-field" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { RankingField } from \"@/components/ui/ranking-field\";\n\nexport function RankingFieldExample() {\n  return (\n    <RankingField\n      name=\"priorities\"\n      options={[\n        { id: \"search\", label: \"Faster search\" },\n        { id: \"sources\", label: \"Better sources\" },\n      ]}\n      defaultValue={[\"search\", \"sources\"]}\n      aria-label=\"Priorities\"\n    />\n  );\n}"} language="tsx" />
+
+The `id` is the stable identity. The `value` and `onValueChange` pair contains ids in their current order. When `name` is supplied, hidden form controls submit those ids in the same order. Use `Field` for the visible label.
+
+## Structures [#structure]
+
+`RankingField` generates the sortable rows and move controls from caller-owned options. Stable IDs identify answers; the ordered value contains those IDs, not option objects.
+
+## Examples [#examples]
+
+### Sortable list [#sortable-list]
+
+Drag, use the move buttons, or focus a row and press `Alt+ArrowUp`, `Alt+ArrowDown`, `Alt+Home`, or `Alt+End`. `Enter` starts accessible dragging and `Escape` cancels it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="ranking-field-sortable-list-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="ranking-field-sortable-list-2.css"><SortableListDemo /></Preview>
+
+### Controlled order [#controlled-order]
+
+The app owns the ordered ID list and updates it from `onValueChange`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="ranking-field-controlled-order-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="ranking-field-controlled-order-3.css"><ControlledOrderDemo /></Preview>
+
+### Add and remove custom options [#custom-options]
+
+Set `allowCustomOptions` to show the quiet add action. Blank and duplicate labels are rejected. Custom rows expose a remove action; built-in rows stay protected.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="ranking-field-add-and-remove-custom-options-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="ranking-field-add-and-remove-custom-options-4.css"><CustomOptionsDemo /></Preview>
+
+### Disabled form value [#disabled-form-value]
+
+The enabled field submits option IDs in display order. A disabled field keeps its order visible and omits its hidden form values.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="ranking-field-disabled-form-value-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="ranking-field-disabled-form-value-5.css"><DisabledFormDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Ranking field properties" rows={[{"name": "form", "type": "string", "description": "External form ID for hidden ordered inputs."},{"name": "addLabel", "type": "string", "default": "Add new option", "description": "Caller text for the custom-option action."},{"name":"options","type":"readonly RankingOption[]","description":"Stable option identities and labels."},{"name":"value","type":"readonly string[]","description":"Controlled option ids in display order."},{"name":"defaultValue","type":"readonly string[]","description":"Initial uncontrolled option id order."},{"name":"onValueChange","type":"(value: readonly string[]) => void","description":"Called after a drag, keyboard move, or move action."},{"name":"name","type":"string","description":"Name for hidden inputs. FormData receives ids in current order."},{"name":"allowCustomOptions","type":"boolean","description":"Shows add, cancel, duplicate validation, and custom remove actions."},{"name":"onOptionsChange","type":"(options: readonly RankingOption[]) => void","description":"Receives the option list after a custom option is added or removed."},{"name":"disabled","type":"boolean","description":"Disables all interaction."},{"name":"required","type":"boolean","description":"Announces that at least one option is required when the list is empty."}]} />
+
+The component composes canonical `Button`, `IconButton`, `ButtonGroup`, and `Input` owners. Dragging is progressive enhancement: the move buttons and documented keyboard commands provide the same result without pointer drag support. An offscreen polite status announces the resulting position or custom-option change.
+
+Native div attributes and a div ref are supported on the root. Labels and business validation belong to the caller.

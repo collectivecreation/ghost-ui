@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ghost UI design system</title>
+    <link rel="stylesheet" href="./preview.css" />
+  </head>
+  <body>
+    <main class="preview-shell">
+      <nav class="preview-nav" aria-label="Design system sections">
+        <strong>Ghost UI UI</strong>
+        <div class="preview-nav-links">
+          <a href="#primitives">Primitives</a>
+          <a href="#typeset">Typeset</a>
+          <a href="#components">Components</a>
+          <a href="https://ghost-ui.com/docs">Documentation</a>
+        </div>
+      </nav>
+
+      <header class="preview-hero">
+        <p class="preview-kicker">Design files · Base UI behavior · Ghost UI source</p>
+        <h1>A calm, portable system for family software.</h1>
+        <p>Neutral semantic tokens, readable Typeset, and Ghost UI-owned components.</p>
+        <div class="preview-actions">
+          <a class="preview-button" data-variant="primary" href="#components">Explore components</a>
+        </div>
+      </header>
+
+      <section id="primitives" class="preview-section">
+        <h2>1. Primitives</h2>
+        <p>Semantic values and low-level visual decisions that every surface can share.</p>
+        <div class="preview-grid">
+          <div class="preview-card"><h3>Neutral surfaces</h3><div class="preview-swatch"><i style="--swatch: var(--background)"></i><span>Canvas</span></div><div class="preview-swatch"><i style="--swatch: var(--muted)"></i><span>Subtle surface</span></div><div class="preview-swatch"><i style="--swatch: var(--secondary)"></i><span>Inset surface</span></div></div>
+          <div class="preview-card"><h3>Spacing rhythm</h3><p>4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64</p><div class="preview-progress" style="margin-top: 20px"><span></span></div></div>
+          <div class="preview-card"><h3>Focus and state</h3><p>Visible focus rings, semantic status colors, immediate hover, and no state encoded by color alone.</p></div>
+        </div>
+      </section>
+
+      <section id="typeset" class="preview-section">
+        <h2>1.1 Typeset</h2>
+        <p>One reading rhythm for docs and product surfaces.</p>
+        <div class="preview-card">
+          <p class="preview-kicker">Headline · 20 / 1.3</p>
+          <h3 style="font-size: 28px; letter-spacing: -.03em">Today, together.</h3>
+          <p>Default content is 14px. Related labels and descriptions stay close, while group spacing creates hierarchy.</p>
+          <div class="preview-code" style="margin-top: 20px">.typeset.typeset-docs → prose rhythm<br />.not-prose → live demo boundary</div>
+        </div>
+      </section>
+
+      <section id="components" class="preview-section">
+        <h2>2. Components</h2>
+        <p>The canonical component manifest defines the Ghost UI catalog. This canvas previews Button styling.</p>
+        <div class="preview-card">
+          <label for="variant" style="display:block; margin-bottom: 8px; font-size: 13px">Button variant</label>
+          <select id="variant" class="preview-select" data-variant-select>
+            <option>primary</option><option>secondary</option><option>ghost</option><option>destructive</option><option>secondary-destructive</option><option>outline</option>
+          </select>
+          <div class="preview-actions"><button class="preview-button" data-preview-button data-label="Primary" data-variant="primary">Primary</button><button class="preview-button" data-preview-button data-label="Secondary" data-variant="secondary">Secondary</button><button class="preview-button" data-preview-button data-label="Outline" data-variant="outline">Outline</button></div>
+        </div>
+      </section>
+
+    </main>
+    <script type="module" src="./preview.js"></script>
+  </body>
+</html>

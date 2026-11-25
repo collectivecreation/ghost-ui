@@ -1,0 +1,122 @@
+---
+title: "Stepper"
+lede: "Show position and status in a form with named steps."
+crumb: "Stepper"
+description: "Show position and status in a form with named steps."
+---
+
+import Demo, { BasicStepperDemo, SubtleStepperDemo, OutlineStepperDemo, LabelsBelowStepperDemo, VerticalStepperDemo, DescriptionsStepperDemo, CompactStepperDemo, OptionalStepperDemo, SkippedStepperDemo, RevisitStepperDemo, LongLabelsStepperDemo } from "@web/demos/ui/stepper";
+import source from "@web/demos/ui/stepper.tsx?raw";
+import examplesCss from "@web/demos/stepper-examples.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/stepper.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} cssFilename="stepper-preview-1.css" code={DOC_EXAMPLES["preview-1"].code} cssCode={DOC_EXAMPLES["preview-1"].css} language="jsx" filename="stepper-preview-1.jsx"><Demo /></Preview>
+
+## Design guidance [#guidance]
+
+Use Stepper for known form stages. Use Progress for measured work and Number field to edit a number. A step's position does not prove completion: pass its status separately. A skipped step has no checkmark. Horizontal labels stay on one line; the list scrolls when the steps do not fit. Use vertical steps for long labels or a narrow form.
+
+The form owns validation, entered values, save requests and submit. Keep the current step on failure. Preserve values when users go back. After a step change, focus its field or named form. On invalid submit, focus the invalid field. The preview saves a local draft; it makes no network request. Stepper itself has no form, routing or storage dependency.
+
+Ghost is the default. Choose subtle for filled markers or outline for a border around each marker. All three use the shared control corners and keep the same position and status rules.
+
+## Installation [#installation]
+
+<RegistryInstall item="stepper" />
+
+For a package install, import `Stepper` from `@ghost-ui/core/components/stepper`. Load both `@ghost-ui/core/styles.css` and `@ghost-ui/core/components.css`.
+
+## Basic usage [#usage]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssFilename="stepper-basic-usage-2.css" code={DOC_EXAMPLES["preview-2"].code} cssCode={DOC_EXAMPLES["preview-2"].css} language="jsx" filename="stepper-basic-usage-2.jsx"><BasicStepperDemo /></Preview>
+
+`Root` takes a controlled current ID. Pass `null` when there is no current step. Give each `Item` a unique stable `value`; its position supplies only the displayed number. `Content` is read-only. Replace it with `Trigger` and pass `onValueChange` to request navigation. The caller must update `value`.
+
+For steps on separate pages, use `Link` with the real page URL and derive `value` from your router. The router owns navigation; Stepper does not create routes.
+
+## Structures [#structure]
+
+<Structure items={[{"id":"root","label":"Stepper.Root · ol","code":true,"children":[{"id":"item","label":"Stepper.Item · li","code":true,"children":[{"id":"content","label":"Stepper.Content (static step)","code":true,"children":[{"id":"indicator","label":"Stepper.Indicator","code":true},{"id":"title","label":"Stepper.Title","code":true},{"id":"description","label":"Stepper.Description (optional)","code":true}]},{"id":"stepper-trigger","label":"Stepper.Trigger (alternative step content)","code":true,"children":[{"id":"indicator-trigger","label":"Stepper.Indicator","code":true},{"id":"title-trigger","label":"Stepper.Title","code":true},{"id":"description-trigger","label":"Stepper.Description (optional)","code":true}]},{"id":"stepper-link","label":"Stepper.Link (alternative step content)","code":true,"children":[{"id":"indicator-link","label":"Stepper.Indicator","code":true},{"id":"title-link","label":"Stepper.Title","code":true},{"id":"description-link","label":"Stepper.Description (optional)","code":true}]},{"id":"separator","label":"Stepper.Separator","code":true}]}]}]} label="Stepper structure" />
+
+Keep each separator inside its item. It is decorative and hides on the last item. Group the title and description in a `span` when both appear. `Trigger` composes Ghost Button. `Link` composes Ghost Link and the public Button styling recipe; it keeps native link semantics, a real `href` and modified-click behavior. Use native Tab, Enter and Space; Stepper does not use tab roles or arrow-key selection. One list item exposes `aria-current="step"`; the trigger describes the item's status.
+
+## Examples [#examples]
+
+### Subtle [#subtle]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssFilename="stepper-subtle-3.css" code={DOC_EXAMPLES["preview-3"].code} cssCode={DOC_EXAMPLES["preview-3"].css} language="jsx" filename="stepper-subtle-3.jsx"><SubtleStepperDemo /></Preview>
+
+### Outline [#outline]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssFilename="stepper-outline-4.css" code={DOC_EXAMPLES["preview-4"].code} cssCode={DOC_EXAMPLES["preview-4"].css} language="jsx" filename="stepper-outline-4.jsx"><OutlineStepperDemo /></Preview>
+
+### Labels below [#labels-below]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} filename="stepper-labels-below-5.jsx" cssFilename="stepper-labels-below-5.css" code={DOC_EXAMPLES["preview-5"].code} cssCode={DOC_EXAMPLES["preview-5"].css} language="jsx"><LabelsBelowStepperDemo /></Preview>
+
+### Vertical [#vertical]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} filename="stepper-vertical-6.jsx" cssFilename="stepper-vertical-6.css" code={DOC_EXAMPLES["preview-6"].code} cssCode={DOC_EXAMPLES["preview-6"].css} language="jsx"><VerticalStepperDemo /></Preview>
+
+### Descriptions [#descriptions]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} filename="stepper-descriptions-7.jsx" cssFilename="stepper-descriptions-7.css" code={DOC_EXAMPLES["preview-7"].code} cssCode={DOC_EXAMPLES["preview-7"].css} language="jsx"><DescriptionsStepperDemo /></Preview>
+
+### Compact [#compact]
+
+The counter reports position. The checkmark reports completion. This composition uses the same parts and data; it does not infer a percentage.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} filename="stepper-compact-8.jsx" cssFilename="stepper-compact-8.css" code={DOC_EXAMPLES["preview-8"].code} cssCode={DOC_EXAMPLES["preview-8"].css} language="jsx"><CompactStepperDemo /></Preview>
+
+### Optional [#optional]
+
+Optional describes a choice the form permits. It does not mark the step as skipped.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} filename="stepper-optional-9.jsx" cssFilename="stepper-optional-9.css" code={DOC_EXAMPLES["preview-9"].code} cssCode={DOC_EXAMPLES["preview-9"].css} language="jsx"><OptionalStepperDemo /></Preview>
+
+### Skipped [#skipped]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} filename="stepper-skipped-10.jsx" cssFilename="stepper-skipped-10.css" code={DOC_EXAMPLES["preview-10"].code} cssCode={DOC_EXAMPLES["preview-10"].css} language="jsx"><SkippedStepperDemo /></Preview>
+
+### Revisit completed steps [#revisit]
+
+Current and complete are independent. The caller allows completed steps here and blocks the unfinished step. Clicking a step does not change its status.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} filename="stepper-revisit-completed-steps-11.jsx" cssFilename="stepper-revisit-completed-steps-11.css" code={DOC_EXAMPLES["preview-11"].code} cssCode={DOC_EXAMPLES["preview-11"].css} language="jsx"><RevisitStepperDemo /></Preview>
+
+### Long labels [#long-labels]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} filename="stepper-long-labels-12.jsx" cssFilename="stepper-long-labels-12.css" code={DOC_EXAMPLES["preview-12"].code} cssCode={DOC_EXAMPLES["preview-12"].css} language="jsx"><LongLabelsStepperDemo /></Preview>
+
+## API reference [#api]
+
+### Root [#root-api]
+
+<ApiTable rows={[
+  {name:"value",type:"string | null",description:"Required current item ID. null means no current step. The component never changes it internally."},
+  {name:"onValueChange",type:"(value: string) => void",description:"Requests navigation from an enabled, non-current trigger. The caller validates, saves and updates value. Modified link clicks do not call it."},
+  {name:"orientation",type:'"horizontal" | "vertical"',default:"horizontal",description:"Layout direction. Choose vertical for a narrow host or long labels."},
+  {name:"labelPlacement",type:'"inline" | "below"',default:"inline",description:"Places labels beside or below indicators in a horizontal list. Vertical lists keep inline labels."},
+  {name:"appearance",type:'"ghost" | "subtle" | "outline"',default:"ghost",description:"Changes the marker surface and border. The full step stays clickable; hover, press and focus feedback stay on its marker."},
+]} />
+
+### Item and parts [#parts-api]
+
+<ApiTable rows={[
+  {name:"Item.value",type:"string",description:"Required stable ID. Keep it unique within the list and preserve it when steps reorder. The caller handles removal of a current item."},
+  {name:"Item.status",type:'"incomplete" | "complete" | "error" | "skipped"',default:"incomplete",description:"Explicit status. No completion is inferred from current position."},
+  {name:"Item.statusText",type:"string",description:"Optional replacement for the accessible status description, including a translated current/status message."},
+  {name:"Trigger.disabled",type:"boolean",default:"false",description:"Uses Ghost Button's native disabled behavior. The caller decides whether a step is available."},
+  {name:"Link.href",type:"string",description:"Required real route or fragment URL. Link composes Ghost Link, preserves native link semantics and accepts disabled plus native anchor attributes/ref."},
+  {name:"Indicator.children",type:"ReactNode",description:"Number or custom content for an incomplete step. Complete, skipped and error states use their canonical markers."},
+  {name:"Content / Title / Description / Separator",type:"native attributes and ref",description:"Content is a div; Title and Description are spans; Separator is an aria-hidden div. Indicator is an aria-hidden span. All parts accept className and style."},
+]} />
+
+Omit the list for empty data. A single stage usually needs only a heading. Keep progress with unknown steps outside a made-up total. Native attributes, refs and caller content remain available. Forced-color styles retain state outlines; real assistive-technology testing remains a separate check.

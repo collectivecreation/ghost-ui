@@ -1,0 +1,50 @@
+.ui-data-view-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+}
+.ui-data-view-notice { align-items: center; }
+.ui-data-view-toolbar__left,
+.ui-data-view-toolbar__actions,
+.ui-data-view-toolbar__filters,
+.ui-data-view-toolbar__chips {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.ui-data-view-toolbar__left { flex: 1 1 auto; gap: var(--space-1); }
+.ui-data-view-toolbar__filters { flex: 1 1 auto; gap: var(--space-1); overflow: hidden; min-height: var(--space-6); }
+.ui-data-view-toolbar__chips { flex: 1 1 0; gap: var(--space-1); overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none; }
+.ui-data-view-toolbar__chips::-webkit-scrollbar { display: none; }
+.ui-data-view-toolbar__chips > * { flex: none; }
+.ui-data-view-toolbar__actions { flex: 0 0 auto; gap: var(--space-1); }
+.ui-data-view-toolbar__search { width: 280px; max-width: calc(100vw - 32px); }
+.ui-data-view-toolbar [data-slot="table-grid-filter-trigger"] { flex: none; }
+.ui-data-view-toolbar__view,
+.ui-data-view-toolbar__sort { flex: none; }
+.ui-data-view-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; color: var(--muted-foreground); font-size: var(--font-size-caption); }
+.ui-data-view-footer__size { display: flex; align-items: center; gap: var(--space-3); min-width: 0; color: var(--muted-foreground); font-size: var(--font-size-caption); }
+.ui-data-view-footer > span,
+.ui-data-view-footer__range { font-size: var(--font-size-caption); line-height: 18px; }
+.ui-data-view-footer :is(.ui-select-trigger, .ui-pagination__summary, .ui-button) { font-size: var(--font-size-caption); line-height: 18px; }
+.ui-data-view-footer .ui-select-trigger { width: max-content; }
+.ui-data-view-footer .ui-pagination { align-items: center; min-height: 24px; }
+.ui-data-view-footer .ui-pagination .ui-button { height: 24px; min-height: 24px; }
+@media (max-width: 560px) {
+  .ui-data-view-toolbar { gap: var(--space-1); }
+  .ui-data-view-toolbar__label { display: none; }
+  .ui-data-view-toolbar__view,
+  .ui-data-view-toolbar__sort { width: 24px; padding-inline: 0; gap: 0; }
+  .ui-data-view-toolbar__left { flex: 1 1 0%; }
+  .ui-data-view-toolbar__actions { margin-inline-start: auto; }
+  .ui-data-view-toolbar .ui-data-view-toolbar__saved-view { display: none; }
+}
+
+.ui-data-view-toolbar__saved-view { display: flex; min-width: 0; }
+.ui-data-view-toolbar__saved-view > * { flex: 0 1 auto; min-width: 0; }
+.ui-data-view-toolbar__saved-view .ui-select-trigger { width: max-content; min-width: 0; max-width: 140px; height: 24px; min-height: 24px; font-size: var(--font-size-caption); }
+.ui-data-view-column-status { display: flex; flex: none; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
+.ui-data-view-column-status > svg { width: var(--icon-size); height: var(--icon-size); stroke-width: var(--icon-stroke); }

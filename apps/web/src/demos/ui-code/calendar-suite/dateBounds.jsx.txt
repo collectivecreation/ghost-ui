@@ -1,0 +1,10 @@
+// apps/web/src/demos/ui/date-picker-variants.tsx
+import { DatePicker } from "@/components/ui/date-picker";
+function DatePickerBoundsDemo() {
+  return <DatePicker defaultValue="2026-10-21" min="2026-10-19" max="2026-10-30" isDateDisabled={(date) => ["2026-10-24", "2026-10-25"].includes(date)} />;
+}
+var stdin_default = DatePickerBoundsDemo;
+export {
+  DatePickerBoundsDemo,
+  stdin_default as default
+};

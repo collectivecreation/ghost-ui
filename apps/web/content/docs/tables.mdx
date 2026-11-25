@@ -1,0 +1,38 @@
+---
+title: Tables and Data grid
+crumb: Tables and Data grid
+lede: "Connect typed rows and columns to a table or an editable grid while keeping application data in your control."
+description: "Connect typed rows and columns to a table or an editable grid while keeping application data in your control."
+---
+
+import { CodeBlock } from "@web/docs/CodeBlock";
+
+Still choosing the presentation? [Choose a table or chart](/docs/choosing-data-views) compares record inspection, spreadsheet interaction and visual patterns.
+
+## Choose the view [#choose]
+
+Use [Table](/components/table) for records read across rows, with native table semantics. Its parts also work without a data engine. Use [Data grid](/components/data-grid) for spreadsheet navigation, cell selection and editing. `Table.Data` and `DataGrid` can consume the same caller-created TanStack Table instance. The raw grid `rows`/`columns` convenience API also creates a TanStack instance internally; it is not a second engine.
+
+TanStack Table owns row models, column accessors and configured feature state. A row model is the current sequence of rows after configured sorting, filtering or pagination. Ghost adds table rendering or grid interaction. Your application owns fetching, authorization, persistence, validation policy and business actions.
+
+## First typed table [#installation]
+
+Follow [installation](/docs/installation#package) for the local package artifact and shared styles. Install `@tanstack/react-table@9.2.8`. These examples use v9: v8 `useReactTable` and row-model recipes are different APIs. The package's component subpaths keep unrelated optional integrations out of the import graph.
+
+<CodeBlock language="tsx" filename="sources.tsx" code={"import { tableFeatures, useTable, type ColumnDef } from \"@tanstack/react-table\";\nimport { Table } from \"@ghost-ui/core/components/table\";\n\ntype Source = { id: string; title: string; owner: string };\nconst features = tableFeatures({});\nconst rows: Source[] = [{ id: \"handbook\", title: \"Handbook.pdf\", owner: \"Mira\" }];\nconst columns: ColumnDef<typeof features, Source>[] = [\n  { accessorKey: \"title\", header: \"Source\" },\n  { accessorKey: \"owner\", header: \"Owner\" },\n];\nexport function Sources() {\n  const table = useTable({ features, data: rows, columns, getRowId: row => row.id });\n  return <Table aria-label=\"Sources\"><Table.Data table={table} /></Table>;\n}\n"} />
+
+`accessorKey` reads a property from a row. Use `accessorFn` with an explicit column `id` for computed values. Stable row and column IDs keep selection, edit targets and pinning attached to the right records when their order changes. Off-page selection retention still needs an application policy. Do not use display labels or array positions as persistent identity.
+
+## Add features deliberately [#features]
+
+Register only the features you need in `tableFeatures`. Sorting needs `rowSortingFeature` and a sorted row model for client sorting; filters and pagination have their own feature/model pairs. A sort icon alone does not configure sorting. Define features and static columns outside render, and memoize derived data when appropriate.
+
+`Table.Data` subscribes to the instance and renders headers/cells with `table.FlexRender`. Column definitions own values and header/cell renderers; `meta.alignment` and `meta.widthMode` add Ghost presentation choices. Use `Table` parts directly for a layout or cell composition outside `Table.Data`'s contract.
+
+Continue with [state and editing](/docs/table-state). Use the [TanStack v9 guides](https://tanstack.com/table/latest/docs/guide/tables) for engine details, and the component pages for anatomy and styling.
+
+## Reference and troubleshooting [#api]
+
+`TableDataProps` accepts `table`, `emptyContent`, `showFooter`, and row/header/cell prop callbacks. `DataGridTableProps` accepts `table` plus grid interaction props, excluding raw `rows`/`columns`. Import these types from their respective component subpaths. [Table API](/components/table#api) and [Data grid API](/components/data-grid#api-reference) describe the exact view contracts.
+
+If a feature method is missing, check its registration and the installed major version. If the data changes but an external control does not, subscribe to the relevant table state instead of reading a stale snapshot. If edits disappear, apply the edit to caller-owned data; neither view saves it.

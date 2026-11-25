@@ -1,0 +1,16 @@
+{
+  "extends": "./apps/web/tsconfig.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@web/*": ["./src/*"],
+      "@/*": ["../../src/*"],
+      "@ghost-ui/core/chat-normalizers": ["../../packages/ghost-ui/dist/chat-normalizers.d.ts"],
+      "@ghost-ui/core/chat-adapter-langchain": ["../../packages/ghost-ui/dist/chat-adapter-langchain.d.ts"],
+      "@ghost-ui/core/chat-adapter-eve": ["../../packages/ghost-ui/dist/chat-adapter-eve.d.ts"],
+      "@ghost-ui/core/chat-adapter-ag-ui": ["../../packages/ghost-ui/dist/chat-adapter-ag-ui.d.ts"]
+    }
+  },
+  "include": ["tests/**/*.ts", "tests/**/*.tsx", "apps/web/src/**/*.d.ts"]
+}

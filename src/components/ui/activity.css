@@ -1,0 +1,79 @@
+.ui-activity.ui-collapsible {
+  --ui-activity-icon-size: var(--space-4);
+  --ui-activity-title-color: color-mix(in oklab, var(--foreground) 75%, var(--background));
+  --ui-activity-meta-color: var(--muted-foreground);
+  --ui-activity-description-color: var(--muted-foreground);
+  --ui-activity-branch-offset: 0px;
+  display: grid; min-width: 0; gap: var(--space-1); color: var(--ui-activity-meta-color);
+  font: var(--font-weight-regular) var(--font-size-xs)/var(--space-5) var(--font-sans);
+}
+.ui-activity-line, .ui-activity-line.ui-shimmer { display: inline-flex; min-width: 0; align-items: flex-start; gap: var(--space-2); white-space: normal; color: var(--ui-activity-title-color, var(--muted-foreground)); font: var(--font-weight-regular) var(--font-size-xs)/var(--space-5) var(--font-sans); }
+.ui-activity:has(> .ui-activity-content) { row-gap: 0; }
+.ui-activity-icon { --ui-activity-circle-size: calc(var(--ui-activity-icon-size, var(--icon-size)) * (20 + var(--icon-stroke)) / 24); display: inline-grid; flex: 0 0 var(--ui-activity-icon-size, var(--icon-size)); width: var(--ui-activity-icon-size, var(--icon-size)); height: var(--space-5); place-items: center; color: var(--ui-activity-meta-color, var(--muted-foreground)); }
+/* Text shimmer makes glyphs transparent; keep the row glyph and adverbial meta solid. */
+.ui-activity-line.ui-shimmer[data-active="true"] { --shimmer-base: var(--ui-activity-title-color, var(--muted-foreground)); --shimmer-highlight: color-mix(in oklab, var(--ui-activity-title-color, var(--muted-foreground)) 20%, var(--background)); }
+.ui-activity-line.ui-shimmer[data-active="true"] > .ui-activity-icon { color: var(--ui-activity-meta-color, var(--muted-foreground)); -webkit-text-fill-color: var(--ui-activity-meta-color, var(--muted-foreground)); background: none; }
+.ui-activity-line.ui-shimmer[data-active="true"] > .ui-activity-description,
+.ui-activity-line.ui-shimmer[data-active="true"] > .ui-activity-copy > .ui-activity-description { color: var(--ui-activity-description-color, var(--muted-foreground)); -webkit-text-fill-color: var(--ui-activity-description-color, var(--muted-foreground)); background: none; }
+/* Interactive children keep their own ink while the row text shimmers. */
+.ui-activity-line.ui-shimmer[data-active="true"] > .ui-badge { -webkit-text-fill-color: currentColor; }
+.ui-activity-line.ui-shimmer[data-active="true"] .ui-ellipsis { color: var(--shimmer-base, var(--muted-foreground)); -webkit-text-fill-color: currentColor; }
+.ui-activity-icon > svg { width: var(--ui-activity-icon-size, var(--icon-size)); height: var(--ui-activity-icon-size, var(--icon-size)); stroke-width: var(--icon-stroke); }
+.ui-activity-progress { flex: none; }
+.ui-activity-icon .ui-progress-clock__meter { flex-basis: var(--ui-activity-circle-size); width: var(--ui-activity-circle-size); height: var(--ui-activity-circle-size); }
+.ui-activity-icon .ui-progress-clock__outline { stroke: var(--palette-500); }
+.ui-activity-line:has(> .ui-activity-copy) { flex-wrap: nowrap; }
+.ui-activity-copy { display: flex; flex: 1; min-width: 0; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); }
+.ui-activity-title { min-width: 0; color: var(--ui-activity-title-color, var(--muted-foreground)); overflow-wrap: anywhere; }
+.ui-activity-description { min-width: 0; color: var(--ui-activity-meta-color, var(--muted-foreground)); font-size: inherit; line-height: inherit; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ui-activity-affordance { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--icon-size); height: var(--space-5); color: var(--ui-activity-meta-color, var(--muted-foreground)); }
+.ui-activity-affordance > svg { width: var(--icon-size-sm); height: var(--icon-size-sm); stroke-width: var(--icon-stroke); }
+/* A whole-row destination keeps the trailing cue and hit area inside the branch. */
+.ui-activity-destination { display: block; color: inherit; }
+.ui-activity-destination > .ui-activity-line { width: 100%; }
+.ui-activity-destination:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.ui-activity-line[data-state="error"] > .ui-activity-icon { color: var(--destructive); }
+.ui-activity-group { display: grid; min-width: 0; gap: var(--space-1); margin: 0; margin-inline-start: calc((var(--ui-activity-icon-size, var(--icon-size)) - 1px) / 2); padding: 0; padding-inline-start: calc(var(--ui-activity-icon-size, var(--icon-size)) / 2 + var(--space-2) + .5px); --ui-activity-rail-gap: var(--space-1); }
+.ui-activity-group:where(ol) { list-style: none; }
+.ui-activity-trigger, .ui-activity-trigger.ui-button { display: flex; width: fit-content; max-width: 100%; height: auto; min-height: 24px; min-width: 0; justify-content: flex-start; align-items: center; gap: var(--space-2); padding: calc(var(--space-1) / 2) 0; color: var(--ui-activity-meta-color, var(--muted-foreground)); text-align: start; font: var(--font-weight-regular) var(--font-size-xs)/var(--space-5) var(--font-sans); }
+/* Expansion reveals a branch; pointer feedback stays transient. */
+.ui-activity-trigger.ui-button--ghost { --control-selected-background: transparent; --quiet-hover: transparent; --quiet-active: transparent; }
+@media (hover: hover) {
+  .ui-activity-trigger.ui-button--ghost:hover .ui-activity-title { color: var(--foreground); }
+}
+.ui-activity-trigger.ui-button--ghost:active { --control-selected-background: var(--quiet-active); }
+.ui-activity-trigger.ui-button > .ui-activity-trigger__chevron { width: var(--icon-size-sm); height: var(--icon-size-sm); margin: 0; flex: none; stroke-width: var(--icon-stroke); }
+.ui-activity-trigger[data-panel-open] > .ui-activity-trigger__chevron { transform: rotate(180deg); }
+.ui-activity-trigger.ui-button { overflow: visible; }
+.ui-activity-trigger.ui-button:focus-visible:has(.ui-activity-title) { outline: none; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.ui-activity-content { min-width: 0; padding-block-end: var(--space-1); }
+.ui-activity-content__inner { --ai-card-background: transparent; --ai-card-border: var(--border); --card-context-background: transparent; --card-context-border: var(--border); --snippet-surface-background: transparent; --snippet-surface-border-width: 1px; --snippet-surface-border: var(--border); display: grid; gap: var(--space-1); min-width: 0; position: relative; margin-inline-start: calc(var(--ui-activity-branch-offset) + (var(--ui-activity-icon-size, var(--icon-size)) - 1px) / 2); padding-block: var(--space-1) 0; padding-inline-start: calc(var(--ui-activity-icon-size, var(--icon-size)) / 2 + var(--space-2) + .5px); --ui-activity-rail-gap: var(--space-1); }
+.ui-activity-content__inner > .ui-activity-group { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; }
+/* Row actions belong to the branch, not the far edge of its panel. */
+.ui-activity-content__inner > .ui-button, .ui-activity__item-copy > .ui-button { justify-self: start; }
+.ui-activity > .ui-activity-group { margin-inline-start: calc(var(--ui-activity-branch-offset) + (var(--ui-activity-icon-size, var(--icon-size)) - 1px) / 2); }
+.ui-activity__summary-line { flex-wrap: wrap; row-gap: 0; }
+.ui-activity__list { gap: var(--space-1); --ui-activity-rail-gap: var(--space-1); }
+.ui-activity__list--nested { margin-block-start: var(--space-1); }
+.ui-activity__item { min-width: 0; }
+/* Each node owns its connector. The final node has no continuing trunk. */
+:is(.ui-activity-group > li, .ui-activity-content__inner > :is(.ui-activity-line, .ui-activity-destination, .ui-activity, .ui-activity-trigger, .ui-activity__explanation)) { position: relative; --ui-activity-row-center: calc(var(--space-5) / 2); }
+.ui-activity-content__inner > :is(.ui-activity, .ui-activity-trigger) { --ui-activity-row-center: calc(var(--space-5) / 2 + var(--space-1) / 2); }
+:is(.ui-activity-group > li, .ui-activity-content__inner > :is(.ui-activity-line, .ui-activity-destination, .ui-activity, .ui-activity-trigger, .ui-activity__explanation))::before { content: ""; position: absolute; inset-block-start: 0; inset-inline-start: calc((var(--ui-activity-icon-size, var(--icon-size)) / 2 + var(--space-2) + .5px) * -1); width: var(--space-3); height: var(--ui-activity-row-center); border-inline-start: 1px solid var(--border); border-block-end: 1px solid var(--border); border-end-start-radius: var(--radius-md, 8px); pointer-events: none; }
+:is(.ui-activity-group > li, .ui-activity-content__inner > :is(.ui-activity-line, .ui-activity-destination, .ui-activity, .ui-activity-trigger, .ui-activity__explanation)):first-child::before { inset-block-start: calc(var(--space-2) * -1); height: calc(var(--ui-activity-row-center) + var(--space-2)); }
+.ui-activity-group > li:not(:last-child)::after,
+.ui-activity-content__inner > :is(.ui-activity-line, .ui-activity-destination, .ui-activity, .ui-activity-trigger, .ui-activity__explanation):has(~ :is(.ui-activity-line, .ui-activity-destination, .ui-activity, .ui-activity-trigger, .ui-activity__explanation))::after { content: ""; position: absolute; inset-block-start: 0; inset-block-end: calc(var(--ui-activity-rail-gap) * -1); inset-inline-start: calc((var(--ui-activity-icon-size, var(--icon-size)) / 2 + var(--space-2) + .5px) * -1); border-inline-start: 1px solid var(--border); pointer-events: none; }
+.ui-activity__item > .ui-activity-line { width: 100%; }
+.ui-activity__item-copy { display: grid; min-width: 0; margin-inline-start: calc(var(--ui-activity-icon-size, var(--icon-size)) + var(--space-2)); gap: var(--gap-heading-helper); }
+.ui-activity__explanation { display: grid; min-width: 0; gap: var(--gap-heading-helper); }
+.ui-activity__explanation-copy { min-width: 0; margin-inline-start: calc(var(--ui-activity-icon-size, var(--icon-size)) + var(--space-2)); color: var(--ui-activity-title-color, var(--muted-foreground)); font-size: var(--font-size-xs); line-height: var(--space-5); overflow-wrap: anywhere; }
+
+@media (forced-colors: active) {
+  .ui-activity-icon .ui-progress-clock__outline { stroke: CanvasText; }
+}
+
+/* Circle glyphs paint 20 + stroke of 24 units; Loader dots paint 20 of 24. */
+.ui-activity-line > .ui-badge { align-self: flex-start; margin-block-start: calc((var(--space-5) - var(--badge-height, var(--space-4))) / 2); }
+.ui-activity-icon > .ui-loader { width: calc(var(--ui-activity-circle-size) * 1.2); height: calc(var(--ui-activity-circle-size) * 1.2); stroke-width: 0; }
+.ui-activity-sentence { min-width: 0; }
+.ui-activity-sentence .ui-activity-title { display: inline; }

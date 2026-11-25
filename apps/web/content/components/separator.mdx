@@ -1,0 +1,101 @@
+---
+title: "Separator"
+lede: "Separate related content groups when spacing is not enough."
+crumb: "Separator"
+description: "Separate related content groups when spacing is not enough."
+---
+
+import Actions from "@web/demos/library/separator-actions";
+import actionsSource from "@web/demos/library/separator-actions.tsx?raw";
+import Answer from "@web/demos/library/separator-answer";
+import answerSource from "@web/demos/library/separator-answer.tsx?raw";
+import List from "@web/demos/library/separator-list";
+import listSource from "@web/demos/library/separator-list.tsx?raw";
+import Menu from "@web/demos/library/separator-menu";
+import menuSource from "@web/demos/library/separator-menu.tsx?raw";
+import MenubarDemo from "@web/demos/library/separator-menubar";
+import menubarSource from "@web/demos/library/separator-menubar.tsx?raw";
+
+import separatorCss from "@/components/ui/separator.css?raw";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/separator.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="separator-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="separator-preview-1.css">
+  <Answer />
+</Preview>
+
+## Design guidance [#design-guidance]
+
+Use Separator to distinguish related groups when spacing alone leaves the boundary unclear. A separator does not replace a heading that names a section, and every adjacent item does not need its own line. Use the orientation that follows the actual layout.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Divider.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="separator" />
+
+The examples also use [Message](/components/message), [Button](/components/button), [Button group](/components/button-group), [Dropdown menu](/components/dropdown-menu), and [Menubar](/components/menubar). Install the components used by the example you copy.
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Separator } from \"@/components/ui/separator\";\n\nexport function SeparatorExample() {\n  return <Separator orientation=\"horizontal\" />;\n}"} language="tsx" />
+
+Horizontal is the default. Dividers use Input's default border color and a 0.5px line. Use `orientation="vertical"` for a centered 20px divider inside a row.
+
+## Structures [#structure]
+
+Separator is one divider. Set `aria-hidden="true"` when spacing already conveys the grouping and assistive technology does not need a separator announcement. `ButtonGroupSeparator` offers a separate `decorative` convenience prop.
+
+## Examples [#examples]
+
+### Horizontal [#horizontal]
+
+Separate context files in a list. Each row uses an actual remove button; dividers appear only between remaining items.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="separator-horizontal-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="separator-horizontal-2.css">
+  <List />
+</Preview>
+
+### Vertical in a button group [#vertical]
+
+Separate Copy and Download actions for an AI answer. `ButtonGroupSeparator` composes Separator and uses the group's divider spacing.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="separator-vertical-in-a-button-group-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="separator-vertical-in-a-button-group-3.css">
+  <Actions />
+</Preview>
+
+### Menu groups [#menu]
+
+Divide response-length choices from the source preference. Compose `DropdownMenu.Separator` with Separator through `render` to retain menu semantics.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="separator-menu-groups-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="separator-menu-groups-4.css">
+  <Menu />
+</Preview>
+
+### Menubar [#menubar]
+
+Use a vertical divider between groups of AI response preferences. Each trigger opens a working menu.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="separator-menubar-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="separator-menubar-5.css">
+  <MenubarDemo />
+</Preview>
+
+### Decorative [#decorative]
+
+The list and Menubar examples use `aria-hidden="true"` because their dividers add no information for screen readers. `ButtonGroupSeparator` is decorative by default. Separator itself has no `decorative` prop.
+
+## API reference [#api]
+
+<ApiTable rows={[{"name":"className","type":"string | ((state: BaseUI.SeparatorState) => string | undefined) | undefined","description":"CSS class applied to the element, or a function that\nreturns a class based on the component's state."},{"name":"style","type":"React.CSSProperties | ((state: BaseUI.SeparatorState) => React.CSSProperties | undefined) | undefined","description":"Style applied to the element, or a function that\nreturns a style object based on the component's state."},{"name":"render","type":"React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | BaseUI.ComponentRenderFn<BaseUI.HTMLProps, BaseUI.SeparatorState> | undefined","description":"Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render."},{"name":"orientation","type":"BaseUI.Orientation | undefined","description":"The orientation of the separator."}]} caption="Separator properties" />
+
+This component wraps [Base UI separator](https://base-ui.com/react/components/separator#api-reference) for its behavior.

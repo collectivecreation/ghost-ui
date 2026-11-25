@@ -1,0 +1,141 @@
+---
+title: "Avatar"
+lede: "Identify a person or agent with an image or fallback."
+crumb: "Avatar"
+description: "Identify a person or agent with an image or fallback."
+---
+
+import AvatarStackDemo from "@web/demos/library/avatar-stack";
+import avatarStackCss from "@web/demos/library/avatar-stack.css?raw";
+
+import Demo from "@web/demos/ui/avatar";
+import ImageDemo from "@web/demos/ui/avatar-image";
+import InitialsDemo from "@web/demos/ui/avatar-initials";
+import FallbackDemo from "@web/demos/ui/avatar-fallback";
+import StatusDemo from "@web/demos/ui/avatar-status";
+import GeneratedDemo from "@web/demos/ui/avatar-generated";
+import IdentityDemo from "@web/demos/ui/avatar-identity";
+import source from "@web/demos/ui/avatar.tsx?raw";
+import imageSource from "@web/demos/ui/avatar-image.tsx?raw";
+import initialsSource from "@web/demos/ui/avatar-initials.tsx?raw";
+import fallbackSource from "@web/demos/ui/avatar-fallback.tsx?raw";
+import statusSource from "@web/demos/ui/avatar-status.tsx?raw";
+
+import avatarCss from "@/components/ui/foundation.css?raw";
+import avatarDemoCss from "@web/demos/ui/avatar-demo.css?raw";
+
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { Table } from "@/components/ui/table";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/avatar.json";
+
+## Preview [#preview]
+
+Photo, generated identity, initials, icon fallback, and an AI agent indicator.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="avatar-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="avatar-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Avatar to identify a person or entity. Keep the name available nearby or through an accessible label when identity matters; a missing image must not erase that identity. Use an icon for a generic action rather than making an avatar look like an action control. In a dense activity row, use `size="xs"` and let `status` carry the run state: green for active, red for failed, yellow for attention, gray for done.
+
+## Installation [#installation]
+
+<RegistryInstall item="avatar" />
+
+
+## Basic usage [#usage]
+
+<span id="accessibility"></span>
+
+<CodeBlock code={"import { Avatar } from \"@/components/ui/avatar\";\n\nexport function AvatarExample() {\n  return <Avatar name=\"Ada Lovelace\" />;\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+<span id="composition"></span>
+
+<Structure items={[{"id":"avatar-identity","label":"Avatar (initials convenience)","code":true},{"id":"wrap","label":"Avatar.Wrap (optional)","code":true,"children":[{"id":"root","label":"Avatar.Root","code":true,"children":[{"id":"image","label":"Avatar.Image (optional)","code":true},{"id":"fallback","label":"Avatar.Fallback (fallback content)","code":true}]},{"id":"status","label":"Avatar.Status (optional)","code":true}]}]} label="Public parts" />
+
+`Avatar(name)` is the initials convenience. For remote images, compose `Root` with `Image` and `Fallback`. `Wrap` and `Status` are optional caller composition; stacking is a layout decision owned by the caller.
+
+## Examples [#examples]
+
+<span id="variants"></span>
+
+### Identity source [#identity-source]
+
+#### Image [#image]
+
+Use `Image` for a person or other identity photo. Keep `Fallback` in the same `Root` for a missing or failed image.
+
+Photo: Steve Jobs by Bernard Gotfryd, 1984, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Steve_Jobs_and_Macintosh_computer,_January_1984,_by_Bernard_Gotfryd_-_edited.jpg). Public domain; cropped and converted to monochrome for this example.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="avatar-image-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="avatar-image-2.css"><ImageDemo /></Preview>
+
+#### Generated with DiceBear [#generated]
+
+Use [DiceBear](https://www.dicebear.com/styles/) for a repeatable identity from a seed. These nine styles use the same `ghost` seed: Dylan, Gaze, Glass, Clay, Critters, Line Face, Sprouts, Thumbs, and Open Peeps. The images load through DiceBear’s HTTP API; no generator package is needed.
+
+Dylan is by [Natalia Spivak](https://www.dicebear.com/styles/dylan/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The other displayed styles are CC0; Open Peeps is by Pablo Stanley. See [DiceBear’s style licenses](https://www.dicebear.com/licenses/).
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="avatar-generated-with-dicebear-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="avatar-generated-with-dicebear-3.css"><GeneratedDemo /></Preview>
+
+#### Initials [#initials]
+
+Use the identity API when a photo is not available. Initials are derived from `name` unless `initials` is provided.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="avatar-initials-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="avatar-initials-4.css"><InitialsDemo /></Preview>
+
+#### Failed image fallback [#fallback]
+
+An empty `Fallback` centers a Lucide `UserRound` icon when the image is absent or fails. Keep the identity in the root’s accessible name. Pass children to supply custom fallback content; pass `null` to leave it empty.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="avatar-failed-image-fallback-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="avatar-failed-image-fallback-5.css"><FallbackDemo /></Preview>
+
+### Avatar status [#identity-status]
+
+#### Labeled status [#status]
+
+Wrap an avatar before adding a status indicator. Add a `label` when the status conveys information beyond decoration.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="avatar-labeled-status-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="avatar-labeled-status-6.css"><StatusDemo /></Preview>
+
+#### Human and AI identities [#identity-kind]
+
+For generated identities, pass a stable `seed` with `kind="human"` (Dylan) or `kind="agent"` (Gaze). The agent convenience includes the AI indicator. Explicit `src` takes precedence; without `src`, `seed` or `kind`, the convenience retains its initials fallback. Generated images load from DiceBear; use explicit local images when the host cannot request that service.
+
+Pass `kind="unknown"` when the identity is not verified. It ignores `src`, `seed`, and initials, uses the `UserRound` fallback, and adds a neutral decorative [Lucide question-mark](https://lucide.dev/icons/question-mark) badge. A supplied `status` replaces that badge; `status={null}` removes it. Keep the sender's name in adjacent text or the avatar's accessible name.
+
+Compose `Status` with `tone="ai"`, `indicator="icon"`, to disclose an AI agent with the default filled [Lucide Astroid](https://lucide.dev/icons/astroid). It uses the same corner placement and surface border as a status dot. Supply a readable `label`; the image style alone does not identify an agent.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="avatar-human-and-ai-identities-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="avatar-human-and-ai-identities-7.css"><IdentityDemo /></Preview>
+
+### Stacking [#stacking]
+
+#### Stacked identities [#stack]
+
+Compose `Avatar` when a task needs a compact member list. The example keeps the group layout local and shows the remaining count when the list is capped.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="avatar-stacked-identities-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="avatar-stacked-identities-8.css"><AvatarStackDemo /></Preview>
+
+
+## API reference [#api]
+
+### Identity convenience [#api-identity]
+
+<ApiTable caption="Avatar identity properties" rows={[{name:"src",type:"string",description:"Explicit image URL, taking precedence over generation for known identities. An unavailable image falls back to initials; unknown identities ignore it."},{name:"seed / kind",type:"string; 'human' | 'agent' | 'unknown'",description:"Opts into deterministic DiceBear generation. Human uses Dylan; agent uses Gaze with an AI indicator; unknown ignores src, seed, and initials and displays UserRound with a neutral question badge. An omitted seed uses name. Keep stable IDs when names can change."},{name:"size",type:"'xs' | 'sm'",description:"Compact identities: xs is 16px, sm is 24px. The activity row uses xs so the avatar fits the glyph lane."},{name:"status",type:"AvatarStatusProps | null",description:"Replaces the automatic AI or unknown badge with caller-owned status, for example a run state dot. Pass null to omit the status and its wrapper."},{name:"ARIA attributes",type:"React.AriaAttributes",description:"Forwarded to the identity. Set aria-hidden when adjacent text already names it; automatic status labels are also hidden."},{name:"name",type:"string",required:true,description:"Accessible identity name. Supplies up to two initials from its words when initials is omitted."},{name:"initials",type:"string",description:"Overrides the derived initials for known identities; unknown identities always use UserRound."},{name:"tone",type:"'neutral' | 'blue' | 'green' | 'orange' | 'coral' | 'indigo' | 'slate'",default:"neutral",description:"Selects the initials surface color."},{name:"className",type:"string",description:"Adds classes to the image root or initials span. Use Root for native attributes and refs beyond the convenience ARIA contract."}]} />
+
+### Status [#api-status]
+
+<ApiTable caption="Avatar.Status properties" rows={[{name:"tone",type:"'success' | 'warning' | 'danger' | 'neutral' | 'primary' | 'ai' | 'unknown'",default:"success",description:"Status color, independent of the identity tone. Use success for online/active, danger for failed, warning for needs attention, and neutral for done/inactive. The ai tone uses a violet surface; unknown uses a neutral surface."},{name:"pulse",type:"boolean",default:"false",description:"Adds a quiet attention ring. Use it for active, warning and failed states; reduced motion keeps the dot static."},{name:"color",type:"string",description:"CSS color overriding the status tone."},{name:"position",type:"'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'",default:"bottom-right",description:"Corner within Avatar.Wrap."},{name:"indicator",type:"'dot' | 'icon'",default:"dot",description:"Selects status geometry. ai with icon defaults to a filled Astroid; unknown with icon defaults to QuestionMark. Supply children to override either icon."},{name:"label",type:"string",description:"Adds hidden readable status text. Without a label, the status is decorative."},{name:"children / native span props",type:"React.HTMLAttributes<HTMLSpanElement>",description:"Forwarded to the status span. Avatar.Wrap also accepts native span props and forwards its ref; Status does not forward a ref."}]} />
+
+### Compound root [#api-root]
+
+For inherited behavior and additional part properties, see the Base UI [Avatar API](https://base-ui.com/react/components/avatar#api-reference).
+
+<ApiTable caption="Avatar.Root properties" rows={[{"name":"className","type":"string | ((state: AvatarRootState) => string)","description":"CSS class applied to the element, or a function that\nreturns a class based on the component's state.","required":false},{"name":"style","type":"React.CSSProperties | ((state: AvatarRootState) => React.CSSProperties)","description":"Style applied to the element, or a function that\nreturns a style object based on the component's state.","required":false},{"name":"render","type":"React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, AvatarRootState>","description":"Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.","required":false}]} />

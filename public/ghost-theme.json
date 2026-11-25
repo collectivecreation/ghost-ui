@@ -1,0 +1,25 @@
+{
+  "name": "ghost-theme",
+  "type": "registry:theme",
+  "title": "Ghost Theme",
+  "description": "Optional shadcn role and radius preset. Install after ghost-tokens.",
+  "registryDependencies": [
+    "ghost-tokens"
+  ],
+  "files": [],
+  "cssVars": {
+    "light": {
+      "--primary": "#1e3a8a",
+      "--accent": "#dbeafe",
+      "--primary-foreground": "#ffffff",
+      "--radius": "12px"
+    },
+    "dark": {
+      "--primary": "#93c5fd",
+      "--accent": "#233252",
+      "--primary-foreground": "#0f172a",
+      "--radius": "12px"
+    }
+  },
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

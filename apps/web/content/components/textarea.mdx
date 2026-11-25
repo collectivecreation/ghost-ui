@@ -1,0 +1,134 @@
+---
+title: "Textarea"
+lede: "Enter or edit multiline text."
+crumb: "Textarea"
+description: "Enter or edit multiline text."
+---
+
+import TextareaDemo, { GhostTextareaDemo, SubtleTextareaDemo, NoGripTextareaDemo, RelativeWidthTextareaDemo, ShortTextareaDemo, LongTextareaDemo, FixedTextareaDemo, InvalidTextareaDemo, DisabledTextareaDemo, InsetTextareaDemo, ReadonlyTextareaDemo } from "@web/demos/library/textarea";
+import { textareaExample } from "@web/demos/ui-code/textarea";
+import textareaCss from "@/components/ui/textarea.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/textarea.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="textarea-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="textarea-preview-1.css"><TextareaDemo /></Preview>
+
+## Design guidance [#accessibility]
+
+Use Textarea for instructions, feedback, and longer form answers. Use Composer for a chat message with attachments or sending controls. Give the field a visible label. Keep instructions and validation in Field or the application.
+
+Four rows set the default initial and minimum height. Set `rows` for shorter or longer tasks. An explicit `style.minHeight` can override the minimum. Drag the corner grip to resize vertically with a mouse or touch. The dashed cue grows on hover; while dragging, a one-pixel frame with three-pixel dashes and gaps replaces the solid boundary. Ghost has square corners and a short horizontal grip that appears on hover or focus; its dashed style marks only the bottom edge while dragging. The inset grip has round caps, keeps a four-pixel gap when space allows, and grows and darkens during a drag. Reduced motion removes the arm transition. The control fills its container; use the container width, native `cols`, or `style` to choose line length.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Multiline input.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="textarea" />
+
+Install [Field](/components/field) when using the labeled and validated examples below. Textarea itself remains a native control.
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport function TextareaExample() {\n  return (\n    <Field.Root>\n      <Field.Label htmlFor=\"instructions\">Agent instructions</Field.Label>\n      <Textarea\n        id=\"instructions\"\n        placeholder=\"Describe how the assistant should respond.\"\n      />\n    </Field.Root>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+<Structure items={[{"id":"field","label":"Field.Root","code":true,"children":[{"id":"label","label":"Field.Label","code":true},{"id":"textarea","label":"Textarea","code":true},{"id":"description","label":"Field.Description (optional)","code":true},{"id":"textarea-part-1","label":"Field.Error (optional)","code":true}]}]} label="Textarea structure" />
+
+Textarea renders one native `textarea`. Use `Field.Control render={<Textarea />}` when the field needs Field registration and validation. Native attributes, events, and the ref reach that same element.
+
+## Examples [#examples]
+
+### Appearance [#appearance]
+
+#### Outline [#outline]
+
+Use the default outline when the field needs a clear boundary. The default resize grip is dashed.
+
+#### Ghost [#ghost]
+
+Blend editable text into the page without inner padding. The surface and boundary stay transparent; hover and focus clarify only the text and placeholder.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="textarea-ghost-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="textarea-ghost-2.jsx"><GhostTextareaDemo /></Preview>
+
+#### Subtle [#subtle]
+
+Use the quiet filled surface when a full outline is too strong.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="textarea-subtle-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="textarea-subtle-3.jsx"><SubtleTextareaDemo /></Preview>
+
+### Resize grip [#resize-grip]
+
+The default dashed grip follows the active resize outline. Use `resizeGrip="none"` to hide the corner mark while keeping native resizing enabled; `style={{ resize: "none" }}` disables native resizing.
+
+#### Default (dashed) [#dashed-grip]
+
+The Outline specimen above uses the default dashed grip. This narrower field also shows that a 50% width stays relative to its host.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="textarea-default-dashed-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="textarea-default-dashed-4.jsx"><RelativeWidthTextareaDemo /></Preview>
+
+#### Inset grip (rounded bar) [#inset-grip]
+
+Choose the compact, round-capped grip when the resize cue should stay inside the outline.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="textarea-inset-grip-rounded-bar-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="textarea-inset-grip-rounded-bar-5.jsx"><InsetTextareaDemo /></Preview>
+
+#### No grip [#no-grip]
+
+Keep the native resize handle without a decorative corner mark.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="textarea-no-grip-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="textarea-no-grip-6.jsx"><NoGripTextareaDemo /></Preview>
+
+### Sizing [#sizing]
+
+#### Short feedback
+
+Set `rows={2}` for a brief answer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="textarea-short-feedback-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="textarea-short-feedback-7.jsx"><ShortTextareaDemo /></Preview>
+
+#### Long content
+
+Set `rows={8}` for a research brief. The value stays caller-owned.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="textarea-long-content-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="textarea-long-content-8.jsx"><LongTextareaDemo /></Preview>
+
+#### Fixed size
+
+Use native `style={{ resize: "none" }}` when the surrounding layout must keep its height.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="textarea-fixed-size-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="textarea-fixed-size-9.jsx"><FixedTextareaDemo /></Preview>
+
+### Input states [#states]
+
+#### Invalid
+
+Associate the field with a useful error message. `required` still uses native validation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="textarea-invalid-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="textarea-invalid-10.jsx"><InvalidTextareaDemo /></Preview>
+
+#### Read only
+
+Keep a policy selectable and readable while preventing edits.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="textarea-read-only-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="textarea-read-only-11.jsx"><ReadonlyTextareaDemo /></Preview>
+
+#### Disabled
+
+Show an unavailable field with its current content.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="textarea-disabled-12.css" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="textarea-disabled-12.jsx"><DisabledTextareaDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Textarea properties" rows={[{name:"variant",type:'"outline" | "ghost" | "subtle"',default:'"outline"',description:"Chooses the visible boundary independently of resizeGrip."},{name:"resizeGrip",type:'"dashed" | "inset" | "none"',default:'"dashed"',description:"Chooses the native resize corner mark; none hides the mark but keeps native resizing."},{name:"rows",type:"number",default:"4",description:"Native initial row count and minimum height. Explicit rows override the default."},{name:"cols",type:"number",description:"Native character width. The default CSS fills the container; set width:auto to use cols sizing."},{name:"style",type:"React.CSSProperties",description:"Native width, height, min/max height, and resize configuration."},{name:"value / defaultValue",type:"string",description:"Controlled value or initial uncontrolled content."},{name:"aria-invalid",type:'boolean | "true" | "false"',description:"Reports an invalid value; pair it with an associated message."},{name:"readOnly / disabled",type:"boolean",default:"false",description:"Native editing and availability states."},{name:"ref",type:"React.Ref<HTMLTextAreaElement>",description:"Points to the native textarea."}]} />

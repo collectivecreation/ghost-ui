@@ -1,0 +1,39 @@
+/* The archived shell predates the shared Dialog's centered popup styling. */
+.web-mobile-menu.ui-dialog {
+  inset: 12px 12px auto auto;
+  transform: none;
+  margin: 0;
+  width: min(340px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  z-index: 1102;
+}
+.web-mobile-menu-head {
+  position: sticky;
+  top: -12px;
+  z-index: 1;
+  min-height: 44px;
+  background: var(--background-primary);
+}
+.web-mobile-menu nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.web-mobile-menu nav a {
+  display: block;
+  padding: 8px 12px;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+.web-mobile-menu nav :is(a:hover, a[aria-current="page"]) {
+  color: var(--foreground);
+}
+.web-mobile-menu nav summary {
+  min-height: 40px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.web-mobile-menu nav :is(.web-group, .web-side-group) ul {
+  padding-inline-start: 12px;
+}

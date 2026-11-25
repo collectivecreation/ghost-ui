@@ -1,0 +1,16 @@
+.ui-audio-recorder { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); width: 100%; min-width: 0; padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--foreground); font-family: var(--font-sans); }
+.ui-audio-recorder[data-appearance="embedded"] { padding: 0; border: 0; border-radius: 0; }
+.ui-audio-recorder__wave { order: 1; display: none; flex: 1; min-width: 32px; height: 32px; overflow: hidden; }
+.ui-audio-recorder:is([data-state=recording],[data-state=paused],[data-state=stopping]) .ui-audio-recorder__wave { display: block; }
+.ui-audio-recorder__label, .ui-audio-recorder__waiting { order: 0; display: flex; align-items: center; flex: 1; min-width: 0; gap: var(--space-2); font-size: var(--font-size-base); line-height: 20px; }
+.ui-audio-recorder__label { padding-inline-start: var(--space-1); }
+.ui-audio-recorder > .ui-button { order: 2; flex-shrink: 0; }
+.ui-audio-recorder__actions { order: 2; display: flex; align-items: center; gap: var(--space-1); flex-shrink: 0; }
+.ui-audio-recorder > .ui-button, .ui-audio-recorder__actions > .ui-button, .ui-audio-recorder__preview > .ui-button { align-self: center; }
+.ui-audio-recorder__actions { padding-inline-start: var(--space-2); border-inline-start: 1px solid var(--border); }
+.ui-audio-recorder__time { order: 0; flex-shrink: 0; color: var(--muted-foreground); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; line-height: 18px; }
+.ui-audio-recorder__review { order: 0; display: flex; flex-direction: column; gap: var(--space-2); width: 100%; min-width: 0; }
+.ui-audio-recorder__preview { display: flex; align-items: center; gap: var(--space-2); min-width: 0; width: 100%; }
+.ui-audio-recorder__preview > .ui-audio-player { flex: 1; min-width: 0; }
+.ui-audio-recorder__caption, .ui-audio-recorder__message { color: var(--muted-foreground); font-size: var(--font-size-xs); line-height: 18px; }
+.ui-audio-recorder__message { order: 3; flex-basis: 100%; margin: 0; }

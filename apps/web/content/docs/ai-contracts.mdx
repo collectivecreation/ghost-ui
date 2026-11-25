@@ -1,0 +1,38 @@
+---
+title: AI data and commands
+crumb: AI data and commands
+lede: "Keep observable message state separate from application decisions and side effects."
+description: "Keep observable message state separate from application decisions and side effects."
+---
+
+## Messages and parts [#data]
+
+`ChatMessage` requires `id`, `actor` (`user`, `assistant`, `system`) and ordered `parts`. Optional `status` is `queued`, `streaming`, `complete`, `stopped` or `error`. `createdAt` accepts `Date` or string; serialize dates explicitly for storage. `metadata` carries application records. Ghost does not validate your persisted database schema.
+
+`ChatPart` discriminates text, file, source, citation anchor, tool, reasoning summary, activity, input request, custom data, error and unknown content. Preserve meaningful IDs for tools, files, sources and requests; assign stable IDs to changing text/custom parts too. Array order records transcript order. The default [Message composition](/components/message) can group user attachments separately. Do not regroup all tools or sources ahead of interleaved text unless your product explicitly calls for that composition.
+
+Adapters retain message IDs and merge tool results at the matching call's position. Anonymous text and classified-summary parts receive IDs from independent per-category order counters; streaming growth and insertion of unrelated part types preserve those IDs. Supplied AI SDK reasoning IDs are retained. The checked TanStack client thinking parts have no native ID, so their fallback assumes append order. Supply canonical durable IDs when summaries can be inserted or reordered. Duplicate supplied summary IDs become safe diagnostics. They cannot invent a missing tool identity safely: malformed identities/states become errors or unknown/read-only content. Preserve the original SDK record in your own store when you need fields outside the normalized contract; the normalized view model is not a lossless SDK backup.
+
+## Approval is not execution [#tools]
+
+`ToolPart.state` describes input, approval, running, output, error or cancellation. Its `approval` has a separate ID and `pending`/`approved`/`denied` state. An approved request does not mean a tool ran or succeeded. AI SDK `output-available` with `preliminary: true` projects as running while retaining the preview payload; only a final output is output-ready. Use the output/error state reported by the executing application. Never run a tool because a component became visible or because an approval callback exists.
+
+`bindApproval` sends a decision through the selected native contract. AI SDK uses its approval callback and canonical current tool; TanStack v1 uses a bound `tool-approval` interrupt with a getter for current native interrupts/resuming. See the [TanStack lifecycle](/docs/ai-runtime-tanstack#approval). Supply the current-request getter so an obsolete request cannot be approved from a stale view. The application must still enforce authorization, idempotency and persistence at the execution boundary. Clarification uses a request ID plus nonnegative revision; its binding prevents duplicate answers for that revision and leaves acknowledgement to the application.
+
+The [shared runtime](/docs/ai-runtime) adds current-scope guards and explicit command capability descriptors around this existing controller; its optional React binding leaves SDK/store state with the caller.
+
+## Cancellation and capability [#commands]
+
+`ChatController` requires a `send(ComposerSubmission)` command and a status. `stop`, `retry`, `editAndResubmit` and `respondToToolApproval` are optional. Only offer those controls when the application can perform them. `editAndResubmit` preserves the adapter's native history semantics; it may replace later messages and is not a targeted history-preserving edit-and-regenerate transaction. For that workflow, the host must target one human message and its explicitly linked reply, retain all other IDs/order/parts/files, and guard stale or duplicate completions. A stop request can abort transport without cancelling a remote tool; show stopped/cancelled only when the corresponding owner confirms it. Ignore late results from superseded runs using application identity/revision checks.
+
+Adapter capability flags describe native normalization/command support. `activity: false` means no automatic SDK activity stream: caller-provided `activityEvents` still render through the same canonical Activity view. `attachments: false` means outbound attachment conversion is application-owned; normalized inbound files can still render. Both default send bindings reject nonempty attachments. `nativeReasoning: false` does not authorize exposing private reasoning.
+
+## Extend the same view [#extension]
+
+Use `mapData` for application data parts, `mapInputRequest` for explicit clarification, and `mapAuthor`/`mapDelivery` for identity/receipt metadata. `classifyReasoning` must explicitly identify a provider or application summary; reasoning is dropped by default. Do not classify a private trace as a summary to make it visible.
+
+`MessageParts.renderers` replaces rendering by part type and receives the ordered-part context. Dispatch a `data` part by its `name` in your renderer; keep application-specific schemas outside the core union. Preserve the existing view parts and user-controlled disclosure when replacing a snapshot. Use lower-level [Message](/components/message), [Tool](/components/tool), [Activity](/components/activity) or [Citation](/components/citation) parts when the default renderer does not fit your layout.
+
+## Reference and troubleshooting [#api]
+
+Import contracts from `@ghost-ui/core/chat-model`; import `MessagePartsProps` and `PartRenderer` from the message-parts component subpath. [SDK integrations](/docs/ai-integrations) describes adapters. A hidden reasoning summary usually needs explicit classification. An unknown tool result usually lacks a matching earlier call. Missing actions usually mean an unsupported or absent command; do not manufacture an action to hide that gap.

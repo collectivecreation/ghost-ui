@@ -1,0 +1,168 @@
+---
+title: "Progress"
+lede: "Show work progress or elapsed time."
+crumb: "Progress"
+description: "Show work progress or elapsed time."
+---
+
+import { TripTasksDemo, BarStates, BarComposition, DialStates, DialComposition, StaticBackgroundDemo, AutoplayBackgroundDemo, ProcessingBackgroundDemo } from "@web/demos/library/progress";
+import progressSource from "@web/demos/library/progress.tsx?raw";
+import progressCss from "@/components/ui/progress.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/progress.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="progress-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="progress-preview-1.css"><TripTasksDemo /></Preview>
+
+## Design guidance [#accessibility]
+
+Use Progress to show measured work, or use `value={null}` for processing without a known amount. Keep the same shape when a task changes between these states. Use [Loader](/components/loader) for a compact activity signal outside a progress presentation, and [Meter](/components/meter) for a measured quantity such as usage against capacity.
+
+Keep the task label and any actions in the caller. Progress reports measured work or ongoing processing; it does not own task state or actions.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Progress clock, Harvey ball, Harvey balls.
+
+“Harvey ball” describes the circular filled-sector form of `Progress.Clock`. It does not describe the rounded-square clock or a spinning loading indicator.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="progress" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Progress } from \"@/components/ui/progress\";\n\nexport function ProgressExample() {\n  return <Progress.Clock value={3} max={8} label=\"Draft sections\" />;\n}"} language="tsx" />
+
+## Structures [#anatomy]
+
+<Structure items={[{"id":"part-46","label":"Progress.Root (bar)","code":true,"children":[{"id":"part-42","label":"Progress.Label (or another accessible name)","code":true},{"id":"part-43","label":"Progress.Value (optional)","code":true},{"id":"part-45","label":"Progress.Track","code":true,"children":[{"id":"part-44","label":"Progress.Indicator","code":true}]}]},{"id":"part-47","label":"Progress.Circle (independent composition)","code":true},{"id":"part-48","label":"Progress.Clock (independent composition)","code":true},{"id":"part-49","label":"Progress.Background (independent composition)","code":true}]} label="Progress public parts" />
+
+The bar uses `Root` → `Track` → `Indicator`. Circle, Clock and Background are independent compositions, not children of the bar root.
+
+`Root` needs a label from `Progress.Label` or an accessible naming prop. `Label` and `Value` are optional visible parts. Circle and Clock take their label as a prop; Background has no interactive content or task controls of its own.
+
+## Examples [#examples]
+
+### Progress bar [#bar]
+
+The bar, circle, clock, and background fill are separate presentations. Use measured values for known work; use the timer composition only when elapsed time should advance automatically.
+
+#### Progress bar states [#bar-states]
+
+Empty, measured progress, processing, and complete.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="progress-progress-bar-states-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="progress-progress-bar-states-2.css"><BarStates /></Preview>
+
+#### Progress bar composition [#bar-composition]
+
+Progress alone, with a label, and with a label and value. Label and value share the header row by default. Set `valuePlacement="inline"` to place the value to the right of the bar. The final example shows this option.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="progress-progress-bar-composition-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="progress-progress-bar-composition-3.css"><BarComposition /></Preview>
+
+### Progress circle [#circle]
+
+#### Progress circle states [#circle-states]
+
+Empty, measured progress, processing, and complete.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="progress-progress-circle-states-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="progress-progress-circle-states-4.css"><DialStates shape="circle" /></Preview>
+
+#### Progress circle composition [#circle-composition]
+
+Progress alone, with a label, and with a label and value. Each composition forms a column; the circles sit side by side.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="progress-progress-circle-composition-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="progress-progress-circle-composition-5.css"><DialComposition shape="circle" /></Preview>
+
+### Progress clock [#clock]
+
+#### Progress clock states [#clock-states]
+
+<span id="empty-target" />
+<span id="completed-clock" />
+
+Empty, measured progress, processing, and complete.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="progress-progress-clock-states-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="progress-progress-clock-states-6.css"><DialStates shape="clock" /></Preview>
+
+#### Progress clock composition [#clock-composition]
+
+Progress alone, with a label, and with a label and value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="progress-progress-clock-composition-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="progress-progress-clock-composition-7.css"><DialComposition shape="clock" /></Preview>
+
+### Rounded-square clock [#rounded-square]
+
+#### Progress rounded-square clock states [#rounded-square-states]
+
+Empty, measured progress, processing, and complete.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="progress-progress-rounded-square-clock-states-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="progress-progress-rounded-square-clock-states-8.css"><DialStates shape="square" /></Preview>
+
+#### Progress rounded-square clock composition [#rounded-square-composition]
+
+Progress alone, with a label, and with a label and value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="progress-progress-rounded-square-clock-composition-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="progress-progress-rounded-square-clock-composition-9.css"><DialComposition shape="square" /></Preview>
+
+### Background fill [#background]
+
+The host owns its shape and surface. Place `Progress.Background` inside a positioned, isolated item. The host clips the fill to its outer radius. The fill uses a light gradient and a straight leading edge with a thin line. Use `value={null}` for unknown work: a soft shimmer travels from left to right without a numeric value. Reduced motion keeps the indication visible and still. Bars, circles, and clocks are focusable and show the current value in a Tooltip on hover, focus, or click. Background fills stay inert; attach a Tooltip to the caller-owned host if its value needs a pointer or keyboard disclosure.
+
+For values updated on every animation frame, set `--ui-progress-background-duration: 0ms` on the host. This avoids applying a second size animation to the caller's clock.
+
+#### Progress background fill [#background-static]
+
+Show a known amount of completed work inside the item.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="progress-progress-background-fill-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="progress-progress-background-fill-10.css"><StaticBackgroundDemo /></Preview>
+
+#### Progress background autoplay [#background-autoplay]
+
+Use `useProgressTimer` to advance through items. The caller owns the selected item, duration, pause and next action. Pause, resume, or advance with the icon controls. A hidden page pauses the timer; reduced motion keeps autoplay off. The same fill can sit inside another item shape.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="progress-progress-background-autoplay-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="progress-progress-background-autoplay-11.css"><AutoplayBackgroundDemo /></Preview>
+
+#### Progress processing states [#background-processing]
+
+Pass `value={null}` to the bar, circle, either clock shape, or background. Processing has no numeric value, count, or completion check. The bar and background shimmer from left to right. Circle and both clock shapes rotate a segment clockwise. All use a 1.8-second linear cycle. Set `--ui-progress-processing-duration` on the host to change that cycle; it does not measure or complete the task.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="progress-progress-processing-states-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="progress-progress-processing-states-12.css"><ProcessingBackgroundDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[
+  {"name":"Progress.Root / Label / Value / Track / Indicator","type":"Base UI Progress parts","description":"Accessible compound bar. Use value={null} for indeterminate progress. Label and Value are optional visible parts. Root preserves native attributes, refs and Base UI render support. Label uses Field.Label’s shared presentation."},
+  {"name":"Progress.Root.valuePlacement","type":"label | inline","default":"label","description":"Place Value beside Label above the track, or inline to the right of Track. Without Label, inline keeps the track and value in one row."},
+  {"name":"Progress.Circle","type":"ProgressCircleProps","description":"Ring display. value accepts a number or null for processing; max (default 100), label, size (sm | md | lg), showValue (default true)."},
+  {"name":"Progress.Clock","type":"ProgressClockProps","description":"Fixed 18 × 18px clock. value accepts a number or null for processing; max (default 0), label, shape (circle | rounded-square), showCount (default true). Only a positive target can complete."},
+  {"name":"Progress.Background","type":"ProgressBackgroundProps","description":"Host-shaped fill with no card surface. variant=card supports measured values or value=null for processing; without children it is an inert overlay. variant=tab is timed. value,max,label,active,paused,duration,onComplete and optional caller content are supported."},
+  {"name":"useProgressTimer","type":"ProgressTimerOptions → number","description":"Elapsed percentage with caller-owned active,paused,duration,resetKey and onComplete. Timer completion does not depend on CSS animation."}
+]} caption="Progress properties" />
+
+Circle sizes are `sm`, `md`, and `lg`; its visible percentage is rounded. Clock uses a fixed 18 × 18px graphic and has `circle` or `rounded-square` shapes. For measured work, a non-positive target cannot complete. Its empty outline is dotted; the outline color stays the same when complete, and partial fills are clipped inside the shape. Visible progress labels share the presentation used by `Field.Label`.
+
+`Progress.Root` retains the installed Base UI props and event behavior; see the [Base UI Progress API](https://base-ui.com/react/components/progress#api-reference) for the inherited contract.
+
+### Clock [#clock-api]
+
+<ApiTable caption="Progress.Clock properties" rows={[{name:"value",type:"number | null",required:true,description:"Completed work, clamped to the target. Null means processing without a known amount."},{name:"max",type:"number",default:"0",description:"Target for measured work. A non-positive or non-finite target is empty and cannot complete."},{name:"label",type:"string",required:true,description:"Accessible task name."},{name:"shape",type:"'circle' | 'rounded-square'",default:"circle",description:"Clock outline shape."},{name:"showCount",type:"boolean",default:"true",description:"Shows the completed/target count for measured work; processing omits it."}]} />
+
+### Circle [#circle-api]
+
+<ApiTable caption="Progress.Circle properties" rows={[{name:"value",type:"number | null",required:true,description:"Completed work, clamped to the target. Null means processing without a known amount."},{name:"max",type:"number",default:"100",description:"Target for measured work. Non-positive or non-finite targets render an empty ring."},{name:"label",type:"string",default:"Progress",description:"Accessible task name; replace it with the actual task."},{name:"size",type:"'sm' | 'md' | 'lg'",default:"md",description:"Ring size."},{name:"showValue",type:"boolean",default:"true",description:"Shows the rounded percentage for measured work; processing omits it."}]} />
+
+Clock and Circle accept native div attributes. They expose a focusable value tooltip; they do not run the task or provide task actions.
+
+### Background and elapsed time [#background-api]
+
+<ApiTable caption="Progress.Background properties" rows={[{name:"variant",type:"'card' | 'tab'",default:"card",description:"Card paints supplied value/max. Tab paints the elapsed clock while active."},{name:"value",type:"number | null",default:"0",description:"Measured work for card mode. Null means unknown progress without a numeric value."},{name:"max",type:"number",default:"100",description:"Positive target for measured card progress."},{name:"label",type:"string",default:"Progress",description:"Accessible task name for card mode."},{name:"active",type:"boolean",default:"false",description:"Starts or restarts the elapsed clock; only tab mode uses it for the fill."},{name:"duration / paused",type:"number / boolean",default:"5000 / false",description:"Clock duration in milliseconds and pause state. Pausing retains elapsed time."},{name:"onComplete",type:"() => void",description:"Runs when the active elapsed clock finishes; does not change selection or execute work."},{name:"children / native div attributes",type:"React.HTMLAttributes<HTMLDivElement>",description:"Caller-owned content and container attributes. The fill adds no card surface or actions."}]} />
+
+`useProgressTimer(options)` returns elapsed percent from 0 to 100. Options are `active` (default `true`), `duration` in milliseconds (default `5000`), `paused` (default `false`), `resetKey` and `onComplete()`. Changing the key or duration, or reactivating the timer, starts a new interval. Pause retains elapsed time; completion runs once per interval. The caller owns autoplay, visibility and reduced-motion policy.

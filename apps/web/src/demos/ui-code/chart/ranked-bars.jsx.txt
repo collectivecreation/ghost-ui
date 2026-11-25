@@ -1,0 +1,228 @@
+// Caller-owned illustrative data and composition.
+// Import the CSS shown alongside this example.
+// apps/web/src/demos/ui/chart/bars.tsx
+import { decorative } from "@tanstack/charts/mark/decorative";
+import { tooltip } from "@tanstack/charts/tooltip";
+import { barX, barY, defineChart, dot, group, link, text } from "@tanstack/charts";
+import { waterfall } from "@tanstack/charts/transform/waterfall";
+import { scaleBand } from "@tanstack/charts/scales/band";
+import { scaleLinear } from "@tanstack/charts/scales/linear";
+import { scalePoint } from "@tanstack/charts/scales/point";
+import { Chart } from "@/components/ui/chart";
+
+// apps/web/src/demos/ui/chart/metadata.json
+var metadata_default = [{ slug: "ranked-bars", family: "bars", kind: "ranked-bars", state: "default", title: "Task success by model", subtitle: "Support agent \xB7 higher is better", recipe: "barX" }];
+
+// apps/web/src/demos/ui/chart/data.ts
+var models = [
+  { id: "gpt-5.4", model: "GPT-5.4", lab: "OpenAI", family: "GPT", version: "5.4", shortLabel: "GPT-5.4", score: 90.6, cost: 12.4, volume: 360, latency: 1.8, sampleCount: 1200 },
+  { id: "claude-sonnet-4-6", model: "Claude Sonnet 4.6", lab: "Anthropic", family: "Claude Sonnet", version: "4.6", shortLabel: "Sonnet 4.6", score: 88.4, cost: 6.9, volume: 540, latency: 1.4, sampleCount: 1200 },
+  { id: "gpt-5.4-mini", model: "GPT-5.4 mini", lab: "OpenAI", family: "GPT mini", version: "5.4", shortLabel: "GPT-5.4 mini", score: 87.1, cost: 3.2, volume: 1200, latency: 0.9, sampleCount: 1200 },
+  { id: "claude-haiku-4-5-20251001", model: "Claude Haiku 4.5", lab: "Anthropic", family: "Claude Haiku", version: "4.5", shortLabel: "Haiku 4.5", score: 84.2, cost: 1.4, volume: 680, latency: 0.7, sampleCount: 1200 },
+  { id: "gemini-3.5-flash", model: "Gemini 3.5 Flash", lab: "Google DeepMind", family: "Gemini Flash", version: "3.5", shortLabel: "Gemini 3.5 Flash", score: 81.5, cost: 2.4, volume: 420, latency: 1.1, sampleCount: 1200 },
+  { id: "gemini-3.1-flash-lite", model: "Gemini 3.1 Flash-Lite", lab: "Google DeepMind", family: "Gemini Flash-Lite", version: "3.1", shortLabel: "Gemini 3.1 Flash-Lite", score: 78.9, cost: 0.6, volume: 910, latency: 0.5, sampleCount: 1200 }
+];
+var frontier = models.filter((row) => !models.some((other) => other.cost <= row.cost && other.score >= row.score && (other.cost < row.cost || other.score > row.score))).sort((a, b) => a.cost - b.cost);
+var scores = [[61, 65, 64, 71, 69, 78, 76, 84, 87, 86, 89, 91], [58, 62, 63, 65, 67, 71, 74, 75, 80, 82, 85, 87], [51, 56, 54, 62, 60, 65, 68, 71, 74, 76, 79, 82]];
+var weekly = scores.flatMap((values, series) => values.map((score, index) => ({ id: `${series}-${index + 1}`, week: index + 1, score, model: ["GPT-5.4", "GPT-5.4 mini", "Claude Haiku 4.5"][series], series })));
+var primaryWeekly = weekly.filter((row) => row.series === 0);
+var dailySpend = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day, index) => ({ id: day, day, spend: [82, 96, 74, 116, 123, 88, 92][index] }));
+var histogramCounts = [30, 80, 140, 180, 210, 180, 130, 100, 70, 45, 25, 10];
+var latencies = histogramCounts.flatMap((count, bin) => Array.from({ length: count }, (_, index) => ({ id: `request-${bin}-${index}`, latency: (bin * 200 + 10 + 180 * (index + 0.5) / count) / 1e3, tokens: 100 + (bin * 173 + index * 71) % 1900, model: "GPT-5.4 mini" })));
+var groupedLatencies = ["GPT-5.4 mini", "Claude Sonnet 4.6", "Claude Haiku 4.5"].flatMap((model, series) => latencies.filter((_, index) => index % 6 === 0).map((row, index) => ({ ...row, id: `${series}-${index}`, model, latency: row.latency * [1, 1.25, 0.75][series] })));
+var sampledRequests = latencies.filter((_, index) => index % 40 === 0);
+function retirementBalance(annualRate, years) {
+  const rate = annualRate / 12;
+  const months = years * 12;
+  return 1e5 * Math.pow(1 + rate, months) + 800 * (Math.pow(1 + rate, months) - 1) / rate;
+}
+var retirement = Array.from({ length: 31 }, (_, year) => ({ id: `age-${year + 35}`, age: year + 35, low: retirementBalance(0.04, year), balance: retirementBalance(0.05, year), high: retirementBalance(0.06, year) }));
+
+// apps/web/src/demos/ui/chart/shared.tsx
+var chartTheme = { foreground: "var(--foreground)", muted: "var(--muted-foreground)", grid: "var(--border)" };
+var colors = [1, 2, 3, 4, 5, 6].map((n) => `var(--ts-chart-${n}, var(--chart-${n}, var(--color-data-${["sky", "emerald", "indigo", "amber", "rose", "slate"][n - 1]}-strong)))`);
+var labColors = ["var(--chart-openai, var(--foreground))", "var(--chart-claude, #D97757)", "var(--chart-gemini, #3186FF)"];
+function modelColor(model) {
+  const accent = labColors[model.startsWith("Claude") ? 1 : model.startsWith("Gemini") ? 2 : 0];
+  return /\b(mini|Haiku|Lite)\b/.test(model) ? `color-mix(in srgb, ${accent} 72%, var(--background-primary))` : accent;
+}
+var modelColors = models.map((row) => modelColor(row.model));
+var modelColorScale = { domain: models.map((row) => row.model), range: modelColors };
+var benchmarkNote = "Illustrative evaluation data";
+function ChartFrame({ slug, children, note = benchmarkNote, subtitle, toolbar, className = "" }) {
+  const example = metadata_default.find((item) => item.slug === slug);
+  if (!example) throw new Error(`Unknown Chart example: ${slug}`);
+  return <section className={`chart-example ${className}`} data-chart-example={slug}>
+    <header className={`chart-example-header${toolbar ? " chart-example-header-with-toolbar" : ""}`}>
+      {toolbar ? <><div className="chart-example-heading"><h3>{example.title}</h3><p>{subtitle ?? example.subtitle}</p></div>{toolbar}</> : <><h3>{example.title}</h3><p>{subtitle ?? example.subtitle}</p></>}
+    </header>
+    {children}
+    {note && <p className="chart-example-note">{note}</p>}
+  </section>;
+}
+
+// src/components/ui/internal/chart-mark.ts
+function mapChartMark(mark, map) {
+  return {
+    ...mark,
+    initialize(context) {
+      const initialized = mark.initialize(context);
+      const decorate = (render, states = initialized.states) => (context2) => map(render(context2), Boolean(states), context2);
+      return {
+        ...initialized,
+        render: decorate(initialized.render),
+        ...initialized.resolveLayout ? {
+          resolveLayout(context2) {
+            const resolved = initialized.resolveLayout(context2);
+            return { ...resolved, render: decorate(resolved.render, resolved.states ?? initialized.states) };
+          }
+        } : {}
+      };
+    }
+  };
+}
+
+// apps/web/src/demos/ui/chart/paint.ts
+var lightColors = colors.map((color) => `color-mix(in srgb, ${color} 28%, var(--background-primary))`);
+var categoricalColors = [...colors, ...modelColors];
+var gradientId = (edge, color) => `subtle-${edge}-${categoricalColors.indexOf(color)}`;
+function subtleGradients(paint, palette = categoricalColors) {
+  const edges = paint === "value-y" ? ["top", "bottom"] : paint === "both-x" ? ["both"] : paint === "source-x" ? ["left"] : ["left", "right"];
+  return palette.flatMap((color) => edges.map((edge) => ({
+    id: gradientId(edge, color),
+    x1: 0,
+    y1: 0,
+    x2: edge === "top" || edge === "bottom" ? 0 : 1,
+    y2: edge === "top" || edge === "bottom" ? 1 : 0,
+    stops: edge === "both" ? [{ offset: 0, color, opacity: 0.32 }, { offset: 0.5, color, opacity: 0.06 }, { offset: 1, color, opacity: 0.32 }] : [{ offset: 0, color, opacity: paint === "source-x" ? 0.16 : edge === "top" || edge === "left" ? 0.32 : 0.04 }, { offset: 1, color, opacity: paint === "source-x" ? 0.035 : edge === "top" || edge === "left" ? 0.04 : 0.32 }]
+  })));
+}
+function subtleFill(mark, paint) {
+  return mapChartMark(mark, (scene) => {
+    const visit = (nodes) => nodes.flatMap((node) => {
+      if (node.kind === "group") return [{ ...node, children: visit(node.children) }];
+      if (paint === "source-x" && node.kind === "polyline" && node.style?.stroke && categoricalColors.includes(node.style.stroke)) {
+        const color2 = node.style.stroke;
+        const source = node.points[0];
+        const halfWidth = (node.style.strokeWidth ?? 1) / 2;
+        return [
+          { ...node, style: { ...node.style, stroke: `url(#${gradientId("left", color2)})`, strokeOpacity: 1 } },
+          ...source ? [{ kind: "rule", key: `${node.key}:source-cap`, pointOwner: node.interaction?.point ?? node.pointOwner, pointOwners: node.interaction?.points ?? node.pointOwners, x1: source[0], y1: source[1] - halfWidth, x2: source[0], y2: source[1] + halfWidth, style: { stroke: color2, strokeWidth: 1.25 } }] : []
+        ];
+      }
+      if (node.kind === "area" && node.style?.fill && categoricalColors.includes(node.style.fill) && paint !== "source-x") {
+        const color2 = node.style.fill;
+        const edge2 = paint === "value-y" ? "top" : paint === "both-x" ? "both" : "left";
+        return [{ ...node, style: { ...node.style, fill: `url(#${gradientId(edge2, color2)})`, fillOpacity: 1 } }];
+      }
+      if (node.kind !== "rect" || node.width <= 0 || node.height <= 0 || !node.style?.fill || !categoricalColors.includes(node.style.fill)) return [node];
+      const color = node.style.fill;
+      const owner = node.interaction?.point ?? node.pointOwner;
+      const edge = paint === "source-x" ? "left" : paint === "both-x" ? "both" : paint === "value-y" ? owner && owner.y > node.y + node.height / 2 ? "bottom" : "top" : owner && owner.x < node.x + node.width / 2 ? "left" : "right";
+      const cap = (side) => ({
+        kind: "rule",
+        key: `${node.key}:edge-${side}`,
+        pointOwner: owner,
+        pointOwners: node.interaction?.points ?? node.pointOwners,
+        x1: side === "right" ? node.x + node.width : node.x,
+        x2: side === "top" || side === "bottom" ? node.x + node.width : side === "right" ? node.x + node.width : node.x,
+        y1: side === "bottom" ? node.y + node.height : node.y,
+        y2: side === "left" || side === "right" ? node.y + node.height : side === "bottom" ? node.y + node.height : node.y,
+        style: { stroke: color, strokeWidth: 1 }
+      });
+      const body = { ...node, style: { ...node.style, fill: `url(#${gradientId(edge, color)})`, fillOpacity: 1, stroke: "none" } };
+      return paint === "source-x" ? [body] : [body, ...edge === "both" ? [cap("left"), cap("right")] : [cap(edge)]];
+    });
+    return { ...scene, nodes: visit(scene.nodes) };
+  });
+}
+
+// apps/web/src/demos/ui/chart/bars.tsx
+var ranked = [...models].sort((a, b) => b.score - a.score);
+var rankedDefinition = defineChart({
+  gradients: subtleGradients("value-x"),
+  marks: [
+    subtleFill(barX(ranked, { y: "model", x: "score", fill: (row) => modelColor(row.model), inset: 2 }), "value-x"),
+    decorative(text(ranked, { x: "score", y: "model", text: (row) => `${row.score.toFixed(1)}%`, fill: chartTheme.foreground, fontSize: 12, dx: 6, anchor: "start" }))
+  ],
+  scales: {
+    x: { scale: scaleLinear().domain([0, 100]), grid: true, axis: { label: "Task success (%)" } },
+    y: { scale: () => scaleBand().domain(ranked.map((row) => row.model)).padding(0.24) }
+  }
+}, { tooltip: { use: tooltip } });
+var columnsDefinition = defineChart({
+  gradients: subtleGradients("value-y", [colors[0]]),
+  marks: [subtleFill(barY(dailySpend, { x: "day", y: "spend", fill: colors[0], inset: 5 }), "value-y")],
+  scales: { x: { scale: scaleBand().domain(dailySpend.map((row) => row.day)).padding(0.2) }, y: { scale: scaleLinear().domain([0, 140]), grid: true, axis: { label: "Inference spend (USD)" } } }
+}, { tooltip: { use: tooltip } });
+var grouped = ["GPT-5.4", "GPT-5.4 mini", "Claude Haiku 4.5"].flatMap((model, index) => [
+  { id: `${index}-coding`, model, task: "Coding", value: [88, 85, 79][index] },
+  { id: `${index}-reasoning`, model, task: "Reasoning", value: [82, 78, 73][index] }
+]);
+var groupedDefinition = defineChart({
+  gradients: subtleGradients("value-y", [colors[0], colors[1]]),
+  marks: [subtleFill(barY(grouped, { x: "model", y: "value", z: "task", color: "task", layout: group({ padding: 0.12 }), inset: 1 }), "value-y")],
+  scales: { x: { scale: scaleBand().domain(["GPT-5.4", "GPT-5.4 mini", "Claude Haiku 4.5"]).padding(0.22) }, y: { scale: scaleLinear().domain([0, 100]), grid: true, axis: { label: "Success (%)" } } },
+  color: { domain: ["Coding", "Reasoning"], range: [colors[0], colors[1]] }
+}, { tooltip: { use: tooltip } });
+var signed = models.map((row, index) => ({ id: row.id, model: row.model, value: [4.1, 2.4, -1.8, 3.2, -0.9, 1.1][index] }));
+var signedDefinition = defineChart({
+  gradients: subtleGradients("value-x", [colors[1], colors[4]]),
+  marks: [subtleFill(barX(signed, { y: "model", x: "value", fill: (row) => row.value >= 0 ? colors[1] : colors[4], inset: 3 }), "value-x")],
+  scales: { x: { scale: scaleLinear().domain([-5, 5]), grid: true, axis: { label: "Change in task success (pp)" } }, y: { scale: scaleBand().domain(models.map((row) => row.model)).padding(0.25) } }
+}, { tooltip: { use: tooltip } });
+var lollipopRows = ranked.map((row) => ({ id: row.id, model: row.model, score: row.score, label: `${row.score.toFixed(1)}%` }));
+var lollipopDefinition = defineChart({
+  color: modelColorScale,
+  marks: [
+    decorative(link(lollipopRows, { x1: () => 0, y1: "model", x2: "score", y2: "model", stroke: colors[5], strokeWidth: 1 })),
+    dot(lollipopRows.filter((row) => row.id !== "gpt-5.4-mini"), { x: "score", y: "model", color: "model", r: 5 }),
+    dot(lollipopRows.filter((row) => row.id === "gpt-5.4-mini"), { x: "score", y: "model", color: "model", r: 6 }),
+    decorative(text(lollipopRows, { x: "score", y: "model", text: "label", fill: chartTheme.foreground, fontSize: 12, dx: 8, anchor: "start" }))
+  ],
+  scales: {
+    x: { scale: scaleLinear().domain([0, 100]), grid: true, axis: { label: "Task success (%)" } },
+    y: { scale: () => scalePoint().domain(ranked.map((row) => row.model)).padding(0.5) }
+  }
+}, { tooltip: { use: tooltip } });
+var paired = models.map((row, index) => ({ id: row.id, model: row.model, before: row.score - [7, 10, 8, 6, 7, 9][index], after: row.score }));
+var dumbbellDefinition = defineChart({
+  color: modelColorScale,
+  marks: [
+    link(paired, { x1: "before", y1: "model", x2: "after", y2: "model", stroke: colors[5], strokeWidth: 2 }),
+    dot(paired, { x: "before", y: "model", color: "model", fillOpacity: 0.35, r: 4 }),
+    dot(paired, { x: "after", y: "model", color: "model", r: 4 })
+  ],
+  scales: {
+    x: { scale: scaleLinear().domain([0, 100]), grid: true, axis: { label: "Task success (%)" } },
+    y: { scale: () => scalePoint().domain(paired.map((row) => row.model)).padding(0.5) }
+  }
+}, { tooltip: { use: tooltip } });
+var financialSteps = [
+  { id: "opening", order: 0, step: "Opening balance", amount: 1e4 },
+  { id: "income", order: 1, step: "Income", amount: 5e3 },
+  { id: "bills", order: 2, step: "Bills", amount: -1800 },
+  { id: "tax", order: 3, step: "Tax", amount: -1e3 },
+  { id: "market", order: 4, step: "Market change", amount: 500 }
+];
+var netWorthWaterfallRows = waterfall(financialSteps, { value: "amount", orderBy: "order", total: true });
+var waterfallDefinition = defineChart({
+  gradients: subtleGradients("value-y", [colors[1], colors[4], colors[5]]),
+  marks: [subtleFill(barY(netWorthWaterfallRows, {
+    x: (row) => row.kind === "total" ? "Closing balance" : row.step,
+    y1: "start",
+    y2: "end",
+    fill: (row) => row.kind === "total" ? colors[5] : row.kind === "increase" ? colors[1] : colors[4],
+    inset: 5
+  }), "value-y")],
+  scales: {
+    x: { scale: () => scaleBand().domain(["Opening balance", "Income", "Bills", "Tax", "Market change", "Closing balance"]).padding(0.2) },
+    y: { scale: scaleLinear().domain([0, Math.max(...netWorthWaterfallRows.flatMap((row) => [row.start, row.end]))]).nice(), grid: true, axis: { label: "Net worth (USD)" } }
+  }
+}, { tooltip: { use: tooltip } });
+function RankedBarsExample() {
+  return <ChartFrame slug="ranked-bars"><Chart definition={rankedDefinition} ariaLabel="Task success ranked by support agent model, highlighting GPT-5.4 mini" height={324} /></ChartFrame>;
+}
+export {
+  RankedBarsExample as default
+};

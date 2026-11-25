@@ -1,0 +1,157 @@
+{
+  "node-path": [
+    "Edge path",
+    "Graph edge path",
+    "Graph edge",
+    "Node flow"
+  ],
+  "preview-card": [
+    "Hover card",
+    "Hovercard"
+  ],
+  "citation": [
+    "Inline citation",
+    "Footnote",
+    "Sources"
+  ],
+  "tree-view": [
+    "File tree"
+  ],
+  "tool": [
+    "Tool approval",
+    "Permission confirmation"
+  ],
+  "time-picker": [
+    "Time wheel"
+  ],
+  "tag-item": [
+    "Chip",
+    "Tag"
+  ],
+  "tag-group": [
+    "Chips",
+    "Filter chips"
+  ],
+  "conversation": [
+    "Thread"
+  ],
+  "message": [
+    "Message bubble",
+    "Chat bubble"
+  ],
+  "data-grid": [
+    "Datagrid",
+    "Spreadsheet",
+    "Editable data table"
+  ],
+  "table": [
+    "Data table"
+  ],
+  "sidebar": [
+    "Side navigation",
+    "Sidepanel",
+    "Side panel"
+  ],
+  "loader": [
+    "Spinner",
+    "Loading indicator"
+  ],
+  "voice-indicator": [
+    "Voice orb"
+  ],
+  "command": [
+    "Command palette",
+    "Command menu"
+  ],
+  "dialog": [
+    "Modal"
+  ],
+  "drawer": [
+    "Sheet",
+    "Slide-over"
+  ],
+  "alert-dialog": [
+    "Confirmation",
+    "Confirmation dialog"
+  ],
+  "switch": [
+    "Toggle switch"
+  ],
+  "number-field": [
+    "Number input",
+    "Numeric input",
+    "Stepper input"
+  ],
+  "otp-field": [
+    "PIN input",
+    "One-time password"
+  ],
+  "textarea": [
+    "Multiline input"
+  ],
+  "separator": [
+    "Divider"
+  ],
+  "toast": [
+    "Snackbar"
+  ],
+  "breadcrumb": [
+    "Breadcrumbs"
+  ],
+  "resizable": [
+    "Split pane"
+  ],
+  "table-of-contents": [
+    "TOC"
+  ],
+  "activity": [
+    "Trace",
+    "Agent trace"
+  ],
+  "composer": [
+    "Chat input",
+    "Message input",
+    "Prompt input"
+  ],
+  "tag-input": [
+    "Chip input",
+    "Token input"
+  ],
+  "banner": [
+    "Notification bar",
+    "Announcement bar",
+    "Callout",
+    "Admonition"
+  ],
+  "progress": [
+    "Progress clock",
+    "Harvey ball",
+    "Harvey balls"
+  ],
+  "todo-list": [
+    "Tasks",
+    "Agent todos",
+    "Queue",
+    "Plan",
+    "Action plan"
+  ],
+  "file-upload": [
+    "Dropzone",
+    "Drop zone"
+  ],
+  "item": [
+    "List item"
+  ],
+  "collapsible": [
+    "Disclosure"
+  ],
+  "accordion": [
+    "Disclosure group"
+  ],
+  "date-picker": [
+    "Calendar"
+  ],
+  "calendar": [
+    "Event calendar"
+  ]
+}

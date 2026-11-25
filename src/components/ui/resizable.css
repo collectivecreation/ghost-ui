@@ -1,0 +1,32 @@
+@import "./resize-grip.css";
+
+.ui-resizable-group { display: flex; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-xl); }
+.ui-resizable-panel { min-width: 0; min-height: 0; }
+
+/* Nested groups live inside a panel: the outer group already paints the frame.
+   Strip the inner frame so right/top + right/bottom do not draw their own border + radii. */
+.ui-resizable-panel > .ui-resizable-group { border: 0; border-radius: 0; background: transparent; }
+
+/* Imperative collapse/expand (and keyboard steps) animate; live drags do not.
+   The library drives the outer [data-panel] flex-grow, not .ui-resizable-panel. */
+.ui-resizable-group > [data-panel] { transition: flex-grow var(--motion-standard, 200ms) var(--motion-ease, ease-out); }
+.ui-resizable-group:has([data-separator="active"]) > [data-panel] { transition: none; }
+.ui-resizable-panel { transition: opacity var(--motion-short, 120ms) var(--motion-ease, ease-out); }
+.ui-resizable-group:has([data-separator="active"]) .ui-resizable-panel { transition: none; }
+.ui-resizable-handle { position: relative; z-index: 1; display: flex; flex: 0 0 1px; align-items: center; justify-content: center; background: var(--border); outline: none; }
+.ui-resizable-handle[aria-orientation="vertical"] { width: 1px; cursor: col-resize; }
+.ui-resizable-handle[aria-orientation="horizontal"] { height: 1px; cursor: row-resize; }
+.ui-resizable-handle::before { position: absolute; content: ""; }
+.ui-resizable-handle[aria-orientation="vertical"]::before { inset-block: 0; inset-inline: -10px; }
+.ui-resizable-handle[aria-orientation="horizontal"]::before { inset-inline: 0; inset-block: -10px; }
+/* 44px coarse target: visual stays 1px, pointer area grows. */
+@media (pointer: coarse) {
+  .ui-resizable-handle[aria-orientation="vertical"]::before { inset-inline: -22px; }
+  .ui-resizable-handle[aria-orientation="horizontal"]::before { inset-block: -22px; }
+}
+.ui-resizable-handle:focus-visible { background: var(--ring); outline: none; }
+.ui-resizable-handle[data-separator="active"] { background: transparent; outline: none; }
+.ui-resizable-handle[data-separator="active"]:not(.ui-resizable-handle--grip)::after { position: absolute; content: ""; inset: 0; border-inline-start: 1px dashed var(--primary); pointer-events: none; }
+@media (forced-colors: active) { .ui-resizable-handle:focus-visible { background: Highlight; forced-color-adjust: none; } }
+.ui-resizable-handle[aria-orientation="horizontal"][data-separator="active"]:not(.ui-resizable-handle--grip)::after { border-inline-start: 0; border-block-start: 1px dashed var(--primary); }
+

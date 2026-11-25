@@ -1,0 +1,94 @@
+/* Ghost UI Typeset: one owned, shadcn-aligned reading system for HTML/MDX. */
+
+.typeset {
+  --typeset-font-body: var(--font-sans);
+  --typeset-font-heading: var(--font-sans);
+  --typeset-font-mono: var(--font-mono);
+  --typeset-size: var(--font-size-base);
+  --typeset-leading: var(--leading-relaxed);
+  --typeset-flow: 1.25em;
+  color: var(--foreground);
+  font-family: var(--typeset-font-body);
+  font-size: var(--typeset-size);
+  line-height: var(--typeset-leading);
+}
+
+/* Spacing flows forward only. New streamed blocks never restyle earlier ones. */
+.typeset > * + * { margin-block-start: var(--typeset-flow); }
+.typeset :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--foreground);
+  font-family: var(--typeset-font-heading);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-tighter);
+  line-height: var(--leading-tight);
+}
+.typeset :where(h1) { font-size: clamp(2rem, 4vw, 3rem); }
+.typeset :where(h2) { font-size: clamp(1.4rem, 3vw, 2rem); }
+.typeset :where(h3) { font-size: var(--font-size-xl); }
+.typeset :where(h4) { font-size: var(--font-size-lg); }
+.typeset :where(h5, h6) { font-size: var(--font-size-base); }
+.typeset :where(p, ul, ol, blockquote, pre:not(.ui-syntax-code), table) { max-width: 72ch; }
+.typeset :where(ul, ol) { padding-inline-start: 1.25rem; }
+.typeset :where(li + li) { margin-block-start: 0.35em; }
+.typeset :where(a:not(.ui-link)) { color: var(--link); text-underline-offset: 3px; }
+.typeset :where(code, kbd, samp):not(:where(.ui-syntax-code *)) { font-family: var(--typeset-font-mono); font-size: calc(1em * var(--font-mono-scale)); }
+.typeset :where(code):not(:where(.ui-syntax-code *)) { font-size: var(--font-size-mono-inline); }
+.typeset :where(pre code, pre kbd, pre samp):not(:where(.ui-syntax-code *)) { font-size: inherit; }
+.typeset :where(:not(pre) > code):not(:where(.ui-syntax-code *)) {
+  padding: 0.12em 0.35em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+}
+.typeset :where(blockquote) {
+  margin-inline: 0;
+  padding: 0 1rem;
+  border-inline-start: 1px solid var(--ring);
+  color: var(--muted-foreground);
+}
+.typeset :where(table) { width: 100%; border-collapse: collapse; font-size: var(--font-size-base); }
+.typeset :where(th, td) {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+.typeset :where(th) { font-weight: var(--font-weight-regular); }
+.typeset :where(pre:not(.ui-syntax-code)) {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--secondary);
+}
+
+/* Components can opt out, including their complete subtree. */
+.typeset :where(.not-typeset, [data-not-typeset]) {
+  font-family: initial;
+  font-size: initial;
+  line-height: initial;
+}
+.typeset :where(.not-typeset, [data-not-typeset]) :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, table) {
+  max-width: none;
+}
+
+/* Wide tables stay real tables and scroll without changing the reading measure. */
+.typeset-scroll { max-width: 100%; overflow-x: auto; }
+.typeset-scroll :where(table) { min-width: 100%; }
+
+.typeset-docs :where(ul, ol):not(:where(.not-typeset *, [data-not-typeset] *)) { color: var(--muted-foreground); }
+
+.typeset-docs {
+  --typeset-size: var(--font-size-lg);
+  --typeset-leading: 1.7;
+  --typeset-flow: 1.35em;
+}
+.typeset-docs :where(h1, h2, h3, h4, h5, h6):not(:where(.not-typeset *, [data-not-typeset] *)) { font-weight: var(--font-weight-regular); }
+.typeset-docs :where(h1):not(:where(.not-typeset *, [data-not-typeset] *)) { font-size: max(var(--typeset-size), var(--font-size-2xl)); }
+.typeset-docs :where(h2):not(:where(.not-typeset *, [data-not-typeset] *)) { font-size: max(var(--typeset-size), calc((var(--font-size-xl) + var(--font-size-2xl)) / 2)); }
+.typeset-docs :where(h3):not(:where(.not-typeset *, [data-not-typeset] *)) { font-size: max(var(--typeset-size), var(--font-size-xl)); }
+.typeset-docs :where(h4):not(:where(.not-typeset *, [data-not-typeset] *)) { font-size: max(var(--typeset-size), calc((var(--font-size-lg) + var(--font-size-xl)) / 2)); }
+.typeset-docs :where(h5, h6):not(:where(.not-typeset *, [data-not-typeset] *)) { font-size: var(--typeset-size); }
+
+/* Semantic emphasis keeps its meaning without making ordinary prose bold. */
+.typeset :where(strong, b):not(:where(.not-typeset *, [data-not-typeset] *)) { font-weight: inherit; color: var(--foreground); }

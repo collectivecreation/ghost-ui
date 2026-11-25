@@ -1,0 +1,299 @@
+---
+title: "Emoji icon picker"
+lede: "Search and choose an emoji or icon for a task."
+crumb: "Emoji icon picker"
+description: "Search and choose an emoji or icon for a task."
+---
+
+import {
+  default as Demo,
+  DefaultDemo,
+  SimpleDemo,
+  SimpleCountDemo,
+  SimpleSizesDemo,
+  BasicDemo,
+  SearchDemo,
+  TabsDemo,
+  LabelsDemo,
+  FooterDemo,
+  SkinToneDemo,
+  CustomEmojiDemo,
+  CustomCategoryIconDemo,
+  LucideIconsDemo,
+  PhosphorIconsDemo,
+  TablerIconsDemo,
+  RemixIconsDemo,
+  HugeiconsDemo,
+  FullCatalogDemo,
+  ReverseDemo,
+  AccentHoverDemo,
+  AccentFooterDemo,
+  ControlledDemo,
+  KeepOpenDemo,
+  LoadingDemo,
+  ErrorDemo,
+  EmptyDemo,
+  DisabledDemo,
+  EmptyPreviewDemo,
+  NeutralFooterDemo
+} from "@web/demos/ui/emoji-icon-picker";
+
+import pickerCss from "@web/demos/ui/emoji-icon-picker.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { CodeBlock } from "@web/docs/CodeBlock";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/emoji-icon-picker.json";
+
+## Preview [#preview]
+
+<Preview serverRender sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="emoji-icon-picker-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="emoji-icon-picker-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use the complete picker when users need to find and preview an item. Use `Simple` for a short reaction row with **More** opening the complete picker. Use `Root` + `Panel` + `Grid` when the host already owns search, category navigation, or preview. Add optional regions one at a time; search, tabs, labels, preview, and tone control are separate parts.
+
+Selection uses `{ id, variantId? }`, not the displayed glyph. Keep that stable identity in the caller's document or message model. Pass caller-owned labels, categories, aliases, custom content, and policy through the catalog. A source Unicode `hexcode` is lookup metadata; it is not a CSS color. The preview uses a gradient by default when the item has a valid accent. Accent hover and browser color sampling are explicit options.
+
+Keep the trigger named, keep selection distinct from keyboard highlight, and expose loading/error/empty status when the caller supplies asynchronous data. Disabled items remain visible but cannot be selected. Custom images need meaningful item labels and a fallback path. Do not imply that a shortcode hint installs a keyboard shortcut.
+
+Preview defaults to the hovered item, then the selected item; hover never commits a selection. Its shortcode uses the canonical Kbd `subtle` variant at `sm` size. That compact key hint uses a darker secondary background than the footer's primary-subtle background.
+
+## Installation [#installation]
+
+<RegistryInstall item="emoji-icon-picker" />
+
+The typing recipe also imports Composer and Message. The picker recipe includes Drawer for its compact mobile presentation. Reaction recipes compose MessageToolbar, Toolbar, [`MessageActions`](/components/message-actions) and Avatar; the page popover recipe imports Popover. Install the owners used by the copied recipe. These task hosts stay outside the picker library.
+
+The styled view uses Ghost UI's existing Combobox, Tabs, Dropdown menu, Select, Button, Input, Popover, Drawer, Skeleton, and Kbd owners. The optional data, adapter, accent, and Lucide entries are separate; install only the entries the application imports. See the [library guide](/docs/emoji-icon-picker) for those imports.
+
+
+## Basic usage [#usage]
+
+<span id="default-complete" />
+
+The default component opens a complete picker in Popover on desktop and Drawer at widths of 639px or less. It keeps the active presentation for the open cycle. Keep the chosen stable ID in the caller's state. Set `mobilePresentation="popover"` when custom Popover render callbacks, state styles or positioning must remain anchored on mobile.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="emoji-icon-picker-basic-usage-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="emoji-icon-picker-basic-usage-2.css"><DefaultDemo /></Preview>
+
+<CodeBlock filename="emoji-icon-picker.tsx" code={"import { useState } from \"react\";\nimport { EmojiIconPicker } from \"@/components/ui/emoji-icon-picker\";\nimport type { EmojiIconSelection } from \"@/components/ui/emoji-icon-picker\";\n\nexport function PageIcon() {\n  const [value, setValue] = useState<EmojiIconSelection | null>(null);\n  return (\n    <EmojiIconPicker\n      value={value}\n      onValueChange={(next, item) =>\n        setValue(\n          item?.variantId ? { id: item.id, variantId: item.variantId } : next,\n        )\n      }\n      triggerProps={{ \"aria-label\": \"Change page icon\" }}\n    />\n  );\n}"} />
+
+## Structures [#structure]
+
+`EmojiIconPicker` composes `Root`, `Trigger`, and `Popup`. `Content` is the inline complete composition and can sit inside a caller-owned Popover, Dialog, or Drawer. Floating convenience parts reuse canonical Popover; inline Combobox owns search and grid navigation. `Simple` combines a reaction strip and popup. Lower-level parts share the same state and catalog.
+
+<Structure items={[{"id":"emoji-icon-picker-part-13","label":"EmojiIconPicker (popup convenience)","code":true},{"id":"emoji-icon-picker-part-10","label":"EmojiIconPicker.Root","code":true,"children":[{"id":"emoji-icon-picker-part-1","label":"EmojiIconPicker.Trigger (optional)","code":true},{"id":"emoji-icon-picker-part-9","label":"EmojiIconPicker.Popup","code":true,"children":[{"id":"emoji-icon-picker-part-8","label":"EmojiIconPicker.Panel","code":true,"children":[{"id":"emoji-icon-picker-part-3","label":"EmojiIconPicker.Search","code":true,"children":[{"id":"emoji-icon-picker-part-2","label":"EmojiIconPicker.SkinTone (optional)","code":true}]},{"id":"emoji-icon-picker-part-6","label":"EmojiIconPicker.Tabs (optional)","code":true,"children":[{"id":"emoji-icon-picker-part-5","label":"EmojiIconPicker.CategoryPanel","code":true,"children":[{"id":"emoji-icon-picker-part-4","label":"EmojiIconPicker.Grid","code":true}]}]},{"id":"emoji-icon-picker-part-7","label":"EmojiIconPicker.Preview (optional)","code":true}]}]}]},{"id":"emoji-icon-picker-part-11","label":"EmojiIconPicker.Content (inline composition)","code":true},{"id":"emoji-icon-picker-part-12","label":"EmojiIconPicker.Simple (reaction composition)","code":true}]} label="Emoji icon picker structure" />
+
+The default body orders Search with SkinTone, category Tabs, CategoryPanel with grouped Grid labels, then Preview. Set `searchPlacement="bottom"` to order the default body as Preview, Grid, Tabs, Search. Omit regions by composing only the parts the task needs. When Tabs are present, wrap `Grid` in `CategoryPanel`; tabs use the canonical Tabs owner. Use renderItem for a shared content renderer across the grid, trigger, and preview. Caller actions belong in supported trailing slots.
+
+## Examples [#examples]
+
+### Entry and popup control [#entry]
+
+#### Simple [#simple]
+
+<span id="simple-history" /><span id="drawer-reaction" />
+
+The message toolbar keeps `MessageActions` commands and caller-owned reactions together outside the bubble. Plain text can keep its valid delivery fact in a compact in-bubble `MessageMeta` tail; rich content uses footer metadata. Persistence is independent: see [Message](/components/message#footer-persistence). The caller owns selected state, counts and history; this picker only reports a selected item. See [Message's current toolbar composition](/components/message#footer-composition) for the combined example.
+
+More opens a headerless bottom Drawer with a hidden accessible title. The inline picker adds no second border. Search stays at the bottom. Selection closes the sheet and returns focus to More.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="emoji-icon-picker-simple-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="emoji-icon-picker-simple-3.css"><SimpleDemo /></Preview>
+
+#### Emoji icon picker grid [#basic-grid]
+
+Use only the selectable grid when search and navigation belong to the host.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="emoji-icon-picker-emoji-icon-picker-grid-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="emoji-icon-picker-emoji-icon-picker-grid-4.css"><BasicDemo /></Preview>
+
+#### Custom popover [#controlled]
+
+The page owns selection and the canonical Popover owns the overlay and arrow. Inline picker content adds no second surface. A pick replaces the page icon and closes the popover.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="emoji-icon-picker-custom-popover-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="emoji-icon-picker-custom-popover-5.css"><ControlledDemo /></Preview>
+
+#### Keep the popup open [#keep-open]
+
+Disable close-on-select for workflows that apply several items in one session.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="emoji-icon-picker-keep-the-popup-open-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="emoji-icon-picker-keep-the-popup-open-6.css"><KeepOpenDemo /></Preview>
+
+### Search and regions [#search-regions]
+
+#### Recent choices and count [#simple-count]
+
+The recent row stays in an anchored popover. More opens the complete picker in a wider popover on desktop and a bottom Drawer on mobile. Placement, metadata persistence and command visibility are shown on [Message](/components/message#footer-composition); keep caller-owned reaction state separate from picker selection.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="emoji-icon-picker-recent-choices-and-count-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="emoji-icon-picker-recent-choices-and-count-7.css"><SimpleCountDemo /></Preview>
+
+### Reaction metadata and edit [#floating-metadata]
+
+This preserved anchor points to the current owner examples: [Message footer composition](/components/message#footer-composition), [Message footer policy](/components/message#footer-actions), and [`MessageActions` commands](/components/message-actions#commands).
+
+#### Reaction target sizes [#reaction-sizes]
+
+Use `base` for 32px targets with 16px glyphs, `lg` for 40px targets with 20px glyphs, and `touch` for 44px targets with 22px glyphs. The complete picker content uses the same size so grid cells and glyphs stay in step.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="emoji-icon-picker-reaction-target-sizes-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="emoji-icon-picker-reaction-target-sizes-8.css"><SimpleSizesDemo /></Preview>
+
+#### Search [#search]
+
+<span id="typing" />
+
+Add search to the grid. Here the trigger sits at the left of the Composer action row, opposite Send, with equal target sizes. A pick appends the emoji to the draft, then returns focus to the input with the cursor at the end. Search accepts labels, aliases, shortcodes, tags, and Unicode lookup.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="emoji-icon-picker-search-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="emoji-icon-picker-search-9.css"><SearchDemo /></Preview>
+
+#### Category tabs [#tabs]
+
+Add the canonical Tabs navigation and its matching CategoryPanel.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="emoji-icon-picker-category-tabs-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="emoji-icon-picker-category-tabs-10.css"><TabsDemo /></Preview>
+
+#### Group labels [#labels]
+
+Show sentence-case group labels inside the grid.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="emoji-icon-picker-group-labels-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="emoji-icon-picker-group-labels-11.css"><LabelsDemo /></Preview>
+
+#### Preview footer [#footer]
+
+Preview the hovered item, then the picked item. With neither, show a short prompt. Hover does not change the page icon.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="emoji-icon-picker-preview-footer-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="emoji-icon-picker-preview-footer-12.css"><FooterDemo /></Preview>
+
+#### Skin tone [#skin-tone]
+
+<span id="mixed-tone" />
+
+Open the single SkinTone menu to choose one of six tone preferences. For a selected multi-person emoji, its nested Mixed tones menu exposes exact source variations. The stable base ID stays the same; the exact variant ID is saved. No combinations are synthesized.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="emoji-icon-picker-skin-tone-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="emoji-icon-picker-skin-tone-13.css"><SkinToneDemo /></Preview>
+
+#### Search below the results [#reverse]
+
+Move search to the bottom of the default body. When composing custom children, place Search where the host needs it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="emoji-icon-picker-search-below-the-results-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="emoji-icon-picker-search-below-the-results-14.css"><ReverseDemo /></Preview>
+
+### Catalogs and providers [#catalogs]
+
+#### Custom emoji [#custom-emoji]
+
+Use caller-owned image or GIF content with stable IDs, alt text, labels, and a renderer or fallback.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="emoji-icon-picker-custom-emoji-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="emoji-icon-picker-custom-emoji-15.css"><CustomEmojiDemo /></Preview>
+
+#### Custom category icons [#custom-category-icons]
+
+Supply view-only category icons while the category IDs and item data remain caller-owned.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="emoji-icon-picker-custom-category-icons-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="emoji-icon-picker-custom-category-icons-16.css"><CustomCategoryIconDemo /></Preview>
+
+#### Lucide icons [#lucide]
+
+Each provider example includes the shared Lucide Astroid alongside that provider’s own icons. Use static Lucide definitions. The creator sets stroke width in code. The color control in the search row changes the grid, preview, and applied page icon.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="emoji-icon-picker-lucide-icons-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="emoji-icon-picker-lucide-icons-17.css"><LucideIconsDemo /></Preview>
+
+#### Phosphor icons [#phosphor]
+
+Use actual Phosphor light-weight geometry with the same color control. Weight stays creator-owned.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="emoji-icon-picker-phosphor-icons-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="emoji-icon-picker-phosphor-icons-18.css"><PhosphorIconsDemo /></Preview>
+
+#### Tabler icons [#tabler]
+
+Use actual Tabler outline icons with creator-set stroke width.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="emoji-icon-picker-tabler-icons-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="emoji-icon-picker-tabler-icons-19.css"><TablerIconsDemo /></Preview>
+
+#### Remix icons [#remix]
+
+Use actual Remix Line icons. Filled variants require their own source icon; the picker does not simulate stroke width.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-20"].code} filename="emoji-icon-picker-remix-icons-20.jsx" cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="emoji-icon-picker-remix-icons-20.css"><RemixIconsDemo /></Preview>
+
+#### Hugeicons [#hugeicons]
+
+Use actual Hugeicons renderer and free Stroke Rounded data. Other source styles are not included in the free pack.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-21"].code} filename="emoji-icon-picker-hugeicons-21.jsx" cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="emoji-icon-picker-hugeicons-21.css"><HugeiconsDemo /></Preview>
+
+#### Full catalog [#full-catalog]
+
+Load the optional Unicode 17 data entry for 1,914 base records and 2,030 available variants. The full dataset is not part of the core or default styled entry.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-22"].sourcePath} assetsHref={DOC_EXAMPLES["preview-22"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-22"].code} filename="emoji-icon-picker-full-catalog-22.jsx" cssCode={DOC_EXAMPLES["preview-22"].css} cssFilename="emoji-icon-picker-full-catalog-22.css"><FullCatalogDemo /></Preview>
+
+### Appearance [#appearance]
+
+#### Accent hover [#accent-hover]
+
+Opt into per-item accent tint on hover. Explicit item accents take priority.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-23"].sourcePath} assetsHref={DOC_EXAMPLES["preview-23"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-23"].code} filename="emoji-icon-picker-accent-hover-23.jsx" cssCode={DOC_EXAMPLES["preview-23"].css} cssFilename="emoji-icon-picker-accent-hover-23.css"><AccentHoverDemo /></Preview>
+
+#### Accent footer [#accent-footer]
+
+Opt into an accent gradient in the preview footer. Theme text contrast remains owned by the component.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-24"].sourcePath} assetsHref={DOC_EXAMPLES["preview-24"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-24"].code} filename="emoji-icon-picker-accent-footer-24.jsx" cssCode={DOC_EXAMPLES["preview-24"].css} cssFilename="emoji-icon-picker-accent-footer-24.css"><AccentFooterDemo /></Preview>
+
+#### Neutral preview footer [#neutral-footer]
+
+Use a neutral footer when the default gradient is not part of the host's visual language.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-25"].sourcePath} assetsHref={DOC_EXAMPLES["preview-25"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-25"].code} filename="emoji-icon-picker-neutral-preview-footer-25.jsx" cssCode={DOC_EXAMPLES["preview-25"].css} cssFilename="emoji-icon-picker-neutral-preview-footer-25.css"><NeutralFooterDemo /></Preview>
+
+### Feedback and states [#states]
+
+#### Loading [#loading]
+
+Expose a pending status while the caller resolves the catalog.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-26"].sourcePath} assetsHref={DOC_EXAMPLES["preview-26"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-26"].code} filename="emoji-icon-picker-loading-26.jsx" cssCode={DOC_EXAMPLES["preview-26"].css} cssFilename="emoji-icon-picker-loading-26.css"><LoadingDemo /></Preview>
+
+#### Error and retry [#error]
+
+Show the error state and connect retry to the caller's loader.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-27"].sourcePath} assetsHref={DOC_EXAMPLES["preview-27"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-27"].code} filename="emoji-icon-picker-error-and-retry-27.jsx" cssCode={DOC_EXAMPLES["preview-27"].css} cssFilename="emoji-icon-picker-error-and-retry-27.css"><ErrorDemo /></Preview>
+
+#### Empty results [#empty]
+
+Give a no-match search a clear status message.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-28"].sourcePath} assetsHref={DOC_EXAMPLES["preview-28"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-28"].code} filename="emoji-icon-picker-empty-results-28.jsx" cssCode={DOC_EXAMPLES["preview-28"].css} cssFilename="emoji-icon-picker-empty-results-28.css"><EmptyDemo /></Preview>
+
+#### Empty selection preview [#preview-empty]
+
+Show the same smile-plus glyph as the empty trigger, with a short placeholder. Hovered items take priority; leaving the grid returns to the current selection or this empty state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-29"].sourcePath} assetsHref={DOC_EXAMPLES["preview-29"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-29"].code} filename="emoji-icon-picker-empty-selection-preview-29.jsx" cssCode={DOC_EXAMPLES["preview-29"].css} cssFilename="emoji-icon-picker-empty-selection-preview-29.css"><EmptyPreviewDemo /></Preview>
+
+#### Disabled [#disabled]
+
+Disable the trigger and items when the host task cannot accept a selection.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-30"].sourcePath} assetsHref={DOC_EXAMPLES["preview-30"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-30"].code} filename="emoji-icon-picker-disabled-30.jsx" cssCode={DOC_EXAMPLES["preview-30"].css} cssFilename="emoji-icon-picker-disabled-30.css"><DisabledDemo /></Preview>
+
+## API reference [#api]
+
+### Popup and composition [#api-composition]
+
+<ApiTable caption="Emoji Icon Picker composition" rows={[{"name":"EmojiIconPicker","type":"RootOptions + triggerProps + children","default":"complete popup body","description":"Convenience popup. Forwards its ref to the trigger button. Children replace the default body; triggerProps configures the trigger."},{"name":"Root","type":"EmojiIconPickerRootProps","description":"Owns per-instance catalog, value, query, category, tone, open state, Combobox integration, and appearance options."},{"name":"Trigger","type":"Popover.Trigger props + HTMLButtonElement ref","description":"Named trigger. Optional children replace the selected-content icon."},{"name":"Popup","type":"Popover.Popup props + positionerProps + HTMLDivElement ref","default":"side=bottom; align=center; sideOffset=8","description":"Desktop uses Popover portal, positioner, arrow and popup. At widths of 639px or less, it uses the canonical Drawer with a grip, accessible title and scrollable body. positionerProps apply in Popover presentation. Children replace the default body."},{"name":"Panel","type":"div props + HTMLDivElement ref","default":"surface=panel","description":"Surface can be panel or inline. Uses the actual Tabs.Root for category state."},{"name":"Content","type":"Root props + className + surface + children","default":"inline Root + Panel + complete body","description":"Inline composition. Children replace the default body."},{"name":"Simple","type":"Root props + presetIds + count + usage + order + onMore + surface + aria-label + className","default":"count=6; order=frequent; surface=panel; aria-label=Add reaction","description":"Reaction strip, More trigger, and complete popup. count is clamped to 1–24. presetIds replaces history/default candidates. order chooses recent or frequent usage ordering. usage is caller-owned; recordEmojiIconUsage returns updated data without persistence. onMore replaces the internal popup so the caller can open its own surface. Narrow rows scroll horizontally with a hidden scrollbar while More stays fixed. surface=inline uses the host surface; panel adds a background and border. More opens a 344px anchored Popover on desktop and the full Drawer on compact screens; the strip remains visible."}]} />
+
+### Regions [#api-regions]
+
+<ApiTable caption="Emoji Icon Picker parts" rows={[{"name":"Header","type":"React.Fragment","description":"Grouping fragment; it adds no wrapper or behavior."},{"name":"Search","type":"Combobox.Input props + HTMLInputElement ref + children","default":"placeholder=Search emoji or icons…","description":"Uses the canonical InputGroup and Input. Children occupy the trailing slot, commonly SkinTone."},{"name":"Tabs","type":"Tabs.List props + categoryIds + allLabel + renderLabel","default":"allLabel=All","description":"Uses Ghost Tabs. Omit categoryIds to show available categories. It returns no tabs when fewer than two categories exist."},{"name":"CategoryPanel","type":"children","description":"Use around Grid when Tabs are present. Lets actual Tabs.Panel own the active category."},{"name":"Grid","type":"div props + HTMLDivElement ref","default":"labels=false; stickyLabels=false","description":"Selectable Combobox grid. Supports empty/loading/error messages and onRetry. Pass native div props."},{"name":"Preview","type":"div props + HTMLDivElement ref + children","default":"source=hovered","description":"source accepts hovered, selected, or active. Hovered shows the pointer target and falls back to selection; when the pointer leaves, selection appears. If neither exists, the placeholder reads Pick an emoji or icon. Hovering does not commit selection. Children trail the item label and shortcode."},{"name":"SkinTone","type":"no props","description":"One canonical Dropdown Menu: six tone preferences plus a nested menu of exact mixed variations for the selected item."},{"name":"Variants","type":"no props","description":"Optional lower-level compatibility part using Select. Default examples use the unified SkinTone menu."}]} />
+
+### Root options and appearance [#api-options]
+
+<ApiTable caption="Emoji Icon Picker root options" rows={[{"name":"mobilePresentation","type":"\"drawer\" | \"popover\"","default":"\"drawer\"","description":"Full popups use Drawer at 639px and below and retain that presentation until close. Use popover for anchored custom render/state-style or positioner composition."},{"name":"size","type":"\"base\" | \"lg\" | \"touch\"","default":"\"base\"","description":"Sets 32px, 40px, or 44px reaction targets and 16px, 20px, or 22px glyphs for Simple and complete grid content."},{"name":"items / catalog / categories","type":"readonly EmojiIconItem[] / EmojiIconCatalog / readonly EmojiIconCategory[]","description":"Provide an immutable catalog or caller data. Categories accept stable {id,label} records; item category IDs remain stable. Defaults are the small built-in set when neither items nor catalog is supplied."},{"name":"value / defaultValue","type":"EmojiIconSelection | null","description":"Controlled or initial selection identity: {id, variantId?}. Selection is not the displayed glyph."},{"name":"onValueChange","type":"(value, resolvedItem) => void","description":"Reports selection identity and resolved content, or null when cleared."},{"name":"query / defaultQuery / onQueryChange","type":"string / string / (query) => void","default":"empty query","description":"Controlled or initial search text and change callback."},{"name":"category / defaultCategory / onCategoryChange","type":"string | null / string | null / (category) => void","default":"null","description":"Controlled or initial category ID. Changing category clears the query."},{"name":"tone / defaultTone / onToneChange","type":"EmojiIconTone / EmojiIconTone / (tone) => void","default":"0","description":"Controlled or initial tone from 0 through 5. The base identity remains stable."},{"name":"open / defaultOpen / onOpenChange","type":"boolean / boolean / (open) => void","default":"false for popup; inline forces open","description":"Controlled or initial popup state and callback."},{"name":"inline / closeOnSelect / disabled","type":"boolean / boolean / boolean","default":"false / true / false","description":"Inline content keeps Root open. closeOnSelect defaults to true. Disabled state blocks selection."},{"name":"columns / virtualized","type":"number / boolean","default":"responsive 8 fine pointer, 6 coarse pointer / false","description":"Column count is clamped to a positive integer. Virtualize large datasets when needed."},{"name":"status","type":"ready | loading | error","default":"ready","description":"Non-ready status suppresses results and lets Grid announce the corresponding message."},{"name":"filter / score","type":"(item) => boolean / (item, query) => number","description":"Filter catalog membership and add a search-ranking boost. Caller owns version, flag, and product policy."},{"name":"renderItem","type":"(resolvedItem, defaultContent) => ReactNode","description":"Shared renderer for native emoji assets, images, and icons across the grid, trigger and preview."},{"name":"renderIcon","type":"(content, resolvedItem) => ReactNode","description":"Renders icon content. Emoji and image content have built-in renderers; unknown icon content has a label fallback."},{"name":"categoryIcons","type":"Readonly<Record<string, ReactNode>>","description":"Optional visual category labels in tabs; category IDs and metadata stay caller-owned."},{"name":"hoverStyle / previewStyle","type":"neutral | accent / neutral | gradient","default":"neutral / gradient","description":"Hover accent is optional; preview gradient is the default. Validated item accent takes priority over optional detection."},{"name":"detectAccents","type":"boolean","default":"false","description":"Opt into sampling supported emoji/image content when metadata has no valid accent. Failure returns no accent and does not block readiness."},{"name":"searchPlacement","type":"top | bottom","default":"top","description":"Orders the default body. bottom is Preview, Grid, Tabs, Search. Custom children keep caller-defined DOM order."},{"name":"triggerProps","type":"Trigger props","description":"Available on the convenience popup to set trigger attributes and content."}]} />
+
+`EmojiIconItem` carries stable `id`, `label`, discriminated `content`, optional primary and additional category membership, keywords, shortcodes, accent, exact variants, metadata, and disabled state. See the [library guide](/docs/emoji-icon-picker) for catalog functions, adapters, full data, loading, and rendering providers. `EmojiPicker` is a compatibility export; use `EmojiIconPicker` for new code.
+
+`useEmojiIconPickerContext` is exported with the styled components. Use it inside `Root` when a custom part needs the current selection or state setters. Create independent headless state with `useEmojiIconPicker` from the React entry.

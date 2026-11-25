@@ -1,0 +1,8 @@
+import { ArrowUpRight, FileText, Image as ImageIcon, Link2 } from "lucide-react";
+import "./preview-card-example.css"
+
+function ResearchBriefSource() {
+  return <div className="four-preview-card-destination"><div className="four-preview-card-source-heading"><span className="four-preview-card-source-icon" aria-hidden="true"><FileText size={16} /></span><div className="four-preview-card-source-title-wrap"><strong>Setup friction study</strong><span className="ui-hint">Interview synthesis</span></div></div><p>Teams need to keep project context close to the work. Twelve product teams described repeated setup friction when decisions and research were separated from delivery.</p><blockquote>“I wanted a useful first result before connecting everything.”</blockquote><span className="ui-hint">12 interviews · research.example.com</span></div>;
+}
+
+export default function Example() { return <ResearchBriefSource /> }

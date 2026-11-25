@@ -1,0 +1,137 @@
+.gosh-logo {display:inline-flex; align-items:center; gap:9px; font-family:var(--font-sans); font-weight:400; letter-spacing:normal;}
+.gosh-logo-ui {font-weight:400; color:var(--muted-foreground);}
+.brand-hello.ui-button {overflow:visible;background:none; padding:8px; height:auto; width:auto; border:0; border-radius:24px; flex:none;}
+.brand-hello.ui-button:not(:disabled):not([data-disabled]):hover {background:none;}
+.brand-hello:focus-visible {outline:var(--focus-border-width) solid var(--ring);outline-offset:var(--focus-outline-offset);}
+.brand-hello.ui-button {transition:transform 140ms cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent;}
+.brand-hello.ui-button:active {transform:scale(.98);}
+.brand-page {max-width:1200px;margin-inline:auto;padding-bottom:72px;}
+.brand-download:focus-visible {outline:var(--focus-border-width) solid var(--ring);outline-offset:var(--focus-outline-offset);border-radius:3px;}
+.brand-hero {display:flex;align-items:center;justify-content:space-between;gap:48px;padding:72px 0 80px;}
+.brand-hero h1 {font-size:clamp(40px,5.5vw,76px);line-height:1.06;letter-spacing:-.055em;font-weight:400;margin:16px 0 24px;max-width:800px;}
+.brand-hero p {font-size:20px;line-height:1.5;color:var(--muted-foreground);max-width:640px;margin:0;}
+.brand-eyebrow {display:block;font-size:12px;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-foreground);}
+.brand-section {padding-block:52px;border-top:1px solid var(--border);scroll-margin-top:32px;}
+.brand-section h2 {font-size:32px;line-height:1.2;letter-spacing:-.035em;font-weight:400;margin:0 0 20px;}
+.brand-section h3 {font-size:20px;line-height:1.3;font-weight:400;margin:12px 0;}
+.brand-section p {color:var(--muted-foreground);font-size:16px;line-height:1.65;max-width:780px;}
+.brand-section a:not(.ui-button):not(.ui-link) {color:var(--foreground);text-underline-offset:4px;}
+.brand-principles,.brand-signatures {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px;}
+.brand-signature {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:28px;min-height:180px;}
+.brand-signature .gosh-logo {font-size:36px;}
+.brand-type-sample {font-size:clamp(32px,4vw,54px);line-height:1.25;letter-spacing:-.035em;margin:30px 0;}
+.brand-palette {display:flex;flex-wrap:wrap;gap:18px;margin:28px 0;}
+.brand-swatch {width:98px;flex:none;}
+.brand-swatch > .brand-color-sample {height:64px;display:block;border:1px solid var(--border);border-radius:10px;}
+.brand-swatch small {font-size:12px;display:block;margin-top:8px;color:var(--muted-foreground);}
+.brand-cast {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:32px 0;}
+.brand-character-tile {display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center;}
+.brand-character-tile .brand-stage {height:176px;display:flex;align-items:center;justify-content:center;}
+.brand-character-tile h3 {font-size:21px;margin:18px 0 8px;}
+.brand-character-tile p {font-size:14px;line-height:1.5;margin:0;max-width:190px;}
+.brand-expression-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 24px;margin:32px 0;}
+.brand-expression {display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-width:0;}
+.brand-expression span:not(.brand-mascot) {font-size:15px;font-weight:400;}
+.brand-expression p {font-size:13px;line-height:1.5;margin:0;}
+.brand-variant-controls {display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-block:24px;}
+.brand-variant-controls label {display:flex;align-items:center;gap:10px;font-size:14px;}
+.brand-legend.ui-banner {margin:32px 0;max-width:760px;padding:var(--space-4);background:transparent;scroll-margin-top:var(--space-16);}
+.brand-legend .ui-banner__content {grid-template-columns:32px minmax(0,1fr);gap:var(--space-4);}
+.brand-legend .ui-banner__icon {width:32px;height:32px;margin-top:0;}
+.brand-legend .brand-mascot {max-width:32px;max-height:32px;}
+.brand-legend .ui-banner__icon svg {width:32px;height:32px;}
+.brand-legend .ui-banner__description {font-size:var(--font-size-base);line-height:var(--leading-copy);}
+.brand-legend .brand-mascot [data-brand-part$="-eye"] {stroke-width:6;}
+.brand-legend .brand-mascot [data-brand-part="body"] {stroke-width:3.75;}
+.brand-legend .ui-banner__description > :first-child {margin-top:0;}
+.brand-legend .ui-banner__description > :last-child {margin-bottom:0;}
+.brand-legend .ui-banner__description > p {margin-block:0;}
+.brand-legend .ui-banner__description > p + p {margin-block-start:var(--space-2);}
+.brand-asset-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:28px 0;}
+.brand-asset-card {min-width:0;}
+.brand-asset-card > .brand-asset-art {padding:0;}
+.brand-asset-art img {display:block;width:100%;height:auto;}
+.brand-asset-card .ui-layer-card__secondary {min-height:0;align-items:center;}
+.brand-asset-card h3 {margin:0;font-size:16px;line-height:1.4;font-weight:400;color:var(--foreground);}
+.website-guide-article .brand-asset-card .ui-layer-card__secondary h3 {margin:0;font-size:16px;line-height:1.4;}
+.brand-asset-downloads {display:flex;gap:8px;flex-wrap:wrap;}
+.website-guide-article .brand-parked-emotions {gap:0;}
+.website-guide-article .brand-parked-emotions > h3 {margin:24px 0 6px;}
+.brand-parked-emotions > h3 > button {display:inline-flex;align-items:center;gap:8px;padding:0;font:inherit;text-align:left;}
+.website-guide-article .brand-parked-emotions > p {margin:0 0 16px;}
+.brand-download-table {margin-top:24px;}
+.brand-download-table :is(th,td) {vertical-align:top;padding-block:16px;}
+.brand-download-table .brand-download-name {font-size:16px;font-weight:400;color:var(--foreground);white-space:normal;}
+.brand-download-name small {display:block;color:var(--muted-foreground);font-size:14px;line-height:1.5;margin-top:4px;}
+.brand-download-actions {display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;}
+@media(max-width:650px){
+.brand-download-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.brand-download-table tbody > tr {display:grid;grid-template-columns:minmax(0,1fr);width:100%;border-bottom:1px solid var(--border);}
+.brand-download-table tbody :is(th.ui-table__head,td.ui-table__cell) {width:100%;min-width:0;border-bottom:0;padding:0 0 16px;}
+.brand-download-table tbody .brand-download-name {padding:16px 0 8px;}
+.brand-download-actions {flex-direction:column;align-items:stretch;}
+.brand-download-actions > .ui-button {width:100%;justify-content:center;}
+.brand-download-actions > .ui-button-group {width:100%;}
+.brand-download-actions > .ui-button-group > a {flex:1;justify-content:center;}
+}
+.brand-download {font-size:14px;white-space:nowrap;}
+.brand-night-preview {--foreground:#F4F4F5;--muted-foreground:#C6C9D2;--ring:#F4F4F5;background:#11141C;color:#F4F4F5;border-radius:18px;display:flex;align-items:center;gap:48px;padding:40px;margin-top:28px;}
+.brand-night-preview p {color:#C6C9D2;}
+.brand-night-preview .brand-night-only {display:inline;}
+.brand-night-preview .brand-face {color:#201E25;}
+@media(max-width:1000px){.brand-cast{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}.brand-character-tile .brand-stage{height:142px;}.brand-signatures,.brand-principles{gap:24px;}.brand-hero{gap:24px;}}
+@media(max-width:650px){.brand-page{padding-bottom:40px;}.brand-hero{padding:40px 0;gap:20px;align-items:flex-start;flex-direction:column;}.brand-hero .brand-hello{align-self:center;}.brand-hero p{font-size:18px;}.brand-section{padding-block:36px;}.brand-section h2{font-size:28px;}.brand-principles,.brand-signatures{grid-template-columns:1fr;gap:24px;}.brand-signature{min-height:130px;}.brand-cast{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px;}.brand-expression-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 18px;}.brand-asset-grid{grid-template-columns:1fr;}.brand-night-preview{flex-direction:column;gap:24px;padding:24px;}}
+
+.brand-home-link {padding:6px;margin:-6px;border-radius:8px;}
+.brand-home-link:hover {background:transparent;}
+.brand-home-link:hover .gosh-logo-ui {color:var(--foreground);}
+.brand-home-link:focus-visible {outline:var(--focus-border-width) solid var(--ring);outline-offset:var(--focus-outline-offset);}
+
+@media(prefers-reduced-motion:reduce){.brand-hello.ui-button{transition:none;}.brand-hello.ui-button:active{transform:none;}}
+
+/* Keep the family calm inside the narrower guide article. */
+.website-guide.brand-page {max-width:none;padding:calc(var(--website-content-start) - var(--website-header-height)) calc(var(--website-sidebar-offset) + var(--website-page-gutter)) 64px var(--website-page-gutter);}
+.website-guide.brand-page :is(h1,h2,h3,h4,strong,b,nav,a,.brand-eyebrow,.brand-expression span) {font-weight:400;}
+.brand-page .brand-hero {padding:0 0 48px;align-items:flex-start;}
+@media (min-width: 960px) {
+  .site-v2[data-sidebar-open="true"] .brand-page .brand-hero .brand-eyebrow {line-height:var(--space-8);}
+}
+.brand-page .brand-hero h1 {font-size:clamp(36px,4.5vw,56px);line-height:1.1;letter-spacing:-.04em;font-weight:400;}
+.brand-page .brand-hero p {font-size:18px;}
+.brand-page .brand-section {padding-block:24px;border-top:1px solid var(--border);scroll-margin-top:88px;}
+.brand-page .brand-section h2 {font-size:24px;line-height:1.25;letter-spacing:-.025em;font-weight:400;margin:0 0 16px;}
+.brand-page .brand-section h3 {font-size:18px;font-weight:400;}
+.brand-page .brand-cast {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;margin:24px 0;}
+.brand-page .brand-character-tile .brand-stage {height:156px;}
+.brand-page .brand-expression-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px;margin:24px 0;}
+.brand-page-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 24px;}
+.brand-gesture-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:20px 0 4px;}
+.brand-gesture-card {min-width:0;}
+.brand-gesture-card .ui-layer-card__primary {align-items:center;justify-content:center;min-height:144px;}
+.brand-gesture-card .ui-layer-card__secondary {flex:1;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:8px;padding:12px 0 4px;}
+.brand-gesture-name {font-size:15px;color:var(--foreground);}
+.brand-gesture-action {width:100%;justify-content:center;text-align:center;}
+.brand-gesture-card .brand-mascot {width:104px;height:104px;}
+.brand-gesture.is-playing.brand-gesture--hello .brand-svg-drawing {animation:brand-gesture-hello 800ms cubic-bezier(.22,1,.36,1) both;}
+.brand-gesture.is-playing.brand-gesture--glint .brand-svg-drawing {animation:brand-gesture-glint 700ms cubic-bezier(.22,1,.36,1) both;}
+.brand-gesture.is-playing.brand-gesture--lift .brand-svg-drawing {animation:brand-gesture-lift 900ms cubic-bezier(.22,1,.36,1) both;}
+.brand-gesture.is-playing.brand-gesture--bow .brand-svg-drawing {animation:brand-gesture-bow 800ms cubic-bezier(.22,1,.36,1) both;}
+.brand-gesture.is-playing.brand-gesture--tip .brand-svg-drawing {animation:brand-gesture-tip 800ms cubic-bezier(.22,1,.36,1) both;}
+.brand-night-preview {padding:24px;gap:24px;}
+@keyframes brand-gesture-hello {0%,100%{transform:translateY(0)}18%{transform:translateY(2px) scale(.98,1.02)}52%{transform:translateY(-8px) scale(1.01,.99)}76%{transform:translateY(1px)}}
+@keyframes brand-gesture-glint {0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-9deg) translateY(-2px)}55%{transform:rotate(9deg) translateY(-4px)}80%{transform:rotate(-2deg)}}
+@keyframes brand-gesture-lift {0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(2px) scale(1.02,.98)}58%{transform:translateY(-7px) scale(.98,1.04)}82%{transform:translateY(1px) scale(1.01,.99)}}
+@keyframes brand-gesture-bow {0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-2deg) translateY(1px)}58%{transform:rotate(8deg) translateY(3px)}82%{transform:rotate(-1deg)}}
+@keyframes brand-gesture-tip {0%,100%{transform:rotate(0) translateX(0)}20%{transform:rotate(-2deg) translateX(1px)}58%{transform:rotate(8deg) translateX(2px)}82%{transform:rotate(-1deg)}}
+@media(prefers-reduced-motion:reduce){.brand-gesture.is-playing .brand-svg-drawing{animation:none!important;}}
+.brand-gesture.is-playing .brand-svg-drawing {animation-play-state:paused;}
+.brand-gesture.is-playing[data-moving="true"] .brand-svg-drawing {animation-play-state:running;}
+.brand-thumbnail-capture {display:grid;grid-template-columns:repeat(2,500px);gap:24px;align-content:start;justify-content:center;min-width:1048px;min-height:100vh;padding:0;background:var(--background);color:var(--foreground);color-scheme:light;}
+.brand-thumbnail-capture[data-theme="dark"] {color-scheme:dark;}
+.brand-thumbnail-cell {display:grid;width:500px;height:630px;place-items:center;overflow:hidden;background:var(--background);color:var(--foreground);}
+.brand-thumbnail-fit {display:grid;width:500px;height:630px;place-items:center;overflow:hidden;}
+.brand-thumbnail-content {display:flex;flex-direction:column;align-items:center;width:436px;height:max-content;transform:scale(var(--brand-thumbnail-scale));transform-origin:center;}
+.brand-thumbnail-capture[data-capture-layout="social"] .brand-thumbnail-content > * {max-width:100%;max-height:100%;flex-shrink:0;}
+@media(max-width:800px){.brand-gesture-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:959px){.website-guide.brand-page{padding-inline:var(--website-page-gutter);}}
+@media(max-width:650px){.website-guide.brand-page{padding-block-end:40px;}.brand-page .brand-cast{grid-template-columns:repeat(2,minmax(0,1fr));}.brand-page .brand-expression-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.brand-gesture-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}

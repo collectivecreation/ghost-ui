@@ -1,0 +1,16 @@
+.audio-example { width: 432px; max-width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 8px; color: var(--foreground); }
+.audio-example--thumbnail { width: 312px; }
+.audio-example--stack { gap: 16px; align-items: stretch; }
+.audio-example__caption { margin: 0; color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
+.audio-example__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; }
+.audio-example__controls > .ui-audio-player__seek { flex: 1 1 80px; min-width: 24px; }
+.audio-example__message { margin: 0; font-size: 14px; line-height: 20px; }
+.audio-example__message > span { color: var(--muted-foreground); }
+
+.audio-example--recorder { width: 400px; }
+.audio-example--recorder.audio-example--thumbnail { width: 280px; }
+
+.audio-example__heading { display: grid; gap: var(--space-1); }
+.audio-example__heading strong { font-size: var(--font-size-lg); font-weight: var(--font-weight-regular); }
+.audio-example__heading > span { color: var(--muted-foreground); font-size: var(--font-size-sm); }
+.audio-example__compare { display: flex; align-items: center; justify-content: space-between; }

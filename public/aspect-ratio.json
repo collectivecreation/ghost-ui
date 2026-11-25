@@ -1,0 +1,26 @@
+{
+  "name": "aspect-ratio",
+  "type": "registry:ui",
+  "title": "AspectRatio",
+  "description": "Reserve media geometry with a native CSS ratio.",
+  "registryDependencies": [
+    "ghost-tokens",
+    "foundation"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/aspect-ratio.tsx",
+      "type": "registry:ui",
+      "target": "@ui/aspect-ratio.tsx",
+      "content": "import \"./foundation.css\";\nimport * as React from 'react'\nimport './aspect-ratio.css'\n\nexport type AspectRatioFit = 'cover' | 'contain' | 'fill' | 'none' | 'scale-down'\n\nexport type AspectRatioProps = React.ComponentPropsWithoutRef<'div'> & {\n  ratio?: number\n  /** Native object-fit for direct image, video and canvas children. @default 'cover' */\n  fit?: AspectRatioFit\n}\nexport const AspectRatio = React.forwardRef<HTMLDivElement, AspectRatioProps>(function AspectRatio({ ratio = 16 / 9, fit = 'cover', className, style, ...props }, ref) {\n  const safeRatio = Number.isFinite(ratio) && ratio > 0 ? ratio : 16 / 9\n  return <div {...props} ref={ref} data-fit={fit} style={{aspectRatio:String(safeRatio),...style}} className={`ui-aspect-ratio${className ? ' ' + className : ''}`} />\n})\nexport default AspectRatio\n"
+    },
+    {
+      "path": "src/components/ui/aspect-ratio.css",
+      "type": "registry:ui",
+      "target": "@ui/aspect-ratio.css",
+      "content": ".ui-aspect-ratio{position:relative;box-sizing:border-box;width:100%;overflow:hidden;padding:2px}\n.ui-aspect-ratio:is(:hover,:focus-visible){outline:var(--focus-border-width) solid var(--ring);outline-offset:calc(-1 * var(--focus-border-width))}\n.ui-aspect-ratio>:is(img,video,canvas,svg,iframe){position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);border-radius:inherit}\n.ui-aspect-ratio.ui-radius-inset>:is(img,video,canvas,svg,iframe){border-radius:max(0px,calc(var(--ui-radius-inner) - 2px))}\n.ui-aspect-ratio>:is(img,video,canvas){object-fit:cover}\n.ui-aspect-ratio[data-fit=contain]>:is(img,video,canvas){object-fit:contain}\n.ui-aspect-ratio[data-fit=fill]>:is(img,video,canvas){object-fit:fill}\n.ui-aspect-ratio[data-fit=none]>:is(img,video,canvas){object-fit:none}\n.ui-aspect-ratio[data-fit=scale-down]>:is(img,video,canvas){object-fit:scale-down}\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

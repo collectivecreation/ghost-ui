@@ -1,0 +1,20 @@
+// apps/web/src/demos/ui/date-picker-variants.tsx
+import * as React from "react";
+import { DatePicker as DatePicker2 } from "@/components/ui/date-picker";
+import { TimeInput } from "@/components/ui/time-input";
+
+// apps/web/src/demos/ui/date-picker-presets.tsx
+import { DatePicker } from "@/components/ui/date-picker";
+
+// apps/web/src/demos/ui/date-picker-variants.tsx
+function DatePickerRangeTimeDemo() {
+  const [startTime, setStartTime] = React.useState("09:00");
+  const [endTime, setEndTime] = React.useState("17:00");
+  return <DatePicker2 mode="range" name="event-period" defaultValue={{ start: "2026-10-21", end: "2026-11-05" }} footer={<div style={{ display: "flex", gap: 16 }}>
+    <TimeInput style={{ flex: 1, minWidth: 0 }} label="Start time" name="event-start-time" value={startTime} onValueChange={setStartTime} minuteStep={5} />
+    <TimeInput style={{ flex: 1, minWidth: 0 }} label="End time" name="event-end-time" value={endTime} onValueChange={setEndTime} minuteStep={5} />
+  </div>} />;
+}
+export {
+  DatePickerRangeTimeDemo as default
+};

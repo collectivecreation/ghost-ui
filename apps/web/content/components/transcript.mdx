@@ -1,0 +1,121 @@
+---
+title: "Transcript"
+lede: "Read caller-supplied speech with optional speaker and timing."
+crumb: "Transcript"
+description: "Read caller-supplied speech with optional speaker and timing."
+---
+
+import { ConversationTranscriptExample, LiveDraftExample, PlainTranscriptExample, TranscriptPreview, TranscriptThumbnail, TranscriptTimedSeekingExample, ReadAloudExample } from "@web/demos/ui/transcript";
+import { TranscriptPartsExample } from "@web/demos/ui/ai-examples";
+import { LiveVoiceExample, FocusVoiceExample, CompactVoiceExample } from "@web/demos/ui/live-voice";
+import liveCss from "@web/demos/ui/voice-compositions.css?raw";
+
+import { TimedAudioTranscriptExample } from "@web/demos/ui/voice-message";
+import voiceMessageSource from "@web/demos/ui/voice-message.tsx?raw";
+import source from "@web/demos/ui/transcript.tsx?raw";
+import css from "@/components/ui/transcript.css?raw";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/transcript.json";
+
+## Preview [#preview]
+
+The meeting transcript shows the active turn at a supplied playback time.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="transcript-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="transcript-preview-1.css"><TranscriptPreview /></Preview>
+
+
+## Design guidance [#design-guidance]
+
+Keep recognition, audio playback, persistence, and transcript updates in the application. Transcript preserves the supplied segment order and IDs; it does not infer speaker identity, word timing, or finality. Only valid supplied intervals become seek controls. Partial speech has a trailing ellipsis by default. Keep capture and playback errors in the caller's composition. The shared `--text-highlight` theme role controls the rounded speech highlight for either speaker.
+
+## Installation [#installation]
+
+Transcript uses the canonical Ghost Button for seek controls and `MessageSender` for string speaker names. To show an agent or custom artwork, supply a `MessageSender` element as `speaker`; custom React content remains caller-owned.
+
+<RegistryInstall item="transcript" />
+
+
+
+## Basic usage [#basic-usage]
+
+Use untimed segments when the source has no alignment data. Text is rendered as React text, with whitespace preserved.
+
+<CodeBlock code={"import { Transcript } from \"@/components/ui/transcript\";\n\nconst segments = [\n  {\n    id: \"answer\",\n    speaker: \"Rina\",\n    text: \"The rollout remains on hold until staging confirms the retry fix.\",\n  },\n];\n\nexport function TranscriptExample() {\n  return (\n    <Transcript segments={segments} aria-label=\"Voice message transcript\" />\n  );\n}"} language="tsx" />
+
+## Structures [#structures]
+
+The convenience `Transcript` component and its `Root`, `Segment`, `Speaker`, `Time`, `Text`, and `Words` parts share the same exported owners. Parts accept native attributes and forward their refs. When composing parts directly, provide each segment and word's stable caller ID.
+
+<Structure label="Transcript parts" items={[{id:"root",label:"Transcript.Root",code:true,children:[{id:"segment",label:"Transcript.Segment",code:true,children:[{id:"speaker",label:"Transcript.Speaker",code:true},{id:"time",label:"Transcript.Time",code:true},{id:"text",label:"Transcript.Text",code:true},{id:"words",label:"Transcript.Words",code:true}]}]}]} />
+
+## Examples [#examples]
+
+Start with plain and timed parts, then partial speech and caller-owned playback or conversation compositions.
+
+### Plain transcript [#plain]
+
+Keep short message transcripts inside the existing Message body without another card surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="transcript-plain-transcript-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="transcript-plain-transcript-2.css"><PlainTranscriptExample /></Preview>
+
+### Explicit parts [#parts]
+
+Use the same Root, Segment, Speaker, Time, Text, and Words owners when a custom layout needs direct control over transcript markup. The caller supplies segment identity, timing, and seeking state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="transcript-explicit-parts-3.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="transcript-explicit-parts-3.css"><TranscriptPartsExample /></Preview>
+
+### Timed speech [#timed]
+
+Use `variant="timed"` for turns with valid start and end times. A valid current time highlights the containing segment. The current word or phrase receives a rounded pastel text highlight; speaker names align with the speech after the fixed timestamp gutter. Long phrases wrap in the same left-aligned text flow.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="transcript-timed-speech-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="transcript-timed-speech-4.css"><TranscriptTimedSeekingExample /></Preview>
+
+### Live draft and interruption [#states]
+
+Keep finalized speech in `text` and the unfinished tail in `draftText`. Mark the segment `partial` to highlight the unfinished tail, show trailing dots, and show one Draft label. This treatment applies to both human and agent speech without an extra variant. Mark caller-truncated text `interrupted` to show one interruption label; a final segment has no extra status label.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="transcript-live-draft-and-interruption-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="transcript-live-draft-and-interruption-5.css"><LiveDraftExample /></Preview>
+
+### Conversation composition [#conversation]
+
+Use Message scroller for chronological conversation reading and Transcript for the supplied speech content. Each owner keeps its own job.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="transcript-conversation-composition-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="transcript-conversation-composition-6.css"><ConversationTranscriptExample /></Preview>
+
+<span id="live-speech"></span>
+
+### Focus captions [#focus-captions]
+
+The same Transcript highlight follows the active speech in this focused voice layout. The caller supplies the recognition and playback events.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="transcript-focus-captions-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="transcript-focus-captions-7.css"><FocusVoiceExample /></Preview>
+
+### Call bar [#compact-call]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="transcript-call-bar-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="transcript-call-bar-8.css"><CompactVoiceExample /></Preview>
+
+<span id="read-earlier-turns"></span>
+
+### Recorded speech [#recorded-speech]
+
+This audio sample matches the supplied text and shares Audio player's actual media clock. Only whole-turn timing is supplied.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="transcript-recorded-speech-9.css" code={DOC_EXAMPLES["preview-9"].code} filename="transcript-recorded-speech-9.jsx"><TimedAudioTranscriptExample /></Preview>
+
+### Read aloud [#read-aloud]
+
+Read an existing response with the browser’s speech synthesis. The caller starts and stops playback and uses speech boundary events to highlight the current word. Browsers that do not report boundaries keep the full response highlighted while speaking. Available voices and speech support depend on the browser; Transcript does not generate audio.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="transcript-read-aloud-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="transcript-read-aloud-10.css"><ReadAloudExample /></Preview>
+
+For the live call composition, see [Voice indicator](/components/voice-indicator#live-voice).
+
+
+## API reference [#api]
+
+<ApiTable caption="Transcript.Root" rows={[{name:"segments",type:"readonly TranscriptSegmentData[]",default:"[]",description:"Ordered caller-supplied transcript segments."},{name:"variant",type:"'plain' | 'timed' | 'captions'",default:"'plain'",description:"Plain has no frame; timed and captions show valid timestamps and supplied word controls."},{name:"currentTime",type:"number",description:"Current caller-owned playback time in seconds. Finite nonnegative values can highlight valid intervals."},{name:"activeSegmentId",type:"string",description:"Explicit caller-owned active segment ID for an untimed live turn or valid timed segment."},{name:"onSeek",type:"(seconds, segment) => void",description:"Called by valid timestamp and word Buttons. Transcript does not control media."},{name:"emptyFallback",type:"React.ReactNode",default:"'No transcript available.'",description:"Caller-replaceable empty content."},{name:"children",type:"React.ReactNode",description:"Optional caller composition when using the Root part."}]} />
+
+`TranscriptSegmentData` contains `id`, stable `text`, optional `draftText`, optional `speaker`, optional `start`/`end`, optional `status` (`partial`, `final`, or `interrupted`), and optional word intervals. `TranscriptWordData` contains stable `id`, exact `text`, `start`, and `end`; include any required spaces or punctuation in each word's text. Valid intervals have finite nonnegative starts and a finite end greater than the start. A valid segment start can be sought even when its end is not yet known; it cannot be highlighted as current without a complete interval. The explicit `activeSegmentId` can mark an untimed live segment current. Invalid intervals remain ordinary text and cannot be sought or highlighted. Time zero is valid. The component accepts native div attributes and forwards its ref; all parts have their matching native element attributes and refs. Root provides variant, current time, active ID, and seek behavior to manually composed Segment parts. No audio element, SDK, transport, inference, per-word live announcement, or scrolling behavior is owned here.

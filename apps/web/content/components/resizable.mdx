@@ -1,0 +1,117 @@
+---
+title: "Resizable"
+lede: "Let people resize the space shared by related panels."
+crumb: "Resizable"
+description: "Let people resize the space shared by related panels."
+---
+
+import Demo, { Horizontal, Vertical, Nested, PlainHandle, Collapsible, Narrow } from "@web/demos/ui/resizable";
+import source from "@web/demos/ui/resizable.tsx?raw";
+import css from "@/components/ui/resizable.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/resizable.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-1"].code} filename="resizable-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="resizable-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#guidance]
+
+Use resizable panels when people benefit from changing the space between persistent work areas. Keep essential content visible at narrow sizes and set useful minimums. The installed library supplies pointer and keyboard resizing, constraints, collapse behavior, and native separator semantics.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Split pane.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="resizable" />
+
+This wrapper uses `react-resizable-panels` 4.14.5. Numbers mean pixels; strings can use percentages, pixels, font or viewport units. Use percentage strings such as `"30%"` for portable defaults and constraints. Vertical groups need a caller-owned height.
+
+
+## Basic usage [#usage]
+
+```tsx
+import { Resizable } from "@/components/ui/resizable";
+
+export function ResizableExample() {
+  return (
+    <Resizable.Group
+      orientation="horizontal"
+      aria-label="Writing workspace"
+      style={{ height: 270 }}
+    >
+      <Resizable.Panel defaultSize="35%" minSize="20%">
+        Sources
+      </Resizable.Panel>
+      <Resizable.Handle aria-label="Resize sources and brief" grip />
+      <Resizable.Panel minSize="30%">Brief</Resizable.Panel>
+    </Resizable.Group>
+  );
+}
+```
+
+## Structures [#structure]
+
+<Structure label="Resizable parts" items={[{id:"group",label:"Resizable.Group",code:true,children:[{id:"panel",label:"Resizable.Panel",code:true},{id:"handle",label:"Resizable.Handle",code:true}]}]} />
+
+Keep each `Handle` as a direct child of its `Group`, between the panels it resizes. `Panel.className` and `Panel.style` apply to the library's inner content element. Keep caller content sizing separate from the library-managed panel flex constraints.
+
+`Resizable.Grip` (also exported as `ResizeGrip`) is the shared presentation used by Handle, Table and Data grid. It accepts `axis="vertical" | "horizontal"` and optional `state="hover" | "active"`. The ordinary grip is 24px, hover grows it to 48px, and active fills its available boundary. It supplies no resize transaction or focus behavior. Table and Grid reveal it only at a resize boundary and retain their own native sizing transactions.
+
+The optional grip doubles in length on hover. While dragging, the active divider becomes a one-pixel dashed line. Motion follows the system’s reduced-motion preference.
+
+## Examples [#examples]
+
+### Horizontal workspace [#horizontal]
+
+Use percentage defaults and minimums to preserve useful source and draft widths.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-2"].code} filename="resizable-horizontal-workspace-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="resizable-horizontal-workspace-2.css"><Horizontal /></Preview>
+
+### Vertical workspace [#vertical]
+
+Give a vertical group an explicit height from its parent.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-3"].code} filename="resizable-vertical-workspace-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="resizable-vertical-workspace-3.css"><Vertical /></Preview>
+
+### Nested groups [#nested]
+
+Groups can nest to divide the editor and review areas independently.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-4"].code} filename="resizable-nested-groups-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="resizable-nested-groups-4.css"><Nested /></Preview>
+
+### Plain separator [#plain-handle]
+
+Omit `grip` when a quiet one-pixel divider fits the host surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-5"].code} filename="resizable-plain-separator-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="resizable-plain-separator-5.css"><PlainHandle /></Preview>
+
+### Collapsible sources [#collapsible]
+
+Use the library's imperative panel ref for an explicit collapse/expand action. The handle remains a native accessible separator.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-6"].code} filename="resizable-collapsible-sources-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="resizable-collapsible-sources-6.css"><Collapsible /></Preview>
+
+### Narrow container [#narrow]
+
+Minimum sizes constrain how far neighboring panels can shrink. Choose them for the narrowest supported host width.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" bleed code={DOC_EXAMPLES["preview-7"].code} filename="resizable-narrow-container-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="resizable-narrow-container-7.css"><Narrow /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Resizable.Group props" rows={[{name:"orientation",type:"'horizontal' | 'vertical'",default:"'horizontal'",description:"Forwarded to the installed Group primitive."},{name:"defaultLayout / onLayoutChange / onLayoutChanged",type:"Library types",description:"Forwarded without changing the library's layout behavior."},{name:"groupRef / elementRef",type:"Library refs",description:"Forwarded to the group imperative handle and root element."},{name:"className / style / native props",type:"GroupProps",description:"Forwarded to the primitive root with the Ghost group class."}]} />
+<ApiTable caption="Resizable.Panel props" rows={[{name:"defaultSize / minSize / maxSize",type:"number | string",description:"Forwarded as supported by react-resizable-panels 4.14.5. Percentage strings are recommended for responsive layouts."},{name:"collapsible / collapsedSize / collapsedThreshold",type:"library props",description:"Forwarded to the upstream collapse behavior."},{name:"panelRef / elementRef",type:"library refs",description:"Forwarded; panelRef exposes collapse(), expand(), resize(), getSize(), and isCollapsed()."},{name:"className / style",type:"string / CSSProperties",description:"Forwarded to the Panel's inner content element. Do not override its required flex sizing."},{name:"onResize",type:"upstream callback",description:"Receives the library's PanelSize, id, and previous PanelSize values."}]} />
+<ApiTable caption="Resizable.Handle props" rows={[{name:"grip",type:"boolean",default:"false",description:"Adds a visual grip while preserving the upstream separator and pointer target."},{name:"disabled / disableDoubleClick",type:"boolean",description:"Forwarded to the native accessible separator."},{name:"elementRef / className / style",type:"library props",description:"Forwarded to the separator. Its managed flex sizing remains owned by the library."}]} />
+
+Keyboard users can focus the separator and resize with its native arrow-key behavior. Dragging uses the installed library; persistence remains caller-owned.
+
+See the [react-resizable-panels 4.14.5 API](https://github.com/bvaughn/react-resizable-panels/blob/4.14.5/README.md) for inherited group, panel, and separator props.

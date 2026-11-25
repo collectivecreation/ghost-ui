@@ -1,0 +1,17 @@
+.ui-radio-group {
+  margin-inline: calc(-1 * var(--ui-choice-row-inset, 0px));
+}
+
+.ui-radio-group .ui-shared-background__pill {
+  background: var(--ui-choice-row-hover, transparent);
+}
+
+.ui-radio-group .ui-shared-background > [data-ui-shared-background-row] {
+  width: 100%;
+  background: transparent;
+}
+
+.ui-radio-group .ui-shared-background > [data-ui-shared-background-row]:hover,
+.ui-radio-group .ui-shared-background > [data-ui-shared-background-row]:focus-within {
+  background: transparent;
+}

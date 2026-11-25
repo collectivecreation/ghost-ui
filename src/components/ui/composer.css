@@ -1,0 +1,164 @@
+@import "./tokens.css";
+
+.ui-layer-card.ui-radius-container:is(.ui-composer-layer-card, .ui-questionnaire__composer-layer) {
+  --select-trigger-hover: var(--quiet-hover);
+  --ui-layer-card-padding: var(--space-1);
+  --ui-layer-card-border: 0px;
+  --ui-radius-inset: calc(var(--ui-layer-card-padding) + var(--ui-layer-card-border));
+}
+
+.ui-composer-layer-card > .ui-composer-secondary {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+.ui-layer-card.ui-radius-container:is(.ui-composer-layer-card, .ui-questionnaire__composer-layer) > .ui-layer-card__primary:is(.ui-composer-primary.ui-composer-surface, .ui-questionnaire__composer-primary.ui-composer-surface) {
+  min-width: 0;
+  padding: calc(var(--space-3) - 1px);
+  overflow: visible;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-inner);
+  background: var(--card);
+}
+
+.ui-layer-card.ui-radius-container:is(.ui-composer-layer-card, .ui-questionnaire__composer-layer) > .ui-layer-card__primary:is(.ui-composer-primary.ui-composer-surface, .ui-questionnaire__composer-primary.ui-composer-surface):focus-within {
+  border-color: var(--muted-foreground);
+}
+
+.ui-layer-card.ui-radius-container:is(.ui-composer-layer-card, .ui-questionnaire__composer-layer) > .ui-layer-card__primary:is(.ui-composer-primary.ui-composer-surface, .ui-questionnaire__composer-primary.ui-composer-surface):is([data-invalid="true"], :has(.ui-composer-field[aria-invalid="true"], .ui-composer-field[data-invalid="true"], .ui-composer-input[aria-invalid="true"], .ui-text-input-group-shell > .ui-composer-field[aria-invalid="true"], .ui-text-input-group-shell > .ui-composer-field[data-invalid="true"], .ui-text-input-group-shell > .ui-composer-field .ui-composer-input[aria-invalid="true"])) {
+  border-color: var(--destructive, var(--color-warning));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-layer-card.ui-radius-container:is(.ui-composer-layer-card, .ui-questionnaire__composer-layer) > .ui-layer-card__primary:is(.ui-composer-primary.ui-composer-surface, .ui-questionnaire__composer-primary.ui-composer-surface):hover:not([data-invalid="true"]):not(:has(.ui-composer-field[aria-invalid="true"], .ui-composer-field[data-invalid="true"], .ui-composer-input[aria-invalid="true"], .ui-text-input-group-shell > .ui-composer-field[aria-invalid="true"], .ui-text-input-group-shell > .ui-composer-field[data-invalid="true"], .ui-text-input-group-shell > .ui-composer-field .ui-composer-input[aria-invalid="true"])) {
+    border-color: var(--border-strong, var(--muted-foreground));
+  }
+}
+
+.ui-composer-layer-card > .ui-composer-secondary {
+  padding: var(--space-3);
+}
+.ui-composer-layer-card > .ui-composer-secondary:has(> .ui-todo-list):not(:has(> .ui-todo-list .ui-todo-list__trigger[data-panel-open])) {
+  padding-block: var(--space-2);
+}
+
+.ui-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--foreground);
+  font: var(--font-size-base)/var(--leading-copy) var(--font-sans);
+}
+
+.ui-composer-input {
+  overflow-y: hidden;
+  resize: none;
+  box-sizing: border-box;
+}
+
+.ui-composer :is(.ui-composer-layer-card > .ui-composer-primary > .ui-composer-field, .ui-composer-layer-card > .ui-composer-primary > .ui-text-input-group-shell > .ui-composer-field)[data-layout="multiline"] {
+  --ui-resize-length: 0px;
+  --ui-resize-outline: transparent;
+  --ui-resize-surface: var(--card);
+  resize: none;
+  overflow: visible;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.ui-composer :is(.ui-composer-layer-card > .ui-composer-primary > .ui-composer-field, .ui-composer-layer-card > .ui-composer-primary > .ui-text-input-group-shell > .ui-composer-field)[data-layout="multiline"] :is(.ui-composer-input, .ui-textarea) {
+  background: transparent;
+}
+
+.ui-composer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: var(--gap-list);
+  width: 100%;
+  min-width: 0;
+}
+
+.ui-composer-toolbar-start,
+.ui-composer-toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-list);
+  min-width: 0;
+}
+
+.ui-composer-toolbar-end {
+  margin-inline-start: auto;
+}
+
+.ui-composer-toolbar-start > :is(.ui-select-trigger, .ui-composer-action) {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.ui-composer-toolbar > .ui-select-trigger {
+  min-width: 0;
+  flex: 0 1 auto;
+  max-width: calc(100% - var(--space-8) - var(--space-8) - var(--gap-list) - var(--gap-list));
+  margin-inline-start: auto;
+}
+
+.ui-composer-attachments {
+  --attachment-group-surface: var(--card);
+  width: 100%;
+  min-width: 0;
+}
+
+.ui-composer-submit,
+.ui-composer-action {
+  flex: 0 0 auto;
+}
+
+.ui-composer-toolbar > .ui-composer-submit {
+  margin-inline-start: auto;
+}
+
+.ui-composer-toolbar > .ui-select-trigger ~ .ui-composer-submit {
+  margin-inline-start: 0;
+}
+
+.ui-composer-feedback {
+  display: grid;
+  gap: var(--space-1);
+  padding-block-start: var(--space-2);
+}
+
+.ui-composer-feedback:empty {
+  display: none;
+}
+
+.ui-composer-status {
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-2xs);
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.ui-composer-status--error {
+  color: var(--destructive, var(--color-warning));
+}
+
+.ui-composer-description {
+  min-width: 0;
+  text-align: center;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-2xs);
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* Composer owns measured growth and has no native corner to reserve. */
+.ui-composer :is(.ui-composer-layer-card > .ui-composer-primary > .ui-composer-field, .ui-composer-layer-card > .ui-composer-primary > .ui-text-input-group-shell > .ui-composer-field) > .ui-composer-toolbar { padding-inline-end: 0; }

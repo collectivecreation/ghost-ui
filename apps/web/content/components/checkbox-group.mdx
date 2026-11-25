@@ -1,0 +1,88 @@
+---
+title: "Checkbox group"
+lede: "Collect independent choices together in one field."
+crumb: "Checkbox group"
+description: "Collect independent choices together in one field."
+---
+
+import Demo, { InteractiveDemo } from "@web/demos/library/checkbox-group";
+import ParentDemo from "@web/demos/library/checkbox-group-parent";
+import NestedDemo from "@web/demos/library/checkbox-group-nested";
+import demoSource from "@web/demos/library/checkbox-group.tsx?raw";
+import parentSource from "@web/demos/library/checkbox-group-parent.tsx?raw";
+import nestedSource from "@web/demos/library/checkbox-group-nested.tsx?raw";
+
+import checkboxgroupCss from "@/components/ui/checkbox-group.css?raw";
+
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { Table } from "@/components/ui/table";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/checkbox-group.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="checkbox-group-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="checkbox-group-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+<p>Use Checkbox group for several independent choices that share a label. Use Radio group when only one choice is valid.</p>
+
+
+## Installation [#installation]
+
+<RegistryInstall item="checkbox-group" />
+
+
+## Basic usage [#usage]
+
+<span id="accessibility"></span>
+
+<CodeBlock code={"import { Checkbox } from \"@/components/ui/checkbox\";\nimport { CheckboxGroup } from \"@/components/ui/checkbox-group\";\n\nexport function CheckboxGroupExample() {\n  return (\n    <CheckboxGroup aria-label=\"Notifications\" defaultValue={[\"email\"]}>\n      <CheckboxGroup.Rows>\n        <Checkbox.Row>\n          <Checkbox.Root value=\"email\">\n            <Checkbox.Indicator />\n          </Checkbox.Root>\n          Email\n        </Checkbox.Row>\n      </CheckboxGroup.Rows>\n    </CheckboxGroup>\n  );\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+<span id="composition"></span>
+
+<Structure items={[{"id":"part-16","label":"CheckboxGroup","code":true,"children":[{"id":"part-15","label":"CheckboxGroup.Rows (optional hover surface)","code":true,"children":[{"id":"part-14","label":"Checkbox.Row (optional visible label)","code":true,"children":[{"id":"part-13","label":"Checkbox.Root (one per option)","code":true,"children":[{"id":"part-12","label":"Checkbox.Indicator (optional)","code":true}]}]}]}]}]} label="Public parts" />
+
+`CheckboxGroup` owns the selected values. Compose one `Checkbox.Root` per option; `Rows` and `Checkbox.Row` add shared feedback and a clickable visible label.
+
+## Examples [#examples]
+
+### Submit selected values [#selection]
+
+Choose independent varieties, then submit the controlled values to see what the form saves.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="checkbox-group-submit-selected-values-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="checkbox-group-submit-selected-values-2.css"><Demo /></Preview>
+
+### Interactive style [#interactive-style]
+
+Use `variant="interactive"` to add row hover feedback and an inner control fill. Both styles fill the core control on hover. The default keeps the row and text unchanged. Set the variant on the group to style all its rows. Keyboard focus remains visible in both styles.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="checkbox-group-interactive-style-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="checkbox-group-interactive-style-3.jsx"><InteractiveDemo /></Preview>
+
+
+### Parent checkbox [#parent-checkbox]
+
+Apples selects or clears every variety. A partial selection gives the parent a mixed state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="checkbox-group-parent-checkbox-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="checkbox-group-parent-checkbox-4.css"><ParentDemo /></Preview>
+
+### Nested parent checkbox [#nested-parent-checkbox]
+
+User permissions groups View dashboard and Manage users. Each parent reflects its descendants.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="checkbox-group-nested-parent-checkbox-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="checkbox-group-nested-parent-checkbox-5.css"><NestedDemo /></Preview>
+
+## API reference [#api]
+
+`variant` accepts `"default" | "interactive"` and defaults to `"default"`. Set it on `CheckboxGroup` to style its rows and controls. Use the group variant for shared-background lists. Group controls align with the group label in both styles.
+
+For inherited behavior and additional part properties, see the Base UI [Checkbox group API](https://base-ui.com/react/components/checkbox-group#api-reference).
+
+<ApiTable caption="Checkbox group properties" rows={[{"name":"className","type":"string | ((state: CheckboxGroupState) => string)","description":"CSS class applied to the element, or a function that\nreturns a class based on the component's state.","required":false},{"name":"defaultValue","type":"string[]","description":"Names of the checkboxes in the group that should be initially ticked.\n\nTo render a controlled checkbox group, use the `value` prop instead.","required":false},{"name":"style","type":"CSSProperties | ((state: CheckboxGroupState) => React.CSSProperties)","description":"Style applied to the element, or a function that\nreturns a style object based on the component's state.","required":false},{"name":"disabled","default":"false","type":"boolean","description":"Whether the component should ignore user interaction.","required":false},{"name":"value","type":"string[]","description":"Names of the checkboxes in the group that should be ticked.\n\nTo render an uncontrolled checkbox group, use the `defaultValue` prop instead.","required":false},{"name":"render","type":"ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, CheckboxGroupState>","description":"Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.","required":false},{"name":"onValueChange","type":"((value: string[], eventDetails: CheckboxGroupChangeEventDetails) => void)","description":"Event handler called when a checkbox in the group is ticked or unticked.\nProvides the new value as an argument.","required":false},{"name":"allValues","type":"string[]","description":"Names of all checkboxes in the group. Use this when creating a parent checkbox.","required":false}]} />

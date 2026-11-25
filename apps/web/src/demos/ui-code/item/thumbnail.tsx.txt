@@ -1,0 +1,92 @@
+import * as React from "react";
+import { Ellipsis } from "lucide-react";
+import { Item } from "@/components/ui/item";
+import { Button, IconButton } from "@/components/ui/button";
+import { Dialog } from "@/components/ui/dialog";
+import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import "./item-example.css";
+type Thread = {
+    id: string;
+    title: string;
+    time: string;
+    messages: string[];
+};
+const initialThreads: Thread[] = [
+    { id: "interview-synthesis", title: "Interview synthesis", time: "Last message 2 minutes ago", messages: ["I grouped the interviews around the moments customers hesitate.", "The clearest theme is uncertainty before the first successful import."] },
+    { id: "onboarding-review", title: "Onboarding flow review", time: "Last message 1 hour ago", messages: ["The shorter setup path keeps the first decision visible.", "I saved the two open questions for the next review."] },
+    { id: "release-notes", title: "Release notes", time: "Last message yesterday", messages: ["The draft covers the new workspace controls and import flow.", "I left the migration detail out until the wording is confirmed."] },
+];
+function ThreadCollection({ compact = false, variant = "ghost", titleOnly = false, disabledId, longTitle = false }: {
+    compact?: boolean;
+    variant?: Item.Variant;
+    titleOnly?: boolean;
+    disabledId?: string;
+    longTitle?: boolean;
+}) {
+    const [threads, setThreads] = React.useState(initialThreads);
+    const [selected, setSelected] = React.useState<Thread | null>(null);
+    const [renameId, setRenameId] = React.useState<string | null>(null);
+    const [renameValue, setRenameValue] = React.useState("");
+    const [renamedThreads, setRenamedThreads] = React.useState<Record<string, string>>({});
+    const listRef = React.useRef<HTMLDivElement>(null);
+    const returnFocus = React.useRef<HTMLButtonElement | null>(null);
+    const focusAfterChange = React.useRef(false);
+    React.useEffect(() => {
+        if (!focusAfterChange.current)
+            return;
+        focusAfterChange.current = false;
+        const timer = setTimeout(() => listRef.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus(), 0);
+        return () => clearTimeout(timer);
+    }, [threads]);
+    const renameThread = threads.find((thread) => thread.id === renameId);
+    const restoreThreads = () => { focusAfterChange.current = true; setThreads(initialThreads); setRenamedThreads({}); };
+    const titleFor = (thread: Thread) => renamedThreads[thread.id] ?? (longTitle && thread.id === "interview-synthesis" ? "Compare interview themes across new users, returning users and workspace administrators" : thread.title);
+    return <div className={`four-item-thread-collection${compact ? " is-compact" : ""}`} aria-label="Recent conversations">
+    <Item.Group ref={listRef} role={threads.length ? "list" : undefined} aria-label="Chat threads">
+    {threads.length ? threads.map((thread) => <Item.Root className="four-item-thread" role="listitem" key={thread.id} variant={variant} size={compact ? "sm" : "default"}>
+      <Item.Root render={<button type="button" disabled={thread.id === disabledId} data-thread-id={thread.id} onClick={(event) => { returnFocus.current = event.currentTarget; setSelected(thread); }}/>} size={compact ? "sm" : "default"} className="four-item-thread-main">
+        <Item.Content><Item.Title>{titleFor(thread)}</Item.Title>{!titleOnly && <Item.Description>{thread.time}</Item.Description>}</Item.Content>
+      </Item.Root>
+      <Item.Actions><DropdownMenu.Root>
+        <DropdownMenu.Trigger render={<IconButton type="button" data-thread-menu={thread.id} disabled={thread.id === disabledId} size={compact ? "icon-xs" : "icon"} variant="ghost" aria-label={`Actions for ${titleFor(thread)}`} icon={<Ellipsis aria-hidden="true"/>}/>}/>
+        <DropdownMenu.Portal><DropdownMenu.Positioner><DropdownMenu.Popup aria-label={`Actions for ${thread.title}`}>
+          <DropdownMenu.Item onClick={() => { returnFocus.current = listRef.current?.querySelector<HTMLButtonElement>(`[data-thread-menu="${thread.id}"]`) ?? null; setRenameId(thread.id); setRenameValue(renamedThreads[thread.id] ?? thread.title); }}>Rename</DropdownMenu.Item>
+          <DropdownMenu.Item onClick={() => { returnFocus.current = listRef.current?.querySelector<HTMLButtonElement>(`[data-thread-menu="${thread.id}"]`) ?? null; setSelected(thread); }}>Open details</DropdownMenu.Item>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Item data-variant="destructive" onClick={() => { focusAfterChange.current = true; setThreads((current) => current.filter((item) => item.id !== thread.id)); }}>Remove conversation</DropdownMenu.Item>
+        </DropdownMenu.Popup></DropdownMenu.Positioner></DropdownMenu.Portal>
+      </DropdownMenu.Root></Item.Actions>
+    </Item.Root>) : <EmptyState className="four-item-empty" title="No conversations" description="Your recent conversations will appear here." size="sm" action={<Button type="button" variant="outline" size="sm" onClick={restoreThreads}>Restore conversations</Button>}/>}
+    </Item.Group>
+    <Dialog.Root open={selected !== null} onOpenChange={(open) => {
+            if (!open)
+                setSelected(null);
+        }}>
+      {selected && <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup className="four-item-detail" finalFocus={returnFocus}>
+        <Dialog.Header><Dialog.Title>{titleFor(selected)}</Dialog.Title><Dialog.Description>{selected.time}</Dialog.Description></Dialog.Header>
+        <Dialog.Core><div className="four-item-messages">{selected.messages.map((message, index) => <p key={`${selected.id}-message-${index}`}>{message}</p>)}</div></Dialog.Core>
+        <Dialog.Footer><Dialog.Close render={<Button type="button" variant="outline"/>}>Close</Dialog.Close></Dialog.Footer>
+      </Dialog.Popup></Dialog.Portal>}
+    </Dialog.Root>
+    <Dialog.Root open={renameId !== null} onOpenChange={(open) => {
+            if (!open)
+                setRenameId(null);
+        }}>
+      {renameThread && <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup finalFocus={returnFocus}>
+        <Dialog.Header><Dialog.Title>Rename conversation</Dialog.Title><Dialog.Description>Choose a name for this conversation.</Dialog.Description></Dialog.Header>
+        <Dialog.Core><Field.Root><Field.Label>Conversation name</Field.Label><Input autoFocus value={renameValue} onChange={(event) => setRenameValue(event.target.value)}/></Field.Root></Dialog.Core>
+        <Dialog.Footer><Dialog.Close render={<Button type="button" variant="outline"/>}>Cancel</Dialog.Close><Button type="button" variant="solid" disabled={!renameValue.trim()} onClick={() => { setRenamedThreads((current) => ({ ...current, [renameThread.id]: renameValue.trim() })); setRenameId(null); }}>Save name</Button></Dialog.Footer>
+      </Dialog.Popup></Dialog.Portal>}
+    </Dialog.Root>
+  </div>;
+}
+function CollectionPreview({ compact = false }: {
+    compact?: boolean;
+}) {
+    return <div className={`four-item-preview${compact ? " is-compact" : ""}`}><ThreadCollection compact={compact}/></div>;
+}
+function Thumbnail() { return <CollectionPreview compact/>; }
+export default function Example() { return <Thumbnail />; }

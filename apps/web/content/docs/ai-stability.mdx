@@ -1,0 +1,44 @@
+---
+title: Stability and compatibility
+crumb: Stability and compatibility
+lede: "Choose a verified integration boundary and make upgrades without silently changing behavior."
+description: "Choose a verified integration boundary and make upgrades without silently changing behavior."
+---
+
+## What support means [#support]
+
+Ghost supports a shared React view contract plus optional native bindings and format projections. A protocol route can support several server frameworks without a new Ghost package for each. Support does not mean every native feature becomes a `ChatController` method.
+
+Examples compile against the public packed package and the versions below. Native SDK classes and maintained stream clients are exercised with deterministic local fixtures. These checks do not certify your deployed server, credentials, network policy or every upstream feature. No paid model call is required for the checks.
+
+## Checked versions [#versions]
+
+| Integration | Checked packages | Route |
+| --- | --- | --- |
+| Vercel | `ai@7.0.138`, `@ai-sdk/react@4.0.141` | Hook adapter |
+| TanStack | `@tanstack/ai@1.4.0`, `ai-client@1.1.0`, `ai-react@1.0.2` | Hook adapter |
+| LangChain / LangGraph | `@langchain/react@1.2.9`, `core@1.3.2`, `langgraph-sdk@1.12.9` | Hook or native snapshot |
+| AG-UI | `@ag-ui/client@1.0.5` | Native client/store |
+| Eve | `eve@1.0.0-rc.0` | Hook adapter; release candidate |
+| Google ADK | `@google/adk@2.4.0` | Event projection |
+| A2A | `@a2a-js/sdk@1.3.0` | v1 messages/tasks |
+| OpenCode | `@opencode-ai/sdk@1.19.5` | v2 session snapshot |
+| Claude Managed Agents | `@anthropic-ai/sdk@1.3.0` | Beta session events |
+| OpenAI Agents | `@openai/agents@0.21.0`, `agents-extensions@0.21.0` | Official UI-message bridge |
+| Mastra | `@mastra/ai-sdk@1.11.2`, `@mastra/core@1.79.0` | v7 UI-message bridge |
+| Cloudflare | `agents@0.32.0`, `@cloudflare/ai-chat@0.12.2` | Native chat hook |
+| OpenRouter | `@openrouter/ai-sdk-provider@3.1.0`, `@openrouter/agent@0.11.0` | Provider or Agent items |
+| Legacy / full-state streams | `assistant-stream@0.3.55` | Maintained decoder/accumulator |
+| Pydantic AI / Agno / CrewAI | Maintainer-documented AG-UI or UI-message server interfaces | Checked frontend protocol path; Python deployments remain application-owned |
+
+The `@ghost-ui/core` public subpaths in these guides are shipped with the local artifact. Optional SDKs are not core dependencies. Install only the selected path plus its native peers and [view dependencies](/docs/ai#installation). The private verification fixture pins SDKs; it is not a production dependency bundle.
+
+## Upgrade by contract [#upgrade]
+
+Keep the previous working lockfile, update one integration and compile the actual native hook/client against its Ghost adapter. Exercise streaming replacement, stable IDs, cancellation, failed sends, unsupported parts and any approval or file workflow you use. Check the SDK's own migration guide for wire and server changes.
+
+TanStack v1 requires a matching server/client protocol and bound interrupts; see its [migration notes](/docs/ai-runtime-tanstack#migration). The old 0.x approval callback is not accepted by the current adapter. Vercel v7 is the current executable recipe. v6/v5 retain the parts-based UI-message family but are not claimed as checked hook versions here. v4's legacy data stream has a separate [maintained decoder route](/docs/ai-runtime-streams#legacy); do not feed its bytes to the current transport. A2A v0.3 has a separate native compatibility API; the Ghost examples target v1. Eve RC and Managed Agents beta may change outside stable-release expectations.
+
+## When to use a lower level [#escape]
+
+Use native SDK APIs for new capabilities before adding a Ghost abstraction. Project known content and retain an explicit unknown/data representation for the rest. Add a Ghost command only when its identity, lifecycle and failure meaning can be stated without losing native behavior. See [adapters](/docs/ai-adapters) and [threads](/docs/ai-threads).

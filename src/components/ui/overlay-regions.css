@@ -1,0 +1,88 @@
+/* Shared regions and title typography; each overlay owns its shell and behavior. */
+:is(.ui-dialog, .ui-drawer) .ui-title {
+  font-weight: var(--font-weight-regular);
+}
+
+.ui-overlay-header {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gap-heading-desc) var(--space-3);
+  flex: none;
+  min-width: 0;
+  padding: var(--space-card-y) var(--space-card-x) 0;
+}
+/* Preserve the existing plain title/description wrapper composition. */
+.ui-overlay-header > div:has(> .ui-title) { display: contents; }
+:is(.ui-dialog, .ui-drawer) .ui-overlay-header .ui-title {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-lg);
+  line-height: var(--space-6);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-normal);
+}
+:is(.ui-dialog, .ui-drawer) .ui-overlay-header .ui-description {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-sm);
+  line-height: calc(var(--space-4) + var(--space-1) / 2);
+  color: var(--muted-foreground);
+}
+.ui-overlay-header > :first-child { min-width: 0; }
+.ui-overlay-header > .ui-button { grid-area: 1 / 2; align-self: center; }
+/* Keep the 32px close target centered without enlarging the 24px title row. */
+.ui-overlay-header > .ui-button--icon-base {
+  margin-block: calc((var(--space-6) - var(--space-8)) / 2);
+}
+.ui-overlay-core {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-card-y) var(--space-card-x) 0;
+}
+/* Adjacent content regions share one gap; close the inset at the footer or end. */
+:is(.ui-overlay-header, .ui-overlay-core):last-child,
+:is(.ui-overlay-header, .ui-overlay-core):has(+ .ui-overlay-footer) {
+  padding-bottom: var(--space-card-y);
+}
+.ui-overlay-core > * { flex-shrink: 0; }
+.ui-overlay-core > :is(p, dl, ul, ol) { margin-block: 0; }
+/* Share the existing region gap around the separator without changing layout size. */
+.ui-overlay-header:has(+ .ui-overlay-core) {
+  padding-bottom: calc(var(--space-card-y) / 2);
+}
+.ui-overlay-header + .ui-overlay-core {
+  padding-top: calc(var(--space-card-y) / 2);
+}
+.ui-overlay-header:has(+ .ui-overlay-core[data-scrolled]) {
+  box-shadow: inset 0 -1px var(--border);
+}
+.ui-overlay-footer {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  flex: none;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-card-y) var(--space-card-x);
+  border-top: 1px solid var(--border);
+  background: var(--overlay-footer-background, var(--background-primary-subtle));
+}
+.ui-overlay-footer > * { min-width: 0; max-width: 100%; }
+/* Keep unusually long labels inside their action without changing button size. */
+.ui-overlay-footer > .ui-button { height: auto; white-space: normal; overflow-wrap: anywhere; }

@@ -1,0 +1,56 @@
+import { PreviewCard } from "@/components/ui/preview-card";
+import { Link } from "@/components/ui/link";
+import { Avatar } from "@/components/ui/avatar";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import "./preview-card-example.css";
+type Source = {
+    title: string;
+    description: string;
+    href: string;
+    domain: string;
+};
+type Side = "top" | "right" | "bottom" | "left";
+const interview: Source = {
+    title: "User Interviews 101",
+    description: "Plan interviews, ask useful questions, and follow up on what you learn.",
+    href: "https://www.nngroup.com/articles/user-interviews/",
+    domain: "nngroup.com",
+};
+const artwork: Source = {
+    title: "Spring Flowers",
+    description: "Claude Monet · 1864",
+    href: "https://www.clevelandart.org/art/1953.155",
+    domain: "Cleveland Museum of Art · CC0",
+};
+function SourceContent({ source = interview, compact = false }: {
+    source?: Source;
+    compact?: boolean;
+}) {
+    return <div className="four-preview-card-content"><span>{source.title}</span><span className="ui-hint">{source.domain}</span>{!compact && <p>{source.description}</p>}</div>;
+}
+function PersonContent() {
+    return <div className="four-preview-card-person"><Avatar name="Nielsen Norman Group"/><div className="four-preview-card-content"><span>Nielsen Norman Group</span><span className="ui-hint">UX research and consulting</span></div></div>;
+}
+function MediaContent() {
+    return <div className="four-preview-card-content"><AspectRatio ratio={16 / 9}><img className="four-preview-card-image" src="https://openaccess-cdn.clevelandart.org/1953.155/1953.155_web.jpg" alt="Spring Flowers by Claude Monet"/></AspectRatio><SourceContent source={artwork}/></div>;
+}
+function InlinePreview({ side = "bottom", align = "start", compact = false, content = "text", trigger = "text", externalIndicator = false }: {
+    side?: Side;
+    align?: "start" | "center" | "end";
+    compact?: boolean;
+    content?: "text" | "media" | "avatar";
+    trigger?: "text" | "mention" | "image";
+    externalIndicator?: boolean;
+}) {
+    const source = trigger === "image" || content === "media" ? artwork : interview;
+    const body = trigger === "mention" ? <PersonContent /> : content === "avatar" ? <div className="four-preview-card-person"><Avatar name="Nielsen Norman Group"/><SourceContent /></div> : content === "media" || trigger === "image" ? <MediaContent /> : <SourceContent compact={compact}/>;
+    return <PreviewCard.Root><p className="four-preview-card-prose">
+    {trigger === "image" ? "Use " : trigger === "mention" ? "Read " : "Review the "}
+    <PreviewCard.Trigger href={trigger === "mention" ? "https://www.nngroup.com/" : source.href} delay={250} closeDelay={200} className={trigger === "image" ? "four-preview-card-image-trigger" : undefined} aria-label={trigger === "image" ? "View Spring Flowers artwork" : undefined} render={externalIndicator ? (props) => <Link {...props} underline="always" icon={undefined}/> : undefined}>
+      {trigger === "image" ? <img src="https://openaccess-cdn.clevelandart.org/1953.155/1953.155_web.jpg" alt="Spring Flowers"/> : trigger === "mention" ? "@NNgroup" : "interview guide"}
+    </PreviewCard.Trigger>
+    {trigger === "image" ? " for the mood board." : trigger === "mention" ? " before you plan the research session." : " before the next research session."}
+  </p><PreviewCard.Portal><PreviewCard.Positioner side={side} align={align} sideOffset={8} collisionPadding={12}><PreviewCard.Popup className={compact ? "four-preview-card-popup four-preview-card-popup--compact" : "four-preview-card-popup"}><PreviewCard.Arrow />{body}</PreviewCard.Popup></PreviewCard.Positioner></PreviewCard.Portal></PreviewCard.Root>;
+}
+function AssetPreview() { return <div className="four-preview-card-preview"><InlinePreview trigger="image"/></div>; }
+export default function Example() { return <AssetPreview />; }

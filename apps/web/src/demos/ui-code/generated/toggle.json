@@ -1,0 +1,63 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/toggle.mdx#L19",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { ThumbsDown, ThumbsUp } from \"lucide-react\";\nimport { Message, MessageBody, MessageFooter } from \"@/components/ui/message\";\nimport { Toggle } from \"@/components/ui/toggle\";\n\nexport default function Example() {\n  const [vote, setVote] = useState(\"like\");\n  const actions = (\n    <>\n      <Toggle\n        aria-label=\"Like\"\n        pressed={vote === \"like\"}\n        onPressedChange={(pressed) => setVote(pressed ? \"like\" : null)}\n        pressedAppearance=\"icon\"\n        icon={<ThumbsUp />}\n        pressedIcon={<ThumbsUp fill=\"currentColor\" />}\n      />\n      <Toggle\n        aria-label=\"Dislike\"\n        pressed={vote === \"dislike\"}\n        onPressedChange={(pressed) => setVote(pressed ? \"dislike\" : null)}\n        pressedAppearance=\"icon\"\n        icon={<ThumbsDown />}\n        pressedIcon={<ThumbsDown fill=\"currentColor\" />}\n      />\n    </>\n  );\n  return (\n    <div className=\"toggle-demo\">\n      <Message actor=\"assistant\">\n        <MessageBody appearance=\"plain\">Was this helpful?</MessageBody>\n        <MessageFooter>\n          <div\n            className=\"toggle-demo__controls\"\n            role=\"group\"\n            aria-label=\"Response feedback\"\n          >\n            {actions}\n          </div>\n        </MessageFooter>\n      </Message>\n    </div>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/library/toggle-examples.css */\n.toggle-demo {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  margin-inline: auto;\n  gap: var(--space-4);\n  inline-size: min(100%, 440px);\n  font: var(--font-size-base)/var(--leading-copy) var(--font-sans);\n}\n.toggle-demo[data-compact] {\n  inline-size: min(100%, 248px);\n}\n.toggle-demo p {\n  margin: 0;\n}\n.toggle-demo__controls {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: var(--space-1);\n}\n",
+    "filename": "toggle-preview-1.jsx",
+    "cssFilename": "toggle-preview-1.css"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/toggle.mdx#L50",
+    "assetsHref": "",
+    "code": "import { Regex } from \"lucide-react\";\nimport { Toggle } from \"@/components/ui/toggle\";\n\nexport default function Example() {\n  return (\n    <Toggle\n      content=\"icon-text\"\n      pressedAppearance=\"background\"\n      icon={<Regex />}\n      defaultPressed\n    >\n      Regular expression\n    </Toggle>\n  );\n}\n",
+    "css": "",
+    "filename": "toggle-icon-with-text-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/toggle.mdx#L56",
+    "assetsHref": "",
+    "code": "import { Heart } from \"lucide-react\";\nimport { Toggle } from \"@/components/ui/toggle\";\n\nexport default function Example() {\n  return (\n    <Toggle\n      aria-label=\"Like\"\n      pressedAppearance=\"icon\"\n      icon={<Heart />}\n      pressedIcon={<Heart fill=\"currentColor\" />}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "toggle-icon-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/toggle.mdx#L62",
+    "assetsHref": "",
+    "code": "import { Heart } from \"lucide-react\";\nimport { Toggle } from \"@/components/ui/toggle\";\n\nexport default function Example() {\n  return (\n    <Toggle\n      variant=\"outline\"\n      aria-label=\"Like\"\n      pressedAppearance=\"icon\"\n      icon={<Heart />}\n      pressedIcon={<Heart fill=\"currentColor\" />}\n      defaultPressed\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "toggle-outline-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/toggle.mdx#L68",
+    "assetsHref": "",
+    "code": "import { Heart } from \"lucide-react\";\nimport { Toggle } from \"@/components/ui/toggle\";\n\nexport default function Example() {\n  return (\n    <div className=\"toggle-demo__size-variants\">\n      {(undefined ? [undefined] : [\"ghost\", \"outline\"]).map((style) => (\n        <div key={style} className=\"toggle-demo__sizes\">\n          {[\"xs\", \"sm\", \"base\", \"lg\"].map((size) => (\n            <Toggle\n              key={size}\n              size={size}\n              variant={style}\n              defaultPressed\n              aria-label={`Like, ${style}, ${size}`}\n              pressedAppearance=\"icon\"\n              icon={<Heart />}\n              pressedIcon={<Heart fill=\"currentColor\" />}\n            />\n          ))}\n        </div>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/library/toggle-examples.css */\n.toggle-demo {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  margin-inline: auto;\n  gap: var(--space-4);\n  inline-size: min(100%, 440px);\n  font: var(--font-size-base)/var(--leading-copy) var(--font-sans);\n}\n.toggle-demo[data-compact] {\n  inline-size: min(100%, 248px);\n}\n.toggle-demo p {\n  margin: 0;\n}\n.toggle-demo__sizes {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: var(--space-1);\n}\n.toggle-demo__sizes {\n  gap: var(--space-3);\n}\n.toggle-demo__size-variants {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: var(--space-4);\n}\n",
+    "filename": "toggle-toggle-sizes-5.jsx",
+    "cssFilename": "toggle-toggle-sizes-5.css"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/toggle.mdx#L74",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Heart } from \"lucide-react\";\nimport { Toggle } from \"@/components/ui/toggle\";\n\nexport default function Example() {\n  return (\n    <div className=\"toggle-demo__counter-rows\">\n      {[\n        [\"right\", \"left\"],\n        [\"bottom\", \"top\"],\n      ].map((positions, index) => (\n        <div key={index} className=\"toggle-demo__sizes\">\n          {positions.map((position) => (\n            <CounterToggle\n              key={position}\n              position={position}\n              variant={\"ghost\"}\n            />\n          ))}\n        </div>\n      ))}\n    </div>\n  );\n}\n\nfunction CounterToggle({ position, variant }) {\n  const [liked, setLiked] = useState(true);\n  return (\n    <Toggle\n      aria-label=\"Like\"\n      variant={variant}\n      pressed={liked}\n      onPressedChange={setLiked}\n      counter={22 + Number(liked)}\n      counterPosition={position}\n      pressedAppearance=\"icon\"\n      icon={<Heart />}\n      pressedIcon={<Heart fill=\"currentColor\" />}\n    />\n  );\n}\n",
+    "css": "/* apps/web/src/demos/library/toggle-examples.css */\n.toggle-demo {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  margin-inline: auto;\n  gap: var(--space-4);\n  inline-size: min(100%, 440px);\n  font: var(--font-size-base)/var(--leading-copy) var(--font-sans);\n}\n.toggle-demo[data-compact] {\n  inline-size: min(100%, 248px);\n}\n.toggle-demo p {\n  margin: 0;\n}\n.toggle-demo__sizes {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: var(--space-1);\n}\n.toggle-demo__sizes {\n  gap: var(--space-3);\n}\n.toggle-demo__counter-rows {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: var(--space-3);\n}\n",
+    "filename": "toggle-counters-6.jsx",
+    "cssFilename": "toggle-counters-6.css"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/toggle.mdx#L76",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Heart } from \"lucide-react\";\nimport { Toggle } from \"@/components/ui/toggle\";\n\nexport default function Example() {\n  return (\n    <div className=\"toggle-demo__counter-rows\">\n      {[\n        [\"right\", \"left\"],\n        [\"bottom\", \"top\"],\n      ].map((positions, index) => (\n        <div key={index} className=\"toggle-demo__sizes\">\n          {positions.map((position) => (\n            <CounterToggle\n              key={position}\n              position={position}\n              variant={\"outline\"}\n            />\n          ))}\n        </div>\n      ))}\n    </div>\n  );\n}\n\nfunction CounterToggle({ position, variant }) {\n  const [liked, setLiked] = useState(true);\n  return (\n    <Toggle\n      aria-label=\"Like\"\n      variant={variant}\n      pressed={liked}\n      onPressedChange={setLiked}\n      counter={22 + Number(liked)}\n      counterPosition={position}\n      pressedAppearance=\"icon\"\n      icon={<Heart />}\n      pressedIcon={<Heart fill=\"currentColor\" />}\n    />\n  );\n}\n",
+    "css": "/* apps/web/src/demos/library/toggle-examples.css */\n.toggle-demo {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  margin-inline: auto;\n  gap: var(--space-4);\n  inline-size: min(100%, 440px);\n  font: var(--font-size-base)/var(--leading-copy) var(--font-sans);\n}\n.toggle-demo[data-compact] {\n  inline-size: min(100%, 248px);\n}\n.toggle-demo p {\n  margin: 0;\n}\n.toggle-demo__sizes {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: var(--space-1);\n}\n.toggle-demo__sizes {\n  gap: var(--space-3);\n}\n.toggle-demo__counter-rows {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: var(--space-3);\n}\n",
+    "filename": "toggle-counters-7.jsx",
+    "cssFilename": "toggle-counters-7.css"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/toggle.mdx#L84",
+    "assetsHref": "",
+    "code": "import { ThumbsDown, ThumbsUp } from \"lucide-react\";\nimport { Toggle } from \"@/components/ui/toggle\";\n\nexport default function Example() {\n  return (\n    <div className=\"toggle-demo__sizes\">\n      <Toggle\n        disabled\n        aria-label=\"Like\"\n        pressedAppearance=\"icon\"\n        icon={<ThumbsUp />}\n        pressedIcon={<ThumbsUp fill=\"currentColor\" />}\n      />\n      <Toggle\n        disabled\n        defaultPressed\n        aria-label=\"Dislike\"\n        pressedAppearance=\"icon\"\n        icon={<ThumbsDown />}\n        pressedIcon={<ThumbsDown fill=\"currentColor\" />}\n      />\n    </div>\n  );\n}\n",
+    "css": "/* apps/web/src/demos/library/toggle-examples.css */\n.toggle-demo {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  margin-inline: auto;\n  gap: var(--space-4);\n  inline-size: min(100%, 440px);\n  font: var(--font-size-base)/var(--leading-copy) var(--font-sans);\n}\n.toggle-demo[data-compact] {\n  inline-size: min(100%, 248px);\n}\n.toggle-demo p {\n  margin: 0;\n}\n.toggle-demo__sizes {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: var(--space-1);\n}\n.toggle-demo__sizes {\n  gap: var(--space-3);\n}\n",
+    "filename": "toggle-disabled-8.jsx",
+    "cssFilename": "toggle-disabled-8.css"
+  }
+}

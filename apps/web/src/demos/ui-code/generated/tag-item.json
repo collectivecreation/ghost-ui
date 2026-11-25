@@ -1,0 +1,93 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L18",
+    "assetsHref": "",
+    "code": "import { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  return <TagItem.Selectable value=\"research\">Research</TagItem.Selectable>;\n}\n",
+    "css": "",
+    "filename": "tag-item-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L59",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  const [draft, setDraft] = useState(\"\");\n  const [entered, setEntered] = useState(\"\");\n  const [removable, setRemovable] = useState(true);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexWrap: \"wrap\",\n        alignItems: \"center\",\n        gap: 8,\n        maxWidth: 560,\n      }}\n    >\n      <TagItem variant=\"outline\">Research</TagItem>\n      <TagItem.Selectable value=\"design\" defaultChecked variant=\"outline\">\n        Design\n      </TagItem.Selectable>\n      {removable && (\n        <TagItem variant=\"outline\" removeVisibility=\"always\">\n          Draft\n          <TagItem.Remove\n            aria-label=\"Remove Draft\"\n            onClick={() => setRemovable(false)}\n          />\n        </TagItem>\n      )}\n      <TagItem.Action disabled={removable} onClick={() => setRemovable(true)}>\n        Restore draft\n      </TagItem.Action>\n      <TagItem.Input\n        aria-label=\"Add a label\"\n        placeholder=\"Add label…\"\n        value={draft}\n        onChange={(event) => setDraft(event.target.value)}\n        onSubmit={() => {\n          setEntered(draft.trim());\n          setDraft(\"\");\n        }}\n      />\n      {entered && <TagItem variant=\"outline\">{entered}</TagItem>}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-item-roles-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L69",
+    "assetsHref": "",
+    "code": "import { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  return (\n    <TagItem.Selectable variant=\"outline\" value=\"research\">\n      Research\n    </TagItem.Selectable>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-item-outline-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L75",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  const [visible, setVisible] = useState(true);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexWrap: \"wrap\",\n        gap: \"var(--space-2)\",\n      }}\n    >\n      <TagItem.Selectable variant={\"subtle\"} value=\"research\" defaultChecked>\n        Research\n      </TagItem.Selectable>\n      <TagItem.Selectable variant={\"subtle\"} value=\"design\">\n        Design\n      </TagItem.Selectable>\n      {visible && (\n        <TagItem variant={\"subtle\"} removeVisibility=\"always\">\n          Draft\n          <TagItem.Remove\n            aria-label=\"Remove Draft\"\n            onClick={() => setVisible(false)}\n          />\n        </TagItem>\n      )}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-item-subtle-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L81",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  const [visible, setVisible] = useState(true);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexWrap: \"wrap\",\n        gap: \"var(--space-2)\",\n      }}\n    >\n      <TagItem.Selectable variant={\"underline\"} value=\"research\" defaultChecked>\n        Research\n      </TagItem.Selectable>\n      <TagItem.Selectable variant={\"underline\"} value=\"design\">\n        Design\n      </TagItem.Selectable>\n      {visible && (\n        <TagItem variant={\"underline\"} removeVisibility=\"always\">\n          Draft\n          <TagItem.Remove\n            aria-label=\"Remove Draft\"\n            onClick={() => setVisible(false)}\n          />\n        </TagItem>\n      )}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-item-bottom-border-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L87",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  const [removed, setRemoved] = useState([]);\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: 12,\n      }}\n    >\n      {[\"xs\", \"sm\", \"base\"].map((size) => (\n        <div\n          key={size}\n          style={{\n            display: \"flex\",\n            flexWrap: \"wrap\",\n            alignItems: \"center\",\n            gap: 8,\n          }}\n        >\n          <TagItem.Selectable size={size} value={`research-${size}`}>\n            Research\n          </TagItem.Selectable>\n          <TagItem.Selectable\n            size={size}\n            variant=\"outline\"\n            value={`product-${size}`}\n          >\n            Product\n          </TagItem.Selectable>\n          {!removed.includes(size) && (\n            <TagItem.Selectable\n              size={size}\n              value={`draft-${size}`}\n              removeVisibility=\"always\"\n              removeLabel={`Remove ${size} draft`}\n              onRemove={() => setRemoved((current) => [...current, size])}\n            >\n              Draft\n            </TagItem.Selectable>\n          )}\n        </div>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-item-tag-item-sizes-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L93",
+    "assetsHref": "",
+    "code": "import { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexWrap: \"wrap\",\n        gap: 8,\n      }}\n    >\n      <TagItem.Selectable size=\"base\" variant=\"outline\" value=\"research\">\n        Research\n      </TagItem.Selectable>\n      <TagItem.Selectable\n        size=\"base\"\n        variant=\"outline\"\n        value=\"product\"\n        indicatorPlacement=\"trailing\"\n      >\n        Product\n      </TagItem.Selectable>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-item-icon-positions-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L99",
+    "assetsHref": "",
+    "code": "import { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  return (\n    <TagItem.Selectable\n      size=\"base\"\n      variant=\"outline\"\n      value=\"research\"\n      indicator=\"none\"\n    >\n      Research\n    </TagItem.Selectable>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-item-without-icons-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L105",
+    "assetsHref": "",
+    "code": "import { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  return (\n    <TagItem.Selectable\n      size=\"base\"\n      variant=\"outline\"\n      value=\"research\"\n      indicator=\"check\"\n      defaultChecked\n    >\n      Research\n    </TagItem.Selectable>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-item-selected-check-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L111",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  const [checked, setChecked] = useState(false);\n  return (\n    <TagItem.Selectable\n      checked={checked}\n      onCheckedChange={setChecked}\n      value=\"research\"\n    >\n      Research\n    </TagItem.Selectable>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-item-controlled-selection-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L117",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  const [tags, setTags] = useState([\"Research\", \"Product\"]);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexWrap: \"wrap\",\n        gap: 8,\n      }}\n    >\n      {tags.map((tag) => (\n        <TagItem\n          key={tag}\n          size=\"base\"\n          variant=\"outline\"\n          removeVisibility=\"always\"\n        >\n          {tag}\n          <TagItem.Remove\n            aria-label={`Remove ${tag}`}\n            onClick={() =>\n              setTags((current) => current.filter((value) => value !== tag))\n            }\n          />\n        </TagItem>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-item-always-visible-removal-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L123",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  const [tags, setTags] = useState([\"Research\", \"Product\"]);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexWrap: \"wrap\",\n        gap: 8,\n      }}\n    >\n      {tags.map((tag) => (\n        <TagItem.Selectable\n          key={tag}\n          value={tag}\n          size=\"base\"\n          variant=\"outline\"\n          onRemove={() =>\n            setTags((current) => current.filter((value) => value !== tag))\n          }\n        >\n          {tag}\n        </TagItem.Selectable>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-item-selection-and-removal-12.jsx"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/tag-item.mdx#L129",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TagItem } from \"@/components/ui/tag-item\";\n\nexport default function Example() {\n  const [tags, setTags] = useState([\"Research\"]);\n  const [draft, setDraft] = useState(\"\");\n  const addTag = () => {\n    const tag = draft.trim();\n    if (!tag) return;\n    setTags((current) => (current.includes(tag) ? current : [...current, tag]));\n    setDraft(\"\");\n  };\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexWrap: \"wrap\",\n        alignItems: \"center\",\n        gap: 8,\n      }}\n    >\n      {tags.map((tag) => (\n        <TagItem.Selectable\n          key={tag}\n          value={tag}\n          variant=\"outline\"\n          defaultChecked\n          onRemove={() =>\n            setTags((current) => current.filter((value) => value !== tag))\n          }\n        >\n          {tag}\n        </TagItem.Selectable>\n      ))}\n      <TagItem.Input\n        aria-label=\"Add a tag\"\n        placeholder=\"Add a tag…\"\n        value={draft}\n        onChange={(event) => setDraft(event.target.value)}\n        onSubmit={addTag}\n        submitLabel=\"Add tag\"\n      />\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "tag-item-custom-entry-13.jsx"
+  }
+}

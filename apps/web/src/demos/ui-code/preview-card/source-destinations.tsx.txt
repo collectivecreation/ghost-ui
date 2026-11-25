@@ -1,0 +1,28 @@
+import { Link } from "@/components/ui/link";
+import "./preview-card-example.css"
+
+function PullRequestContent() {
+  return <div className="four-preview-card-content"><span className="four-preview-card-eyebrow ui-hint">Pull request · Merged</span><strong>product/web#284 · Add contextual citations</strong><span className="four-preview-card-domain ui-hint">4 files changed · 2 checks passed</span><div className="four-preview-card-code-list"><code>preview-card.tsx</code><code>preview-card.css</code><code>preview-card.mdx</code><code>citation.test.ts</code></div></div>;
+}
+
+function DatasetContent() {
+  return <div className="four-preview-card-content"><span className="four-preview-card-eyebrow ui-hint">Support dataset</span><strong>Cases about setup friction</strong><span className="ui-hint">1,240 cases · workspace tier</span><span className="four-preview-card-domain ui-hint">Jan–Sep 2026 · Refreshed 2 hours ago</span></div>;
+}
+
+function AssetContent() {
+  return <div className="four-preview-card-content"><img className="four-preview-card-asset-image" src="https://openaccess-cdn.clevelandart.org/1953.155/1953.155_web.jpg" alt="" /><span className="four-preview-card-eyebrow ui-hint">Image · CC0</span><strong>Spring Flowers</strong><span>Claude Monet · Cleveland Museum of Art</span><span className="four-preview-card-domain ui-hint">Prompt: a calm spring palette for the onboarding story · 685 × 900</span></div>;
+}
+
+function MeetingContent() {
+  return <div className="four-preview-card-content"><span className="four-preview-card-eyebrow ui-hint">Product research · Meeting</span><strong>Source review and synthesis</strong><span className="ui-hint">Fri 23 Oct · 10:00–10:30</span><span className="four-preview-card-domain ui-hint">Asia/Jakarta · 4 invited</span></div>;
+}
+
+function ApiContent() {
+  return <div className="four-preview-card-content"><span className="four-preview-card-eyebrow ui-hint">Web API · Abort signal</span><code className="four-preview-card-signature">Request.signal: AbortSignal</code><span>Lets a request observe cancellation and stop work when its caller aborts.</span><span className="four-preview-card-domain ui-hint">developer.mozilla.org · Web APIs</span></div>;
+}
+
+function SourceDestinations() {
+  return <div className="four-preview-card-destinations"><article className="four-preview-card-destination" id="pr-284"><PullRequestContent /><p>Review the merged implementation and its checks.</p></article><article className="four-preview-card-destination" id="dataset"><DatasetContent /><p>Filtered to workspace-tier support cases collected Jan–Sep 2026.</p></article><article className="four-preview-card-destination" id="asset"><AssetContent /><p>Open the <Link href="https://clevelandart.org/art/1953.155" underline="always">Cleveland Museum of Art object record</Link> for artwork details and CC0 source information.</p></article><article className="four-preview-card-destination" id="meeting"><MeetingContent /><p>Meeting link for invited product and research collaborators.</p></article><article className="four-preview-card-destination" id="request-signal"><ApiContent /><p>Reference: <Link href="https://developer.mozilla.org/en-US/docs/Web/API/Request/signal" underline="always">MDN Web APIs · Request.signal</Link>.</p></article><article className="four-preview-card-destination" id="long-source"><strong>The setup friction study: a long title that still remains readable inside the bounded source preview</strong><p>Full source content remains readable at this destination.</p></article></div>;
+}
+
+export default function Example() { return <SourceDestinations /> }

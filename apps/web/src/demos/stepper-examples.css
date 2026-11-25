@@ -1,0 +1,15 @@
+.stepper-example { width: 100%; max-width: 26rem; font-family: var(--font-sans); color: var(--foreground); }
+.stepper-example-form { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-2); }
+.stepper-example form { display: flex; flex-direction: column; gap: var(--space-4); }
+.stepper-example form:focus-visible { outline: 2px solid var(--ring); outline-offset: var(--space-1); border-radius: var(--radius-sm); }
+.stepper-example-actions { display: flex; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); }
+.stepper-example-summary { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; }
+.stepper-example-summary > div { display: flex; gap: var(--space-4); }
+.stepper-example-summary dt { width: 4rem; flex-shrink: 0; color: var(--muted-foreground); }
+.stepper-example-summary dd { margin: 0; overflow-wrap: anywhere; }
+.stepper-example-note { color: var(--muted-foreground); font-size: var(--font-size-sm); }
+.stepper-example-vertical { max-width: 24rem; }
+.stepper-example-compact { display: flex; flex-direction: column; gap: var(--space-5); max-width: 20rem; }
+.stepper-example-compact p { margin: var(--space-1) 0 0; font-size: var(--font-size-lg); }
+.stepper-example-thumbnail { max-width: 20rem; }
+.stepper-example-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

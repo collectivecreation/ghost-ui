@@ -1,0 +1,149 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/field.mdx#L21",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root placement={\"top\"}>\n        <Field.Label>Assistant name</Field.Label>\n        <Input defaultValue=\"Research partner\" />\n        <Field.Description>\n          Visible to everyone in this workspace.\n        </Field.Description>\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/field.mdx#L61",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label>System instructions</Field.Label>\n        <Field.Control\n          render={\n            <Textarea\n              rows={3}\n              style={{\n                minHeight: 100,\n              }}\n              defaultValue=\"Summarize the sources. Keep unresolved questions visible.\"\n            />\n          }\n        />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-textarea-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/field.mdx#L67",
+    "assetsHref": "",
+    "code": "import { useId } from \"react\";\nimport { Check, ChevronDown } from \"lucide-react\";\nimport { Field } from \"@/components/ui/field\";\nimport { Select } from \"@/components/ui/select\";\n\nexport default function Example() {\n  const triggerId = useId();\n  const choices = [\n    {\n      value: \"short\",\n      label: \"Short\",\n    },\n    {\n      value: \"standard\",\n      label: \"Standard\",\n    },\n    {\n      value: \"detailed\",\n      label: \"Detailed\",\n    },\n  ];\n  return (\n    <div\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label nativeLabel={false} render={<span />}>\n          Response length\n        </Field.Label>\n        <Select.Root items={choices} defaultValue=\"standard\">\n          <Select.Trigger id={triggerId}>\n            <Select.Value />\n            <Select.Icon>\n              <ChevronDown size={14} aria-hidden=\"true\" />\n            </Select.Icon>\n          </Select.Trigger>\n          <Select.Portal>\n            <Select.Positioner>\n              <Select.Popup aria-label=\"Response lengths\">\n                {choices.map((choice) => (\n                  <Select.Item key={choice.value} value={choice.value}>\n                    <Select.ItemText>{choice.label}</Select.ItemText>\n                    <Select.ItemIndicator>\n                      <Check size={14} aria-hidden=\"true\" />\n                    </Select.ItemIndicator>\n                  </Select.Item>\n                ))}\n              </Select.Popup>\n            </Select.Positioner>\n          </Select.Portal>\n        </Select.Root>\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-select-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/field.mdx#L75",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root placement={\"top\"}>\n        <Field.Label>Assistant name</Field.Label>\n        <Input defaultValue=\"Research partner\" />\n        <Field.Description>\n          Visible to everyone in this workspace.\n        </Field.Description>\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-top-placement-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/field.mdx#L83",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: 440,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root placement=\"left\">\n        <Field.Label>Assistant name</Field.Label>\n        <Input defaultValue=\"Research partner\" />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-left-placement-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/field.mdx#L89",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root placement=\"ifta\">\n        <Field.Label>Assistant name</Field.Label>\n        <Input defaultValue=\"Research partner\" />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-in-field-top-aligned-label-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/field.mdx#L95",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { InputGroup } from \"@/components/ui/input-group\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      placement=\"ifta\"\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label>Workspace URL</Field.Label>\n      <InputGroup.Root>\n        <InputGroup.Control defaultValue=\"research\" />\n        <InputGroup.Addon>.ghost.ai</InputGroup.Addon>\n      </InputGroup.Root>\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "field-inset-field-with-an-addon-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/field.mdx#L101",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      placement=\"ifta\"\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label>Assistant name</Field.Label>\n      <Input placeholder=\"Name your assistant\" />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "field-empty-inset-field-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/field.mdx#L107",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root placement=\"placeholder\">\n        <Field.Label>Search sources</Field.Label>\n        <Input type=\"search\" placeholder=\"Search sources\" />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-placeholder-presentation-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/field.mdx#L117",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      variant=\"subtle\"\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label>Project name</Field.Label>\n      <Input defaultValue=\"Research notes\" />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "field-subtle-field-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/field.mdx#L125",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root validationMode=\"onBlur\">\n        <Field.Label required>Assistant name</Field.Label>\n        <Input required defaultValue=\"Research partner\" />\n        <Field.Error match=\"valueMissing\">Enter an assistant name.</Field.Error>\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-native-validation-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/field.mdx#L131",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  const [name, setName] = useState(\"Research partner\");\n  const [collision, setCollision] = useState(true);\n  return (\n    <div\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root invalid={collision}>\n        <Field.Label>Assistant name</Field.Label>\n        <Input\n          value={name}\n          onChange={(event) => {\n            setName(event.currentTarget.value);\n            setCollision(false);\n          }}\n          onBlur={() => setCollision(name.trim() === \"Research partner\")}\n        />\n        {collision ? (\n          <Field.Error match>\n            This assistant name is already in use.\n          </Field.Error>\n        ) : null}\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-caller-controlled-error-12.jsx"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/field.mdx#L139",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label required>Assistant name</Field.Label>\n        <Input required defaultValue=\"Research partner\" />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-required-13.jsx"
+  },
+  "preview-14": {
+    "sourcePath": "apps/web/content/components/field.mdx#L145",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root>\n        <Field.Label optional>Assistant name</Field.Label>\n        <Input defaultValue=\"Research partner\" />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-optional-14.jsx"
+  },
+  "preview-15": {
+    "sourcePath": "apps/web/content/components/field.mdx#L151",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Root disabled>\n        <Field.Label>Assistant name</Field.Label>\n        <Input defaultValue=\"Research partner\" />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-disabled-15.jsx"
+  },
+  "preview-16": {
+    "sourcePath": "apps/web/content/components/field.mdx#L157",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  const [invalid, setInvalid] = useState(true);\n  return (\n    <Field.Root\n      placement=\"ifta\"\n      invalid={invalid}\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label>Assistant name</Field.Label>\n      <Input\n        defaultValue=\"Research partner\"\n        onChange={() => setInvalid(false)}\n      />\n      {invalid && (\n        <Field.Error match>This assistant name is already in use.</Field.Error>\n      )}\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "field-invalid-inset-field-16.jsx"
+  },
+  "preview-17": {
+    "sourcePath": "apps/web/content/components/field.mdx#L163",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      placement=\"ifta\"\n      disabled\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label>Assistant name</Field.Label>\n      <Input defaultValue=\"Research partner\" />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "field-disabled-inset-field-17.jsx"
+  },
+  "preview-18": {
+    "sourcePath": "apps/web/content/components/field.mdx#L169",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      placement=\"ifta\"\n      variant=\"subtle\"\n      disabled\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label>Assistant name</Field.Label>\n      <Input defaultValue=\"Research partner\" />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "field-disabled-subtle-inset-field-18.jsx"
+  },
+  "preview-19": {
+    "sourcePath": "apps/web/content/components/field.mdx#L175",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <Field.Root\n      placement=\"ifta\"\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label>Assistant name</Field.Label>\n      <Input defaultValue=\"Research partner\" readOnly />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "field-read-only-inset-field-19.jsx"
+  },
+  "preview-20": {
+    "sourcePath": "apps/web/content/components/field.mdx#L183",
+    "assetsHref": "",
+    "code": "import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        width: \"100%\",\n        maxWidth: 620,\n      }}\n    >\n      <Field.Root fullWidth>\n        <Field.Label>Assistant name</Field.Label>\n        <Input defaultValue=\"Research partner\" />\n      </Field.Root>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "field-full-width-20.jsx"
+  },
+  "preview-21": {
+    "sourcePath": "apps/web/content/components/field.mdx#L189",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  const [value, setValue] = useState(\"Weekly review\");\n  return (\n    <Field.Root\n      style={{\n        width: 360,\n        maxWidth: \"100%\",\n      }}\n    >\n      <Field.Label>Title</Field.Label>\n      <Input value={value} onValueChange={setValue} />\n    </Field.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "field-caller-owned-title-21.jsx"
+  }
+}

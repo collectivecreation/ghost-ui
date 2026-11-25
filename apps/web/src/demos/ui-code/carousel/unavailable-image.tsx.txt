@@ -1,0 +1,12 @@
+import { Carousel } from "@/components/ui/carousel";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Loader } from "@/components/ui/loader";
+import "./carousel-example.css";
+function ImageState({ unavailable = false }: {
+    unavailable?: boolean;
+}) {
+    return <Carousel.Root aria-label="Painting image" className="four-gallery"><AspectRatio ratio={16 / 9} className="four-gallery__media"><Carousel.Content className="four-gallery__track" viewportProps={{ className: "four-gallery__viewport" }}><Carousel.Item className="four-gallery__slide"><div className="four-gallery__image-state">{unavailable ? <span role="status">Image unavailable</span> : <><Skeleton variant="rectangle" className="four-gallery__skeleton" style={{ height: "100%" }}/><Loader label="Loading painting" size={20} className="four-gallery__loading-indicator"/></>}</div></Carousel.Item></Carousel.Content></AspectRatio></Carousel.Root>;
+}
+function UnavailableImage() { return <ImageState unavailable/>; }
+export default function Example() { return <UnavailableImage />; }

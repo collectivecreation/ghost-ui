@@ -1,0 +1,65 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/label.mdx#L19",
+    "assetsHref": "",
+    "code": "import { useId } from \"react\";\nimport { Label } from \"@/components/ui/label\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  const id = useId();\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--field-label-gap)\",\n        width: \"min(100%, 360px)\",\n      }}\n    >\n      <Label htmlFor={id}>Assistant name</Label>\n      <Input id={id} />\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "label-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/label.mdx#L48",
+    "assetsHref": "",
+    "code": "import { useId } from \"react\";\nimport { Label } from \"@/components/ui/label\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  const id = useId();\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--field-label-gap)\",\n        width: \"min(100%, 360px)\",\n      }}\n    >\n      <Label variant=\"subtle\" htmlFor={id}>\n        Project name\n      </Label>\n      <Input variant=\"subtle\" id={id} />\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "label-label-with-a-subtle-input-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/label.mdx#L54",
+    "assetsHref": "",
+    "code": "import { useId } from \"react\";\nimport { Label } from \"@/components/ui/label\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  const id = useId();\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--field-label-gap)\",\n        width: \"min(100%, 360px)\",\n      }}\n    >\n      <Label htmlFor={id} required>\n        Assistant name\n      </Label>\n      <Input id={id} required />\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "label-required-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/label.mdx#L60",
+    "assetsHref": "",
+    "code": "import { useId } from \"react\";\nimport { Label } from \"@/components/ui/label\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  const id = useId();\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--field-label-gap)\",\n        width: \"min(100%, 360px)\",\n      }}\n    >\n      <Label htmlFor={id} optional>\n        Assistant name\n      </Label>\n      <Input id={id} />\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "label-optional-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/label.mdx#L66",
+    "assetsHref": "",
+    "code": "import { useId } from \"react\";\nimport { Label } from \"@/components/ui/label\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  const id = useId();\n  const helpId = useId();\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--field-label-gap)\",\n        width: \"min(100%, 360px)\",\n      }}\n    >\n      <Label htmlFor={id}>Assistant name</Label>\n      <Input id={id} aria-describedby={helpId} />\n      <p\n        id={helpId}\n        style={{\n          margin: 0,\n          color: \"var(--muted-foreground)\",\n          fontSize: \"var(--font-size-xs)\",\n          lineHeight: \"20px\",\n        }}\n      >\n        Visible to everyone in this workspace.\n      </p>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "label-caller-owned-feedback-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/label.mdx#L72",
+    "assetsHref": "",
+    "code": "import { useId } from \"react\";\nimport { Info } from \"lucide-react\";\nimport { Label } from \"@/components/ui/label\";\nimport { Input } from \"@/components/ui/input\";\nimport { IconButton } from \"@/components/ui/button\";\nimport { Popover } from \"@/components/ui/popover\";\n\nexport default function Example() {\n  const id = useId();\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--field-label-gap)\",\n        width: \"min(100%, 360px)\",\n      }}\n    >\n      <div\n        style={{\n          display: \"flex\",\n          alignItems: \"center\",\n          gap: 4,\n        }}\n      >\n        <Label htmlFor={id}>Assistant name</Label>\n        <Popover.Root>\n          <Popover.Trigger\n            openOnHover\n            render={\n              <IconButton\n                variant=\"ghost\"\n                size=\"icon-xs\"\n                aria-label=\"About assistant names\"\n                icon={<Info size={14} />}\n              />\n            }\n          />\n          <Popover.Portal>\n            <Popover.Positioner side=\"top\" sideOffset={8}>\n              <Popover.Popup\n                aria-label=\"About assistant names\"\n                style={{\n                  width: \"max-content\",\n                  padding: \"var(--space-2) var(--space-3)\",\n                }}\n              >\n                <Popover.Arrow />\n                <Popover.Description>\n                  Used in shared conversations.\n                </Popover.Description>\n              </Popover.Popup>\n            </Popover.Positioner>\n          </Popover.Portal>\n        </Popover.Root>\n      </div>\n      <Input id={id} />\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "label-help-popover-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/label.mdx#L78",
+    "assetsHref": "",
+    "code": "import { useId } from \"react\";\nimport { Label } from \"@/components/ui/label\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  const id = useId();\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--field-label-gap)\",\n        width: \"min(100%, 360px)\",\n      }}\n    >\n      <Label htmlFor={id} disabled>\n        Assistant name\n      </Label>\n      <Input id={id} disabled />\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "label-disabled-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/label.mdx#L84",
+    "assetsHref": "",
+    "code": "import { useId } from \"react\";\nimport { Label } from \"@/components/ui/label\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  const id = useId();\n  const errorId = useId();\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--field-label-gap)\",\n        width: \"min(100%, 360px)\",\n      }}\n    >\n      <Label htmlFor={id} invalid>\n        Assistant name\n      </Label>\n      <Input id={id} aria-invalid=\"true\" aria-describedby={errorId} />\n      <p\n        id={errorId}\n        style={{\n          margin: 0,\n          color: \"var(--destructive)\",\n          fontSize: \"var(--font-size-xs)\",\n          lineHeight: \"18px\",\n        }}\n      >\n        Choose a name that is not in use.\n      </p>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "label-invalid-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/label.mdx#L90",
+    "assetsHref": "",
+    "code": "import { useId } from \"react\";\nimport { Label } from \"@/components/ui/label\";\nimport { Input } from \"@/components/ui/input\";\n\nexport default function Example() {\n  const id = useId();\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--field-label-gap)\",\n        width: \"min(100%, 280px)\",\n      }}\n    >\n      <Label htmlFor={id}>\n        Instructions for the research assistant shared with your team\n      </Label>\n      <Input id={id} />\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "label-wrapping-9.jsx"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L23",
+    "assetsHref": "",
+    "code": "import { DatePicker } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  return (\n    <DatePicker\n      mode=\"range\"\n      name=\"preset-period\"\n      presets={dateRangePresets}\n      defaultValue={dateRangePresets[0].value}\n    />\n  );\n}\n\nvar dateRangePresets = [\n  {\n    id: \"last-7\",\n    label: \"Last 7 days\",\n    value: {\n      start: \"2026-10-15\",\n      end: \"2026-10-21\",\n    },\n  },\n  {\n    id: \"this-week\",\n    label: \"This week\",\n    value: {\n      start: \"2026-10-19\",\n      end: \"2026-10-25\",\n    },\n  },\n  {\n    id: \"last-30\",\n    label: \"Last 30 days\",\n    value: {\n      start: \"2026-09-22\",\n      end: \"2026-10-21\",\n    },\n  },\n  {\n    id: \"last-month\",\n    label: \"Last month\",\n    value: {\n      start: \"2026-09-01\",\n      end: \"2026-09-30\",\n    },\n  },\n  {\n    id: \"this-month\",\n    label: \"This month\",\n    value: {\n      start: \"2026-10-01\",\n      end: \"2026-10-31\",\n    },\n  },\n  {\n    id: \"last-12-months\",\n    label: \"Last 12 months\",\n    value: {\n      start: \"2025-10-22\",\n      end: \"2026-10-21\",\n    },\n  },\n  {\n    id: \"last-year\",\n    label: \"Last year\",\n    value: {\n      start: \"2025-01-01\",\n      end: \"2025-12-31\",\n    },\n  },\n  {\n    id: \"this-year\",\n    label: \"This year\",\n    value: {\n      start: \"2026-01-01\",\n      end: \"2026-12-31\",\n    },\n  },\n];\n",
+    "css": "",
+    "filename": "date-picker-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L57",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { DatePicker } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  const [value, setValue] = useState(\"2026-10-21\");\n  return (\n    <DatePicker\n      name=\"target-date\"\n      value={value}\n      onValueChange={(next) => setValue(typeof next === \"string\" ? next : null)}\n      min=\"2026-01-01\"\n      max=\"2027-12-31\"\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-picker-basic-usage-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L83",
+    "assetsHref": "",
+    "code": "import * as React from \"react\";\nimport { DayOfMonthPicker } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  const [days, setDays] = React.useState([1, 15, 31]);\n  return (\n    <DayOfMonthPicker variant=\"subtle\" value={days} onValueChange={setDays} />\n  );\n}\n",
+    "css": "",
+    "filename": "date-picker-recurring-month-days-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L89",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { DatePicker } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  const [value, setValue] = useState({\n    start: \"2026-10-21\",\n    end: \"2026-11-05\",\n  });\n  return (\n    <DatePicker\n      name=\"review-period\"\n      mode=\"range\"\n      value={value}\n      onValueChange={(next) => {\n        if (next && typeof next === \"object\" && !Array.isArray(next))\n          setValue(next);\n      }}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-picker-range-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L95",
+    "assetsHref": "",
+    "code": "import * as React from \"react\";\nimport { DatePicker as DatePicker2 } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  const [dates, setDates] = React.useState([\n    \"2026-10-21\",\n    \"2026-10-24\",\n    \"2026-10-28\",\n  ]);\n  return (\n    <DatePicker2\n      mode=\"multiple\"\n      name=\"session-dates\"\n      value={dates}\n      onValueChange={(next) => {\n        if (Array.isArray(next)) setDates(next);\n      }}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-picker-multiple-dates-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L105",
+    "assetsHref": "",
+    "code": "import { DatePicker } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  return (\n    <DatePicker\n      mode=\"range\"\n      name=\"preset-period\"\n      presets={dateRangePresets}\n      defaultValue={dateRangePresets[0].value}\n    />\n  );\n}\n\nvar dateRangePresets = [\n  {\n    id: \"last-7\",\n    label: \"Last 7 days\",\n    value: {\n      start: \"2026-10-15\",\n      end: \"2026-10-21\",\n    },\n  },\n  {\n    id: \"this-week\",\n    label: \"This week\",\n    value: {\n      start: \"2026-10-19\",\n      end: \"2026-10-25\",\n    },\n  },\n  {\n    id: \"last-30\",\n    label: \"Last 30 days\",\n    value: {\n      start: \"2026-09-22\",\n      end: \"2026-10-21\",\n    },\n  },\n  {\n    id: \"last-month\",\n    label: \"Last month\",\n    value: {\n      start: \"2026-09-01\",\n      end: \"2026-09-30\",\n    },\n  },\n  {\n    id: \"this-month\",\n    label: \"This month\",\n    value: {\n      start: \"2026-10-01\",\n      end: \"2026-10-31\",\n    },\n  },\n  {\n    id: \"last-12-months\",\n    label: \"Last 12 months\",\n    value: {\n      start: \"2025-10-22\",\n      end: \"2026-10-21\",\n    },\n  },\n  {\n    id: \"last-year\",\n    label: \"Last year\",\n    value: {\n      start: \"2025-01-01\",\n      end: \"2025-12-31\",\n    },\n  },\n  {\n    id: \"this-year\",\n    label: \"This year\",\n    value: {\n      start: \"2026-01-01\",\n      end: \"2026-12-31\",\n    },\n  },\n];\n",
+    "css": "",
+    "filename": "date-picker-preset-ranges-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L111",
+    "assetsHref": "",
+    "code": "import { DatePicker } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  return (\n    <DatePicker\n      mode=\"range\"\n      numberOfMonths={1}\n      name=\"compact-period\"\n      presets={dateRangePresets}\n    />\n  );\n}\n\nvar dateRangePresets = [\n  {\n    id: \"last-7\",\n    label: \"Last 7 days\",\n    value: {\n      start: \"2026-10-15\",\n      end: \"2026-10-21\",\n    },\n  },\n  {\n    id: \"this-week\",\n    label: \"This week\",\n    value: {\n      start: \"2026-10-19\",\n      end: \"2026-10-25\",\n    },\n  },\n  {\n    id: \"last-30\",\n    label: \"Last 30 days\",\n    value: {\n      start: \"2026-09-22\",\n      end: \"2026-10-21\",\n    },\n  },\n  {\n    id: \"last-month\",\n    label: \"Last month\",\n    value: {\n      start: \"2026-09-01\",\n      end: \"2026-09-30\",\n    },\n  },\n  {\n    id: \"this-month\",\n    label: \"This month\",\n    value: {\n      start: \"2026-10-01\",\n      end: \"2026-10-31\",\n    },\n  },\n  {\n    id: \"last-12-months\",\n    label: \"Last 12 months\",\n    value: {\n      start: \"2025-10-22\",\n      end: \"2026-10-21\",\n    },\n  },\n  {\n    id: \"last-year\",\n    label: \"Last year\",\n    value: {\n      start: \"2025-01-01\",\n      end: \"2025-12-31\",\n    },\n  },\n  {\n    id: \"this-year\",\n    label: \"This year\",\n    value: {\n      start: \"2026-01-01\",\n      end: \"2026-12-31\",\n    },\n  },\n];\n",
+    "css": "",
+    "filename": "date-picker-compact-preset-ranges-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L117",
+    "assetsHref": "",
+    "code": "import { DatePicker } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  return (\n    <DatePicker\n      mode=\"range\"\n      presetPlacement=\"sidebar\"\n      name=\"sidebar-period\"\n      presets={dateRangePresets}\n      defaultValue={dateRangePresets[0].value}\n    />\n  );\n}\n\nvar dateRangePresets = [\n  {\n    id: \"last-7\",\n    label: \"Last 7 days\",\n    value: {\n      start: \"2026-10-15\",\n      end: \"2026-10-21\",\n    },\n  },\n  {\n    id: \"this-week\",\n    label: \"This week\",\n    value: {\n      start: \"2026-10-19\",\n      end: \"2026-10-25\",\n    },\n  },\n  {\n    id: \"last-30\",\n    label: \"Last 30 days\",\n    value: {\n      start: \"2026-09-22\",\n      end: \"2026-10-21\",\n    },\n  },\n  {\n    id: \"last-month\",\n    label: \"Last month\",\n    value: {\n      start: \"2026-09-01\",\n      end: \"2026-09-30\",\n    },\n  },\n  {\n    id: \"this-month\",\n    label: \"This month\",\n    value: {\n      start: \"2026-10-01\",\n      end: \"2026-10-31\",\n    },\n  },\n  {\n    id: \"last-12-months\",\n    label: \"Last 12 months\",\n    value: {\n      start: \"2025-10-22\",\n      end: \"2026-10-21\",\n    },\n  },\n  {\n    id: \"last-year\",\n    label: \"Last year\",\n    value: {\n      start: \"2025-01-01\",\n      end: \"2025-12-31\",\n    },\n  },\n  {\n    id: \"this-year\",\n    label: \"This year\",\n    value: {\n      start: \"2026-01-01\",\n      end: \"2026-12-31\",\n    },\n  },\n];\n",
+    "css": "",
+    "filename": "date-picker-preset-side-panel-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L123",
+    "assetsHref": "",
+    "code": "import { DatePicker as DatePicker2 } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  return (\n    <DatePicker2\n      numberOfMonths={1}\n      mode=\"range\"\n      defaultValue={{\n        start: \"2026-10-21\",\n        end: \"2026-11-05\",\n      }}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-picker-one-month-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L131",
+    "assetsHref": "",
+    "code": "import * as React from \"react\";\nimport { DatePicker as DatePicker2 } from \"@/components/ui/date-picker\";\nimport { TimeInput } from \"@/components/ui/time-input\";\n\nexport default function Example() {\n  const [time, setTime] = React.useState(\"09:00\");\n  return (\n    <DatePicker2\n      defaultValue=\"2026-10-21\"\n      name=\"meeting-date\"\n      footer={\n        <TimeInput\n          label=\"Time\"\n          name=\"meeting-time\"\n          value={time}\n          onValueChange={setTime}\n          minuteStep={5}\n        />\n      }\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-picker-time-input-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L137",
+    "assetsHref": "",
+    "code": "import * as React from \"react\";\nimport { DatePicker as DatePicker2 } from \"@/components/ui/date-picker\";\nimport { TimeInput } from \"@/components/ui/time-input\";\n\nexport default function Example() {\n  const [startTime, setStartTime] = React.useState(\"09:00\");\n  const [endTime, setEndTime] = React.useState(\"17:00\");\n  return (\n    <DatePicker2\n      mode=\"range\"\n      name=\"event-period\"\n      defaultValue={{\n        start: \"2026-10-21\",\n        end: \"2026-11-05\",\n      }}\n      footer={\n        <div\n          style={{\n            display: \"flex\",\n            flexDirection: \"column\",\n            gap: \"var(--space-3)\",\n          }}\n        >\n          <TimeInput\n            style={{\n              flex: 1,\n              minWidth: 0,\n            }}\n            label=\"Start time\"\n            name=\"event-start-time\"\n            value={startTime}\n            onValueChange={setStartTime}\n            minuteStep={5}\n          />\n          <TimeInput\n            style={{\n              flex: 1,\n              minWidth: 0,\n            }}\n            label=\"End time\"\n            name=\"event-end-time\"\n            value={endTime}\n            onValueChange={setEndTime}\n            minuteStep={5}\n          />\n        </div>\n      }\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-picker-range-with-time-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L143",
+    "assetsHref": "",
+    "code": "import * as React from \"react\";\nimport { DatePicker as DatePicker2 } from \"@/components/ui/date-picker\";\nimport { TimeInput } from \"@/components/ui/time-input\";\n\nexport default function Example() {\n  const [time, setTime] = React.useState(\"09:00\");\n  return (\n    <DatePicker2\n      mode=\"multiple\"\n      name=\"workshop-dates\"\n      defaultValue={[\"2026-10-21\", \"2026-10-24\", \"2026-10-28\"]}\n      footer={\n        <TimeInput\n          label=\"Time for each date\"\n          name=\"workshop-time\"\n          value={time}\n          onValueChange={setTime}\n          minuteStep={5}\n        />\n      }\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-picker-multiple-dates-with-time-12.jsx"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L153",
+    "assetsHref": "",
+    "code": "import { DatePicker as DatePicker2 } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  return (\n    <DatePicker2\n      mode=\"range\"\n      numberOfMonths={1}\n      name=\"limited-period\"\n      min=\"2026-10-19\"\n      max=\"2026-10-30\"\n      minSelectedDates={3}\n      maxSelectedDates={7}\n      defaultValue={{\n        start: \"2026-10-21\",\n        end: \"2026-10-25\",\n      }}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-picker-range-selection-limits-13.jsx"
+  },
+  "preview-14": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L159",
+    "assetsHref": "",
+    "code": "import { DatePicker as DatePicker2 } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  return (\n    <DatePicker2\n      mode=\"multiple\"\n      name=\"limited-dates\"\n      min=\"2026-10-19\"\n      max=\"2026-10-30\"\n      minSelectedDates={2}\n      maxSelectedDates={4}\n      defaultValue={[\"2026-10-21\", \"2026-10-24\", \"2026-10-28\"]}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-picker-multiple-selection-limits-14.jsx"
+  },
+  "preview-15": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L165",
+    "assetsHref": "",
+    "code": "import { DatePicker as DatePicker2 } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  return (\n    <DatePicker2\n      defaultValue=\"2026-10-21\"\n      min=\"2026-10-19\"\n      max=\"2026-10-30\"\n      isDateDisabled={(date) => [\"2026-10-24\", \"2026-10-25\"].includes(date)}\n    />\n  );\n}\n",
+    "css": "",
+    "filename": "date-picker-bounds-and-disabled-dates-15.jsx"
+  },
+  "preview-16": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L169",
+    "assetsHref": "",
+    "code": "import { DatePicker as DatePicker2 } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  return <DatePicker2 disabled defaultValue=\"2026-10-21\" />;\n}\n",
+    "css": "",
+    "filename": "date-picker-disabled-16.jsx"
+  },
+  "preview-17": {
+    "sourcePath": "apps/web/content/components/date-picker.mdx#L175",
+    "assetsHref": "",
+    "code": "import * as React from \"react\";\nimport { Popover } from \"@/components/ui/popover\";\nimport { Button } from \"@/components/ui/button\";\nimport { DatePicker as DatePicker2 } from \"@/components/ui/date-picker\";\n\nexport default function Example() {\n  const [date, setDate] = React.useState(\"2026-10-21\"),\n    [open, setOpen] = React.useState(false);\n  return (\n    <Popover.Root open={open} onOpenChange={setOpen}>\n      <Popover.Trigger render={<Button variant=\"outline\" />}>\n        {date}\n      </Popover.Trigger>\n      <Popover.Portal>\n        <Popover.Positioner>\n          <Popover.Popup>\n            <Popover.Arrow />\n            <Popover.Core>\n              <DatePicker2\n                embedded\n                value={date}\n                onValueChange={(value) => {\n                  if (typeof value === \"string\") {\n                    setDate(value);\n                    setOpen(false);\n                  }\n                }}\n              />\n            </Popover.Core>\n          </Popover.Popup>\n        </Popover.Positioner>\n      </Popover.Portal>\n    </Popover.Root>\n  );\n}\n",
+    "css": "",
+    "filename": "date-picker-inside-a-popover-17.jsx"
+  }
+}

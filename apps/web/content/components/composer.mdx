@@ -1,0 +1,203 @@
+---
+title: "Composer"
+lede: "Draft and submit a message with optional context or attachments."
+crumb: "Composer"
+description: "Draft and submit a message with optional context or attachments."
+---
+
+import { MinimalComposer } from "@web/demos/ui/ai-examples";
+
+import ComposerDemo, { ApprovalWithComposerDemo, AttachmentOnlyComposerDemo, BlockedAttachmentComposerDemo, FieldComposerDemo, LabeledComposerDemo, ReadOnlyComposerDemo, DefaultComposerDemo, DisabledComposerDemo, FailedComposerDemo, InlineErrorComposerDemo, LongComposerDemo, ModelAttachmentComposerDemo, PersistentErrorComposerDemo, PreparedRequestComposerDemo, SendingComposerDemo, StopComposerDemo, TaskProgressComposerDemo } from "@web/demos/library/composer";
+import { MessageEditSurfaceDemo } from "@web/demos/library/message-actions";
+import { VoiceComposerDemo } from "@web/demos/library/voice-composer";
+import voiceSource from "@web/demos/library/voice-composer.tsx?raw";
+import { DictationExample } from "@web/demos/ui/dictation";
+import dictationSource from "@web/demos/ui/dictation.tsx?raw";
+import composerSource from "@web/demos/library/composer.tsx?raw";
+import chatStatesSource from "@web/demos/library/composer-chat-states.tsx?raw";
+import composerCss from "@/components/ui/composer.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Terminal } from "lucide-react";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/composer.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="composer-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="composer-preview-1.css"><MinimalComposer /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Composer for a message with its own send, stop or retry action. Use Textarea for text submitted with other form fields. Keep attachments beside the draft and supporting summaries or approvals in the secondary region.
+
+Keep one action row. Put add, attach and tool actions in `ComposerToolbar.Start`; put voice before send in `ComposerToolbar.End`. Use `ComposerAction` for quiet icon actions and `ComposerSubmit` for the solid send action; both keep the canonical 32px control size. Omit voice when the product has no speech input.
+
+Draft validation and a failed send belong in the status row below the card. Failed messages with retry belong in Message. Persistent conditions such as a rate limit, quota or outage belong in a `Banner` inside the secondary region. Transcript events such as join, leave or handoff stay in Marker.
+
+Keep a Field.Label visible as the persistent name. Use a placeholder for a short typing prompt, or put an info icon beside the label with a [Tooltip](/components/tooltip) for an optional explanation. Keep required instructions available as persistent content. Use `description` for a persistent helper such as an accuracy disclaimer. Errors use the status row and the existing invalid panel border treatment.
+
+### Accessibility [#accessibility]
+
+Composer is a form. Enter submits a valid draft, Shift+Enter inserts a newline, and composing or IME key code 229 never submits. Native naming, focus, disabled, read-only, error, and status attributes pass through to the textarea. Inline failed sends retain the draft and announce the error; `feedbackPlacement="conversation"` leaves transport feedback to Message. The optional `description` helper is centered below the editor and joins the textarea's accessible description. Use it for caller-owned notices such as “AI can make mistakes. Check important details.” The structural label ComposerDescription describes this prop slot; it is not another export.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Chat input, Message input, Prompt input.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="composer" />
+
+<Snippet variant="block" title="Source files" icon={<Terminal size={16} />} value={"src/components/ui/chat-model.ts\nsrc/components/ui/composer.tsx\nsrc/components/ui/composer.css\nsrc/components/ui/textarea.tsx\nsrc/components/ui/textarea.css\nsrc/components/ui/input-group.tsx\nsrc/components/ui/foundation.css"} contentType="text" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import {\n  Composer,\n  ComposerInput,\n  ComposerSubmit,\n  ComposerToolbar,\n} from \"@/components/ui/composer\";\nimport type { ComposerSubmission } from \"@/components/ui/chat-model\";\n\nexport function MessageComposer({\n  onSend,\n}: {\n  onSend: (submission: ComposerSubmission) => void | Promise<void>;\n}) {\n  return (\n    <Composer onSubmit={onSend}>\n      <ComposerInput aria-label=\"Message\" placeholder=\"Ask anything…\" />\n      <ComposerToolbar>\n        <ComposerSubmit />\n      </ComposerToolbar>\n    </Composer>\n  );\n}"} language="tsx" />
+
+Your application owns transport and streaming state. See the [native SDK examples](/components/chat#sdk-integration) for wiring messages, stop, approval and file delivery.
+
+## Structures [#anatomy]
+
+<Structure items={[{"id":"composer","label":"Composer (required form owner)","code":true,"children":[{"id":"composer-input","label":"ComposerInput (required editor)","code":true},{"id":"composer-attachments","label":"ComposerAttachments (optional)","code":true},{"id":"composer-toolbar","label":"ComposerToolbar (optional action row)","code":true,"children":[{"id":"composer-toolbar-start","label":"ComposerToolbar.Start (optional left group)","code":true},{"id":"composer-toolbar-end","label":"ComposerToolbar.End (optional right group)","code":true}]},{"id":"composer-action","label":"ComposerAction (optional icon action)","code":true},{"id":"composer-submit","label":"ComposerSubmit (optional)","code":true},{"id":"composer-status","label":"ComposerStatus (automatic status row)","code":true},{ "id":"composer-description","label":"ComposerDescription (description prop, optional)","code":false}]}]} label="Composer public parts" />
+
+Composer always uses the basic `LayerCard` with a 4px inset, including when its secondary region is empty. The primary surface contains the editor, attachments and toolbar. Place ready attachments in `attachmentContent`; use `secondary` for a summary, approval or persistent alert. Set `secondaryPlacement="bottom"` to place that retained region below the primary surface, and use `secondaryVisible={false}` to hide it without discarding its draft. `ComposerAction` and `ComposerSubmit` keep their canonical sizes; do not pass a size override.
+
+## Examples [#examples]
+
+Start with a normal draft and attachment choices, then see how MessageEdit reuses this form; sending states and caller compositions follow, with speech input as an optional extension.
+
+### Draft and attachments [#editing-attachments]
+
+#### Composer draft [#default-task]
+
+Draft a request, choose a model, optionally add a file, and send it. The local example records the submitted content.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="composer-composer-draft-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="composer-composer-draft-2.css"><DefaultComposerDemo /></Preview>
+
+#### Message edit surface [#message-edit]
+
+`MessageEdit` composes Composer for an existing message. It keeps the original text as draft context, retains supplied attachments, and uses the same submit, cancel, pending and error surface. The surrounding application decides whether submit saves only the human message or performs the linked-reply transaction described in [message actions](/components/message-actions#edit).
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="composer-message-edit-surface-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="composer-message-edit-surface-3.css"><MessageEditSurfaceDemo /></Preview>
+
+#### Field label
+
+Keep the caller-owned Field.Label at the top of the primary composer panel. Field.Control connects it to the native textarea; a short typing prompt belongs in ComposerInput's placeholder, which disappears as the user types while the label remains. Use Field.Description for important persistent requirements, not optional help. Errors remain in ComposerStatus within the Composer and use its invalid panel border treatment.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="composer-field-label-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="composer-field-label-4.css"><FieldComposerDemo /></Preview>
+
+#### Model and attachment composition
+
+Arrange a caller-owned model selection and ready file beside the submit action.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="composer-model-and-attachment-composition-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="composer-model-and-attachment-composition-5.css"><ModelAttachmentComposerDemo /></Preview>
+
+#### Attachment-only
+
+Submit a ready file when the text draft is empty.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="composer-attachment-only-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="composer-attachment-only-6.css"><AttachmentOnlyComposerDemo /></Preview>
+
+#### Prepared request and row sizing
+
+Start with a prepared request and file while keeping the editor at two rows and capping it at four.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="composer-prepared-request-and-row-sizing-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="composer-prepared-request-and-row-sizing-7.css"><PreparedRequestComposerDemo /></Preview>
+
+#### Long draft
+
+Keep long content inside the autosizing field with internal scrolling at the maximum height.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="composer-long-draft-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="composer-long-draft-8.css"><LongComposerDemo /></Preview>
+
+### Submission states [#submission-states]
+
+#### Sending
+
+Send a request in a conversation. Its acknowledgement completes automatically, while edits to a newer draft stay in the composer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="composer-sending-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="composer-sending-9.css"><SendingComposerDemo /></Preview>
+
+#### Stop stream
+
+Show a partial assistant response while it generates. Stop ends the response and keeps the text already received.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="composer-stop-stream-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="composer-stop-stream-10.css"><StopComposerDemo /></Preview>
+
+#### Failed send and retry
+
+Keep the failed user message in the conversation, show a separate system notice, and retry from the message footer without sending a newer draft.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="composer-failed-send-and-retry-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="composer-failed-send-and-retry-11.css"><FailedComposerDemo /></Preview>
+
+#### Delivery failure
+
+A rejected send keeps the draft and reports the failure in the helper row below the card. Retry with the same send action. The persistent description stays visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="composer-delivery-failure-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="composer-delivery-failure-12.css"><InlineErrorComposerDemo /></Preview>
+
+#### Persistent limit
+
+A rate limit is not a draft error. Show it in a Banner in the secondary region, keep the draft editable, and disable send until the window resets.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="composer-persistent-limit-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="composer-persistent-limit-13.css"><PersistentErrorComposerDemo /></Preview>
+
+#### Disabled
+
+Preserve the disabled draft while preventing edits and actions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="composer-disabled-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="composer-disabled-14.css"><DisabledComposerDemo /></Preview>
+
+#### Read-only
+
+Keep an archived draft readable while preventing changes and sending.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="composer-read-only-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="composer-read-only-15.css"><ReadOnlyComposerDemo /></Preview>
+
+#### Blocked attachment
+
+Keep a failed file visible and prevent sending until the caller removes or replaces it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="composer-blocked-attachment-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="composer-blocked-attachment-16.css"><BlockedAttachmentComposerDemo /></Preview>
+
+### Composer composition [#composition]
+
+#### Attached task progress
+
+Attach a caller-owned checklist when the request needs a few visible subtasks. The clock reports the actual completed count, and the rows can be collapsed without changing the draft.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="composer-attached-task-progress-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="composer-attached-task-progress-17.css"><TaskProgressComposerDemo /></Preview>
+
+#### Tool approval
+
+Attach a pending decision above the editor. Deny and Allow once resolve the caller-owned approval state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="composer-tool-approval-18.css" code={DOC_EXAMPLES["preview-18"].code} filename="composer-tool-approval-18.jsx"><ApprovalWithComposerDemo /></Preview>
+
+### Speech input [#speech-input]
+
+#### Voice note [#voice-note]
+
+Capture and pause with Audio recorder. Finish creates a local clip for review. Send uses Composer's submission contract. A rejected send keeps the audio and typed context. Discard removes only the clip. The typed draft can still be sent without microphone access. This example acknowledges delivery locally; pass `onSend` to connect application delivery.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="composer-voice-note-19.css" code={DOC_EXAMPLES["preview-19"].code} filename="composer-voice-note-19.jsx"><VoiceComposerDemo /></Preview>
+
+#### Dictation [#dictation]
+
+Dictation becomes editable text. Finish stops recognition; Cancel restores the text from before dictation. The example uses the browser's optional SpeechRecognition API. Support and recognition service depend on the browser. Applications can supply their own ASR in the same composition. Capture status stays separate from Composer submission status.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="composer-dictation-20.css" code={DOC_EXAMPLES["preview-20"].code} filename="composer-dictation-20.jsx"><DictationExample /></Preview>
+
+#### Caller-owned label
+
+Use a native Label and `ComposerInput` id when the label is part of a larger form or layout; Composer does not add a label API.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-21"].code} filename="composer-caller-owned-label-21.jsx" cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="composer-caller-owned-label-21.css"><LabeledComposerDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Composer properties" rows={[{"name":"onSubmit","type":"(submission: ComposerSubmission) => void | Promise<void>","description":"Receives the exact draft and attachment snapshot.","required":true},{"name":"onSubmitted","type":"(submission: ComposerSubmission) => void","description":"Runs after successful delivery and the draft reset check. Remove captured files here without clearing a newer draft.","required":false},{"name":"value","type":"string","description":"Controls the draft value.","required":false},{"name":"defaultValue","type":"string","default":"\"\"","description":"Seeds an uncontrolled draft.","required":false},{"name":"onValueChange","type":"(text: string) => void","description":"Receives controlled and uncontrolled draft edits.","required":false},{"name":"attachments","type":"readonly AttachmentFile[]","default":"[]","description":"Provides caller-owned attachment identities and upload states.","required":false},{"name":"secondary","type":"ReactNode","description":"Places caller-owned task or approval content above the primary editor. Draft files stay inside the field; pass null to omit the secondary panel.","required":false},{"name":"secondaryPlacement","type":"top | bottom","default":"top","description":"Places the secondary LayerCard region above or below the primary surface.","required":false},{"name":"secondaryVisible","type":"boolean","default":"true","description":"Hides a supplied secondary panel while keeping the draft and primary editor.","required":false},{"name":"attachmentContent","type":"ReactNode","description":"Customizes the draft-file region inside the field; defaults to ComposerAttachments. Pass null to omit it.","required":false},{"name":"description","type":"ReactNode","description":"Shows a centered persistent helper below the card and adds it to ComposerInput's accessible description.","required":false},{"name":"initialRows","type":"number","default":"1","description":"Sets the first native textarea row after positive-integer normalization.","required":false},{"name":"maxRows","type":"number","default":"8","description":"Caps native textarea growth after normalization; values below initialRows are raised.","required":false},{"name":"feedbackPlacement","type":"inline | conversation","default":"inline","description":"Keeps transport feedback inline, or lets conversation messages show sending, generation and send failures. Validation feedback stays visible.","required":false},{"name":"status","type":"ready | submitting | streaming | error","default":"ready","description":"Reports caller-owned runtime state.","required":false},{"name":"onStop","type":"() => void | Promise<void>","description":"Stops a streaming operation when supplied.","required":false},{"name":"onRetry","type":"() => void | Promise<void>","description":"Retries a failed operation when supplied.","required":false},{"name":"disabled","type":"boolean","default":"false","description":"Disables the input and actions.","required":false},{"name":"readOnly","type":"boolean","default":"false","description":"Keeps the draft readable without allowing changes or actions.","required":false},{"name":"label","type":"string","default":"Message","description":"Names the native ComposerInput unless it supplies its own accessible name.","required":false}] } />

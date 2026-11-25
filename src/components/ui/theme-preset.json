@@ -1,0 +1,14 @@
+{
+  "light": {
+    "--primary": "#1e3a8a",
+    "--accent": "#dbeafe",
+    "--primary-foreground": "#ffffff",
+    "--radius": "12px"
+  },
+  "dark": {
+    "--primary": "#93c5fd",
+    "--accent": "#233252",
+    "--primary-foreground": "#0f172a",
+    "--radius": "12px"
+  }
+}

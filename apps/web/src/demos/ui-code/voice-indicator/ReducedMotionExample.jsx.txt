@@ -1,0 +1,27 @@
+import "./voice-indicator-examples.css";
+import * as React from "react";
+
+import { Select } from "@/components/ui/select";
+
+import { Switch } from "@/components/ui/switch";
+import { VoiceIndicator } from "@/components/ui/voice-indicator";
+var states = ["idle", "connecting", "listening", "thinking", "speaking", "interrupted", "muted", "error"];
+var sample = { input: 0.38, output: 0.62 };
+var title = (value) => value[0].toUpperCase() + value.slice(1);
+function StateSelect({ state, onChange, name }) {
+  return <label className="voice-example__field"><span>Voice state</span><Select.Root value={state} items={states.map((value) => ({ value, label: title(value) }))} onValueChange={(value) => {
+    if (value) onChange(value);
+  }}>
+    <Select.Trigger aria-label={name}><Select.Value /><Select.Icon /></Select.Trigger>
+    <Select.Portal><Select.Positioner><Select.Popup><Select.List>{states.map((value) => <Select.Item key={value} value={value}><Select.ItemText>{title(value)}</Select.ItemText><Select.ItemIndicator /></Select.Item>)}</Select.List></Select.Popup></Select.Positioner></Select.Portal>
+  </Select.Root></label>;
+}
+function ReducedMotionExample() {
+  const [state, setState] = React.useState("speaking"), [reduced, setReduced] = React.useState(true);
+  return <div data-preview-wide className="voice-example" style={{ display: "grid", justifyItems: "center" }}><VoiceIndicator state={state} inputLevel={sample.input} outputLevel={sample.output} size="lg" reducedMotion={reduced} />
+    <div className="voice-example__controls"><StateSelect state={state} onChange={setState} name="State shown with reduced motion" /><label className="voice-example__motion-switch"><Switch.Root checked={reduced} onCheckedChange={setReduced} aria-label="Reduce motion"><Switch.Thumb /></Switch.Root><span>Reduce motion</span></label></div>
+  </div>;
+}
+export {
+  ReducedMotionExample as default
+};

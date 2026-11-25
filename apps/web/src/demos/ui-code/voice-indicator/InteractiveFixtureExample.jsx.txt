@@ -1,0 +1,34 @@
+import "./voice-indicator-examples.css";
+import * as React from "react";
+
+
+import { Select } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import { VoiceIndicator } from "@/components/ui/voice-indicator";
+var states = ["idle", "connecting", "listening", "thinking", "speaking", "interrupted", "muted", "error"];
+var title = (value) => value[0].toUpperCase() + value.slice(1);
+function StateSelect({ state, onChange, name }) {
+  return <label className="voice-example__field"><span>Voice state</span><Select.Root value={state} items={states.map((value) => ({ value, label: title(value) }))} onValueChange={(value) => {
+    if (value) onChange(value);
+  }}>
+    <Select.Trigger aria-label={name}><Select.Value /><Select.Icon /></Select.Trigger>
+    <Select.Portal><Select.Positioner><Select.Popup><Select.List>{states.map((value) => <Select.Item key={value} value={value}><Select.ItemText>{title(value)}</Select.ItemText><Select.ItemIndicator /></Select.Item>)}</Select.List></Select.Popup></Select.Positioner></Select.Portal>
+  </Select.Root></label>;
+}
+function Level({ label, value, onChange }) {
+  return <Slider.Root min={0} max={1} step={0.01} value={value} onValueChange={(next) => onChange(Array.isArray(next) ? next[0] ?? 0 : next)} valuePlacement="label" size="xs">
+    <div className="voice-example__level-label"><Slider.Label>{label}</Slider.Label><Slider.Value>{(_, values) => `${Math.round((values[0] ?? 0) * 100)}%`}</Slider.Value></div>
+    <Slider.Control><Slider.Track><Slider.Indicator /><Slider.Thumb aria-label={label} /></Slider.Track></Slider.Control>
+  </Slider.Root>;
+}
+function InteractiveFixtureExample() {
+  const [state, setState] = React.useState("listening");
+  const [input, setInput] = React.useState(0.38), [output, setOutput] = React.useState(0.62);
+  return <div data-preview-wide className="voice-example"><div className="voice-example__settings">
+    <VoiceIndicator state={state} inputLevel={input} outputLevel={output} size="lg" />
+    <div className="voice-example__fields"><StateSelect state={state} onChange={setState} name="Sample voice state" /><Level label="Input level" value={input} onChange={setInput} /><Level label="Output level" value={output} onChange={setOutput} /></div>
+  </div></div>;
+}
+export {
+  InteractiveFixtureExample as default
+};

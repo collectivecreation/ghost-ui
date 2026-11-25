@@ -1,0 +1,59 @@
+.ui-carousel { min-width: 0; }
+.ui-carousel__viewport:focus-visible { outline: var(--focus-border-width) solid var(--ring); outline-offset: calc(-1 * var(--focus-border-width)); }
+.ui-carousel__viewport { overflow: hidden; border-radius: inherit; }
+.ui-carousel__viewport[data-overflow="visible"] { overflow: visible; }
+.ui-carousel__content { display: flex; touch-action: pan-y pinch-zoom; margin-inline-start: calc(var(--ui-carousel-gap, var(--space-3)) * -1); }
+.ui-carousel__viewport--vertical .ui-carousel__content { flex-direction: column; touch-action: pan-x pinch-zoom; margin-inline-start: 0; margin-block-start: calc(var(--ui-carousel-gap, var(--space-3)) * -1); }
+.ui-carousel__item { box-sizing: border-box; flex: 0 0 100%; min-width: 0; padding-inline-start: var(--ui-carousel-gap, var(--space-3)); }
+.ui-carousel__viewport--vertical .ui-carousel__item { padding-inline-start: 0; padding-block-start: var(--ui-carousel-gap, var(--space-3)); }
+.ui-carousel__control { color: var(--foreground); }
+.ui-button.ui-carousel__control:active:not(:disabled):not([data-disabled]) { transform: none; }
+.ui-carousel__control svg { display: block; width: 14px; height: 14px; }
+.ui-carousel__count { color: var(--muted-foreground); font-size: var(--font-size-caption); line-height: 1.6666666667; font-variant-numeric: tabular-nums; }
+.ui-carousel__indicators { display: flex; align-items: center; justify-content: center; gap: 0; }
+.ui-carousel__indicators[data-orientation="vertical"] { flex-direction: column; }
+.ui-carousel__indicators[data-appearance="bare"] { width: max-content; }
+.ui-carousel__indicators[data-appearance="glass"] { width: max-content; height: 18px; padding: 0 4px; gap: 0; border-radius: var(--radius-pill); }
+.ui-carousel__indicators[data-appearance="glass"] { background: rgb(0 0 0 / 42%); }
+.ui-carousel__indicators[data-orientation="vertical"][data-appearance="glass"] { width: 18px; height: max-content; padding: 4px 0; }
+.ui-carousel__indicator { display: grid; place-items: center; width: 18px; height: 24px; flex: 0 0 18px; padding: 0; border: 0; border-radius: 999px; background: transparent; cursor: pointer; }
+.ui-carousel__indicators[data-orientation="vertical"] .ui-carousel__indicator { width: 24px; height: 24px; flex-basis: 24px; margin-block: -3px; }
+.ui-carousel__indicator--empty { pointer-events: none; }
+.ui-carousel__indicator-fill { display: block; width: var(--ui-carousel-indicator-size, 5px); height: var(--ui-carousel-indicator-size, 5px); overflow: hidden; border-radius: inherit; background: var(--palette-400); }
+.ui-carousel__indicator[aria-current="true"] .ui-carousel__indicator-fill { background: var(--foreground); }
+.ui-carousel__indicator[data-timed][aria-current="true"] { width: 32px; flex-basis: 32px; }
+.ui-carousel__indicator[data-timed][aria-current="true"] .ui-carousel__indicator-fill { width: 24px; height: 5px; background: var(--palette-400); }
+.ui-carousel__indicators[data-orientation="vertical"] .ui-carousel__indicator[data-timed][aria-current="true"] { height: 32px; flex-basis: 32px; }
+.ui-carousel__indicator-progress { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--foreground); transform: scaleX(var(--ui-carousel-indicator-progress, 0)); transform-origin: left center; }
+:dir(rtl) .ui-carousel__indicator-progress { transform-origin: right center; }
+.ui-carousel__indicator[data-appearance="bare"] .ui-carousel__indicator-fill,
+.ui-carousel__indicator[data-appearance="glass"] .ui-carousel__indicator-fill { background: rgb(255 255 255 / 50%); }
+.ui-carousel__indicator[data-timed][aria-current="true"][data-appearance="bare"] .ui-carousel__indicator-fill,
+.ui-carousel__indicator[data-timed][aria-current="true"][data-appearance="glass"] .ui-carousel__indicator-fill { background: rgb(255 255 255 / 40%); }
+.ui-carousel__indicator[data-appearance="bare"][aria-current="true"]:not([data-timed]) .ui-carousel__indicator-fill,
+.ui-carousel__indicator[data-appearance="glass"][aria-current="true"]:not([data-timed]) .ui-carousel__indicator-fill,
+.ui-carousel__indicator[data-appearance="bare"] .ui-carousel__indicator-progress,
+.ui-carousel__indicator[data-appearance="glass"] .ui-carousel__indicator-progress { background: var(--color-on-media); }
+.ui-carousel__indicator[data-appearance="bare"]:focus-visible .ui-carousel__indicator-fill,
+.ui-carousel__indicator[data-appearance="glass"]:focus-visible .ui-carousel__indicator-fill { background: var(--color-on-media); }
+.ui-carousel__thumbnails { display: flex; align-items: center; justify-content: safe center; gap: 8px; overflow: auto; }
+.ui-carousel__thumbnails[data-orientation="vertical"] { flex-direction: column; max-height: 100%; overflow-x: hidden; overflow-y: auto; }
+.ui-carousel__thumbnails[data-appearance="glass"] { width: max-content; max-width: 100%; padding: 8px; border-radius: var(--radius); background: rgb(0 0 0 / 42%); }
+.ui-carousel__thumbnail { position: relative; display: grid; place-items: center; flex: none; width: 64px; height: 42px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; opacity: .5; cursor: pointer; }
+.ui-carousel__thumbnail::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--border); border-radius: inherit; pointer-events: none; }
+.ui-carousel__thumbnail[aria-current="true"] { z-index: 1; outline: 0; opacity: 1; }
+.ui-carousel__thumbnail[aria-current="true"]::after { border-color: var(--foreground); }
+.ui-carousel__thumbnail:hover, .ui-carousel__thumbnail:focus-visible { opacity: 1; }
+.ui-carousel__thumbnails[data-appearance="bare"] .ui-carousel__thumbnail[aria-current="true"]::after,
+.ui-carousel__thumbnails[data-appearance="glass"] .ui-carousel__thumbnail[aria-current="true"]::after { border-color: var(--color-on-media); }
+.ui-carousel__thumbnail:focus-visible { outline: none; }
+.ui-carousel__thumbnail:focus-visible::after { border-color: var(--ring); }
+.ui-carousel__thumbnails[data-appearance="bare"] .ui-carousel__thumbnail:focus-visible::after,
+.ui-carousel__thumbnails[data-appearance="glass"] .ui-carousel__thumbnail:focus-visible::after { border-color: var(--color-on-media); }
+.ui-carousel__thumbnail img { display: block; width: 64px; height: 42px; object-fit: cover; border-radius: inherit; }
+.ui-carousel__indicator:focus-visible { outline: none; }
+.ui-carousel__indicator:focus-visible .ui-carousel__indicator-fill { background: var(--ring); }
+@media (forced-colors: active) {
+  .ui-carousel__indicator:focus-visible .ui-carousel__indicator-fill { outline: var(--focus-border-width) solid Highlight; outline-offset: var(--focus-outline-offset); }
+}
+@media (prefers-reduced-motion: reduce) { .ui-carousel__content { scroll-behavior: auto; } }

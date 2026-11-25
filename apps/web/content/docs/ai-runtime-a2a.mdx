@@ -1,0 +1,27 @@
+---
+title: A2A
+crumb: A2A
+lede: "Keep task state, artifacts and authentication requirements alongside conversation messages."
+description: "Keep task state, artifacts and authentication requirements alongside conversation messages."
+---
+
+import { CodeBlock } from "@web/docs/CodeBlock";
+
+## Load a native task [#start]
+
+Install `@a2a-js/sdk@1.3.0`; this recipe targets A2A v1. Create an authenticated native `Client` through `ClientFactory` and the agent card for your server. Keep agent discovery, trust and credentials in your application. Follow [Ghost view setup](/docs/ai#installation).
+
+<CodeBlock language="tsx" filename="a2a-task.tsx" code={"import type { Client } from \"@a2a-js/sdk/client\";\nimport type { Task } from \"@a2a-js/sdk\";\nimport { normalizeA2aTask } from \"@ghost-ui/core/chat-normalizers\";\nimport { Message, MessageBody } from \"@ghost-ui/core/components/message\";\nimport { MessageParts } from \"@ghost-ui/core/components/message-parts\";\nexport async function loadTask(client: Client, tenant: string, id: string) {\n  return client.getTask({ tenant, id, historyLength: 100 });\n}\nexport function A2aTask({ task }: { task: Task }) {\n  const messages = normalizeA2aTask(task);\n  return <>{messages.map(message => <Message key={message.id} actor={message.actor}><MessageBody>\n    <MessageParts parts={message.parts} />\n  </MessageBody></Message>)}</>;\n}\n"} />
+<CodeBlock language="tsx" filename="a2a-send.ts" code={"import { Message } from \"@a2a-js/sdk\";\nimport type { Client } from \"@a2a-js/sdk/client\";\nexport function sendA2a(client: Client, tenant: string, text: string, contextId?: string) {\n  return client.sendMessage({ tenant, configuration: undefined, metadata: undefined,\n    message: Message.fromJSON({ messageId: crypto.randomUUID(), role: \"ROLE_USER\", contextId, parts: [{ text }] }),\n  });\n}\nexport function cancelA2a(client: Client, tenant: string, taskId: string) {\n  return client.cancelTask({ tenant, id: taskId, metadata: undefined });\n}\n"} />
+
+The native response distinguishes a message from a task. Project messages with `normalizeA2aMessages` and tasks with `normalizeA2aTask`. Use the native `sendMessageStream` or task subscription API for live task updates; apply its task/status/artifact events in the native application task store, then pass the next snapshot to this view.
+
+## A transcript is only one view of a task [#tasks]
+
+`normalizeA2aTask` keeps task ID, context ID, status and artifacts in `a2a-task` data. `input_required` and `auth_required` need application flows; neither means a pending boolean tool approval. Artifacts can contain structured data or files independently of a message. Validate and render them with `MessageParts.renderers.data`, or show an application artifact panel beside the transcript.
+
+The normalizer accepts protobuf v1 oneof parts/enums and their JSON representation. Native message IDs and ordered history survive projection. A2A v0.3 uses the SDK's separate compatibility entry; do not treat those shapes as v1.
+
+## Troubleshooting [#troubleshooting]
+
+A visible data notice can be an unrendered task/artifact, not a lost answer. Retain task IDs for cancellation/resubscription and context IDs for follow-up messages. Task cancellation is a request to the remote agent, not a guaranteed local status transition. See [A2A specification](https://a2a-protocol.org/latest/specification/) and the [SDK](https://github.com/a2aproject/a2a-js) for streaming, discovery and authentication.

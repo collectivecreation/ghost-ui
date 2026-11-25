@@ -1,0 +1,121 @@
+---
+title: "Node canvas"
+lede: "Compose a styled React Flow viewport with native graph contracts."
+crumb: "Node canvas"
+description: "Compose a styled React Flow viewport with native graph contracts."
+---
+
+import Demo, { WithoutReference, ReadOnly, EmptyCanvas } from "@web/demos/library/node-canvas";
+import examplesCss from "@web/demos/library/graph-creative-demo.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+import { CodeBlock } from "@web/docs/CodeBlock";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/node-canvas.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="node-canvas-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="node-canvas-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#guidance]
+
+Use `NodeCanvas` when people place nodes, connect typed ports or navigate a spatial workflow. It is a thin styled viewport; React Flow owns graph state, gestures, custom node and edge contracts, selection and keyboard behavior. For embedded hierarchy without spatial navigation, use [Diagram](/components/diagram); its individual install path does not require React Flow. The aggregate `graphs` entry may include the optional viewport dependency.
+
+`NodeCanvas` forwards native React Flow props and context; it does not create a provider. The main example connects a creative brief and image reference to a media-first image generator. It fits all nodes on initial load and when its layout changes. Tap a port point or badge for connection actions; drag between points to connect directly. Its current output stays in that generator while a new local simulation runs. Model/aspect controls and Generate/Stop live with the media card. Callers own graph state, compatibility policy, local simulation, cancellation, stale-result handling, persistence and viewport fitting. There is no model service. Optional React Flow integration does not make the React components framework independent.
+
+## Installation [#installation]
+
+<RegistryInstall item="node-canvas" />
+
+This example uses React Flow 12.12.1 plus Ghost's Button, `DropdownMenu`, `NodeCard`, `NodePort`/`NodePortGroup` and `NodePath`. The two creative images are existing example assets. The visible generator is a local simulation with no model service.
+
+Package users may install the optional React Flow viewport entry when needed. Load the documented Ghost component styles and React Flow's base stylesheet as shown by the installed entry. Diagram and the three graph visual primitives remain separately usable without React Flow; plain props and callbacks make this a reusable React UI, not a framework independent package.
+
+
+## Basic usage [#usage]
+
+```tsx
+import { addEdge, Background, BackgroundVariant, ReactFlowProvider, useEdgesState, useNodesState, type Edge, type Node } from "@xyflow/react";
+import { NodeCanvas, NodeCanvasControls } from "@ghost-ui/core/components/node-canvas";
+
+const initialNodes: Node[] = [
+  { id: "lead", position: { x: 40, y: 60 }, data: { label: "Product lead" } },
+  { id: "research", position: { x: 340, y: 60 }, data: { label: "Research" } },
+];
+const initialEdges: Edge[] = [{ id: "handoff", source: "lead", target: "research" }];
+
+export function TeamCanvas() {
+  const [nodes, , onNodesChange] = useNodesState<Node>(initialNodes);
+  const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>(initialEdges);
+  return <ReactFlowProvider>
+    <div style={{ display: "grid", gridTemplateRows: "minmax(0, 1fr) 40px", height: 480 }}>
+      <NodeCanvas<Node, Edge> aria-label="Product workflow" nodes={nodes} edges={edges}
+        onNodesChange={onNodesChange} onEdgesChange={onEdgesChange}
+        onConnect={connection => setEdges(current => addEdge(connection, current))}>
+        <Background variant={BackgroundVariant.Dots} />
+      </NodeCanvas>
+      <NodeCanvasControls />
+    </div>
+  </ReactFlowProvider>;
+}
+```
+
+Give the host a definite height and reserve a grid or flex row for the viewport and sibling controls. Ghost sets native `proOptions.hideAttribution` by default and merges caller `proOptions`; callers retain the native option surface. Choose `defaultViewport`, `fitView`, `fitViewOptions` or a controlled viewport through native props.
+
+### Optional reference input [#with-reference]
+
+Start from a text brief and add an image through its input menu. Disconnecting the reference preserves the brief and previous completed output. The generator is a local simulation; Stop cancels the active request.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="node-canvas-optional-reference-input-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="node-canvas-optional-reference-input-2.css"><WithoutReference /></Preview>
+
+## Structures [#structure]
+
+<Structure label="Node canvas structure" items={[{id:"stage",label:"ReactFlowProvider (caller)",code:false,children:[{id:"canvas",label:"NodeCanvas",code:true,children:[{id:"children",label:"Native React Flow children",code:false}]},{id:"controls",label:"NodeCanvasControls (sibling)",code:true}]}]} />
+
+`NodeCanvas` forwards native node/edge generics, callbacks, children, attributes, class and style. A forwarded ref reaches the underlying div. `NodeCanvasControls` uses native viewport context and renders the Ghost navigation strip outside the canvas so graph content cannot cover it. Its source stylesheet imports React Flow's base CSS; applications that manage CSS manually also load `@ghost-ui/core/styles.css`, `@ghost-ui/core/components.css`, `@ghost-ui/core/graphs.css` and `@xyflow/react/dist/base.css`.
+
+## Examples [#examples]
+
+Use Add card in the control strip, or drag a port onto empty canvas space, to open a dashed draft card. Choose Text or Image, enter a title and content, then Save. Cancel keeps the graph unchanged. Image uploads fill the dropzone; Replace and Remove are available on hover, keyboard focus and touch. A port-created draft keeps a temporary connected path visible. Drag its header to place it anywhere; Save keeps that current position and commits the connection after revalidation. Cancel removes the temporary path and draft. This form and upload state belong to the example, not to the viewport.
+
+### Read only [#read-only]
+
+Use native mutation flags to keep inspection while preventing graph changes.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="node-canvas-read-only-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="node-canvas-read-only-3.css"><ReadOnly /></Preview>
+
+### Empty canvas [#start-empty]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="node-canvas-empty-canvas-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="node-canvas-empty-canvas-4.css"><EmptyCanvas /></Preview>
+
+The main example composes `NodeCard`, `NodePortGroup`, `NodePort`/`NodePortGroup` and `NodePath`. Centered input/output groups keep native handles on their actual points. Native dragging and named connection-menu actions share a caller predicate that checks direction, type and target capacity. Port count or placement changes trigger `useUpdateNodeInternals`. Generate uses a full-width solid Button with its shared loading state and a separate Stop action. Generation is local simulation; cancellation keeps the previous completed image, and stale completions cannot replace a newer run.
+
+Port menus and native dragging use the same caller validation. A port can disconnect an edge or connect to a named compatible port; adding or removing the reference changes both the nodes and affected edges. A full input keeps its connection; the caller adds another compatible input by default. Per-card input/output ceilings can stop that growth without overwriting existing edges. The caller stacks its initial node positions on a narrow container and fits the view after an actual stage-size change. This is demo policy, not a `NodeCanvas` default. Read-only disables graph edits and local generation actions.
+
+### Port capacity [#port-capacity]
+
+`NodeCanvas` keeps React Flow's native data contract. `NodeCanvasPortLimits` and `canAddNodeCanvasPort` provide reusable port-count checks; the caller owns port allocation and graph updates. The example carries the policy in each card's `data.portLimits` and uses one connection resolver for native drops, menus and draft Save.
+
+<CodeBlock language="tsx" code={`import { canAddNodeCanvasPort, type NodeCanvasPortLimits } from "@/components/ui/node-canvas";
+
+const portLimits: NodeCanvasPortLimits = { inputs: 3, outputs: 1 };
+const canGrowInputs = canAddNodeCanvasPort(node.data.ports, "input", portLimits);
+// Store the same limits with this card's caller-owned data.
+const updatedNode = { ...node, data: { ...node.data, portLimits } };`} />
+
+Omit a direction for unlimited ports; zero disallows that direction. Values must be nonnegative safe integers. A ceiling limits the total number of ports in that direction, including unconnected ones. Lowering it does not delete existing ports or edges; over-limit cards reject new connections until the caller reconciles them. The example's optional per-port `maxConnections` limits connections through one port: inputs default to one and outputs allow fan-out. When a compatible port is full, the example allocates another stable port ID if its card has room. The generation card therefore grows from two inputs to three when another Text card connects. Dropping a source on the card body also selects or creates a compatible input. Port removal and execution policy remain caller-owned.
+
+## API reference [#api]
+
+<ApiTable caption="NodeCanvas API" rows={[
+  {name:"NodeCanvasProps<NodeType, EdgeType>",type:"ReactFlowProps<NodeType, EdgeType>",description:"The complete native React Flow property surface, including nodes/edges, controlled and default state, nodeTypes/edgeTypes, children, callbacks, options, attributes, className and style."},
+  {name:"style.minHeight",type:"number | string",default:"260",description:"Minimum canvas height in CSS pixels by default; native style values override the default."},
+  {name:"ref",type:"HTMLDivElement",description:"Forwarded DOM container ref. The former NodeCanvasHandle and its navigation methods are removed."},
+  {name:"NodeCanvasControls",type:"React component",description:"Native React Flow context controls for zoom and fit. Optional onAddCard renders StickyNotePlus and an Add card button (onAddNode remains a compatibility alias); the caller owns creation. Place under the same caller-owned provider as NodeCanvas."},
+  {name:"NodeCanvasPortLimits",type:"{ inputs?: number; outputs?: number }",description:"Optional caller-owned port-count ceilings; omitted is unlimited and zero disables a direction."},
+  {name:"canAddNodeCanvasPort(ports, direction, limits?)",type:"boolean",description:"Checks one direction against its configured port count; rejects invalid limit values. Does not mutate graph data."},
+  {name:"children",type:"ReactNode",description:"Native React Flow children such as Background, MiniMap, Panel or upstream Controls. No Ghost wrapper is required."}
+]} />
+
+React Flow remains responsible for native connection, node and edge behavior. Ghost's graph primitives provide optional styling and accessible compositions; presentation status does not claim execution, and a connection does not prove a condition.

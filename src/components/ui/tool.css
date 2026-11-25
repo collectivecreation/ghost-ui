@@ -1,0 +1,43 @@
+@import "./tokens.css";
+
+.ui-tool {
+  display: grid;
+  min-width: 0;
+  gap: var(--gap-list);
+  color: var(--foreground);
+}
+
+.ui-tool__header { min-width: 0; }
+.ui-tool__name { min-width: 0; overflow-wrap: anywhere; }
+.ui-tool__content { min-width: 0; }
+.ui-tool__approval,
+.ui-tool__section {
+  display: grid;
+  min-width: 0;
+  gap: var(--gap-list);
+}
+
+.ui-tool__section h3 { margin: 0; font-size: var(--font-size-caption); font-weight: var(--font-weight-regular); }
+.ui-tool__section p { margin: 0; color: var(--muted-foreground); font-size: var(--font-size-xs); line-height: var(--space-5); overflow-wrap: anywhere; }
+.ui-tool__error { min-width: 0; padding: var(--space-control-y) var(--space-control-x); border: 1px solid var(--destructive); border-radius: var(--radius-lg); color: var(--destructive); overflow-wrap: anywhere; }
+/* Intrinsic width keeps containment from collapsing an approval inside Message. */
+.ui-tool__approval { container: ui-tool-approval / inline-size; contain-intrinsic-inline-size: 22rem; width: 100%; gap: var(--space-2); font: var(--font-weight-regular) var(--font-size-xs)/var(--space-5) var(--font-sans); }
+.ui-tool__approval-layout { position: relative; display: flow-root; min-width: 0; }
+.ui-tool__approval-layout > .ui-tool__error { margin-block-start: var(--space-2); }
+.ui-tool__approval-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-width: 0; }
+.ui-tool__approval-header > strong { display: block; flex: 1 1 12ch; min-width: 0; font: inherit; overflow-wrap: anywhere; }
+.ui-tool__approval-header .ui-loader { display: inline-flex; margin-inline-end: var(--space-2); vertical-align: text-bottom; }
+.ui-tool__approval-header > .ui-tool__approval-actions { flex: 0 0 auto; max-width: 100%; margin-inline-start: auto; }
+.ui-tool__approval-layout > .ui-tool__approval-actions { display: flex; width: fit-content; max-width: 100%; margin-block-start: var(--space-2); }
+.ui-tool__approval-actions { flex-wrap: wrap; }
+.ui-tool__approval-description { display: grid; min-width: 0; gap: var(--space-2); color: var(--foreground); font: inherit; overflow-wrap: anywhere; }
+.ui-tool__approval-description > small { color: var(--muted-foreground); font-size: var(--font-size-2xs); line-height: var(--space-4); }
+.ui-tool__approval-record { margin: 0; color: var(--muted-foreground); font-size: var(--font-size-2xs); line-height: var(--space-4); overflow-wrap: anywhere; }
+.ui-tool__content > .ui-activity-content__inner { display: grid; gap: var(--space-2); }
+.ui-tool__error { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); font: var(--font-weight-regular) var(--font-size-xs)/var(--space-5) var(--font-sans); }
+.ui-tool__error > span { flex: 1 1 12rem; }
+.ui-tool__error > .ui-button { flex: none; }
+/* Flow layout reserves space for long payloads instead of covering them. */
+.ui-tool__approval-content { clear: both; min-width: 0; padding-block-start: var(--space-2); }
+.ui-tool__approval-content > .ui-tool__approval-actions,
+.ui-tool__approval-card > .ui-tool__approval-actions { display: flex; width: fit-content; max-width: 100%; margin-inline-start: 0; margin-block-start: var(--space-2); }

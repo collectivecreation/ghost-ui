@@ -1,0 +1,117 @@
+---
+title: "Audio player"
+lede: "Play audio, seek through it, and inspect its transcript."
+crumb: "Audio player"
+description: "Play audio, seek through it, and inspect its transcript."
+---
+
+import { TimedAudioTranscriptExample } from "@web/demos/ui/voice-message";
+import voiceMessageSource from "@web/demos/ui/voice-message.tsx?raw";
+import Demo, { CompareTakesExample, WaveformExample, VoiceMessageExample, SourceExample, ControlsExample, CompactExample, SelectionExample, ExtraLargeSelectionExample } from "@web/demos/ui/audio-player";
+import source from "@web/demos/ui/audio-player.tsx?raw";
+import css from "@web/demos/ui/audio-examples.css?raw";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { exampleModuleSource } from "@web/docs/example-source";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/audio-player.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="audio-player-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="audio-player-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use compact controls beside generated speech, voice notes, or a transcript. Add a waveform when the shape of the clip helps review. One Slider owns seeking; the waveform adds no duplicate keyboard stop. The player starts only after a user action.
+
+WaveSurfer owns media playback and rendering. Ghost supplies Button, Slider, Select, and Loader. Each root owns one clip; an application can coordinate multiple players through `useAudioPlayer().getMediaElement()`. Upload, speech generation, transport, and SDK policy remain caller-owned.
+
+## Installation [#installation]
+
+<RegistryInstall item="audio-player" />
+
+Package consumers can install `wavesurfer.js`, `@fix-webm-duration/fix` and `@fix-webm-duration/parser`, then import from `@ghost-ui/core/audio`. Basic component imports keep the audio dependencies optional.
+
+The bundled [example clip](/audio/product-walkthrough.mp3) is a local speech sample. Replace its URL with your own asset.
+
+
+## Basic usage [#usage]
+
+Pass the URL of your media file as `src`. Download the example clip above if you want the same audio as the Preview.
+
+<CodeBlock code={"import { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport function AudioPlayerExample({ src }: { src: string }) {\n  return <AudioPlayer src={src} label=\"Voice response\" />;\n}"} language="tsx" />
+
+Use a real media URL. Cross-origin audio needs the server's CORS support. WaveSurfer fetches and decodes audio for its waveform, including compact mode. For large clips, supply real precomputed `peaks` together with the measured `duration` to avoid full client decoding. Keep those arrays stable between renders.
+
+## Structures [#structure]
+
+<Structure items={[{"id":"audio-player-part-10","label":"AudioPlayer.Root","code":true,"children":[{"id":"audio-player-part-1","label":"AudioPlayer.Waveform (optional)","code":true},{"id":"audio-player-part-2","label":"AudioPlayer.Selection (optional)","code":true},{"id":"audio-player-part-9","label":"AudioPlayer.ControlBar (optional)","code":true,"children":[{"id":"audio-player-part-3","label":"AudioPlayer.PlayPause","code":true},{"id":"audio-player-part-4","label":"AudioPlayer.Seek","code":true},{"id":"audio-player-part-5","label":"AudioPlayer.Time","code":true},{"id":"audio-player-part-6","label":"AudioPlayer.Mute (optional)","code":true},{"id":"audio-player-part-7","label":"AudioPlayer.Download (optional)","code":true},{"id":"audio-player-part-8","label":"AudioPlayer.Speed (optional)","code":true}]}]}]} label="Audio player structure" />
+
+`AudioPlayer` and `AudioPlayer.Root` use the same owner. Omit children for the default PlayPause, Seek, and Time row. ControlBar arranges PlayPause, Seek and Time with optional Mute, Download and Speed. Seek defaults to Slider’s 4px thin track with a fixed thumb; its rail keeps room for full thumb travel. The player prefers 480px and shrinks to its host, while preserving room for controls and thumb travel. Controls wrap when needed. Rail and waveform colors derive from `--audio-player-surface` (default: the theme background); Message supplies its own bubble surface so both human sender styles stay distinct. `useAudioPlayer()` exposes state, `playPause`, `seek(seconds)`, `setRate(rate)`, `toggleMute`, decoded `waveform`, `retry`, and native media access for optional integrations.
+
+## Examples [#examples]
+
+### Waveform and speed [#waveform]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="audio-player-waveform-and-speed-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="audio-player-waveform-and-speed-2.css"><WaveformExample /></Preview>
+
+### Voice message [#voice-message]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="audio-player-voice-message-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="audio-player-voice-message-3.css"><VoiceMessageExample /></Preview>
+
+### Playback controls [#controls]
+
+Mute follows native `volumechange` events, including changes made through the media element. Speed uses a compact menu. Its value follows the native playback rate, including external changes. Changing speed preserves pitch and keeps playback running.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="audio-player-playback-controls-4.css" code={DOC_EXAMPLES["preview-4"].code} filename="audio-player-playback-controls-4.jsx"><ControlsExample /></Preview>
+
+### Compact seek track [#compact]
+
+Use the 18px compact seek track with an equally tall fixed thumb. Playback buttons and time stay in ControlBar.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="audio-player-compact-seek-track-5.css" code={DOC_EXAMPLES["preview-5"].code} filename="audio-player-compact-seek-track-5.jsx"><CompactExample /></Preview>
+
+### Selected audio interval [#selection]
+
+Selection takes a controlled tuple in seconds. Its default step is 0.01 seconds. Set `step` for a different precision. Fractional time labels show the selected bounds, and opposing handles stay separate for short intervals. Its waveform spans the full decoded source. Audio outside the selected interval stays visible in a muted color. The 40px rail highlights the selected interval; transparent grip areas keep both edges clear. Silence has a thin baseline instead of a blank gap. Pass the same tuple to Root’s `playbackRange` to preview that interval. Play stays within its bounds, stops at the end and can replay it. Changing bounds pauses playback. The playhead and small seek control show playback position; they do not move the selection handles. Time shows elapsed time and length within the preview interval. Download retrieves the original source. Selecting bounds does not encode a shorter file.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} exampleLabel="Standard height" language="jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="audio-player-selected-audio-interval-6.css" code={DOC_EXAMPLES["preview-6"].code} filename="audio-player-selected-audio-interval-6.jsx"><SelectionExample /></Preview>
+
+Use `size="xl"` for the 44px panel.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} exampleLabel="Extra-large height" language="jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="audio-player-selected-audio-interval-7.css" code={DOC_EXAMPLES["preview-7"].code} filename="audio-player-selected-audio-interval-7.jsx"><ExtraLargeSelectionExample /></Preview>
+
+### Source replacement and error recovery [#source]
+
+The first URL is unavailable. Retry reloads that URL; the example action replaces it with the bundled clip. A replacement resets playback and ignores events from the old engine.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="audio-player-source-replacement-and-error-recovery-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="audio-player-source-replacement-and-error-recovery-8.css"><SourceExample /></Preview>
+
+A media error keeps custom child content, such as a supplied transcript, visible. Transport controls remain disabled until Retry succeeds.
+
+Loading disables playback and seeking and shows an unknown duration as `--:--`. A load or playback failure shows Retry. Ended clips can be replayed. Unmount destroys the engine and its listeners.
+
+### Compare takes [#compare-takes]
+
+Choose a take without changing another player's transport. Selection remains application state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="audio-player-compare-takes-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="audio-player-compare-takes-9.css"><CompareTakesExample /></Preview>
+
+### Timed transcript [#timed-transcript]
+
+The transcript uses the same media clock and seek command. This speech sample has a supplied whole-turn interval. Word highlighting requires separate word timing; it is not inferred from the text.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="audio-player-timed-transcript-10.css" code={DOC_EXAMPLES["preview-10"].code} filename="audio-player-timed-transcript-10.jsx"><TimedAudioTranscriptExample /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="AudioPlayer.Root" rows={[{name:"src",type:"string",required:true,description:"Audio URL. Changing it replaces the owned media instance."},{name:"label",type:"string",required:true,description:"Accessible clip name used by the group and controls."},{name:"variant",type:"'compact' | 'waveform'",default:"'compact'",description:"Controls whether the real waveform is visible."},{name:"peaks",type:"number[][]",description:"Real precomputed channel amplitudes, supplied with duration."},{name:"duration",type:"number",description:"Initial measured duration hint in seconds. Required with peaks; playback refines it when native timing is confirmed."},{name:"playbackRange",type:"readonly [number, number]",description:"Optional preview bounds in source seconds. Play and Seek stay within the interval. Changing bounds pauses playback; completion replays from its start. Omit for full-source playback. Time reports interval-relative elapsed time; state currentTime and duration remain source seconds."},{name:"onStateChange",type:"(state: AudioPlayerState) => void",description:"Reports loading, ready, playing, paused, ended, or error; currentTime and duration use seconds."},{name:"onError",type:"(error: Error) => void",description:"Reports media loading or playback failure."},{name:"children",type:"React.ReactNode",description:"Optional composition of the shared parts."}]} />
+
+Root accepts native div attributes and forwards its ref. PlayPause accepts IconButton appearance and disabled props; its default size is `"icon-xs"`. Seek defaults to `size="thin"` and `thumbVariant="fixed"` and accepts Slider layout and disabled props; its value, bounds, and change handler remain media-owned. Time accepts native span props. Download accepts native anchor props plus `filename` and `size` (default `"icon-xs"`); cross-origin download behavior follows the browser. Speed offers 0.75×, 1×, 1.25×, 1.5×, and 2× through Select.
+
+ControlBar forwards native div attributes and its ref. Mute accepts IconButton appearance and disabled props (default size `"icon-xs"`); its action and pressed state are media-owned. `AudioPlayerState` includes `muted` and `volume` from the native media element. Selection forwards native div attributes/ref and takes `value: readonly [number, number]`, `onValueChange(value: [number, number])`, `size: "lg" | "xl"` (default `"lg"`), and `step: number` in seconds (default `0.01`). It owns selection controls. Root’s optional `playbackRange` controls which interval Play previews. Without that prop, playback covers the full source. Waveform forwards SVG attributes/ref, accepts optional normalized `samples`, and otherwise reads the source’s decoded peaks. Invalid amplitudes become zero. It is decorative and has no input semantics.
+
+Supply a measured `duration` when timing is known. It keeps the displayed bounds stable. `AudioRecorder` measures the completed file from decoded samples, repairs missing WebM duration metadata and supplies that file length to Preview. A genuine native playback end can refine the final endpoint. Without a supplied duration, the player uses decoded sample length after decoding.
+
+Ordinary sources wait for media metadata before becoming ready. Supplying duration alone keeps that wait. Real precomputed peaks use their paired measured duration for the optimized loading path.

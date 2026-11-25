@@ -1,0 +1,32 @@
+/* Popover owns the arrow artwork, placement and joined surface shadow. */
+.ui-preview.ui-popover {
+  overflow: visible;
+  border-radius: var(--radius-lg);
+  /* Keep the frame on the arrow's stroke token even when foundation loads last. */
+  border-color: var(--ui-popover-border, var(--border));
+  box-shadow: none;
+  font: 400 14px/20px var(--font-sans);
+}
+
+.ui-preview-action {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ui-preview.ui-popover:has(> .ui-preview-action:focus-visible) {
+  --ui-popover-border: var(--input-focus-border-color);
+}
+
+.ui-preview-action:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .ui-preview.ui-popover:hover:has(> .ui-preview-action:not(:disabled, [aria-disabled="true"])) {
+    --ui-popover-background: var(--ui-preview-hover-background, var(--quiet-active));
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "message-sender",
+  "type": "registry:ui",
+  "title": "Message sender",
+  "description": "Caller-owned human and agent identity composed from Avatar.",
+  "dependencies": [],
+  "registryDependencies": [
+    "avatar",
+    "ghost-tokens"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/message-sender.tsx",
+      "type": "registry:component",
+      "target": "@ui/message-sender.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { Avatar } from \"./avatar\";\nimport \"./message-sender.css\";\n\nexport interface MessageSenderProps {\n  name?: string;\n  kind?: \"human\" | \"agent\" | \"unknown\";\n  avatarUrl?: string;\n  seed?: string;\n  size?: \"xs\" | \"sm\";\n  providerLabel?: string;\n  providerMark?: ReactNode;\n  /** Hide the visible name when a MessageHeader already supplies it. */\n  showName?: boolean;\n  className?: string;\n}\n\n/** Compact, caller-owned identity for a human, AI agent, or unverified sender. */\nexport function MessageSender({ name, kind = \"human\", avatarUrl, seed, size = \"sm\", providerLabel, providerMark, showName = true, className }: MessageSenderProps) {\n  const hasName = Boolean(name?.trim());\n  const identityKind = kind === \"unknown\" || (kind === \"human\" && !hasName) ? \"unknown\" : kind;\n  const displayName = hasName ? name!.trim() : identityKind === \"agent\" ? \"Agent\" : \"Unknown sender\";\n  const initials = displayName.split(/\\s+/).slice(0, 2).map((part) => Array.from(part)[0]).join(\"\").toUpperCase();\n  return (\n    <span className={[\"ui-message-sender\", `ui-message-sender--${identityKind}`, className].filter(Boolean).join(\" \")}>\n      {providerMark && identityKind !== \"unknown\" ? <Avatar.Wrap>\n        <Avatar.Root className={`ui-avatar--${size}`} aria-hidden=\"true\">\n          {avatarUrl ? <Avatar.Image src={avatarUrl} alt=\"\" /> : null}\n          <Avatar.Fallback><span className=\"ui-message-sender-mark\">{providerMark}</span></Avatar.Fallback>\n        </Avatar.Root>\n        {identityKind === \"agent\" ? <Avatar.Status tone=\"ai\" indicator=\"icon\" /> : null}\n      </Avatar.Wrap> : <Avatar name={displayName} initials={initials} kind={identityKind} src={avatarUrl} seed={seed ?? name?.trim()} size={size} aria-hidden=\"true\" />}\n      <span className={showName ? \"ui-message-sender-name\" : \"ui-sr-only\"}>{displayName}</span>\n      {identityKind === \"agent\" ? <span className=\"ui-sr-only\">AI agent</span> : null}\n      {identityKind === \"unknown\" && hasName ? <span className=\"ui-sr-only\">Unknown identity</span> : null}\n      {providerLabel ? <span className=\"ui-sr-only\">{providerLabel}</span> : null}\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "src/components/ui/message-sender.css",
+      "type": "registry:file",
+      "target": "@ui/message-sender.css",
+      "content": ".ui-message-sender { display: inline-flex; min-inline-size: 0; max-inline-size: 100%; align-items: center; gap: var(--space-2); color: var(--foreground); font-family: var(--font-sans); font-size: var(--font-size-sm); line-height: var(--space-5); }\n.ui-message-sender-mark { display: inline-flex; align-items: center; justify-content: center; inline-size: 18px; block-size: 18px; }\n.ui-message-sender-mark > :is(svg, img) { inline-size: 100%; block-size: 100%; object-fit: contain; }\n.ui-message-sender-name { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

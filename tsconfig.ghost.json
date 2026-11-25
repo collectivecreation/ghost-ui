@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["design/ghost-ui/**/*.ts", "design/ghost-ui/**/*.tsx", "src/components/ui/**/*.tsx"],
+  "exclude": [],
+  "compilerOptions": { "noUnusedLocals": false, "noUnusedParameters": false }
+}

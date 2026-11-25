@@ -1,0 +1,46 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/aspect-ratio.mdx#L17",
+    "assetsHref": "/example-source/assets/aspect-ratio-preview-1.zip",
+    "code": "import { AspectRatio } from \"@/components/ui/aspect-ratio\";\nimport { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        width: \"100%\",\n        maxWidth: 400,\n      }}\n    >\n      <Tabs\n        defaultValue=\"cover\"\n        size=\"sm\"\n        style={{\n          width: \"100%\",\n        }}\n      >\n        <Tabs.List aria-label=\"Image fit\">\n          {fits.map(([fit, label]) => (\n            <Tabs.Tab key={fit} value={fit}>\n              {label}\n            </Tabs.Tab>\n          ))}\n        </Tabs.List>\n        {fits.map(([fit]) => (\n          <Tabs.Panel\n            key={fit}\n            value={fit}\n            render={\n              <AspectRatio\n                ratio={1.7777777777777777}\n                fit={fit}\n                style={{\n                  borderRadius: 12,\n                  background: \"var(--background-secondary)\",\n                  padding: 2,\n                  marginBlockStart: \"var(--space-3)\",\n                }}\n              />\n            }\n          >\n            <img\n              src={\"/images/postcard_frontcover.webp\"}\n              alt=\"Fog drifting over forested hills\"\n            />\n          </Tabs.Panel>\n        ))}\n      </Tabs>\n    </div>\n  );\n}\n\nvar fits = [\n  [\"cover\", \"Cover\"],\n  [\"contain\", \"Contain\"],\n  [\"fill\", \"Fill\"],\n  [\"none\", \"None\"],\n  [\"scale-down\", \"Scale down\"],\n];\n",
+    "css": "",
+    "filename": "aspect-ratio-preview-1.jsx",
+    "assets": [
+      "images/README.txt",
+      "images/postcard_frontcover.webp"
+    ]
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/aspect-ratio.mdx#L54",
+    "assetsHref": "/example-source/assets/aspect-ratio-compare-ratios-2.zip",
+    "code": "import { AspectRatio } from \"@/components/ui/aspect-ratio\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gridTemplateColumns: \"repeat(auto-fit, minmax(120px, 1fr))\",\n        gap: 12,\n        width: \"100%\",\n      }}\n    >\n      {[\n        [\"16:9\", 1.7777777777777777],\n        [\"4:3\", 1.3333333333333333],\n        [\"1:1\", 1],\n        [\"9:16\", 0.5625],\n      ].map(([label, ratio]) => (\n        <div\n          key={label}\n          style={{\n            display: \"grid\",\n            gap: 6,\n            minWidth: 0,\n          }}\n        >\n          <AspectRatio\n            ratio={Number(ratio)}\n            style={{\n              borderRadius: 8,\n              background: \"var(--background-secondary)\",\n            }}\n          >\n            <img\n              src={\"/images/postcard_frontcover.webp\"}\n              alt=\"Fog drifting over forested hills\"\n            />\n          </AspectRatio>\n          <span>{label}</span>\n        </div>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "aspect-ratio-compare-ratios-2.jsx",
+    "assets": [
+      "images/README.txt",
+      "images/postcard_frontcover.webp"
+    ]
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/aspect-ratio.mdx#L60",
+    "assetsHref": "/example-source/assets/aspect-ratio-fit-media-3.zip",
+    "code": "import { AspectRatio } from \"@/components/ui/aspect-ratio\";\nimport { Tabs } from \"@/components/ui/tabs\";\n\nexport default function Example() {\n  return (\n    <div\n      className=\"web-demo\"\n      style={{\n        width: \"100%\",\n        maxWidth: 400,\n      }}\n    >\n      <Tabs\n        defaultValue=\"cover\"\n        size=\"sm\"\n        style={{\n          width: \"100%\",\n        }}\n      >\n        <Tabs.List aria-label=\"Image fit\">\n          {fits.map(([fit, label]) => (\n            <Tabs.Tab key={fit} value={fit}>\n              {label}\n            </Tabs.Tab>\n          ))}\n        </Tabs.List>\n        {fits.map(([fit]) => (\n          <Tabs.Panel\n            key={fit}\n            value={fit}\n            render={\n              <AspectRatio\n                ratio={1.7777777777777777}\n                fit={fit}\n                style={{\n                  borderRadius: 12,\n                  background: \"var(--background-secondary)\",\n                  padding: 2,\n                  marginBlockStart: \"var(--space-3)\",\n                }}\n              />\n            }\n          >\n            <img\n              src={\"/images/postcard_frontcover.webp\"}\n              alt=\"Fog drifting over forested hills\"\n            />\n          </Tabs.Panel>\n        ))}\n      </Tabs>\n    </div>\n  );\n}\n\nvar fits = [\n  [\"cover\", \"Cover\"],\n  [\"contain\", \"Contain\"],\n  [\"fill\", \"Fill\"],\n  [\"none\", \"None\"],\n  [\"scale-down\", \"Scale down\"],\n];\n",
+    "css": "",
+    "filename": "aspect-ratio-fit-media-3.jsx",
+    "assets": [
+      "images/README.txt",
+      "images/postcard_frontcover.webp"
+    ]
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/aspect-ratio.mdx#L66",
+    "assetsHref": "/example-source/assets/aspect-ratio-responsive-container-4.zip",
+    "code": "import { AspectRatio } from \"@/components/ui/aspect-ratio\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: \"100%\",\n        maxWidth: 560,\n        marginInline: \"auto\",\n      }}\n    >\n      <AspectRatio\n        ratio={1.7777777777777777}\n        style={{\n          borderRadius: 12,\n        }}\n      >\n        <img\n          src={\"/images/postcard_frontcover.webp\"}\n          alt=\"Fog drifting over forested hills\"\n        />\n      </AspectRatio>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "aspect-ratio-responsive-container-4.jsx",
+    "assets": [
+      "images/README.txt",
+      "images/postcard_frontcover.webp"
+    ]
+  }
+}

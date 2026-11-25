@@ -1,0 +1,79 @@
+---
+title: "Form"
+lede: "Submit related controls and present validation feedback."
+crumb: "Form"
+description: "Submit related controls and present validation feedback."
+---
+
+import Demo, { ExternalErrorsDemo, RequestFailureDemo, WorkspaceSettingsDemo } from "@web/demos/library/form";
+import { exampleModuleSource } from "@web/docs/example-source";
+import formSource from "@web/demos/library/form.tsx?raw";
+
+import formCss from "@/components/ui/foundation.css?raw";
+
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Table } from "@/components/ui/table";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/form.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="form-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="form-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Form as the native submission and validation boundary. Compose [Field](/components/field) for an individual label/error and [Fieldset](/components/fieldset) for related controls. Keep persistence and server errors in the application, and avoid nesting forms.
+
+Fieldset grouping labels use 16px/24px regular text. Individual field labels keep the shared caption role. Use `ui-form-title` for a 20px/28px regular task heading. Separate groups by 32px, with 24px between the title, groups and actions.
+
+These examples use deterministic local requests and in-memory state. Creating or opening an assistant demonstrates its saved draft configuration for the current mount; it does not connect an AI model or persist data.
+
+## Installation [#installation]
+
+Install the `form` source item. See [installation](/docs/installation) for shared styles and dependencies.
+
+<RegistryInstall item="form" />
+
+
+
+## Basic usage [#usage]
+
+<span id="accessibility"></span>
+
+<CodeBlock code={"import { Form } from \"@/components/ui/form\";\nimport { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\nimport { Button } from \"@/components/ui/button\";\n\nexport function FormExample() {\n  return (\n    <Form onSubmit={(event) => event.preventDefault()}>\n      <Field.Root name=\"url\">\n        <Field.Label>Workspace URL</Field.Label>\n        <Input type=\"url\" name=\"url\" required />\n        <Field.Error />\n      </Field.Root>\n      <Button type=\"submit\" variant=\"solid\" style={{ width: \"100%\" }}>Continue</Button>\n    </Form>\n  );\n}"} language="tsx" />
+
+
+## Structures [#structure]
+
+<span id="composition"></span>
+
+Form renders one native form and coordinates validation for its Field children. Controls and submit actions remain caller-owned.
+
+## Examples [#examples]
+
+### External validation errors [#external-errors]
+
+Pass errors keyed by `Field.Root` names to show checks performed by the application or server. Clear the relevant error when the value changes. Submit the initial name to see a conflict, then change it and submit again. The other values remain intact.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="form-external-validation-errors-2.css" code={DOC_EXAMPLES["preview-2"].code} filename="form-external-validation-errors-2.jsx" language="jsx"><ExternalErrorsDemo /></Preview>
+
+### Retry a failed request [#request-failure]
+
+The first request fails. Retry submits the retained values and succeeds. The application prevents duplicate requests, disables editing while pending and cancels its request when unmounted.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="form-retry-a-failed-request-3.css" filename="form-retry-a-failed-request-3.jsx" language="jsx" code={DOC_EXAMPLES["preview-3"].code}><RequestFailureDemo /></Preview>
+
+### Workspace settings [#workspace-settings]
+
+Group workspace details under a legend. Use Checkbox group with an ordinary field label for the notification question, then submit both through one Form.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="form-workspace-settings-4.css" filename="form-workspace-settings-4.jsx" language="jsx" code={DOC_EXAMPLES["preview-4"].code}><WorkspaceSettingsDemo /></Preview>
+
+## API reference [#api]
+
+For inherited behavior and additional part properties, see the Base UI [Form API](https://base-ui.com/react/components/form#api-reference).
+
+<ApiTable caption="Form properties" rows={[{"name":"validationMode","default":"'onSubmit'","type":"FormValidationMode","description":"Determines when the form should be validated.\nThe `validationMode` prop on `<Field.Root>` takes precedence over this.\n\n- `onSubmit` (default): validates the field when the form is submitted, afterwards fields will re-validate on change.\n- `onBlur`: validates a field when it loses focus.\n- `onChange`: validates the field on every change to its value.","required":false},{"name":"errors","type":"Errors","description":"Validation errors returned externally, typically after submission by a server or a form action.\nThis should be an object where keys correspond to the `name` attribute on `<Field.Root>`,\nand values correspond to error(s) related to that field.","required":false},{"name":"onFormSubmit","type":"((formValues: FormValues, eventDetails: Form.SubmitEventDetails) => void)","description":"Event handler called when the form is submitted.\n`preventDefault()` is called on the native submit event when used.","required":false},{"name":"actionsRef","type":"RefObject<FormActions | null>","description":"A ref to imperative actions.\n- `validate`: Validates all fields when called. Optionally pass a field name to validate a single field.","required":false},{"name":"ref","type":"Ref<HTMLFormElement>","description":"Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).","required":false},{"name":"className","type":"string | ((state: FormState) => string)","description":"CSS class applied to the element, or a function that\nreturns a class based on the component's state.","required":false},{"name":"render","type":"ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement>, FormState>","description":"Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.","required":false},{"name":"style","type":"CSSProperties | ((state: FormState) => React.CSSProperties)","description":"Style applied to the element, or a function that\nreturns a style object based on the component's state.","required":false}]} />

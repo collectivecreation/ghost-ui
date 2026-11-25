@@ -1,0 +1,104 @@
+---
+title: "Node port"
+lede: "Show a typed graph endpoint with an accessible caller action."
+crumb: "Node port"
+description: "Show a typed graph endpoint with an accessible caller action."
+---
+
+import Demo, { PortStates, GrowingPorts, PortPlacement, PortVariants } from "@web/demos/library/node-port";
+import examplesCss from "@web/demos/library/graph-creative-demo.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+import { CodeBlock } from "@web/docs/CodeBlock";
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/node-port.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="node-port-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="node-port-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#guidance]
+
+`NodePort` has two presentations: a small radio-style `core` port (the default) and an `icon` inside a larger circle. An empty core has a border and surface fill; a connected core adds an inner bullet. Empty icon ports use an outline glyph in the content color; connected icon ports add a solid inner circle with a white glyph. Keep one presentation per card. `NodePortGroup` centers circles on the card border, half inside and half outside.
+
+Labels are separate ghost Badges near the circle. They use the content color and default to visible for core inputs and hidden for outputs and icon ports. Set `showLabel` to override. Text is indigo, image is emerald, model is sky, audio/music is amber, video is rose, and unknown or output types are neutral. Colors follow chart colorways and describe content; they do not decide compatibility. Outputs carry their type but stay neutral while open; once connected they inherit the connection color, and the edge path shares it when given the same `dataType`. React Flow remains optional. Caller actions appear on hover or focus and stay visible on touch.
+
+## Installation [#installation]
+
+<RegistryInstall item="node-port" />
+
+
+
+## Basic usage [#usage]
+
+<CodeBlock language="tsx" code={`import { Card } from "@ghost-ui/core/components/card";
+import { NodePort, NodePortGroup } from "@ghost-ui/core/components/node-port";
+
+<Card.Root style={{ position: "relative" }}>
+  <Card.Header><Card.Title>Image generation</Card.Title></Card.Header>
+  <NodePortGroup side="left">
+    <NodePort label="Prompt" direction="input" dataType="text" connected />
+  </NodePortGroup>
+</Card.Root>`} />
+
+## Structures [#structure]
+
+`NodePortGroup` lays out direct `NodePort` children. Ports inside fragments or custom wrappers are not counted or assigned offsets. Each row retains its own identity, indicator and optional caller actions.
+
+<Structure label="NodePort structure" items={[{id:"port",label:"NodePort",code:true,children:[{id:"indicator",label:"NodePort indicator (internal slot)",code:false},{id:"details",label:"NodePort ghost label (optional)",code:false},{id:"actions",label:"NodePort children (optional caller actions)",code:false}]}]} />
+
+The label badge is the single trigger for its actions: when the badge opens caller actions, a menu mark appears inside the badge pill on hover or focus (always visible on touch). Do not add a separate trigger button next to the badge; the badge and its mark are one combined pill. Render the menu controlled and anchor its positioner at the port indicator (`indicatorRef`). Keep actions keyboard reachable through the badge and point controls; do not make connection actions hover-only. Disabled is presentation and callers must also disable supplied handles/actions.
+
+For an SVG connection without React Flow, use `indicatorRef` to measure the rendered point. The caller owns path geometry and should observe the host and measured content. `NodePort` does not route edges.
+
+For optional React Flow integration, place each real `Handle` in its port and call `useUpdateNodeInternals` when count or geometry changes. Handle IDs and connection policy remain caller-owned; the slot does not implement compatibility. Standalone port owners need no React Flow package.
+
+## Examples [#examples]
+
+### Port presentation [#presentation]
+
+Choose core or icon presentation, toggle the label, and change the circle size. `onActivate` opens the same caller-owned actions from the circle or its label. The point stays at the card edge when presentation changes.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="node-port-port-presentation-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="node-port-port-presentation-2.css"><PortVariants /></Preview>
+
+### Centered port growth [#growth]
+
+The group adds points symmetrically around the side center. Labels do not change point spacing.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="node-port-centered-port-growth-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="node-port-centered-port-growth-3.css"><GrowingPorts /></Preview>
+
+### Port sides [#placement]
+
+Keep the data direction independent from the side. Choose left/right or top/bottom.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="node-port-port-sides-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="node-port-port-sides-4.css"><PortPlacement /></Preview>
+
+### Connection and recovery [#connection]
+
+The caller supplies connection state and a specific invalid reason. The recovery keeps the same image input and replaces the incompatible source.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="node-port-connection-and-recovery-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="node-port-connection-and-recovery-5.css"><PortStates /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="NodePort API" rows={[
+ {name:"label",type:"string",description:"Visible and accessible port name."},
+ {name:"variant",type:"'core' | 'icon'",default:"'core'",description:"Radio-style point or content glyph inside a circle. Keep one variant per card."},
+ {name:"showLabel",type:"boolean",description:"Show a separate ghost Badge. Defaults to true for core inputs and false for outputs and icon ports."},
+ {name:"size",type:"'sm' | 'md' | 'lg' | 'xl'",default:"'md' core, 'lg' icon",description:"Core diameters: 10 / 12 / 16 / 20px. Icon diameters: 20 / 24 / 28 / 32px with 8 / 10 / 12 / 14px glyphs. The activation target is 44px in canvas coordinates; canvas zoom scales its screen size."},
+ {name:"placement / offset",type:"'left' | 'right' | 'top' | 'bottom'; number",description:"Optional placed position and pixel displacement from the side center. Existing row layout remains the default."},
+ {name:"icon",type:"ReactNode",description:"Optional icon-port glyph. Text uses Type, image uses Image, model uses Cpu, audio/music uses Music, video uses Video; unknown types use a direction-aware arrow."},
+ {name:"connectedIcon",type:"ReactNode",description:"Optional filled representation for a custom connected icon."},
+ {name:"getNodePortOffsets(count, gap?)",type:"number[]",description:"Returns symmetric pixel offsets. Count must be a nonnegative integer; gap must be finite and nonnegative. Gap defaults to 24."},
+ {name:"error",type:"string",description:"Visible caller supplied invalid reason associated with this port."},
+ {name:"direction",type:"'input' | 'output'",description:"Sets row alignment and direction context. Outputs render as neutral radio points while open and inherit the connection color once connected."},
+ {name:"dataType",type:"string",description:"Open content type. Known values text, image, model, audio/music and video have chart-aligned colors; unknown values remain neutral, and outputs stay neutral until connected."},
+ {name:"connected / invalid / disabled",type:"boolean",default:"false",description:"Caller supplied presentation states. Invalid also describes the state accessibly."},
+ {name:"onActivate",type:"() => void",description:"Opens caller-owned actions when the point or badge is activated. Disabled ports do not call it."},
+ {name:"handle",type:"ReactNode",description:"Optional integration handle. Its identity, events and ref are preserved; the port adds accessible connection state and descriptions."},
+ {name:"indicatorRef",type:"Ref<HTMLSpanElement>",description:"Optional ref to the indicator slot for caller-owned geometry. With a native handle, the engine still owns handle measurement."},
+ {name:"children",type:"ReactNode",description:"Optional caller action content (for example a controlled menu). The badge is the single visible trigger and shows a trailing menu mark; anchor menus at the port indicator instead of adding a separate trigger button."},
+ {name:"NodePortGroup",type:"div props; side, gap, children",description:"Centers direct NodePort children on a card side with symmetric offsets. Defaults to 44px side spacing and 64px top/bottom spacing."},
+ {name:"native div props and ref",type:"HTMLAttributes<HTMLDivElement>; HTMLDivElement",description:"Forwarded to the root row. Caller aria-label overrides its default; aria-describedby extends the generated descriptions."}
+]} />

@@ -1,0 +1,114 @@
+---
+title: "Time picker"
+lede: "Choose an hour and minute in one view."
+crumb: "Time picker"
+description: "Choose an hour and minute in one view."
+---
+
+import { TimePickerDemo, TimePickerBoundsDemo, TimePickerPeriodDemo, TimePickerSecondsDemo, TimePickerPeriodSecondsDemo } from "@web/demos/ui/time";
+import { TimePickerControlledExample, TimePickerStatesExample, TimePickerReadOnlyDisabledExample } from "@web/demos/ui/composition-examples";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/time-picker.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="time-picker-preview-1.css" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="time-picker-preview-1.jsx"><TimePickerDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Time picker is the reusable hour/minute view. [Time input](/components/time-input) adds text entry and a trailing popover through this same owner. Values remain 24-hour `HH:mm` strings, or `HH:mm:ss` with `showSeconds`. An empty value previews the nearest allowed current local time without emitting. The first deliberate adjustment commits a complete time. The view does not attach a date or timezone.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Time wheel.
+
+“Time wheel” describes the wheel-style choice interface, not every time-entry control. Use [Time input](/components/time-input) for typed entry.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="time-picker" />
+
+
+## Basic usage [#usage]
+
+```tsx
+import { useState } from "react";
+import { TimePicker } from "@/components/ui/time-picker";
+
+export function MeetingTime() {
+  const [time, setTime] = useState<string | null>("09:00");
+  return <TimePicker value={time} minuteStep={5} onValueChange={setTime} />;
+}
+```
+
+## Structures [#structure]
+
+<Structure label="TimePicker" items={[{id:"picker",label:"TimePicker",code:true}]} />
+
+`TimePicker` is one public component that renders one adjustable wheel for each time unit. It does not expose those columns as compound parts.
+
+## Examples [#examples]
+
+### Controlled value [#controlled]
+
+Keep the selected time in caller state and handle each complete update.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="time-picker-controlled-value-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="time-picker-controlled-value-2.jsx"><TimePickerControlledExample /></Preview>
+
+### Bounds and minute step [#bounds]
+
+Keep hour/minute combinations within 09:30–17:00 and use quarter-hour steps. The center band shows the current value. Changing an hour at a bound adjusts the lower units to the nearest allowed time.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="time-picker-bounds-and-minute-step-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="time-picker-bounds-and-minute-step-3.jsx"><TimePickerBoundsDemo /></Preview>
+
+### Current time and invalid configuration [#partial-invalid]
+
+With no committed value, the wheels preview the current local time. Nothing emits until the user adjusts or confirms a wheel. Invalid constraints show an unavailable message.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="time-picker-current-time-and-invalid-configuration-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="time-picker-current-time-and-invalid-configuration-4.jsx"><TimePickerStatesExample /></Preview>
+
+### Read only and disabled [#read-only-disabled]
+
+Both states keep the current time visible while preventing changes.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="time-picker-read-only-and-disabled-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="time-picker-read-only-and-disabled-5.jsx"><TimePickerReadOnlyDisabledExample /></Preview>
+
+### AM/PM [#am-pm]
+
+Use a 12-hour display with a separate period wheel. Callback values remain 24-hour strings, including midnight (`00:00`) and noon (`12:00`).
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="time-picker-am-pm-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="time-picker-am-pm-6.jsx"><TimePickerPeriodDemo /></Preview>
+
+### Seconds [#seconds]
+
+Include seconds for precise scheduling. Values and bounds use `HH:mm:ss`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="time-picker-seconds-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="time-picker-seconds-7.jsx"><TimePickerSecondsDemo /></Preview>
+
+### AM/PM with seconds [#am-pm-seconds]
+
+Combine both options through the same picker.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="time-picker-am-pm-with-seconds-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="time-picker-am-pm-with-seconds-8.jsx"><TimePickerPeriodSecondsDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Time picker properties" rows={[
+{name:"value / defaultValue",type:"string | null",description:"Controlled or initial 24-hour HH:mm time; HH:mm:ss with showSeconds. Default null previews current time. External changes replace the view."},
+{name:"onValueChange",type:"(value: string) => void",description:"A complete allowed time after tap, keyboard adjustment or scroll settlement. Opening or mounting does not emit."},
+{name:"min / max",type:"string",description:"Inclusive same-day bounds matching the value precision. Invalid, reversed or step-empty ranges are unavailable."},
+{name:"hourCycle",type:"12 | 24",default:"24",description:"Display a 12-hour clock with AM/PM, or a 24-hour clock. Stored values always use 24 hours."},
+{name:"showSeconds",type:"boolean",default:"false",description:"Add a seconds wheel; values and bounds use HH:mm:ss."},
+{name:"minuteStep",type:"number",default:"1",description:"Positive integer divisor of 60. A five-minute list contains 00, 05, 10 and so on."},
+{name:"required",type:"boolean",default:"false",description:"Shared value constraint for compositions. The picker itself emits only complete values."},
+{name:"disabled / readOnly",type:"boolean",default:"false",description:"Prevent unit changes while retaining the visible selection."},
+{name:"className / ref / native root props",type:"string / Ref<HTMLDivElement> / HTML attributes",description:"Root layout escape, ref and native HTML attributes."},
+{name:"isValidTimeOnly",type:"(value: unknown, showSeconds?: boolean) => value is string",description:"Exported strict HH:mm shape/range helper; pass true as its second argument to validate HH:mm:ss. Caller-specific bounds and scheduling policy remain separate."}
+]} />
+
+Each wheel is a spinbutton: Arrow Up increases and Arrow Down decreases; Home/End reach the available endpoints, Page Up/Down move five choices, and number keys select a value. A/P selects AM/PM. Tab moves between units. Tap a row or scroll the wheel; the nearest available row settles in the center. The wheels stop at their endpoints and never change another date. A null preview can be confirmed with Enter, Space or a tap on its selected row.

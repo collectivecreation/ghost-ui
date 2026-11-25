@@ -1,0 +1,16 @@
+// apps/web/src/demos/ui/date-picker-variants.tsx
+import * as React from "react";
+import { DatePicker as DatePicker2 } from "@/components/ui/date-picker";
+import { TimeInput } from "@/components/ui/time-input";
+
+// apps/web/src/demos/ui/date-picker-presets.tsx
+import { DatePicker } from "@/components/ui/date-picker";
+
+// apps/web/src/demos/ui/date-picker-variants.tsx
+function DatePickerSingleTimeDemo() {
+  const [time, setTime] = React.useState("09:00");
+  return <DatePicker2 defaultValue="2026-10-21" name="meeting-date" footer={<TimeInput label="Time" name="meeting-time" value={time} onValueChange={setTime} minuteStep={5} />} />;
+}
+export {
+  DatePickerSingleTimeDemo as default
+};

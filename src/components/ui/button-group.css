@@ -1,0 +1,135 @@
+/* Button owns action visuals. ButtonGroup owns seams, corners and layout. */
+.ui-button-group {
+  display: inline-flex;
+  align-items: stretch;
+  width: max-content;
+  max-width: 100%;
+  border-radius: var(--radius-control-base);
+}
+.ui-button-group[data-orientation="vertical"] { flex-direction: column; width: max-content; }
+
+/* Keep the cluster's silhouette behind a member's rounded interaction surface. */
+.ui-button-group:not(:has(> [data-slot="button-group"])) {
+  position: relative;
+  &:has(> .ui-button[data-size="xs"]) { border-radius: var(--radius-control-xs); }
+  &:has(> .ui-button[data-size="sm"]) { border-radius: var(--radius-control-sm); }
+  &:has(> .ui-button[data-size="lg"]) { border-radius: var(--radius-control-lg); }
+  &:has(> .ui-button[data-size="touch"]) { border-radius: var(--radius-control-touch); }
+
+  &:has(> .ui-button--outline):not(:has(> :not([hidden], [data-base-ui-focus-guard], span[aria-owns], .ui-button--outline))):has(> .ui-button:not(:disabled, [data-disabled], [aria-disabled="true"]):is(:hover, :active, :focus-within, [aria-pressed="true"], [aria-selected="true"], [data-pressed])) {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px var(--outline-border);
+      pointer-events: none;
+      z-index: 3;
+    }
+    > .ui-button--outline:not(:is(:hover, :active, :focus-within, [aria-pressed="true"], [aria-selected="true"], [data-pressed])) { box-shadow: none; }
+  }
+  &:has(> .ui-button--subtle):not(:has(> :not([hidden], [data-base-ui-focus-guard], span[aria-owns], [data-slot="button-group-separator"], .ui-button--subtle))) { background: var(--secondary); }
+  &:has(> .ui-button--solid):not(:has(> :not([hidden], [data-base-ui-focus-guard], span[aria-owns], [data-slot="button-group-separator"], .ui-button--solid))) { background: var(--primary); }
+  > .ui-button:active:not(:disabled, [data-disabled]) { transform: none; }
+}
+
+/* Nested groups remain separate clusters with their own outer corners. */
+.ui-button-group:has(> [data-slot="button-group"]) {
+  gap: var(--space-3);
+  align-items: center;
+}
+.ui-button-group[data-orientation="vertical"]:has(> [data-slot="button-group"]) { align-items: stretch; }
+
+/* Menu sentinels and explicit dividers do not participate in action geometry. */
+.ui-button-group:not(:has(> [data-slot="button-group"])) > :not([hidden], [data-base-ui-focus-guard], span[aria-owns], [data-slot="button-group-separator"]) {
+  position: relative;
+  border-radius: 0;
+}
+.ui-button-group:not(:has(> [data-slot="button-group"])) > :nth-child(1 of :not([hidden], [data-base-ui-focus-guard], span[aria-owns], [data-slot="button-group-separator"])) {
+  border-start-start-radius: var(--ui-button-radius, var(--radius-control-base));
+  border-end-start-radius: var(--ui-button-radius, var(--radius-control-base));
+}
+.ui-button-group:not(:has(> [data-slot="button-group"])) > :nth-last-child(1 of :not([hidden], [data-base-ui-focus-guard], span[aria-owns], [data-slot="button-group-separator"])) {
+  border-start-end-radius: var(--ui-button-radius, var(--radius-control-base));
+  border-end-end-radius: var(--ui-button-radius, var(--radius-control-base));
+}
+.ui-button-group:where([data-orientation="vertical"]):not(:has(> [data-slot="button-group"])) > :nth-child(1 of :not([hidden], [data-base-ui-focus-guard], span[aria-owns], [data-slot="button-group-separator"])) {
+  border-start-start-radius: var(--ui-button-radius, var(--radius-control-base));
+  border-start-end-radius: var(--ui-button-radius, var(--radius-control-base));
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.ui-button-group:where([data-orientation="vertical"]):not(:has(> [data-slot="button-group"])) > :nth-last-child(1 of :not([hidden], [data-base-ui-focus-guard], span[aria-owns], [data-slot="button-group-separator"])) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-end-start-radius: var(--ui-button-radius, var(--radius-control-base));
+  border-end-end-radius: var(--ui-button-radius, var(--radius-control-base));
+}
+.ui-button-group:where([data-orientation="vertical"]):not(:has(> [data-slot="button-group"])) > :nth-child(1 of :not([hidden], [data-base-ui-focus-guard], span[aria-owns], [data-slot="button-group-separator"])):nth-last-child(1 of :not([hidden], [data-base-ui-focus-guard], span[aria-owns], [data-slot="button-group-separator"])) {
+  border-radius: var(--ui-button-radius, var(--radius-control-base));
+}
+.ui-button-group[data-orientation="vertical"] > .ui-button { align-self: stretch; justify-content: flex-start; }
+.ui-button-group[data-orientation="vertical"] > .ui-button:only-child { border-radius: var(--ui-button-radius, var(--radius-control-base)); }
+
+/* Overlap existing inset strokes; never add a second border or shadow on hover. */
+.ui-button-group:not([data-orientation="vertical"]) > .ui-button--outline + .ui-button--outline { margin-inline-start: -1px; }
+.ui-button-group[data-orientation="vertical"] > .ui-button--outline + .ui-button--outline { margin-block-start: -1px; }
+/* Uniform outline groups ignore any number of mounted accessibility sentinels. */
+.ui-button-group:not([data-orientation="vertical"]):not(:has(> :not([hidden], [data-base-ui-focus-guard], span[aria-owns], .ui-button--outline))) > .ui-button--outline ~ .ui-button--outline { margin-inline-start: -1px; }
+.ui-button-group[data-orientation="vertical"]:not(:has(> :not([hidden], [data-base-ui-focus-guard], span[aria-owns], .ui-button--outline))) > .ui-button--outline ~ .ui-button--outline { margin-block-start: -1px; }
+.ui-button-group > .ui-button:hover { z-index: 1; }
+.ui-button-group > :focus-within { z-index: 2; }
+.ui-button-group > .ui-button:active { transform: none; }
+
+/* CopyPage retains its outer corners while switching mounted controls. */
+.ui-button-group > [data-slot="button-group-item"] { display: inline-flex; align-items: stretch; min-width: 0; }
+.ui-button-group > [data-slot="button-group-item"] > :not([hidden]) { display: inline-flex; }
+.ui-button-group > [data-slot="button-group-item"] > :not([hidden]),
+.ui-button-group > [data-slot="button-group-item"] > span > button { border-radius: inherit; }
+
+/* The seam follows its neighboring surface; the visible mark is icon height. */
+.ui-button-group > .ui-button-group-separator[data-slot="button-group-separator"] {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  flex: 0 0 auto;
+  width: 0.5px;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--input);
+}
+.ui-button-group-separator::before {
+  content: "";
+  width: 0.5px;
+  height: var(--icon-size);
+  background: currentColor;
+}
+.ui-button-group > :is(.ui-button--subtle, [data-slot="button-group-item"]:has(.ui-button--subtle)) + .ui-button-group-separator { background: var(--secondary); }
+.ui-button-group > .ui-button--solid + .ui-button-group-separator { background: var(--primary); color: var(--primary-foreground); }
+.ui-button--solid + .ui-button-group-separator::before { opacity: 0.3; }
+.ui-button-group > .ui-button-group-separator[data-orientation="horizontal"] { width: auto; height: 0.5px; }
+.ui-button-group-separator[data-orientation="horizontal"]::before { width: calc(100% - var(--space-3) * 2); height: 0.5px; }
+
+/* Keep the seam's space and surface; hide only the mark beside an active action. */
+.ui-button-group:not(:has(> [data-slot="button-group"])) > :is(.ui-button, [data-slot="button-group-item"]):not(:disabled, [data-disabled], [aria-disabled="true"]):is(:hover, :active, :focus-within, [aria-pressed="true"], [aria-selected="true"], [data-pressed]) + .ui-button-group-separator::before,
+.ui-button-group:not(:has(> [data-slot="button-group"])) > .ui-button-group-separator:has(+ :is(.ui-button, [data-slot="button-group-item"]):not(:disabled, [data-disabled], [aria-disabled="true"]):is(:hover, :active, :focus-within, [aria-pressed="true"], [aria-selected="true"], [data-pressed]))::before {
+  visibility: hidden;
+}
+
+/* An active joined action regains the same four corners as a standalone Button. */
+.ui-button-group:not(:has(> [data-slot="button-group"])) > :is(.ui-button, [data-slot="button-group-item"]):not(:disabled, [data-disabled], [aria-disabled="true"]):is(:hover, :active, :focus-within, [aria-pressed="true"], [aria-selected="true"], [data-pressed]) {
+  border-radius: var(--ui-button-radius, var(--radius-control-base));
+}
+
+/* Quiet independent actions retain local hover corners until a divider joins them. */
+.ui-button-group:has(> .ui-button--ghost):not(:has(> :not([hidden], [data-base-ui-focus-guard], span[aria-owns], .ui-button--ghost))) {
+  gap: var(--space-1);
+}
+.ui-button-group:has(> .ui-button--ghost):not(:has(> :not([hidden], [data-base-ui-focus-guard], span[aria-owns], .ui-button--ghost))) > .ui-button--ghost {
+  border-radius: var(--ui-button-radius, var(--radius-control-base));
+}
+@media (forced-colors: active) {
+  .ui-button-group-separator::before { background: currentColor; opacity: 1; }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "number-field",
+  "type": "registry:ui",
+  "title": "Number field",
+  "description": "Edit a numeric value with scrubbing and steppers.",
+  "dependencies": [
+    "@base-ui/react@1.8.0"
+  ],
+  "registryDependencies": [
+    "ghost-tokens",
+    "foundation",
+    "base-styled",
+    "button",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/number-field.tsx",
+      "type": "registry:component",
+      "target": "@ui/number-field.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { NumberField as BaseNumberField } from \"@base-ui/react/number-field\";\n\nimport { IconButton } from \"./button\";\nimport { Input } from \"./input\";\nimport { styled } from \"./base-styled\";\n\nfunction mergePartClassName<TState>(\n  base: string,\n  className: string | ((state: TState) => string | undefined) | undefined,\n) {\n  if (typeof className === \"function\") {\n    return (state: TState) => [base, className(state)].filter(Boolean).join(\" \");\n  }\n  return [base, className].filter(Boolean).join(\" \");\n}\n\ntype NumberFieldGroupProps = React.ComponentPropsWithoutRef<typeof BaseNumberField.Group> & {\n  /** Visual boundary. `outline` shows a border; `ghost` shows none until focus. */\n  variant?: \"outline\" | \"ghost\";\n  /** Stepper layout. Write children in the same visual order. */\n  placement?: \"split\" | \"end\" | \"stacked\";\n};\ntype NumberFieldInputProps = React.ComponentPropsWithoutRef<typeof BaseNumberField.Input>;\ntype NumberFieldStepperProps = React.ComponentPropsWithoutRef<typeof BaseNumberField.Increment>;\n\nconst NumberFieldGroup = React.forwardRef<HTMLDivElement, NumberFieldGroupProps>(\n  function NumberFieldGroup({ className, variant = \"outline\", placement = \"split\", ...props }, ref) {\n    return (\n      <BaseNumberField.Group\n        {...props}\n        ref={ref}\n        data-variant={variant}\n        data-placement={placement}\n        className={mergePartClassName(\"ui-number-field-group\", className)}\n      />\n    );\n  },\n);\n\nconst NumberFieldInput = React.forwardRef<HTMLInputElement, NumberFieldInputProps>(\n  function NumberFieldInput({ className, render, ...props }, ref) {\n    return (\n      <BaseNumberField.Input\n        {...props}\n        ref={ref}\n        className={mergePartClassName(\"ui-number-field-input\", className)}\n        // Root's hidden input submits the numeric value once.\n        render={render ?? <Input render={<input name={undefined} />} />}\n      />\n    );\n  },\n);\n\nfunction stepperRender(children: React.ReactNode, label: string) {\n  return <IconButton variant=\"ghost\" size=\"icon-sm\" icon={children} aria-label={label} />;\n}\n\nconst NumberFieldIncrement = React.forwardRef<HTMLButtonElement, NumberFieldStepperProps>(\n  function NumberFieldIncrement({ className, render, children, ...props }, ref) {\n    return (\n      <BaseNumberField.Increment\n        {...props}\n        ref={ref}\n        className={mergePartClassName(\"ui-number-field-stepper ui-number-field-increment\", className)}\n        render={render ?? stepperRender(children, props[\"aria-label\"] ?? \"Increase\")}\n      >\n        {render ? children : null}\n      </BaseNumberField.Increment>\n    );\n  },\n);\n\nconst NumberFieldDecrement = React.forwardRef<HTMLButtonElement, NumberFieldStepperProps>(\n  function NumberFieldDecrement({ className, render, children, ...props }, ref) {\n    return (\n      <BaseNumberField.Decrement\n        {...props}\n        ref={ref}\n        className={mergePartClassName(\"ui-number-field-stepper ui-number-field-decrement\", className)}\n        render={render ?? stepperRender(children, props[\"aria-label\"] ?? \"Decrease\")}\n      >\n        {render ? children : null}\n      </BaseNumberField.Decrement>\n    );\n  },\n);\n\nexport const NumberField = {\n  ...BaseNumberField,\n  Root: styled(BaseNumberField.Root, \"ui-number-field\"),\n  Group: NumberFieldGroup,\n  Input: NumberFieldInput,\n  Increment: NumberFieldIncrement,\n  Decrement: NumberFieldDecrement,\n  ScrubArea: styled(BaseNumberField.ScrubArea, \"ui-number-field-scrub\"),\n};\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

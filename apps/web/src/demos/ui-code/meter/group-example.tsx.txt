@@ -1,0 +1,7 @@
+import { Meter } from "@/components/ui/meter";
+import "./meter-example.css";
+const budgets = [{ name: "Research agent", value: 3200, max: 10000 }, { name: "Image generation", value: 42, max: 100 }, { name: "Context window", value: 64000, max: 128000 }];
+function GroupExample() {
+    return <div className="four-meter-group">{budgets.map(item => <Meter.Root key={item.name} value={item.value} max={item.max}><Meter.Label>{item.name}</Meter.Label><Meter.Value /><Meter.Track><Meter.Indicator /></Meter.Track></Meter.Root>)}</div>;
+}
+export default function Example() { return <GroupExample />; }

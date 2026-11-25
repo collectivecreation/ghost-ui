@@ -1,0 +1,18 @@
+/* Caller-owned draft and primary action; shared graph scenes retain their own layout. */
+.node-canvas-draft{width:320px;border-style:dashed}
+.node-canvas-draft form{display:grid;gap:16px}
+.node-canvas-draft__field{display:grid;gap:6px}
+.node-canvas-draft__field label{font-size:12px;line-height:18px;color:var(--muted-foreground)}
+.node-canvas-draft__field>.ui-select-trigger{width:100%}
+.node-canvas-draft__actions{display:flex;justify-content:flex-end;gap:8px}
+.node-canvas-draft__upload{position:relative;min-height:160px;height:160px;padding:0;overflow:hidden}
+.node-canvas-draft .node-canvas-draft__upload>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.node-canvas-draft__image-actions{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:6px}
+.node-canvas-draft [role=alert]{color:var(--destructive)}
+.graph-creative-demo__footer.node-canvas-generate{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.graph-creative-demo__footer.node-canvas-generate>.ui-button{width:100%;margin:0}
+@media(hover:hover) and (pointer:fine){.node-canvas-draft__image-actions{opacity:0}.node-canvas-draft__upload:is(:hover,:focus-within) .node-canvas-draft__image-actions{opacity:1}}
+
+.node-canvas-draft-shell{position:relative}
+.node-canvas-draft__drag-handle{cursor:grab;touch-action:none}
+.node-canvas-draft__drag-handle:active{cursor:grabbing}

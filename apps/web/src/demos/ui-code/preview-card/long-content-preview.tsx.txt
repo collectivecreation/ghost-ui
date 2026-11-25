@@ -1,0 +1,36 @@
+import * as React from "react";
+import { PreviewCard } from "@/components/ui/preview-card";
+import { Tabs } from "@/components/ui/tabs";
+import { Loader } from "@/components/ui/loader";
+import { Skeleton } from "@/components/ui/skeleton";
+import "./preview-card-example.css";
+type Source = {
+    title: string;
+    description: string;
+    href: string;
+    domain: string;
+};
+const interview: Source = {
+    title: "User Interviews 101",
+    description: "Plan interviews, ask useful questions, and follow up on what you learn.",
+    href: "https://www.nngroup.com/articles/user-interviews/",
+    domain: "nngroup.com",
+};
+function Configuration({ label, values, children }: {
+    label: string;
+    values: readonly string[];
+    children: (value: string) => React.ReactNode;
+}) {
+    const [value, setValue] = React.useState(values[0]);
+    return <Tabs.Root className="four-preview-card-config" value={value} onValueChange={(next) => setValue(String(next))} size="sm" variant="line" width="full"><Tabs.List aria-label={label}>{values.map((option) => <Tabs.Tab key={option} value={option}>{option}</Tabs.Tab>)}</Tabs.List><Tabs.Panel value={value} key={value}><div className="four-preview-card-stage">{children(value)}</div></Tabs.Panel></Tabs.Root>;
+}
+function FeedbackContent({ state }: {
+    state: string;
+}) {
+    return <div className="four-preview-card-content">{state === "Loading" ? <><Loader size="sm" label="Loading preview"/><Skeleton style={{ width: "85%", height: 12 }}/><Skeleton style={{ width: "60%", height: 12 }}/></> : state === "Unavailable" ? <><span>Preview unavailable</span><span className="ui-hint">The link is still available.</span></> : <><span>A practical guide to planning and conducting interviews with people who use your product</span><span className="ui-hint">nngroup.com</span></>}</div>;
+}
+function ContentStatesExample() {
+    return <Configuration label="Content state" values={["Loading", "Unavailable", "Long title"]}>{(state) => <PreviewCard.Root><p className="four-preview-card-prose">Review the <PreviewCard.Trigger href={interview.href}>interview guide</PreviewCard.Trigger> before the next research session.</p><PreviewCard.Portal><PreviewCard.Positioner side="bottom" align="start" sideOffset={8} collisionPadding={12}><PreviewCard.Popup className="four-preview-card-popup"><PreviewCard.Arrow /><FeedbackContent state={state}/></PreviewCard.Popup></PreviewCard.Positioner></PreviewCard.Portal></PreviewCard.Root>}</Configuration>;
+}
+function LongContentPreview() { return <ContentStatesExample />; }
+export default function Example() { return <LongContentPreview />; }

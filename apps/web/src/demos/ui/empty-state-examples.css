@@ -1,0 +1,8 @@
+.empty-state-example-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 24rem;
+  min-width: 0;
+}

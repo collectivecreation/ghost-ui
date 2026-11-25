@@ -1,0 +1,98 @@
+.navigation-feedback-source-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--foreground);
+  font: 500 16px/24px var(--font-sans);
+}
+.navigation-feedback-source-description {
+  color: var(--muted-foreground);
+  font: 400 14px/22px var(--font-sans);
+}
+.navigation-feedback-source-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted-foreground);
+  font: 400 13px/20px var(--font-sans);
+}
+.navigation-feedback-thumbnail-source {
+  box-sizing: border-box;
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--background-primary);
+}
+.navigation-feedback-result {
+  min-height: 20px;
+  margin: 0;
+  color: var(--muted-foreground);
+  font: 400 13px/20px var(--font-sans);
+}
+.web-demo:has(> .navigation-feedback-otp) {
+  max-width: 100%;
+}
+.navigation-feedback-otp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 320px;
+}
+.navigation-feedback-otp-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.navigation-feedback-otp > p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font: 400 13px/20px var(--font-sans);
+}
+.navigation-feedback-otp-form {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.navigation-feedback-prose {
+  max-width: 44rem;
+  margin: 0;
+  font: 400 14px/22px var(--font-sans);
+  color: var(--foreground);
+}
+.navigation-feedback-prose svg {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-inline-start: 2px;
+}
+.navigation-feedback-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.navigation-feedback-person > div {
+  display: grid;
+}
+.navigation-feedback-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--secondary);
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 500;
+}
+.navigation-feedback-source-destination {
+  display: grid;
+  gap: 8px;
+}

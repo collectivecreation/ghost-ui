@@ -1,0 +1,58 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/time-picker.mdx#L18",
+    "assetsHref": "",
+    "code": "import { TimePicker } from \"@/components/ui/time-picker\";\n\nexport default function Example() {\n  return <TimePicker defaultValue=\"09:00\" minuteStep={5} />;\n}\n",
+    "css": "",
+    "filename": "time-picker-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/time-picker.mdx#L61",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TimePicker } from \"@/components/ui/time-picker\";\n\nexport default function Example() {\n  const [value, setValue] = useState(\"09:00\");\n  return <TimePicker value={value} onValueChange={setValue} minuteStep={5} />;\n}\n",
+    "css": "",
+    "filename": "time-picker-controlled-value-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/time-picker.mdx#L67",
+    "assetsHref": "",
+    "code": "import { TimePicker } from \"@/components/ui/time-picker\";\n\nexport default function Example() {\n  return (\n    <TimePicker defaultValue=\"09:30\" min=\"09:30\" max=\"17:00\" minuteStep={15} />\n  );\n}\n",
+    "css": "",
+    "filename": "time-picker-bounds-and-minute-step-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/time-picker.mdx#L73",
+    "assetsHref": "",
+    "code": "import { useState } from \"react\";\nimport { TimePicker } from \"@/components/ui/time-picker\";\n\nexport default function Example() {\n  const [value, setValue] = useState(null);\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gridTemplateColumns: \"repeat(auto-fit, minmax(220px, 1fr))\",\n        gap: 16,\n        maxWidth: 520,\n      }}\n    >\n      <div>\n        <TimePicker value={value} onValueChange={setValue} minuteStep={15} />\n      </div>\n      <div>\n        <p\n          style={{\n            marginTop: 0,\n          }}\n        >\n          Invalid minute step\n        </p>\n        <TimePicker minuteStep={7} />\n      </div>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "time-picker-current-time-and-invalid-configuration-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/time-picker.mdx#L79",
+    "assetsHref": "",
+    "code": "import { TimePicker } from \"@/components/ui/time-picker\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gridTemplateColumns: \"repeat(auto-fit, minmax(220px, 1fr))\",\n        gap: 16,\n        maxWidth: 520,\n      }}\n    >\n      <div>\n        <p\n          style={{\n            marginTop: 0,\n          }}\n        >\n          Read only\n        </p>\n        <TimePicker value=\"09:30\" readOnly />\n      </div>\n      <div>\n        <p\n          style={{\n            marginTop: 0,\n          }}\n        >\n          Disabled\n        </p>\n        <TimePicker value=\"14:00\" disabled />\n      </div>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "time-picker-read-only-and-disabled-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/time-picker.mdx#L85",
+    "assetsHref": "",
+    "code": "import { TimePicker } from \"@/components/ui/time-picker\";\n\nexport default function Example() {\n  return <TimePicker defaultValue=\"14:30\" hourCycle={12} minuteStep={5} />;\n}\n",
+    "css": "",
+    "filename": "time-picker-am-pm-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/time-picker.mdx#L91",
+    "assetsHref": "",
+    "code": "import { TimePicker } from \"@/components/ui/time-picker\";\n\nexport default function Example() {\n  return <TimePicker defaultValue=\"09:30:15\" showSeconds />;\n}\n",
+    "css": "",
+    "filename": "time-picker-seconds-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/time-picker.mdx#L97",
+    "assetsHref": "",
+    "code": "import { TimePicker } from \"@/components/ui/time-picker\";\n\nexport default function Example() {\n  return <TimePicker defaultValue=\"14:30:15\" hourCycle={12} showSeconds />;\n}\n",
+    "css": "",
+    "filename": "time-picker-am-pm-with-seconds-8.jsx"
+  }
+}

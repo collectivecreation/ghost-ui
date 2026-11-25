@@ -1,0 +1,36 @@
+import * as React from "react";
+import { PreviewCard } from "@/components/ui/preview-card";
+import { Switch } from "@/components/ui/switch";
+import "./preview-card-example.css";
+type Source = {
+    title: string;
+    description: string;
+    href: string;
+    domain: string;
+};
+const interview: Source = {
+    title: "User Interviews 101",
+    description: "Plan interviews, ask useful questions, and follow up on what you learn.",
+    href: "https://www.nngroup.com/articles/user-interviews/",
+    domain: "nngroup.com",
+};
+function SourceContent({ source = interview, compact = false }: {
+    source?: Source;
+    compact?: boolean;
+}) {
+    return <div className="four-preview-card-content"><span>{source.title}</span><span className="ui-hint">{source.domain}</span>{!compact && <p>{source.description}</p>}</div>;
+}
+function ControlledOpenPreview() {
+    const [open, setOpen] = React.useState(false);
+    const triggerId = React.useId();
+    const controlRef = React.useRef<HTMLLabelElement>(null);
+    return <div className="four-preview-card-controlled"><label ref={controlRef} className="four-preview-card-switch"><Switch.Root checked={open} onCheckedChange={setOpen}><Switch.Thumb /></Switch.Root><span>Open preview</span></label><PreviewCard.Root open={open} onOpenChange={(next, details) => {
+            // Let the switch own its click; an outside-press close must not toggle it twice.
+            if (details.reason === "outside-press" && details.event.target instanceof Node && controlRef.current?.contains(details.event.target)) {
+                details.cancel();
+                return;
+            }
+            setOpen(next);
+        }} triggerId={triggerId}><p className="four-preview-card-prose">Review the <PreviewCard.Trigger id={triggerId} href={interview.href}>interview guide</PreviewCard.Trigger> before the next research session.</p><PreviewCard.Portal><PreviewCard.Positioner side="bottom" align="start" sideOffset={8} collisionPadding={12}><PreviewCard.Popup className="four-preview-card-popup"><PreviewCard.Arrow /><SourceContent /></PreviewCard.Popup></PreviewCard.Positioner></PreviewCard.Portal></PreviewCard.Root></div>;
+}
+export default function Example() { return <ControlledOpenPreview />; }

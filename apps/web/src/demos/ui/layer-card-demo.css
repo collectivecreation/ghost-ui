@@ -1,0 +1,6 @@
+.layer-card-example { width: min(100%, 384px); }
+.layer-card-create-project { display: grid; gap: var(--space-6); }
+.layer-card-create-project h3 { margin: 0; font-size: var(--font-size-xl); line-height: var(--leading-tight); font-weight: var(--font-weight-regular); }
+.layer-card-create-project form, .layer-card-import-form { display: grid; gap: var(--space-6); }
+.layer-card-create-project p, .layer-card-import-form p { margin: 0; }
+.layer-card-import-actions { display: flex; justify-content: flex-end; gap: var(--space-2); }

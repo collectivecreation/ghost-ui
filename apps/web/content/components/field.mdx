@@ -1,0 +1,205 @@
+---
+title: "Field"
+lede: "Associate a control with its label, help, and validation message."
+crumb: "Field"
+description: "Associate a control with its label, help, and validation message."
+---
+
+import Demo, { RequiredExample, OptionalExample, DisabledExample, ValidationExample, LeftExample, IftaExample, PlaceholderExample, TextareaExample, SelectExample, ExternalValidationExample, FullWidthExample, SubtleExample, TitleExample, IftaEmptyExample, IftaAddonExample, IftaInvalidExample, IftaDisabledExample, IftaDisabledSubtleExample, ReadOnlyExample } from "@web/demos/library/field";
+import fieldSource from "@web/demos/library/field.tsx?raw";
+import fieldCss from "@/components/ui/foundation.css?raw";
+import { exampleSource } from "@web/docs/example-source";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/field.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="field-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="field-preview-1.css"><Demo /></Preview>
+
+## Design guidance
+
+Use Field when a control needs a coordinated label, help or validation state. Field.Label keeps Base UI's control association and accepts the same visual required and optional markers as Label. Controls own native constraints. Participating controls such as Input receive label, description and error associations from Field. Use [Label](/components/label) when your existing form already owns those relationships.
+
+Choose a placement for the content. Top works for most forms. Left labels stay beside the control at narrow widths. IFTA labels stay static inside a control 48px high. Placeholder placement hides the visible label but keeps it available to assistive technology.
+
+## Installation [#installation]
+
+<RegistryInstall item="field" />
+
+Field examples also use the `input`, `input-group`, `select` and `textarea` registry items. Select and textarea remain optional compositions.
+
+
+
+## Basic usage [#usage]
+
+<span id="accessibility"></span>
+
+Input participates directly in Field; Field.Control is its alias. Use its render prop to register a custom control such as Textarea.
+
+<CodeBlock code={"import { Field } from \"@/components/ui/field\";\nimport { Input } from \"@/components/ui/input\";\n\nexport function FieldExample() {\n  return (\n    <Field.Root>\n      <Field.Label>Email</Field.Label>\n      <Input type=\"email\" />\n      <Field.Description>Used for account notices.</Field.Description>\n    </Field.Root>\n  );\n}"} language="tsx" />
+
+## Structures [#structure]
+
+<span id="composition"></span>
+
+<Structure items={[{"id":"part-22","label":"Field.Root","code":true,"children":[{"id":"part-17","label":"Field.Label","code":true},{"id":"part-18","label":"Field.Control (or a participating caller control)","code":true},{"id":"part-19","label":"Field.Description (optional)","code":true},{"id":"part-20","label":"Field.Error (optional)","code":true},{"id":"part-21","label":"Field.Validity (optional render helper)","code":true}]}]} label="Field structure" />
+
+Keep the label, participating control and optional help/error inside `Field.Root` so their associations share the same field context. `Field.Control` aliases Ghost `Input`; its `render` prop can register a custom control such as Textarea.
+
+## Examples [#examples]
+
+### Control composition [#control-composition]
+
+#### Textarea [#textarea]
+
+Use `Field.Control`'s `render` prop so a native Textarea participates in field registration.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="field-textarea-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="field-textarea-2.jsx"><TextareaExample /></Preview>
+
+#### Select [#select]
+
+Select uses a button trigger, so render a non-native Field.Label and give the trigger an explicit ID. This connects both its accessible name and label activation. The trigger keeps Select's 32px control height.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="field-select-3.css" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="field-select-3.jsx"><SelectExample /></Preview>
+
+### Placement choices [#placements]
+
+#### Top placement [#top]
+
+The default placement keeps the label above its control.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="field-top-placement-4.css" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="field-top-placement-4.jsx"><Demo placement="top" /></Preview>
+
+#### Left placement [#label-placement]
+
+Left labels stay vertically centered beside their controls, including at narrow widths.
+
+Use short labels for this layout.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="field-left-placement-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="field-left-placement-5.jsx"><LeftExample /></Preview>
+
+#### In-field top-aligned label [#ifta]
+
+Keep the label static inside a control with a 48px surface, while ordinary top-label inputs remain 32px high.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="field-in-field-top-aligned-label-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="field-in-field-top-aligned-label-6.jsx"><IftaExample /></Preview>
+
+#### Inset field with an addon [#ifta-addon]
+
+`InputGroup` owns the shared boundary and addon. Field supplies the same inset label and value geometry used by a plain Input.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="field-inset-field-with-an-addon-7.css" filename="field-inset-field-with-an-addon-7.jsx" language="jsx" code={DOC_EXAMPLES["preview-7"].code}><IftaAddonExample /></Preview>
+
+#### Empty inset field [#ifta-empty]
+
+The label stays visible when the value is empty.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="field-empty-inset-field-8.css" filename="field-empty-inset-field-8.jsx" language="jsx" code={DOC_EXAMPLES["preview-8"].code}><IftaEmptyExample /></Preview>
+
+#### Placeholder presentation [#placeholder]
+
+This placement hides the label visually. The caller supplies placeholder text; use it only when surrounding context keeps the purpose clear after a value is entered.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="field-placeholder-presentation-9.css" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="field-placeholder-presentation-9.jsx"><PlaceholderExample /></Preview>
+
+### Appearance [#appearance]
+
+#### Subtle field [#subtle]
+
+<span id="subtle-error"></span>
+
+Set `variant="subtle"` on `Field.Root` to coordinate Input or Field.Control with its label. An explicit control or label variant overrides the inherited appearance. Field continues to own label, help, disabled and validation relationships.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="field-subtle-field-10.css" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="field-subtle-field-10.jsx"><SubtleExample /></Preview>
+
+### Validation [#validation-examples]
+
+#### Native validation [#validation]
+
+Clear the required input and blur to show its missing-value error. Enter a value and blur again to recover.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="field-native-validation-11.css" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="field-native-validation-11.jsx"><ValidationExample /></Preview>
+
+#### Caller-controlled error [#external-validation]
+
+Use this when application state owns validation. The example clears the collision while editing and checks it again on blur. `Field.Error match` displays the caller's message without adding a second validator.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="field-caller-controlled-error-12.css" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="field-caller-controlled-error-12.jsx"><ExternalValidationExample /></Preview>
+
+### Field states [#field-states]
+
+#### Required [#required]
+
+The marker is visual. The input still needs native `required` for browser validity.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="field-required-13.css" language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="field-required-13.jsx"><RequiredExample /></Preview>
+
+#### Optional [#optional]
+
+Show optional status without changing control validity.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="field-optional-14.css" language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="field-optional-14.jsx"><OptionalExample /></Preview>
+
+#### Disabled [#disabled]
+
+Disable the root field so Base UI carries disabled state to its parts and control.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="field-disabled-15.css" language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="field-disabled-15.jsx"><DisabledExample /></Preview>
+
+#### Invalid inset field [#ifta-invalid]
+
+The error sits below the control. Editing clears the application-owned name conflict.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="field-invalid-inset-field-16.css" filename="field-invalid-inset-field-16.jsx" language="jsx" code={DOC_EXAMPLES["preview-16"].code}><IftaInvalidExample /></Preview>
+
+#### Disabled inset field [#ifta-disabled]
+
+Outline retains a visible border and filled surface. Disabled controls cannot receive focus and are omitted from native form submission.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="field-disabled-inset-field-17.css" filename="field-disabled-inset-field-17.jsx" language="jsx" code={DOC_EXAMPLES["preview-17"].code}><IftaDisabledExample /></Preview>
+
+#### Disabled subtle inset field [#ifta-disabled-subtle]
+
+Subtle retains its opaque fill and the same 48px geometry.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="field-disabled-subtle-inset-field-18.css" filename="field-disabled-subtle-inset-field-18.jsx" language="jsx" code={DOC_EXAMPLES["preview-18"].code}><IftaDisabledSubtleExample /></Preview>
+
+#### Read-only inset field [#read-only]
+
+A read-only input remains focusable and its value is included in submission.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="field-read-only-inset-field-19.css" filename="field-read-only-inset-field-19.jsx" language="jsx" code={DOC_EXAMPLES["preview-19"].code}><ReadOnlyExample /></Preview>
+
+### Width and controlled value [#sizing-and-value]
+
+#### Full width [#full-width]
+
+Let the field fill its available container width.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="field-full-width-20.css" language="jsx" code={DOC_EXAMPLES["preview-20"].code} filename="field-full-width-20.jsx"><FullWidthExample /></Preview>
+
+#### Caller-owned title [#caller-owned-title]
+
+Field owns the visible label. Input owns editing. The caller owns the value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="field-caller-owned-title-21.css" language="jsx" code={DOC_EXAMPLES["preview-21"].code} filename="field-caller-owned-title-21.jsx"><TitleExample /></Preview>
+
+## API reference [#api]
+
+For inherited behavior and additional part properties, see the Base UI [Field API](https://base-ui.com/react/components/field#api-reference).
+
+<ApiTable caption="Field.Root properties" rows={[{"name":"variant","type":"\"outline\" | \"subtle\"","description":"Coordinates Input, Field.Control, InputGroup, Label and Signature appearance. Omit to preserve their defaults."},{"name":"className","type":"string | ((state: FieldRootState) => string)","description":"CSS class applied to the element, or a function that returns a class based on its state.","required":false},{"name":"style","type":"CSSProperties | ((state: FieldRootState) => React.CSSProperties)","description":"Style applied to the element, or a function that returns a style object based on its state.","required":false},{"name":"disabled","default":"false","type":"boolean","description":"Whether the component should ignore user interaction. Takes precedence over the disabled prop on Field.Control.","required":false},{"name":"invalid","type":"boolean","default":"undefined","description":"Marks an application-controlled field invalid.","required":false},{"name":"name","type":"string","description":"Identifies the field when a form is submitted. Takes precedence over the name prop on Field.Control.","required":false},{"name":"render","type":"ReactElement | ComponentRenderFn","description":"Replace the root element or compose it with another component.","required":false},{"name":"actionsRef","type":"RefObject<FieldRootActions | null>","description":"Ref to imperative actions, including validate.","required":false},{"name":"validate","type":"(value, formValues) => string | string[] | null | void | Promise<...>","description":"Caller-owned validation callback. Return a message to mark the value invalid.","required":false},{"name":"validationMode","default":"'onSubmit'","type":"FormValidationMode","description":"Validate on submit, blur, or change.","required":false},{"name":"validationDebounceTime","default":"0","type":"number","description":"Delay validation callbacks when validationMode is onChange.","required":false},{"name":"dirty","type":"boolean","description":"Controlled dirty state.","required":false},{"name":"touched","type":"boolean","description":"Controlled touched state.","required":false},{"name":"fullWidth","default":"false","type":"boolean","description":"Fill the available width when the control supports full width.","required":false},{"name":"placement","default":"\"top\"","type":"FieldPlacement","description":"Label placement: top, ifta, left, or placeholder.","required":false}]} />
+
+<ApiTable caption="Field.Label properties" rows={[{"name":"required","default":"false","type":"boolean","description":"Show a visual required marker; native validation belongs to the control."},{"name":"optional","default":"false","type":"boolean","description":"Show a visual optional marker when required is false."},{"name":"className","type":"string | ((state) => string)","description":"Class name or state function forwarded to Base UI."},{"name":"render","type":"ReactElement | ComponentRenderFn","description":"Replace the label element. Pair a non-label render with nativeLabel={false}."},{"name":"nativeLabel","default":"true","type":"boolean","description":"Use native label behavior and association. Set false for button-based controls."},{"name":"ref / style / native attributes","type":"Base UI Field.Label props","description":"Forwarded to Base UI Field.Label."}]} />
+
+<ApiTable caption="Field.Control properties" rows={[{"name":"render","type":"ReactElement | ComponentRenderFn","description":"Register a native or custom control such as Textarea. Input already participates and is used directly."},{"name":"id / ref / native attributes","type":"InputProps","description":"Field.Control aliases Ghost Input. Native attributes and the ref reach the registered control."}]} />
+
+<ApiTable caption="Field.Description properties" rows={[{"name":"id","type":"string","description":"Optional explicit ID; Field associates it with the control automatically."},{"name":"render / ref / native attributes","type":"Base UI Field.Description props","description":"Forwarded to the description element."}]} />
+
+<ApiTable caption="Field.Error properties" rows={[{"name":"match","type":"boolean | ValidityState key","description":"Choose a native validity condition, or true to display a caller-controlled message. Pass children to supply the text; otherwise Base UI uses its validation message."},{"name":"id","type":"string","description":"Optional explicit ID; Field connects the displayed message to the control automatically."},{"name":"render / ref / native attributes","type":"Base UI Field.Error props","description":"Forwarded to the error element."}]} />
+
+<ApiTable caption="Field.Validity and Field.Item" rows={[{"name":"Field.Validity","type":"Base UI Field.Validity part","description":"Expose the field's native validity state and message."},{"name":"Field.Item","type":"Base UI Field.Item part","description":"Label an individual option in a Field-managed control group."}]} />

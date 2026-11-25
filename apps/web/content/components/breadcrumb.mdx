@@ -1,0 +1,143 @@
+---
+title: "Breadcrumb"
+lede: "Navigate a page hierarchy and identify the current location."
+crumb: "Breadcrumb"
+description: "Navigate a page hierarchy and identify the current location."
+---
+
+import Demo, { BasicBreadcrumbDemo, SizeBreadcrumbDemo, WithIconsBreadcrumbDemo, CustomSeparatorBreadcrumbDemo, LongTrailBreadcrumbDemo, CollapsedBreadcrumbDemo, SelectOverflowBreadcrumbDemo, NestedOverflowBreadcrumbDemo, SearchOverflowBreadcrumbDemo, EditableBreadcrumbDemo, InputGroupBreadcrumbDemo, FillEditableBreadcrumbDemo, CurrentPageBreadcrumbDemo, CurrentSelectBreadcrumbDemo, ActionsBreadcrumbDemo } from "@web/demos/ui/breadcrumb";
+import source from "@web/demos/ui/breadcrumb.tsx?raw";
+import examplesCss from "@web/demos/breadcrumb-examples.css?raw";
+import { Preview } from "@web/docs/Preview";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+import { ApiTable } from "@web/docs/ApiTable";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/breadcrumb.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" cssFilename="breadcrumb-preview-1.css" code={DOC_EXAMPLES["preview-1"].code} filename="breadcrumb-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css}><Demo /></Preview>
+
+## Design guidance [#guidance]
+
+Use a breadcrumb for a hierarchy, with ancestors as links and the current page identified by `aria-current="page"`. `Breadcrumb.Trail` applies a depth rule. The manual parts let your application choose another policy. Navigation, drafts, page actions and persistence remain caller-owned. Shared background moves one hover/focus surface between the interactive items.
+
+The default `sm` size uses 12px text. Use `xs` for 10px text in dense toolbars. Long labels keep their full accessible text and a native title. A title tooltip alone is insufficient for critical content on touch devices; show that name elsewhere in the page.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Breadcrumbs.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="breadcrumb" />
+
+Install `input-group`, `emoji-icon-picker`, `select` and `combobox` for the combined examples. Each example imports its composed owners.
+
+
+## Basic usage [#usage]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} exampleLabel="Default trail" language="jsx" cssFilename="breadcrumb-basic-usage-2.css" code={DOC_EXAMPLES["preview-2"].code} filename="breadcrumb-basic-usage-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css}><BasicBreadcrumbDemo /></Preview>
+
+Sizes follow Button and Input: `xs` is 10px text / 24px height; `sm` is 12px / 28px; `base` is 14px / 32px; `lg` is 14px / 40px. The default is `sm`. These are text-level font sizes. All parts use the matching control radius. Control sizes stay the same across mouse and touch input.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} exampleLabel="Size comparison" language="jsx" cssFilename="breadcrumb-basic-usage-3.css" code={DOC_EXAMPLES["preview-3"].code} filename="breadcrumb-basic-usage-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css}><SizeBreadcrumbDemo /></Preview>
+
+## Structures [#structure]
+
+`Breadcrumb.Trail` composes the listed parts from item data. `Breadcrumb.Editable` supplies a caller-controlled editable path; it is a separate composition, not a child required by `Breadcrumb.Root`.
+
+<Structure items={[{"id":"root","label":"Breadcrumb.Root (ordered list)","code":true,"children":[{"id":"link","label":"Breadcrumb.Link (list item + link)","code":true},{"id":"separator","label":"Breadcrumb.Separator (list item)","code":true},{"id":"item","label":"Breadcrumb.Item (custom list item)","code":true},{"id":"current","label":"Breadcrumb.Current (list item + current page)","code":true}]}]} label="Breadcrumb structure" />
+
+`Root` owns the ordered list. `Link` and `Current` each create their own list item, as does `Separator`; use `Item` only to wrap custom content such as an overflow control, never around Link or Current. `Trail` composes these parts from stable item IDs. `Overflow` composes Dropdown menu and IconButton. `Editable` renders the shared Input; its caller owns draft and commit behavior. Use `renderOverflow` and `renderCurrent` for custom controls without replacing the navigation shell. Put interactive leading content inside Current, rather than its decorative `icon` prop.
+
+## Examples [#examples]
+
+### With icon [#with-icons]
+
+Use a destination icon when it helps identify the location.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" cssFilename="breadcrumb-with-icon-4.css" code={DOC_EXAMPLES["preview-4"].code} filename="breadcrumb-with-icon-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css}><WithIconsBreadcrumbDemo /></Preview>
+
+### Custom separator [#custom-separator]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" cssFilename="breadcrumb-custom-separator-5.css" code={DOC_EXAMPLES["preview-5"].code} filename="breadcrumb-custom-separator-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css}><CustomSeparatorBreadcrumbDemo /></Preview>
+
+### Long trail [#long-trail]
+
+Keep the full path with maxItems={0}. Labels truncate inside the available space; native titles retain the full name.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" cssFilename="breadcrumb-long-trail-6.css" code={DOC_EXAMPLES["preview-6"].code} filename="breadcrumb-long-trail-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css}><LongTrailBreadcrumbDemo /></Preview>
+
+### Collapsed [#collapsed]
+
+Trail collapses above four levels by default. The root, parent and current page stay visible. The ellipsis opens the hidden ancestors in order.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" cssFilename="breadcrumb-collapsed-7.css" code={DOC_EXAMPLES["preview-7"].code} filename="breadcrumb-collapsed-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css}><CollapsedBreadcrumbDemo /></Preview>
+
+### Collapsed with Select [#overflow-select]
+
+Use a flat Select when the hidden locations form a short list.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" cssFilename="breadcrumb-collapsed-with-select-8.css" code={DOC_EXAMPLES["preview-8"].code} filename="breadcrumb-collapsed-with-select-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css}><SelectOverflowBreadcrumbDemo /></Preview>
+
+### Collapsed hierarchy [#overflow-nested]
+
+Use nested Dropdown menu parts when browsing successive parent levels matters.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" cssFilename="breadcrumb-collapsed-hierarchy-9.css" code={DOC_EXAMPLES["preview-9"].code} filename="breadcrumb-collapsed-hierarchy-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css}><NestedOverflowBreadcrumbDemo /></Preview>
+
+### Search hidden ancestors [#overflow-search]
+
+Use a Combobox popup to search a longer list. Its Input group owns the search icon and spacing. The shared popup search header has one bottom border and aligns with the list items.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" cssFilename="breadcrumb-search-hidden-ancestors-10.css" code={DOC_EXAMPLES["preview-10"].code} filename="breadcrumb-search-hidden-ancestors-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css}><SearchOverflowBreadcrumbDemo /></Preview>
+
+### Editable current page [#editable]
+
+The shared Input fits its text and stays quiet at rest. `maxWidth` caps the field; the example uses `18rem`. Hover and focus show the field. The caller commits on Enter or blur and cancels with Escape. Composition input does not commit while an IME is active.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" cssFilename="breadcrumb-editable-current-page-11.css" code={DOC_EXAMPLES["preview-11"].code} filename="breadcrumb-editable-current-page-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css}><EditableBreadcrumbDemo /></Preview>
+
+### Editable page with input group [#editable-input-group]
+
+<span id="editable-emoji"></span>
+
+Compose Input group addons around `Breadcrumb.Editable`, which uses `InputGroup.Control`. This example puts an emoji picker first and a page selector last. Replace either addon with an icon or another action. The leading glyph matches the input's font size.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" cssFilename="breadcrumb-editable-page-with-input-group-12.css" code={DOC_EXAMPLES["preview-12"].code} filename="breadcrumb-editable-page-with-input-group-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css}><InputGroupBreadcrumbDemo /></Preview>
+
+### Fill available space [#editable-fill]
+
+Set `sizing="fill"` to use the current item's remaining width. `maxWidth` can still limit it; the default is `100%`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" cssFilename="breadcrumb-fill-available-space-13.css" code={DOC_EXAMPLES["preview-13"].code} filename="breadcrumb-fill-available-space-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css}><FillEditableBreadcrumbDemo /></Preview>
+
+### Search neighboring pages [#current-search]
+
+The trailing action searches the current page and its siblings.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" cssFilename="breadcrumb-search-neighboring-pages-14.css" code={DOC_EXAMPLES["preview-14"].code} filename="breadcrumb-search-neighboring-pages-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css}><CurrentPageBreadcrumbDemo /></Preview>
+
+### Select neighboring pages [#current-select]
+
+Use Select for a short sibling list.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" cssFilename="breadcrumb-select-neighboring-pages-15.css" code={DOC_EXAMPLES["preview-15"].code} filename="breadcrumb-select-neighboring-pages-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css}><CurrentSelectBreadcrumbDemo /></Preview>
+
+### Current page actions [#current-actions]
+
+Rename in place, move to another parent, duplicate the page, or copy its link.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" cssFilename="breadcrumb-current-page-actions-16.css" code={DOC_EXAMPLES["preview-16"].code} filename="breadcrumb-current-page-actions-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css}><ActionsBreadcrumbDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Breadcrumb.Root" rows={[{name:"size",default:"sm",type:"'xs' | 'sm' | 'base' | 'lg'",description:"xs:10px/24px; sm:12px/28px; base:14px/32px; lg:14px/40px. Icons and radii follow the selected size."},{name:"aria-label",default:"Breadcrumb",type:"string",description:"Navigation landmark name."},{name:"children",type:"ReactNode",description:"Manual Link, Separator, Item and Current composition. Native nav attributes/ref are supported."}]} />
+
+<ApiTable caption="Breadcrumb.Trail" rows={[{name:"items",type:"readonly BreadcrumbItemData[]",description:"Stable id, label, optional icon and href. Provide an href for every ancestor; final item is current."},{name:"maxItems",default:"4",type:"number",description:"Above this depth retain root and last two items.0 disables collapse. Invalid values use4."},{name:"separator",type:"ReactNode",description:"Custom separator."},{name:"renderOverflow",type:"(hiddenItems) => ReactNode",description:"Replace the default Dropdown Menu composition. Item IDs and order are preserved."},{name:"renderCurrent",type:"(item) => ReactNode",description:"Render an editable or actionable current page inside Current."}]} />
+
+<ApiTable caption="Breadcrumb parts" rows={[{name:"Link",type:"BreadcrumbLinkProps",description:"href, render, decorative icon and native anchor attributes/ref. Plain Ghost Link with ghost hover feedback."},{name:"Current",type:"BreadcrumbCurrentProps",description:"Decorative icon, trailing action, children and native span attributes/ref; marks current page."},{name:"Item / Separator",type:"native li props",description:"Item hosts a custom control. Separator is hidden from assistive technology. Both forward native refs."},{name:"Overflow",type:"BreadcrumbOverflowProps",description:"Ordered items and optional aria-label; renders the canonical Dropdown Menu trigger and links. Place inside Item when composing manually."},{name:"Editable",type:"BreadcrumbEditableProps",description:"Required aria-label; native Input value, onValueChange, onBlur, onKeyDown, render and ref. Caller handles validation and IME-aware commits."},{name:"Editable.sizing",default:"content",type:"'content' | 'fill'",description:"Fit the text or fill the current item's available width."},{name:"Editable.maxWidth",default:"100%",type:"CSSProperties['maxWidth']",description:"Cap the input width, for example 18rem. Native style can override the cap."}]} />

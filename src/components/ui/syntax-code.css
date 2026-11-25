@@ -1,0 +1,55 @@
+.ui-syntax-code {
+  display: flow-root;
+  min-width: max-content;
+  margin: 0;
+  overflow: visible;
+  padding: 0;
+  color: var(--foreground);
+  font: var(--snippet-text-size, var(--font-size-mono-caption))/var(--leading-copy) var(--font-mono);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  white-space: pre;
+}
+
+.ui-syntax-code--inline {
+  font-size: var(--font-size-mono-inline);
+  display: inline;
+  min-width: 0;
+  white-space: pre-wrap;
+}
+
+.ui-syntax-code__code {
+  display: inline;
+  font: inherit;
+  white-space: inherit;
+}
+
+.ui-syntax-code__highlight {
+  display: inline;
+  font: inherit;
+  white-space: inherit;
+}
+
+.ui-syntax-code__numbers {
+  font: inherit;
+  display: inline-flex;
+  flex-direction: column;
+  float: inline-start;
+  min-width: 2ch;
+  padding-inline-end: var(--space-3);
+  color: var(--muted-foreground);
+  text-align: end;
+  user-select: none;
+}
+
+.ui-syntax-code__numbers span {
+  display: block;
+}
+
+.ui-syntax-code--inline .ui-syntax-code__code {
+  display: inline;
+}
+
+.ui-syntax-code .react-syntax-highlighter-line-number {
+  color: var(--muted-foreground);
+}

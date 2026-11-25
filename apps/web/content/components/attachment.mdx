@@ -1,0 +1,124 @@
+---
+title: "Attachment"
+lede: "Review a file with its available actions."
+crumb: "Attachment"
+description: "Review a file with its available actions."
+---
+
+import Demo from "@web/demos/library/attachment";
+import attachmentSource from "@web/demos/library/attachment.tsx?raw";
+import attachmentCss from "@/components/ui/attachment.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/attachment.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="attachment-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="attachment-preview-1.css"><Demo variant="group" /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use Attachment to show a file's name, known metadata, current state, and available file actions. It does not upload, retry, or remove files by itself: callbacks ask the caller to perform those actions. Use Composer when the file belongs to a message draft and its text and send behavior should be composed with it. Message uses the same owner for sent-file previews, compact tiles, and overflow rows; MessageParts decides grouping and count.
+
+Give `AttachmentGroup` or `AttachmentList` an accessible label when nearby context does not already name the files. Hover any card to reveal its full filename; ready cards also open their safe URL or request a host preview with `onOpen`. Remove, retry, and cancel remain separate actions. Supply a meaningful filename; unknown size or media type is omitted rather than guessed. Uploading exposes progress and status, while an error keeps its full message available to assistive technology and in the card's single tooltip.
+
+## Installation [#installation]
+
+<RegistryInstall item="attachment" />
+
+Import `foundation.css` once after shared tokens when the application uses foundational controls.
+
+
+## Basic usage [#usage]
+
+This controlled example removes a selected file from the caller's list when the user requests removal.
+
+<CodeBlock code={"import * as React from \"react\";\nimport {\n  Attachment,\n  AttachmentGroup,\n  type AttachmentFile,\n} from \"@/components/ui/attachment\";\n\nexport function SelectedFiles() {\n  const [files, setFiles] = React.useState<AttachmentFile[]>([\n    {\n      id: \"brief\",\n      name: \"briefing-notes.pdf\",\n      mediaType: \"application/pdf\",\n      size: 2048,\n      status: \"ready\",\n    },\n  ]);\n  const removeFile = (file: AttachmentFile) =>\n    setFiles((current) => current.filter((item) => item.id !== file.id));\n\n  return (\n    <AttachmentGroup aria-label=\"Selected files\">\n      {files.map((file) => (\n        <Attachment key={file.id} file={file} onRemove={removeFile} />\n      ))}\n    </AttachmentGroup>\n  );\n}"} language="tsx" />
+
+## Structures [#anatomy]
+
+<Structure items={[{"id":"attachment-group","label":"AttachmentGroup (optional)","code":true,"children":[{"id":"attachment-card","label":"Attachment","code":true}]},{"id":"attachment-list","label":"AttachmentList (optional)","code":true,"children":[{"id":"list-item","label":"AttachmentListItem (caller li containing Attachment)","code":false}]}]} label="Attachment structure" />
+
+`Attachment` is a single file card. `AttachmentGroup` arranges cards horizontally; `AttachmentList` is a semantic list whose caller wraps each card in an `li`. Use either container when its grouping matches the surrounding task. The `tile` and `preview` sizes are the compact and large sent-file presentations used by Message; callers can also compose those sizes directly.
+
+## Examples [#examples]
+
+Compare layout first, then upload and error states, then missing metadata and long names.
+
+### Layout and lifecycle [#layout-lifecycle]
+
+#### Horizontal group [#group]
+
+Review selected files in a compact horizontal group. The remaining files are reachable by horizontal scroll and keyboard focus.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="attachment-horizontal-group-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="attachment-horizontal-group-2.css"><Demo variant="group" /></Preview>
+
+#### Small row [#small-row]
+
+Use a compact row when a completed file sits above a composer.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="attachment-small-row-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="attachment-small-row-3.css"><Demo variant="small" /></Preview>
+
+#### Image references [#images]
+
+Stack preview media above file details when the image itself matters. Vertical cards use the theme’s shared concentric corner recipe. Their controls use the same glass paint as Carousel over the image.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="attachment-image-references-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="attachment-image-references-4.css"><Demo variant="images" /></Preview>
+
+#### Small group [#small-group]
+
+Review draft files in a compact, horizontally scrollable group. The group disappears when the caller removes the final file.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="attachment-small-group-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="attachment-small-group-5.css"><Demo variant="small-group" /></Preview>
+
+#### Sent files [#sent]
+
+Read files attached to a sent message without draft removal controls.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="attachment-sent-files-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="attachment-sent-files-6.css"><Demo variant="sent" /></Preview>
+
+#### File row [#file]
+
+The filename is text. Click the card to open a safe file URL, or use `onOpen` to request a host-owned preview.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="attachment-file-row-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="attachment-file-row-7.css"><Demo variant="file" /></Preview>
+
+### Upload feedback [#upload-feedback]
+
+#### Uploading [#uploading]
+
+Attachment renders `Progress.Background` behind its content. A known percentage appears in the thumbnail instead of a status row. Unknown progress omits the percentage. File text stays centered, with the thumbnail and cancel action aligned at the top on narrow cards.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="attachment-uploading-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="attachment-uploading-8.css"><Demo variant="uploading" /></Preview>
+
+#### Failed [#failed]
+
+Keep the failure reason available while offering caller-owned retry or removal.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="attachment-failed-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="attachment-failed-9.css"><Demo variant="failed" /></Preview>
+
+### Content boundaries [#content-boundaries]
+
+#### Unknown metadata [#unknown]
+
+Omit size and media type when the caller does not know them.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="attachment-unknown-metadata-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="attachment-unknown-metadata-10.css"><Demo variant="unknown" /></Preview>
+
+#### Long and unknown names [#long-filename]
+
+Long names remain intact in the DOM. A 64px non-image tile wraps its filename to two 9px lines and clamps overflow; ordinary rows keep their larger text. Hover any card for the complete filename. Unknown metadata stays omitted.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="attachment-long-and-unknown-names-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="attachment-long-and-unknown-names-11.css"><Demo variant="long" /></Preview>
+
+## API reference [#api]
+
+`file` is required. Its `id`, `name`, optional media type, size, URL, upload status, progress, and error come from the caller's `AttachmentFile` data. Actions are offered according to that state and the callbacks supplied; they do not perform persistence or network work. `tile` and `preview` select the component's own geometry and orientation; status, children, or caller actions fall back to the readable default card so their controls and errors remain visible. The 64px media tile uses a 12px outer corner and an inset 62px image with an 11px corner.
+
+<ApiTable caption="Attachment properties" rows={[{"name":"file","type":"AttachmentFile","description":"Caller-owned file identity, metadata, and state.","required":true},{"name":"media","type":"ReactNode","description":"Caller-owned thumbnail or preview media.","required":false},{"name":"size","type":"'default' | 'sm' | 'tile' | 'preview'","default":"'default'","description":"Uses the compact row, 64px tile, or 256×160 preview. Tile and preview set their own orientation; if status, children, or action callbacks need space, the component falls back to the readable default card.","required":false},{"name":"orientation","type":"'horizontal' | 'vertical'","default":"'horizontal'","description":"Places media beside details or above them for default and sm sizes.","required":false},{"name":"onRemove","type":"(file: AttachmentFile) => void | Promise<void>","description":"Requests removal when the current context permits it.","required":false},{"name":"onRetry","type":"(file: AttachmentFile) => void | Promise<void>","description":"Requests retry for a failed upload.","required":false},{"name":"onCancel","type":"(file: AttachmentFile) => void | Promise<void>","description":"Requests cancellation of an upload.","required":false},{"name":"onOpen","type":"(file: AttachmentFile) => void | Promise<void>","description":"Requests a host-owned preview when the card is clicked. Takes precedence over a safe file URL.","required":false},{"name":"disabled","type":"boolean","default":"false","description":"Disables available actions.","required":false}]} />
+
+<ApiTable caption="AttachmentGroup properties" rows={[{"name":"children","type":"ReactNode","description":"Attachment cards in the horizontal group."},{"name":"aria-label","type":"string","description":"Names the group when surrounding context is not sufficient."}]} />
+
+<ApiTable caption="AttachmentList properties" rows={[{"name":"children","type":"ReactNode","description":"List items, normally one `li` containing an Attachment."}]} />

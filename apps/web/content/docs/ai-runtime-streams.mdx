@@ -1,0 +1,28 @@
+---
+title: Data streams
+crumb: Data streams
+lede: "Distinguish current UI-message SSE, legacy data streams and plain text before decoding."
+description: "Distinguish current UI-message SSE, legacy data streams and plain text before decoding."
+---
+
+import { CodeBlock } from "@web/docs/CodeBlock";
+
+## Current UI-message SSE [#current]
+
+Use the [Vercel runtime recipe](/docs/ai-runtime-vercel) with `DefaultChatTransport`. The server returns a UI-message stream response, not just any `text/event-stream` body. The native SDK owns incremental message assembly, IDs, tool parts and cancellation. [OpenAI Agents](/docs/ai-runtime-openai), [Mastra](/docs/ai-runtime-mastra) and [Pydantic AI](/docs/ai-runtime-pydantic) have maintained server bridges.
+
+AI SDK v7 is the checked hook path. Older v6/v5 wire compatibility does not establish that every older hook API matches; use the matching upstream migration guide. Plain text uses [TextStreamChatTransport](/docs/ai-runtime-local).
+
+## Legacy v4 data stream [#legacy]
+
+For an existing legacy line-based data-stream endpoint, install `assistant-stream@0.3.55`. Reuse its decoder and accumulator instead of passing old bytes to a current transport or writing another parser.
+
+<CodeBlock language="tsx" filename="legacy-stream.ts" code={"import { DataStreamDecoder, AssistantMessageAccumulator, AssistantMessageStream } from \"assistant-stream\";\nimport { normalizeAssistantStreamMessage } from \"@ghost-ui/core/chat-normalizers\";\nexport async function* readLegacy(response: Response, assistantMessageId: string) {\n  if (!response.ok || !response.body) throw new Error(`Stream failed: ${response.status}`);\n  const messages = response.body\n    .pipeThrough(new DataStreamDecoder({ strict: true }))\n    .pipeThrough(new AssistantMessageAccumulator({ throttle: false, strict: true }));\n  let terminal = false;\n  for await (const message of new AssistantMessageStream(messages)) {\n    terminal = message.status.type !== \"running\" && !(message.status.type === \"complete\" && message.status.reason === \"unknown\");\n    yield normalizeAssistantStreamMessage(assistantMessageId, message);\n  }\n  if (!terminal) throw new Error(\"Legacy stream ended before a terminal message.\");\n}\n"} />
+
+The application supplies a stable assistant message ID for this response, preserves user history and replaces that same assistant record as snapshots arrive. Initiate `fetch` with the owner's `AbortSignal`; cancellation, network errors and incomplete streams must reach the host state. Render the canonical message through [plain-data views](/docs/ai#installation). Preliminary tool results remain data rather than completed execution.
+
+## Limits and troubleshooting [#troubleshooting]
+
+The decoder does not provide persistence, replay, authentication or server-side tool execution. The helper rejects a stream with no known terminal outcome;the upstream accumulator can synthesize a complete/unknown status on EOF,which is not evidence of successful generation. Strict mode validates decoded values and sequencing, but the maintained legacy decoder logs and drops malformed serialized lines; it cannot establish complete wire integrity. A later valid finish can still follow a dropped line. Prefer a current protocol for new endpoints and keep transport failures visible. Configure decoder size limits for your application if the defaults do not fit. An endpoint advertised as “data stream” may mean a different generation of the protocol: compare actual bytes and headers first.
+
+For arbitrary agent state carried alongside messages, use [Assistant Transport](/docs/ai-runtime-state). See [assistant-stream source and protocol codecs](https://github.com/assistant-ui/assistant-ui/tree/main/packages/assistant-stream) for exhaustive formats; Ghost adds projection into canonical views, not a competing wire format.

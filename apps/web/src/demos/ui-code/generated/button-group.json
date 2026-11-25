@@ -1,0 +1,51 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/button-group.mdx#L24",
+    "assetsHref": "",
+    "code": "import { Download, Share2 } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport { ButtonGroup } from \"@/components/ui/button-group\";\n\nexport default function Example() {\n  return (\n    <ButtonGroup aria-label=\"File actions\">\n      <Button variant=\"outline\" leadingIcon={<Download />}>\n        Download\n      </Button>\n      <Button variant=\"outline\" leadingIcon={<Share2 />}>\n        Share\n      </Button>\n    </ButtonGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "button-group-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/button-group.mdx#L55",
+    "assetsHref": "",
+    "code": "import { Button } from \"@/components/ui/button\";\nimport {\n  ButtonGroup,\n  ButtonGroupSeparator,\n} from \"@/components/ui/button-group\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"var(--space-6)\",\n      }}\n    >\n      <div\n        style={{\n          display: \"flex\",\n          gap: \"var(--space-6)\",\n          alignItems: \"start\",\n          flexWrap: \"wrap\",\n        }}\n      >\n        <ButtonGroup aria-label=\"Document actions\">\n          <Button variant=\"outline\">Duplicate</Button>\n          <Button variant=\"outline\">Archive</Button>\n        </ButtonGroup>\n        <ButtonGroup\n          aria-label=\"Stacked document actions\"\n          orientation=\"vertical\"\n        >\n          <Button variant=\"outline\">Duplicate</Button>\n          <Button variant=\"outline\">Archive</Button>\n        </ButtonGroup>\n      </div>\n      <div\n        style={{\n          display: \"flex\",\n          gap: \"var(--space-6)\",\n          alignItems: \"start\",\n          flexWrap: \"wrap\",\n        }}\n      >\n        <ButtonGroup aria-label=\"Message actions\">\n          <Button variant=\"subtle\">Reply</Button>\n          <ButtonGroupSeparator />\n          <Button variant=\"subtle\">Forward</Button>\n        </ButtonGroup>\n        <ButtonGroup\n          aria-label=\"Stacked message actions\"\n          orientation=\"vertical\"\n        >\n          <Button variant=\"subtle\">Reply</Button>\n          <ButtonGroupSeparator />\n          <Button variant=\"subtle\">Forward</Button>\n        </ButtonGroup>\n      </div>\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "button-group-orientation-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/button-group.mdx#L61",
+    "assetsHref": "",
+    "code": "import { Download, Share2 } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport { ButtonGroup } from \"@/components/ui/button-group\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        justifyItems: \"start\",\n        gap: \"var(--space-4)\",\n      }}\n    >\n      {[\"xs\", \"sm\", \"base\", \"lg\"].map((size) => (\n        <ButtonGroup key={size} aria-label={`${size} file actions`}>\n          <Button variant=\"outline\" size={size} leadingIcon={<Download />}>\n            Download\n          </Button>\n          <Button variant=\"outline\" size={size} leadingIcon={<Share2 />}>\n            Share\n          </Button>\n        </ButtonGroup>\n      ))}\n    </div>\n  );\n}\n",
+    "css": "",
+    "filename": "button-group-button-group-sizes-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/button-group.mdx#L69",
+    "assetsHref": "",
+    "code": "import { Undo2, Redo2 } from \"lucide-react\";\nimport { IconButton } from \"@/components/ui/button\";\nimport { ButtonGroup } from \"@/components/ui/button-group\";\n\nexport default function Example() {\n  return (\n    <ButtonGroup aria-label=\"Editing history\">\n      <IconButton variant=\"outline\" aria-label=\"Undo\" icon={<Undo2 />} />\n      <IconButton variant=\"outline\" aria-label=\"Redo\" icon={<Redo2 />} />\n    </ButtonGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "button-group-icon-actions-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/button-group.mdx#L75",
+    "assetsHref": "",
+    "code": "import { Reply, Forward } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  ButtonGroup,\n  ButtonGroupSeparator,\n} from \"@/components/ui/button-group\";\n\nexport default function Example() {\n  return (\n    <ButtonGroup aria-label=\"Message actions\">\n      <Button variant=\"ghost\" leadingIcon={<Reply />}>\n        Reply\n      </Button>\n      <ButtonGroupSeparator />\n      <Button variant=\"ghost\" leadingIcon={<Forward />}>\n        Forward\n      </Button>\n    </ButtonGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "button-group-separators-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/button-group.mdx#L81",
+    "assetsHref": "",
+    "code": "import { ChevronDown } from \"lucide-react\";\nimport { Button, IconButton } from \"@/components/ui/button\";\nimport {\n  ButtonGroup,\n  ButtonGroupSeparator,\n} from \"@/components/ui/button-group\";\nimport { DropdownMenu } from \"@/components/ui/dropdown-menu\";\n\nexport default function Example() {\n  return (\n    <ButtonGroup aria-label=\"Export actions\">\n      <Button variant=\"subtle\">Export PDF</Button>\n      <ButtonGroupSeparator />\n      <DropdownMenu.Root>\n        <DropdownMenu.Trigger\n          render={\n            <IconButton\n              variant=\"subtle\"\n              aria-label=\"More export formats\"\n              icon={<ChevronDown />}\n            />\n          }\n        />\n        <DropdownMenu.Portal>\n          <DropdownMenu.Positioner sideOffset={6} align=\"end\">\n            <DropdownMenu.Popup aria-label=\"Export formats\">\n              <DropdownMenu.Item>Export PNG</DropdownMenu.Item>\n              <DropdownMenu.Item>Export SVG</DropdownMenu.Item>\n            </DropdownMenu.Popup>\n          </DropdownMenu.Positioner>\n        </DropdownMenu.Portal>\n      </DropdownMenu.Root>\n    </ButtonGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "button-group-split-action-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/button-group.mdx#L89",
+    "assetsHref": "",
+    "code": "import { Download, Share2, Printer } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport { ButtonGroup } from \"@/components/ui/button-group\";\n\nexport default function Example() {\n  return (\n    <ButtonGroup aria-label=\"File actions\">\n      <ButtonGroup aria-label=\"Download and share\">\n        <Button variant=\"outline\" leadingIcon={<Download />}>\n          Download\n        </Button>\n        <Button variant=\"outline\" leadingIcon={<Share2 />}>\n          Share\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup aria-label=\"Print\">\n        <Button variant=\"outline\" leadingIcon={<Printer />}>\n          Print\n        </Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}\n",
+    "css": "",
+    "filename": "button-group-nested-actions-7.jsx"
+  }
+}

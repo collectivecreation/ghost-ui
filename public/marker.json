@@ -1,0 +1,26 @@
+{
+  "name": "marker",
+  "type": "registry:ui",
+  "title": "Marker",
+  "description": "Mark a note, boundary or status in a conversation.",
+  "dependencies": [],
+  "registryDependencies": [
+    "ghost-tokens",
+    "separator"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/marker.tsx",
+      "type": "registry:component",
+      "target": "@ui/marker.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef, isValidElement, Fragment, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from \"react\";\nimport { Separator } from \"./separator\";\nimport \"./marker.css\";\n\nexport type MarkerVariant = \"note\" | \"separator\" | \"status\";\n/** The conversation meaning carried by a marker. */\nexport type MarkerKind =\n  | \"note\"\n  | \"status\"\n  | \"time\"\n  | \"date\"\n  | \"last-conversation\"\n  | \"last-read\"\n  | \"unread\"\n  | \"person-joined\"\n  | \"agent-joined\"\n  | \"person-left\"\n  | \"agent-left\"\n  | \"handoff\"\n  | \"conversation-started\"\n  | \"conversation-ended\";\n\nexport interface MarkerProps extends ComponentPropsWithoutRef<\"div\"> {\n  variant?: MarkerVariant;\n  /** Identifies the boundary or event instead of leaving it as decoration. */\n  kind?: MarkerKind;\n  label?: string;\n  children?: ReactNode;\n}\n\nexport interface MarkerContentProps extends ComponentPropsWithoutRef<\"span\"> {\n  children?: ReactNode;\n}\n\nfunction hasMarkerContent(children: ReactNode): boolean {\n  if (children === null || children === undefined || typeof children === \"boolean\") return false;\n  if (typeof children === \"string\") return children.trim().length > 0;\n  if (Array.isArray(children)) return children.some(hasMarkerContent);\n  if (isValidElement(children) && (children.type === Fragment || children.type === MarkerContent)) {\n    return hasMarkerContent((children as ReactElement<{ children?: ReactNode }>).props.children);\n  }\n  return true;\n}\n\nconst markerKindsByVariant: Record<MarkerVariant, MarkerKind> = {\n  note: \"note\",\n  separator: \"date\",\n  status: \"status\",\n};\n\nexport const MarkerContent = forwardRef<HTMLSpanElement, MarkerContentProps>(function MarkerContent(\n  { className, children, ...props },\n  ref,\n) {\n  const classes = [\"ui-marker-content\", className].filter(Boolean).join(\" \");\n  return (\n    <span ref={ref} className={classes} {...props}>\n      {children}\n    </span>\n  );\n});\n\nexport const Marker = forwardRef<HTMLDivElement, MarkerProps>(function Marker(\n  { variant: explicitVariant, kind: explicitKind, label, children, className, role, ...props },\n  ref,\n) {\n  if (!hasMarkerContent(children)) return null;\n  const kind = explicitKind ?? markerKindsByVariant[explicitVariant ?? \"note\"];\n  const variant = explicitVariant ?? (kind === \"status\" ? \"status\" : \"separator\");\n  const classes = [\"ui-marker\", `ui-marker--${variant}`, `ui-marker--kind-${kind}`, className].filter(Boolean).join(\" \");\n  const resolvedRole = role ?? (kind === \"status\" ? \"status\" : undefined);\n  return (\n    <div\n      ref={ref}\n      className={classes}\n      data-variant={variant}\n      data-kind={kind}\n      role={resolvedRole}\n      aria-label={label}\n      {...props}\n    >\n      {variant !== \"note\" && <Separator aria-hidden=\"true\" />}\n      {isValidElement(children) && children.type === MarkerContent ? children : <MarkerContent>{children}</MarkerContent>}\n      {variant !== \"note\" && <Separator aria-hidden=\"true\" />}\n    </div>\n  );\n});\n"
+    },
+    {
+      "path": "src/components/ui/marker.css",
+      "type": "registry:file",
+      "target": "@ui/marker.css",
+      "content": "@import \"./tokens.css\";\n\n.ui-marker {\n  display: flex;\n  min-inline-size: 0;\n  max-inline-size: 100%;\n  align-items: center;\n  justify-content: center;\n  gap: var(--space-2);\n  color: var(--muted-foreground);\n  font-family: var(--font-sans);\n  font-size: var(--font-size-base);\n  font-weight: var(--font-weight-regular);\n  line-height: var(--leading-copy);\n  text-align: center;\n}\n\n.ui-marker--note { padding-block: var(--space-1); }\n.ui-marker--separator { padding-block: var(--space-2); }\n.ui-marker--status { color: var(--foreground); }\n.ui-marker-content { flex: 0 1 auto; min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }\n.ui-marker:is(.ui-marker--separator, .ui-marker--status) { inline-size: 100%; }\n.ui-marker:is(.ui-marker--separator, .ui-marker--status) .ui-separator { flex: 1 1 var(--space-2); inline-size: 0; min-inline-size: var(--space-2); margin: 0; }\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

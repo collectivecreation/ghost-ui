@@ -1,0 +1,86 @@
+.ui-combobox-chips {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
+
+.ui-combobox-chips > .ui-input {
+  flex: 1 1 100px;
+  width: auto;
+  height: calc(var(--space-8) - var(--space-1) - 2px);
+  min-height: calc(var(--space-8) - var(--space-1) - 2px);
+  padding: 0 var(--space-1);
+  border: 0;
+  outline: 0;
+}
+
+.ui-combobox-chips > .ui-input:focus-visible {
+  outline: none;
+  border: 0;
+}
+
+.ui-combobox-group-label {
+  padding-block: var(--space-1);
+}
+
+.ui-popup.ui-combobox-popup {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.ui-combobox-list {
+  flex: 0 1 auto;
+  align-content: start;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ui-combobox-popup > :is(.ui-empty, .ui-list-status) { flex: none; }
+.ui-combobox-popup > :is(.ui-empty, .ui-list-status)[data-list-feedback-empty="true"] {
+  position: static;
+  flex: 0 0 0;
+}
+
+/* Keep the panel's shadow boundary without an extra inherited outline. */
+.ui-popup.ui-combobox-popup { outline: none; }
+
+.ui-button.ui-combobox-select-trigger {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  text-align: start;
+}
+
+.ui-combobox-window {
+  max-height: 240px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ui-combobox-window-track {
+  position: relative;
+  min-height: 1px;
+}
+
+.ui-combobox-window-item {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+}
+/* The input group owns the boundary; wrapped tags may add rows. */
+.ui-combobox-input-group:has(.ui-combobox-chips) {
+  height: auto;
+  padding: calc(var(--space-1) / 2);
+}

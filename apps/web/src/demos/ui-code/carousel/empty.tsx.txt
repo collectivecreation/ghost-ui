@@ -1,0 +1,5 @@
+import { Carousel } from "@/components/ui/carousel";
+import { EmptyState } from "@/components/ui/empty-state";
+import "./carousel-example.css";
+function Empty() { return <Carousel.Root aria-label="Quiet studies" className="four-gallery"><EmptyState title="No artworks yet" description="Add images to start a collection." size="sm"/><Carousel.Content /></Carousel.Root>; }
+export default function Example() { return <Empty />; }

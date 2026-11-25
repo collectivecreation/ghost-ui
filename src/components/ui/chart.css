@@ -1,0 +1,157 @@
+.ui-chart.ui-chart-host {
+  --chart-1: inherit;
+  --chart-2: inherit;
+  --chart-3: inherit;
+  --chart-4: inherit;
+  --chart-5: inherit;
+  --chart-6: inherit;
+  --ts-chart-1: var(--chart-1, var(--color-data-sky-strong));
+  --ts-chart-2: var(--chart-2, var(--color-data-emerald-strong));
+  --ts-chart-3: var(--chart-3, var(--color-data-indigo-strong));
+  --ts-chart-4: var(--chart-4, var(--color-data-amber-strong));
+  --ts-chart-5: var(--chart-5, var(--color-data-rose-strong));
+  --ts-chart-6: var(--chart-6, var(--color-data-slate-strong));
+  --ts-chart-focus-fill: var(--background-primary);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+:where(.dark, [data-theme="dark"], [data-ui-theme="dark"]) .ui-chart.ui-chart-host {
+  --ts-chart-1: var(--chart-1, var(--color-data-sky));
+  --ts-chart-2: var(--chart-2, var(--color-data-emerald));
+  --ts-chart-3: var(--chart-3, var(--color-data-indigo));
+  --ts-chart-4: var(--chart-4, var(--color-data-amber));
+  --ts-chart-5: var(--chart-5, var(--color-data-rose));
+  --ts-chart-6: var(--chart-6, var(--color-data-slate));
+}
+.ui-chart-host .ts-chart__grid { color: var(--border); }
+.ui-chart-host .ts-chart__axes { color: var(--muted-foreground); }
+.ui-chart-host .ts-chart-surface > svg:focus-visible { outline: none !important; }
+.ui-chart-host .ts-chart-surface > svg:focus-visible .ts-chart__axes [data-ts-key$="-axis"] { stroke: var(--foreground) !important; stroke-opacity: 1 !important; }
+.ui-chart-host .ts-chart-tooltip {
+  font: inherit;
+  color: var(--popover-foreground);
+  background: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.ui-chart-host .ts-chart__axes text { fill-opacity: 1; }
+.ui-chart-host .ts-chart-surface svg text { font-weight: 400 !important; }
+.ui-chart-host .ts-chart__grid line { stroke-opacity: 1; }
+
+.ts-chart-tooltip:has(.ui-chart-tooltip-body) {
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: none;
+  box-shadow: none !important;
+  /* The body owns the rounded edge, shadow and arrow. Native popovers clip by default. */
+  overflow: visible;
+  max-width: min(24rem, calc(100vw - 24px)) !important;
+}
+.ts-chart-tooltip[data-ui-chart-motion="smooth"][data-ui-chart-positioned="true"] {
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1), top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ts-chart-tooltip[data-ui-chart-motion="smooth"] .ui-chart-tooltip-body { animation: ui-chart-tooltip-enter 0.12s ease-out; }
+@keyframes ui-chart-tooltip-enter { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ts-chart-tooltip[data-ui-chart-motion="smooth"][data-ui-chart-positioned="true"] { transition: none; }
+  .ts-chart-tooltip[data-ui-chart-motion="smooth"] .ui-chart-tooltip-body { animation: none; }
+}
+.ui-chart-tooltip-body {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--space-3);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  outline: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--foreground) 8%, transparent));
+  font: 400 12px/18px var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.ui-chart-tooltip-arrow {
+  position: absolute;
+  display: none;
+  width: 20px;
+  height: 10px;
+  color: var(--popover);
+  pointer-events: none;
+}
+.ui-chart-tooltip-body[data-arrow-side] > .ui-chart-tooltip-arrow { display: flex; }
+.ui-chart-tooltip-arrow svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ui-chart-tooltip-body[data-arrow-side="top"] > .ui-chart-tooltip-arrow { bottom: calc(100% - 1px); left: calc(var(--ui-chart-arrow-x) - 10px); }
+.ui-chart-tooltip-body[data-arrow-side="bottom"] > .ui-chart-tooltip-arrow { top: calc(100% - 1px); left: calc(var(--ui-chart-arrow-x) - 10px); transform: rotate(180deg); }
+.ui-chart-tooltip-body:is([data-arrow-side="left"], [data-arrow-side="right"]) > .ui-chart-tooltip-arrow { width: 10px; height: 20px; top: calc(var(--ui-chart-arrow-y) - 10px); }
+.ui-chart-tooltip-body[data-arrow-side="left"] > .ui-chart-tooltip-arrow { right: calc(100% - 1px); }
+.ui-chart-tooltip-body[data-arrow-side="right"] > .ui-chart-tooltip-arrow { left: calc(100% - 1px); }
+.ui-chart-tooltip-body:is([data-arrow-side="left"], [data-arrow-side="right"]) > .ui-chart-tooltip-arrow svg { position: absolute; width: 20px; height: 10px; left: -5px; top: 5px; }
+.ui-chart-tooltip-body[data-arrow-side="left"] > .ui-chart-tooltip-arrow svg { transform: rotate(-90deg); }
+.ui-chart-tooltip-body[data-arrow-side="right"] > .ui-chart-tooltip-arrow svg { transform: rotate(90deg); }
+.ui-chart-tooltip-body .ts-chart-tooltip__title {
+  font: var(--font-weight-regular) var(--font-size-xs)/var(--space-5) var(--font-sans);
+  font-weight: var(--font-weight-regular) !important;
+  color: var(--foreground);
+}
+
+/* Native rows reserve a swatch slot even when no color was supplied. */
+.ui-chart-tooltip-body .ts-chart-tooltip__row:has(> :first-child:empty:not(.ts-chart-tooltip__swatch)) {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+}
+.ui-chart-tooltip-body .ts-chart-tooltip__row > :first-child:empty:not(.ts-chart-tooltip__swatch) { display: none; }
+.ui-chart-tooltip-body .ts-chart-tooltip__row { min-width: 0; column-gap: var(--space-3) !important; }
+.ui-chart-tooltip-body .ts-chart-tooltip__row > :nth-child(2),
+.ui-chart-tooltip-body [data-chart-tooltip-label] {
+  min-width: 0;
+  color: var(--foreground);
+  font: var(--font-weight-regular) var(--font-size-xs)/var(--space-5) var(--font-sans);
+}
+.ui-chart-tooltip-body .ts-chart-tooltip__row > :last-child,
+.ui-chart-tooltip-body [data-chart-tooltip-value] {
+  min-width: 0;
+  color: var(--foreground);
+  font: var(--font-weight-regular) var(--font-size-base)/var(--space-5) var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+.ui-chart-tooltip-body {
+  --ts-chart-tooltip-active-row-font-weight: var(--font-weight-regular);
+  --ts-chart-tooltip-active-row-background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --ts-chart-tooltip-active-row-shadow: none;
+  --ts-chart-tooltip-active-row-border-radius: var(--radius-sm);
+}
+.ui-chart-tooltip-body .ts-chart-tooltip__row[data-active="true"] { padding: var(--space-1) var(--space-2); margin-inline: calc(-1 * var(--space-2)); }
+
+/* Native legend controls retain their toolkit semantics and 44px hit area. */
+.ui-chart-host .ts-chart__interactive-legend button {
+  font: inherit !important;
+  font-weight: 400 !important;
+  color: var(--foreground) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-lg) !important;
+  text-decoration: none !important;
+}
+.ui-chart-host .ts-chart__interactive-legend button:focus-visible { outline: var(--focus-border-width) solid var(--ring); outline-offset: var(--focus-outline-offset); }
+.ui-chart-host .ts-chart__interactive-legend button[data-visible="false"] [data-chart-legend-label],
+.ui-chart-host .ts-chart__interactive-legend button[data-visible="false"] [data-chart-legend-swatch] { opacity: .45; }
+@media (hover: hover) and (pointer: fine) { .ui-chart-host .ts-chart__interactive-legend button:hover { background: var(--accent) !important; } }
+
+.ui-chart-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); min-width: 0; }
+.ui-chart-toolbar-views .ui-tabs-tab { width: var(--space-6); min-width: var(--space-6); padding: 0; justify-content: center; }
+.ui-chart-toolbar svg { width: var(--icon-size-sm); height: var(--icon-size-sm); flex: none; }
+.ui-chart-toolbar-feedback { color: var(--muted-foreground); font: var(--font-weight-regular) var(--font-size-xs)/var(--space-5) var(--font-sans); }
+.ui-chart-toolbar-feedback[role="alert"] { color: var(--destructive); }

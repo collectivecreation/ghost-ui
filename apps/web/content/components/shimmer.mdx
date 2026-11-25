@@ -1,0 +1,78 @@
+---
+title: "Shimmer"
+lede: "Show that a short text label describes work still in progress."
+crumb: "Shimmer"
+description: "Show that a short text label describes work still in progress."
+---
+import Demo, { InactiveDemo, ReducedMotionDemo, AngleDemo, ColorDemo, GradientDemo, CombinedDemo } from "@web/demos/library/shimmer";
+import shimmerSource from "@web/demos/library/shimmer.tsx?raw";
+import shimmerCss from "@/components/ui/shimmer.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/shimmer.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="shimmer-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="shimmer-preview-1.css"><Demo /></Preview>
+
+## Design guidance
+
+Use Shimmer for a short label that describes actual work. Keep Loader for a separate activity indicator. Shimmer does not own a live region, a timer or progress. Reduced motion and forced colors use static readable text.
+
+## Installation [#installation]
+
+<RegistryInstall item="shimmer" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Shimmer } from \"@/components/ui/shimmer\";\n\nexport function ShimmerExample() {\n  return <Shimmer>Reviewing the release…</Shimmer>;\n}"} language="tsx" />
+
+## Structures [#structure]
+
+Shimmer is one `span`. Its default variant sweeps a narrow highlight; `variant="gradient"` sweeps a shared indigo, violet, purple and fuchsia text gradient. Both use `background-clip: text`; reduced motion and forced colors show static readable text. ActivityLine selects the gradient for active first-level rows and the default sweep for active nested rows; row glyphs and metadata stay solid. The sweep covers one tile per cycle, so the loop has no jump. Tilt either sweep with `angle`; recolor either variant with `--shimmer-base`, `--shimmer-highlight`, or a full `--shimmer-image`; size the default band with `--shimmer-spread` (default `10%`); time it with `--shimmer-duration`. Pair text `Ellipsis` inside Shimmer for a pending label; keep object dots beside it, since solid marks cannot take a text clip.
+
+## Examples [#examples]
+
+### Settled text
+
+Set `active={false}` when the work settles.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="shimmer-settled-text-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="shimmer-settled-text-2.css"><InactiveDemo /></Preview>
+
+### Motion preference
+
+This uses the browser's actual reduced-motion preference. It does not simulate a user setting.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="shimmer-motion-preference-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="shimmer-motion-preference-3.css"><ReducedMotionDemo /></Preview>
+
+### Angle and color
+
+#### Band angle [#angle]
+
+Tilt the band with `angle`.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="shimmer-band-angle-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="shimmer-band-angle-4.css"><AngleDemo /></Preview>
+
+#### Single color [#color]
+
+Apply one highlight color to the band.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="shimmer-single-color-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="shimmer-single-color-5.css"><ColorDemo /></Preview>
+
+#### Gradient variant [#gradient]
+
+Use the shared purple gradient across the text.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="shimmer-gradient-variant-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="shimmer-gradient-variant-6.css"><GradientDemo /></Preview>
+
+### Pending label with ellipsis
+
+Compose text `Ellipsis` inside Shimmer for a live pending label. Object dots sit beside the sweep instead.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="shimmer-pending-label-with-ellipsis-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="shimmer-pending-label-with-ellipsis-7.css"><CombinedDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Shimmer properties" rows={[{name:"active",type:"boolean",default:"true",description:"Enables the text sweep; false preserves static text."},{name:"variant",type:'"default" | "gradient"',default:'"default"',description:"Use the normal highlight sweep or the shared purple gradient."},{name:"duration",type:"string",default:"2.4s",description:"Optional CSS animation duration."},{name:"angle",type:"number",default:"100",description:"Tilt of the text sweep in degrees."},{name:"--shimmer-base / --shimmer-highlight / --shimmer-image / --shimmer-spread",type:"CSS variables",description:"Recolor the sweep, replace its image, or set the default band half-width (10%)."},{name:"Native span props / ref",type:"HTMLAttributes<HTMLSpanElement>",description:"Preserves caller text, selection and semantics."}]} />

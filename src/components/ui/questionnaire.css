@@ -1,0 +1,297 @@
+.ui-questionnaire {
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  gap: var(--gap-section);
+  color: var(--foreground);
+  font-family: var(--font-sans, "IBM Plex Sans", sans-serif);
+  font-size: var(--font-size-base);
+  line-height: var(--leading-copy);
+}
+
+.ui-questionnaire__progress {
+  display: inline-flex;
+  min-block-size: var(--space-6);
+  align-items: center;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-tight);
+}
+
+.ui-questionnaire__card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.ui-questionnaire__item,
+.ui-questionnaire__fieldset,
+.ui-questionnaire__field {
+  min-width: 0;
+}
+
+.ui-questionnaire__item {
+  padding: var(--space-3);
+}
+
+.ui-questionnaire__fieldset {
+  gap: var(--gap-heading-desc);
+  overflow-wrap: anywhere;
+}
+
+.ui-questionnaire__fieldset > .ui-legend,
+.ui-questionnaire__field > .ui-label {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-copy);
+}
+
+.ui-questionnaire__description,
+.ui-questionnaire__status {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: var(--font-size-caption);
+  overflow-wrap: anywhere;
+}
+
+.ui-questionnaire__choice-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gap-list);
+  overflow-wrap: anywhere;
+}
+
+.ui-questionnaire__choice-label {
+  display: grid;
+  min-width: 0;
+  gap: var(--gap-heading-helper);
+}
+
+.ui-questionnaire__choice-copy small {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-caption);
+}
+
+.ui-questionnaire__custom-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--gap-list);
+  padding: var(--space-1) 0;
+}
+
+.ui-questionnaire__custom-row.ui-radio-row,
+.ui-questionnaire__custom-row.ui-check-row {
+  padding: var(--space-1) var(--ui-choice-row-inset, 0px);
+}
+
+.ui-questionnaire__custom-row .ui-questionnaire__choice-copy {
+  align-items: center;
+}
+
+.ui-questionnaire__custom-input-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.ui-questionnaire__custom-input-wrap > .ui-input {
+  width: 100%;
+}
+
+.ui-questionnaire__custom-row .ui-questionnaire__custom-clear {
+  flex: 0 0 auto;
+  align-self: center;
+  width: var(--space-5);
+  min-width: var(--space-5);
+  height: var(--space-5);
+  min-height: var(--space-5);
+}
+
+.ui-questionnaire__custom-label {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ui-questionnaire__custom-label > input {
+  min-width: 0;
+  flex: 1;
+}
+
+.ui-questionnaire__custom-row > .ui-kbd {
+  flex: 0 0 auto;
+}
+
+.ui-questionnaire__configuration,
+.ui-questionnaire__error {
+  margin: 0;
+  color: var(--destructive);
+  overflow-wrap: anywhere;
+}
+
+.ui-questionnaire__empty {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.ui-questionnaire__actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-list);
+  padding: var(--space-2) var(--space-3);
+  border-block-start: 1px solid var(--border);
+  background: var(--secondary);
+}
+
+.ui-questionnaire__back {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--gap-list);
+}
+
+@media (hover: hover) {
+  .ui-questionnaire__actions .ui-button--ghost:not(:disabled):not([data-disabled]):hover {
+    background: var(--quiet-active);
+  }
+}
+
+.ui-questionnaire__record {
+  display: grid;
+  min-width: 0;
+  gap: var(--gap-list);
+  padding: var(--space-card-y) var(--space-card-x);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--leading-copy);
+}
+
+.ui-questionnaire__record > .ui-legend.ui-questionnaire__record-title {
+  margin: 0;
+  font-weight: var(--font-weight-regular);
+}
+
+.ui-questionnaire__record dl {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-list);
+  margin: 0;
+}
+
+.ui-questionnaire__record-field {
+  display: grid;
+  min-width: 0;
+  gap: var(--gap-heading-helper);
+}
+
+.ui-questionnaire__record dt {
+  color: var(--muted-foreground);
+  font-size: var(--font-size-caption);
+}
+
+.ui-questionnaire__record dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ui-questionnaire__record-note.ui-error {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.ui-questionnaire__record-note > svg {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  stroke-width: var(--icon-stroke);
+}
+
+.ui-questionnaire[data-appearance="composer"] {
+  gap: var(--gap-list);
+}
+
+.ui-questionnaire__composer-card,
+.ui-questionnaire__composer-layer {
+  min-width: 0;
+  width: 100%;
+}
+
+.ui-questionnaire__composer-field-root {
+  display: contents;
+}
+
+.ui-questionnaire__composer-secondary {
+  display: block;
+  padding: var(--space-3);
+  border-radius: 0;
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+.ui-questionnaire__composer-secondary > .ui-questionnaire__fieldset {
+  gap: var(--gap-heading-desc);
+}
+
+.ui-questionnaire__composer-primary.ui-composer-surface {
+  gap: var(--gap-list);
+  overflow: visible;
+}
+
+.ui-questionnaire__composer-primary > .ui-questionnaire__actions {
+  padding: var(--space-2) 0 0;
+  border: 0;
+  background: transparent;
+}
+
+.ui-questionnaire__custom-marker {
+  box-sizing: border-box;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  border: 1px dashed var(--input);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.ui-questionnaire__custom-marker--multiple {
+  border-radius: var(--radius-sm);
+}
+
+@media (hover: hover) {
+  .ui-questionnaire__custom-row--plain:hover .ui-questionnaire__custom-marker {
+    border-color: var(--input-focus-border-color);
+  }
+}
+
+.ui-questionnaire__custom-row:focus-within .ui-questionnaire__custom-marker,
+.ui-questionnaire__custom-row:focus-within .ui-check:not([data-checked]):not([data-disabled]),
+.ui-questionnaire__custom-row:focus-within .ui-radio:not([data-checked]):not([data-disabled]) {
+  border-color: var(--input-focus-border-color);
+}
+
+@media (max-width: 40rem) {
+  .ui-questionnaire__item {
+    padding-inline: var(--space-3);
+  }
+
+  .ui-questionnaire__actions {
+    padding-inline: var(--space-3);
+  }
+}

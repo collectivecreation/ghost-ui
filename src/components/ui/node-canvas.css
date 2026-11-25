@@ -1,0 +1,41 @@
+@import "@xyflow/react/dist/base.css";
+.ui-node-canvas{width:100%;min-width:0;min-height:260px;color:var(--foreground);font-family:var(--font-sans);font-size:14px;font-weight:var(--font-weight-regular,400)}
+.ui-node-canvas.react-flow{background:var(--background)}
+.ui-graph-surface--viewport>.ui-node-canvas{flex:1;min-height:0}
+.ui-node-canvas .react-flow__node:focus:has(>.ui-graph-node),.ui-node-canvas .react-flow__node:focus-visible:has(>.ui-graph-node){outline:none}
+.ui-node-canvas .react-flow__node:focus-visible:has(>.ui-graph-node)>.ui-graph-node{border-color:var(--muted-foreground)}
+.ui-graph-surface .react-flow__edge:is(.selected,:focus-within) .ui-graph-edge-path{stroke:color-mix(in srgb,var(--graph-edge-color,var(--border)),var(--foreground) 40%)}
+@media(hover:hover) and (pointer:fine){.ui-graph-surface .react-flow__edge:hover .ui-graph-edge-path{stroke:color-mix(in srgb,var(--graph-edge-color,var(--border)),var(--foreground) 40%)}}
+.ui-graph-node__canvas-card .react-flow__handle{pointer-events:auto}
+.ui-graph-surface .react-flow__node:has(.ui-graph-node[data-port-highlighted=true]){z-index:1001!important}
+.ui-node-port__indicator:has(>.react-flow__handle){position:relative}
+/* React Flow derives edge endpoints from handle bounds. Keep the measured box
+   at the port point; the 44px hit area lives on ::after so pointer size cannot
+   push the visible path away from the circle. */
+.ui-node-port .react-flow__handle{top:50%!important;right:auto!important;bottom:auto!important;left:50%!important;width:0;height:0;min-width:0;min-height:0;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;opacity:1;z-index:2}
+.ui-node-port--input .react-flow__handle,.ui-node-port--output .react-flow__handle{left:50%!important;right:auto!important}
+.ui-node-port:is(.ui-node-port--left,.ui-node-port--right,.ui-node-port--top,.ui-node-port--bottom) .react-flow__handle{top:50%!important;right:auto!important;bottom:auto!important;left:50%!important;transform:translate(-50%,-50%)}
+.ui-node-port.ui-node-port--left .ui-node-port__indicator,.ui-node-port.ui-node-port--right .ui-node-port__indicator,.ui-node-port.ui-node-port--top .ui-node-port__indicator,.ui-node-port.ui-node-port--bottom .ui-node-port__indicator{position:absolute}
+.ui-node-port[data-disabled] .react-flow__handle{pointer-events:none}
+.ui-node-port .react-flow__handle::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:transparent}
+.ui-node-port .react-flow__handle:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.ui-node-canvas .ui-graph-node__connect{z-index:3;width:8px;height:8px;min-width:8px;min-height:8px;border:1px solid var(--border);background:var(--background);opacity:0;transition:opacity 100ms ease}
+.ui-node-canvas .ui-graph-node__connect::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.ui-node-canvas .ui-graph-node:has(.ui-graph-node__action-zone:focus-within,.ui-graph-node__action-zone[data-active="true"]) .ui-graph-node__connect{opacity:1;border-color:var(--muted-foreground)}
+@media(hover:hover) and (pointer:fine){.ui-node-canvas .ui-graph-node:has(.ui-graph-node__action-zone:hover) .ui-graph-node__connect{opacity:1;border-color:var(--muted-foreground)}}
+.ui-node-canvas .ui-graph-node__port:focus-within>.ui-graph-node__connect{opacity:1;border-color:var(--muted-foreground)}
+@media(hover:hover) and (pointer:fine){.ui-node-canvas .ui-graph-node__port:hover>.ui-graph-node__connect{opacity:1;border-color:var(--muted-foreground)}}
+.ui-graph-controls{display:flex;flex:0 0 40px;box-sizing:border-box;align-items:center;gap:2px;padding:3px 8px;background:var(--background);border-top:1px solid var(--border)}
+.ui-graph-controls svg.lucide{width:var(--icon-size);height:var(--icon-size);stroke-width:var(--icon-stroke)}
+.ui-graph-zoom{display:flex;align-items:center;justify-content:center;min-width:48px;padding-inline:6px;font-size:12px;color:var(--muted-foreground);background:var(--background)}
+@media(max-width:520px){.ui-node-canvas .react-flow__controls-button{width:28px;height:28px}}
+@media(pointer:coarse){.ui-graph-surface .ui-graph-node[data-editable] .ui-graph-node__connect{opacity:1;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){.ui-node-canvas .ui-graph-node__connect{transition:none}}
+
+.ui-node-canvas{overscroll-behavior:contain}
+.ui-graph-controls .ui-button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.ui-graph-controls{flex-basis:50px;min-height:50px}
+.ui-graph-controls .ui-button{min-width:44px;min-height:44px}
+@media(pointer:coarse){.ui-node-canvas :is(input,textarea,select){font-size:16px}.ui-node-canvas .react-flow__edge-interaction{stroke-width:44}}
+
+.ui-node-canvas .react-flow__edge-interaction{vector-effect:non-scaling-stroke}

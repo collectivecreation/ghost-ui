@@ -1,0 +1,121 @@
+{
+  "preview-1": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L21",
+    "assetsHref": "",
+    "code": "import { useEffect, useRef, useState } from \"react\";\nimport { UserRoundPlus } from \"lucide-react\";\nimport { Avatar } from \"@/components/ui/avatar\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  Conversation,\n  ConversationContent,\n  ConversationItem,\n} from \"@/components/ui/conversation\";\nimport { Marker } from \"@/components/ui/marker\";\nimport {\n  Message,\n  MessageAvatar,\n  MessageBody,\n  MessageContent,\n  MessageFooter,\n  MessageHeader,\n} from \"@/components/ui/message\";\n\nexport default function Example() {\n  const [phase, setPhase] = useState(\"idle\");\n  const timer = useRef(undefined);\n  const phaseRef = useRef(phase);\n  phaseRef.current = phase;\n  useEffect(\n    () => () => {\n      if (timer.current !== undefined) window.clearTimeout(timer.current);\n    },\n    [],\n  );\n  const request = () => {\n    if (phaseRef.current !== \"idle\") return;\n    phaseRef.current = \"connecting\";\n    setPhase(\"connecting\");\n    timer.current = window.setTimeout(() => {\n      phaseRef.current = \"joined\";\n      setPhase(\"joined\");\n    }, 900);\n  };\n  return (\n    <div data-preview-wide>\n      <Conversation\n        label=\"Delivery support conversation\"\n        announcement={\n          phase === \"connecting\"\n            ? \"Connecting Rina to the conversation.\"\n            : phase === \"joined\"\n              ? \"Rina joined the conversation.\"\n              : \"\"\n        }\n      >\n        <ConversationContent>\n          <Marker kind=\"date\">Today</Marker>\n          <ConversationItem id={MARTA.id} message={MARTA}>\n            <Message actor=\"user\">\n              <MessageBody>{text(MARTA)}</MessageBody>\n            </Message>\n          </ConversationItem>\n          <ConversationItem id={SOL.id} message={SOL}>\n            <Message actor=\"assistant\">\n              <MessageAvatar>\n                <Avatar\n                  name=\"Sol support agent\"\n                  kind=\"agent\"\n                  seed=\"Sol support agent\"\n                />\n              </MessageAvatar>\n              <MessageContent>\n                <MessageHeader>Sol</MessageHeader>\n                <MessageBody>{text(SOL)}</MessageBody>\n                {phase !== \"joined\" && (\n                  <MessageFooter>\n                    <Button\n                      variant=\"outline\"\n                      size=\"sm\"\n                      leadingIcon={<UserRoundPlus />}\n                      disabled={phase === \"connecting\"}\n                      onClick={request}\n                    >\n                      {phase === \"idle\"\n                        ? \"Talk to a human agent\"\n                        : \"Connecting\\u2026\"}\n                    </Button>\n                  </MessageFooter>\n                )}\n              </MessageContent>\n            </Message>\n          </ConversationItem>\n          {phase === \"connecting\" && (\n            <Marker kind=\"status\" role=\"presentation\">\n              Connecting Rina to the conversation\n            </Marker>\n          )}\n          {phase === \"joined\" && (\n            <Marker kind=\"person-joined\" role=\"presentation\">\n              Rina joined the conversation.\n            </Marker>\n          )}\n          {phase === \"joined\" && (\n            <ConversationItem id={RINA.id} message={RINA}>\n              <Message actor=\"user\" self={false}>\n                <MessageAvatar>\n                  <Avatar name=\"Rina Hart\" kind=\"human\" seed=\"Rina Hart\" />\n                </MessageAvatar>\n                <MessageContent>\n                  <MessageHeader>Rina</MessageHeader>\n                  <MessageBody>{text(RINA)}</MessageBody>\n                </MessageContent>\n              </Message>\n            </ConversationItem>\n          )}\n        </ConversationContent>\n      </Conversation>\n    </div>\n  );\n}\n\nfunction message(id, actor, text2, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text: text2,\n      },\n    ],\n  };\n}\n\nfunction text(item) {\n  return item.parts\n    .flatMap((part) => (part.type === \"text\" ? [part.text] : []))\n    .join(\"\\n\");\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-preview-1.jsx"
+  },
+  "preview-2": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L54",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return <Marker kind=\"time\">10:42 AM</Marker>;\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-time-marker-2.jsx"
+  },
+  "preview-3": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L58",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return <Marker kind=\"date\">Today</Marker>;\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-date-boundary-3.jsx"
+  },
+  "preview-4": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L62",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return <Marker kind=\"last-conversation\">Previous conversation</Marker>;\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-previous-conversation-boundary-4.jsx"
+  },
+  "preview-5": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L68",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return <Marker kind=\"last-read\">Last read · 10:42 AM</Marker>;\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-last-read-marker-5.jsx"
+  },
+  "preview-6": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L72",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return <Marker kind=\"unread\">3 unread messages</Marker>;\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-unread-count-6.jsx"
+  },
+  "preview-7": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L78",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return (\n    <Marker kind=\"person-joined\">Rina Hart joined the conversation.</Marker>\n  );\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-person-joined-7.jsx"
+  },
+  "preview-8": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L82",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return (\n    <Marker kind=\"agent-joined\">\n      Support assistant joined the conversation.\n    </Marker>\n  );\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-agent-joined-8.jsx"
+  },
+  "preview-9": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L86",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return <Marker kind=\"person-left\">Marta left the conversation.</Marker>;\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-person-left-9.jsx"
+  },
+  "preview-10": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L90",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return (\n    <Marker kind=\"agent-left\">Support assistant left the conversation.</Marker>\n  );\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-agent-left-10.jsx"
+  },
+  "preview-11": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L96",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return (\n    <Marker kind=\"handoff\">Rina took over from the support assistant.</Marker>\n  );\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-human-handoff-11.jsx"
+  },
+  "preview-12": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L100",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return <Marker kind=\"conversation-started\">Conversation started</Marker>;\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-conversation-started-12.jsx"
+  },
+  "preview-13": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L104",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return <Marker kind=\"conversation-ended\">Conversation ended</Marker>;\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-conversation-ended-13.jsx"
+  },
+  "preview-14": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L110",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return <Marker kind=\"note\">Delivery details were updated.</Marker>;\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-caller-defined-note-14.jsx"
+  },
+  "preview-15": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L114",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return <Marker kind=\"status\">Connecting Rina to the conversation</Marker>;\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-caller-owned-status-15.jsx"
+  },
+  "preview-16": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L122",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return <Marker variant=\"note\">Delivery details were updated.</Marker>;\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-plain-note-variant-16.jsx"
+  },
+  "preview-17": {
+    "sourcePath": "apps/web/content/components/marker.mdx#L128",
+    "assetsHref": "",
+    "code": "import { Marker } from \"@/components/ui/marker\";\n\nexport default function Example() {\n  return (\n    <Marker kind=\"person-joined\">\n      Alexandria-WillowbrookPartnershipOperationsandCustomerSuccess joined the\n      delivery receipt review.\n    </Marker>\n  );\n}\n\nfunction message(id, actor, text, author) {\n  return {\n    id,\n    actor,\n    author,\n    parts: [\n      {\n        type: \"text\",\n        text,\n      },\n    ],\n  };\n}\n\nvar MARTA = message(\n  \"marta-request\",\n  \"user\",\n  \"Could I speak with a person about this delivery?\",\n);\n\nvar SOL = message(\n  \"sol-reply\",\n  \"assistant\",\n  \"I\\u2019ll bring someone from support into the conversation.\",\n  {\n    id: \"sol\",\n    name: \"Sol\",\n  },\n);\n\nvar RINA = message(\n  \"rina-reply\",\n  \"user\",\n  \"I\\u2019m here. I\\u2019ll review the delivery details with you.\",\n  {\n    id: \"rina\",\n    name: \"Rina Hart\",\n  },\n);\n",
+    "css": "",
+    "filename": "marker-long-participant-label-17.jsx"
+  }
+}

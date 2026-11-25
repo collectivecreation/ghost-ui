@@ -1,0 +1,153 @@
+---
+title: "Task list"
+lede: "Show caller-owned task progress beside an AI response."
+crumb: "Task list"
+description: "Show caller-owned task progress beside an AI response."
+---
+
+import { TodoListPreview, TodoListComposerExample, TodoListThumbnail, TodoListTranscriptExample, TodoListNotStartedExample, TodoListInProgressExample, TodoListCompleteExample, TodoListExpandedExample, TodoListLongLabelExample, TodoListCallerStateExample, TodoListErrorExample, TodoListCancelledExample, TodoListAboveComposerExample, TodoListActivityExample, TodoListGroupedExample, TodoListNestedExample } from "@web/demos/library/todo-list";
+import todoSource from "@web/demos/library/todo-list.tsx?raw";
+import todoCss from "@/components/ui/todo-list.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/todo-list.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="todo-list-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="todo-list-preview-1.css"><TodoListPreview /></Preview>
+
+## Design guidance
+
+`TodoList` is the Ghost plan and queue composition: it renders one [Activity](/components/activity) tree from caller task records. The summary row is the parent activity; each task is a child row; each status group in a queue is a child and its tasks are grandchildren. `AgentTodoList` and the `agent-todo-list` subpath remain compatible aliases of the same implementation.
+
+A plan, an emerging work history and a dispatch queue have different contracts. Use `TodoList` when the steps are known before work starts (plan) or partitioned by status (queue). Use [Activity](/components/activity#nested) for steps discovered during work (task). Plan approval stays a separate [`ToolApproval`](/components/tool) decision tied to the caller's plan revision.
+
+Keep task IDs stable through label/status changes. An empty list renders nothing; distinguish a confirmed empty plan from loading/unknown state in the host. The containing Composer or page owns the surface; `TodoList` owns only the tree and adds no card, border or background.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Tasks, Agent todos, Queue, Plan, Action plan.
+
+These names describe task progress shown with Todo list. A queue shows pending work; a plan describes intended steps. The caller supplies the records and their order. Todo list does not schedule or execute work.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="todo-list" />
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { TodoList, type TodoItem } from \"@/components/ui/todo-list\";\n\nconst tasks: TodoItem[] = [\n  { id: \"gather\", label: \"Gather changes\", status: \"complete\" },\n  { id: \"draft\", label: \"Draft summary\", status: \"active\" },\n  { id: \"review\", label: \"Review next steps\", status: \"pending\" },\n];\n\nexport function TodoListExample() {\n  return <TodoList title=\"Weekly update\" items={tasks} />;\n}"} language="tsx" />
+
+## Structures [#structures]
+
+`TodoList` is the public data-driven composition; task records and nested items are inputs, not additional exported UI parts.
+
+The list is data-driven: the caller provides ordered task records and owns every status transition. The summary row is the parent Activity node; task rows are its children. A grouped queue inserts one status-group node per section, and `items` nests subtasks one rail deeper. The component does not run tasks or change their status.
+
+## Examples [#examples]
+
+Compare task states and caller updates, then choose where the plan belongs.
+
+### Task states [#task-states]
+
+#### Not started
+
+All tasks are pending and the summary starts collapsed.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="todo-list-not-started-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="todo-list-not-started-2.css"><TodoListNotStartedExample /></Preview>
+
+#### In progress
+
+A completed task, active task, and pending task share the same ordered list.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="todo-list-in-progress-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="todo-list-in-progress-3.css"><TodoListInProgressExample /></Preview>
+
+#### Complete
+
+The caller reports every task complete; the derived count reflects it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="todo-list-complete-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="todo-list-complete-4.css"><TodoListCompleteExample /></Preview>
+
+#### Failed task
+
+Failed tasks keep their reason and do not contribute to completion.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="todo-list-failed-task-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="todo-list-failed-task-5.css"><TodoListErrorExample /></Preview>
+
+#### Cancelled task
+
+Stopped work remains distinct from completed work.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="todo-list-cancelled-task-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="todo-list-cancelled-task-6.css"><TodoListCancelledExample /></Preview>
+
+#### Expanded in progress
+
+Set `defaultOpen` when the initial list should be visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="todo-list-expanded-in-progress-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="todo-list-expanded-in-progress-7.css"><TodoListExpandedExample /></Preview>
+
+#### Long task label
+
+Task copy wraps while each status indicator stays in the same narrow lane.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="todo-list-long-task-label-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="todo-list-long-task-label-8.css"><TodoListLongLabelExample /></Preview>
+
+#### Caller-owned status update
+
+The caller changes item data after its own action. `TodoList` reflects the new data and does not own that transition.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="todo-list-caller-owned-status-update-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="todo-list-caller-owned-status-update-9.css"><TodoListCallerStateExample /></Preview>
+
+<span id="thumbnail"></span>
+
+<span id="composition"></span>
+
+### Placement [#placement]
+
+#### Inside composer
+
+Place the list in `Composer.secondary`. The Composer owns the containing surface and padding; the list adds neither.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="todo-list-inside-composer-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="todo-list-inside-composer-10.css"><TodoListComposerExample /></Preview>
+
+#### Outside composer [#above-composer]
+
+The list is a bare tree. The surrounding page supplies the surface, so no card wrapper is added.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="todo-list-outside-composer-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="todo-list-outside-composer-11.css"><TodoListAboveComposerExample /></Preview>
+
+##### Transcript plan
+
+Use the same list in a transcript without a Composer surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="todo-list-transcript-plan-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="todo-list-transcript-plan-12.css"><TodoListTranscriptExample /></Preview>
+
+#### Inside activity [#activity-plan]
+
+A plan inside a larger run is a child node. The parent Activity owns the branch rail; the plan adds one level of tasks beneath it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="todo-list-inside-activity-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="todo-list-inside-activity-13.css"><TodoListActivityExample /></Preview>
+
+#### Grouped queue [#groups]
+
+Partition the same task records into status groups. The queue summary keeps one completion count; each group is a child node and its tasks are grandchildren on their own rail.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="todo-list-grouped-queue-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="todo-list-grouped-queue-14.css"><TodoListGroupedExample /></Preview>
+
+#### Nested tasks [#nested]
+
+Each `items` level becomes one deeper activity rail.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="todo-list-nested-tasks-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="todo-list-nested-tasks-15.css"><TodoListNestedExample /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Todo list properties" rows={[{"name":"title","type":"string","required":true,"description":"Task plan name shown in the disclosure summary."},{"name":"items","type":"readonly TodoItem[]","description":"Ordered display-only tasks. Omit when groups is supplied. Empty arrays render no panel."},{"name":"groups","type":"readonly TodoGroup[]","description":"Labeled sections of the same task records. Takes precedence over items. Each group owns a stable id, a title and its ordered items."},{"name":"open","type":"boolean","description":"Controls the disclosure state."},{"name":"defaultOpen","default":"false","type":"boolean","description":"Sets the initial disclosure state when uncontrolled."},{"name":"onOpenChange","type":"(open: boolean, details?: unknown) => void","description":"Receives disclosure changes from the canonical Collapsible."},{"name":"...divProps","type":"HTMLAttributes<HTMLDivElement>","description":"Native root attributes, including className and id."}]} />
+
+<ApiTable caption="TodoItem fields" rows={[{"name":"id","type":"string","required":true,"description":"Stable key for the task row."},{"name":"label","type":"string","required":true,"description":"Readable task text; long labels wrap."},{"name":"status","type":"pending | active | complete | error | cancelled","required":true,"description":"Caller-owned display status. Only complete contributes to progress."},{"name":"description","type":"string","description":"Optional task detail or failure reason."},{"name":"items","type":"readonly TodoItem[]","description":"Optional subtasks. Each array level becomes one deeper activity rail."}]} />
+
+`TodoList` and `AgentTodoList` export the same implementation. Both import surfaces ship in the todo-list registry item. Item status also accepts `error` and `cancelled`; optional `description` and nested `items` stay caller-owned. The tree composes `Activity`, `ActivityTrigger`, `ActivityContent` and `ActivityList`; the summary glyph is the circle `Progress.Clock`. No visible state words are added: the glyph and shimmer carry state, and assistive text names it.

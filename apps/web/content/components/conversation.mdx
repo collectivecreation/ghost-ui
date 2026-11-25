@@ -1,0 +1,144 @@
+---
+title: "Conversation"
+lede: "Render a truthful, readable transcript from caller-owned message records."
+crumb: "Conversation"
+description: "Render a truthful, readable transcript from caller-owned message records."
+---
+
+import { BasicConversationDemo, ReadOnlyConversationDemo, StreamStopConversationDemo, ReadEarlierConversationDemo, LoadEarlierConversationDemo, NewTurnAnchorConversationDemo, LongRichConversationDemo, OneToOneConversationDemo, GroupConversationDemo, MultiHumanAgentConversationDemo, MultiAgentConversationDemo, MultiPartyConversationDemo } from "@web/demos/library/conversation";
+import conversationSource from "@web/demos/library/conversation.tsx?raw";
+import conversationCss from "@/components/ui/conversation.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Terminal } from "lucide-react";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/conversation.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="conversation-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="conversation-preview-1.css"><BasicConversationDemo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Conversation owns the supplied current user and participant roster, safe message defaults, grouping, transcript reading position, streaming, and history. Message still owns one authored item; [Message](/components/message#presentation) documents its styling and explicit overrides. [`MessageActions`](/components/message-actions#conversation-defaults) owns commands and receipt disclosure. The host owns the roster truth, persisted history, transport, and effects.
+
+A roster is complete only when it has unique nonempty IDs and valid kinds, identifies a human current user, and contains the current item's stable author ID. Do not infer members from loaded messages. Unknown or incomplete rosters do not establish conversation shape or invent absent metadata. An explicitly matching `currentUserId` and stable message author can still identify the current user. A two-human one-to-one roster omits both repeated identities. Explicit Message and part props win over derived presentation.
+
+### Context defaults [#context-defaults]
+
+| Supplied roster | Identity and item surface | Commands and supplied metadata |
+| --- | --- | --- |
+| One human + one agent | Own human right/subtle, no identity; agent left/plain, no redundant identity. | Supplied agent time and citations persist. Own-human commands and metadata reveal on interaction. |
+| Humans only | Own human right/subtle; other humans left/subtle alternative. Omit both identities in a two-human conversation; show remote identities at group starts in a larger human group. | Supplied human time and valid delivery persist in the footer; reactions persist. Conversation supplies participant defaults while Message owns the presentation. Commands use interaction or context-menu access. |
+| Multiple humans + one agent | Own human has no identity; remote humans and the agent are identified at group starts; agent is left/plain. | Supplied human/agent time, valid human delivery and agent citations persist; commands reveal. |
+| One human + multiple agents | Own human has no identity; agents are left/plain and individually identified at group starts. | Supplied human/agent time and agent citations persist; commands reveal. |
+| Multiple humans + multiple agents | Own human has no identity; remote senders are identified at group starts; agent is left/plain. | Human/agent time, valid human delivery and agent citations persist; commands reveal. |
+
+<span id="basic-human-transcript"></span><span id="unknown-participant-context"></span><span id="legacy-context"></span><span id="grouped-messages-with-markers"></span><span id="grouping"></span><span id="shared-scroller"></span>
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Thread.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="conversation" />
+
+<Snippet variant="block" title="Implementation dependencies" icon={<Terminal size={16} />} value={"src/components/ui/chat-model.ts\nsrc/components/ui/message.tsx\nsrc/components/ui/message.css\nsrc/components/ui/conversation.tsx\nsrc/components/ui/conversation.css\nsrc/components/ui/conversation-grouping.ts\nsrc/components/ui/message-scroller.tsx"} contentType="text" />
+
+
+## Basic usage [#usage]
+
+Provide a stable row ID for each `ConversationItem`. Supply `message`, `currentUserId`, and a complete `participants` roster only when those facts are authoritative.
+
+<CodeBlock code={"import { Conversation, ConversationContent, ConversationItem } from \"@/components/ui/conversation\";\n\nexport function ConversationExample() {\n  return (\n    <Conversation aria-label=\"Support conversation\">\n      <ConversationContent>\n        <ConversationItem id=\"message-1\">Receipt found.</ConversationItem>\n      </ConversationContent>\n    </Conversation>\n  );\n}"} language="tsx" />
+
+Keep message records and callbacks in the consuming application. Use [Message scroller](/components/message-scroller) when the application owns row rendering and needs only the shared viewport behavior.
+
+## Structures [#anatomy]
+
+<Structure items={[{"id":"conversation","label":"Conversation","code":true,"children":[{"id":"conversation-content","label":"ConversationContent","code":true,"children":[{"id":"conversation-item","label":"ConversationItem (one stable transcript row)","code":true},{"id":"conversation-empty","label":"ConversationEmpty (optional)","code":true},{"id":"conversation-status","label":"ConversationStatus (optional)","code":true}]},{"id":"conversation-scroll-button","label":"ConversationScrollButton (optional viewport control)","code":true}]}]} label="Conversation composition" />
+
+Conversation composes one scroller and orders stable rows. Its default Preview is a three-message, two-human/one-agent roster: the current user has no repeated identity, the other human uses the human Avatar, and the agent Activity carries its sender identity. Message body parts and action controls remain caller-composed. When an Activity part is present, Conversation passes the same MessageHeader identity into its summary; one-to-one context hides that identity while preserving event, model, and duration details.
+
+## Examples [#examples]
+
+Context examples come first so sender defaults are visible before reading and history behavior.
+
+### One human and one agent [#one-to-one-context]
+
+Keep the full established agent toolbar while omitting redundant one-to-one identities.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="conversation-one-human-and-one-agent-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="conversation-one-human-and-one-agent-2.css"><OneToOneConversationDemo /></Preview>
+
+### Humans only [#multi-human-context]
+
+Show remote-human identity at group starts and supplied time or valid delivery at rest. In a two-human conversation, omit both repeated identities.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="conversation-humans-only-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="conversation-humans-only-3.css"><GroupConversationDemo /></Preview>
+
+### Multiple humans and one agent [#multi-human-one-agent-context]
+
+Human metadata and the agent's supplied citations/time persist, while the agent commands reveal on interaction.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="conversation-multiple-humans-and-one-agent-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="conversation-multiple-humans-and-one-agent-4.css"><MultiHumanAgentConversationDemo /></Preview>
+
+### One human and multiple agents [#multi-agent-context]
+
+Supplied timestamps and agent citations stay visible. Commands appear on hover, focus or touch. The footer reads left to right: timestamp, actions, then citations.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="conversation-one-human-and-multiple-agents-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="conversation-one-human-and-multiple-agents-5.css"><MultiAgentConversationDemo /></Preview>
+
+### Multiple humans and agents [#mixed-group-context]
+
+Keep each remote sender distinct, human delivery truthful, and supplied agent citations visible. The default renderer keeps supplied timestamps for humans and agents in the footer. Read left to right for every alignment: human timestamp, delivery icon, commands, saved reactions; agent timestamp, commands, citations. Missing time or delivery data is not inferred.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="conversation-multiple-humans-and-agents-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="conversation-multiple-humans-and-agents-6.css"><MultiPartyConversationDemo /></Preview>
+
+### Reading, stream, and history [#history]
+
+Start with history without following future output.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="conversation-reading-stream-and-history-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="conversation-reading-stream-and-history-7.css"><ReadOnlyConversationDemo /></Preview>
+
+#### Stream and stop [#stream-stop]
+
+Stop generation without removing the partial assistant item. Message status names the state; Conversation owns the stop/follow interaction.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="conversation-stream-and-stop-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="conversation-stream-and-stop-8.css"><StreamStopConversationDemo /></Preview>
+
+#### Read earlier and jump [#read-earlier]
+
+Keep the reader's offset when new output arrives away from the live edge.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="conversation-read-earlier-and-jump-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="conversation-read-earlier-and-jump-9.css"><ReadEarlierConversationDemo /></Preview>
+
+#### New-turn anchor [#new-turn]
+
+Anchor one supplied turn boundary without re-anchoring every token update.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="conversation-new-turn-anchor-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="conversation-new-turn-anchor-10.css"><NewTurnAnchorConversationDemo /></Preview>
+
+#### Load earlier history [#load-earlier]
+
+Prepend chronological history and preserve the first visible row's offset.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="conversation-load-earlier-history-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="conversation-load-earlier-history-11.css"><LoadEarlierConversationDemo /></Preview>
+
+### Long rich content [#rich-content]
+
+Keep long prose and structured content readable within the conversation width.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="conversation-long-rich-content-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="conversation-long-rich-content-12.css"><LongRichConversationDemo /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Conversation properties" rows={[{"name":"currentUserId","type":"string","description":"Identifies a human member of the supplied roster. Conversation derives self/alignment only for known author IDs."},{"name":"participants","type":"readonly ConversationParticipant[]","description":"Complete roster of unique, nonempty stable IDs and human/agent kinds; currentUserId must identify a human member. Incomplete or duplicate rosters do not derive one-to-one defaults."},{"name":"label","type":"string","default":"\"Conversation\"","description":"Names the transcript region and its viewport."},{"name":"follow","type":"\"when-at-end\" | \"never\"","default":"\"when-at-end\"","description":"Follows content growth only when the reader is at the live edge."},{"name":"initialPosition","type":"\"start\" | \"end\"","default":"\"end\"","description":"Sets the first visible position before paint."},{"name":"groupWindowMs","type":"number","default":"300000","description":"Limits automatic grouping when both messages have valid timestamps."},{"name":"getGroupKey","type":"(message: ChatMessage) => string | null","description":"Supplies an optional grouping identity; null creates a boundary."},{"name":"live","type":"boolean","default":"false","description":"Marks a caller-owned live transcript without creating token announcements."},{"name":"announcement","type":"string","description":"Supplies the one explicit polite announcement channel."}]} />
+
+<ApiTable caption="ConversationItem properties" rows={[{"name":"id","type":"string","description":"Stable row identity used for anchoring and history preservation.","required":true},{"name":"message","type":"ChatMessage | undefined","description":"Enables automatic grouping for this contiguous item."},{"name":"anchor","type":"boolean","default":"false","description":"Places this explicit new-turn row at the viewport start once."}]} />
+
+`Conversation` forwards section attributes and an `HTMLElement` ref. `ConversationContent`, `ConversationItem`, `ConversationEmpty`, and `ConversationStatus` forward div attributes and `HTMLDivElement` refs. `ConversationScrollButton` accepts Button props and an `HTMLButtonElement` ref; it defaults to the icon-sm size and “Jump to latest” accessible label. Content, item, empty, and status accept caller children. Empty has no added semantics; Status defaults to `role="status"` and `aria-live="off"`, both overrideable. Item requires a stable `id`; it forwards that identity to the scroller and uses `tabIndex="-1"` on the rendered row.
+

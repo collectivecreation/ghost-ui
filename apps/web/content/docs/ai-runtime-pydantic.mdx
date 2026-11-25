@@ -1,0 +1,24 @@
+---
+title: Pydantic AI
+crumb: Pydantic AI
+lede: "Connect Pydantic AI through its AG-UI or Vercel AI SDK interface while keeping Python agent logic on the server."
+description: "Connect Pydantic AI through its AG-UI or Vercel AI SDK interface while keeping Python agent logic on the server."
+---
+
+## Select the server interface [#start]
+
+Pydantic AI provides `AGUIAdapter.dispatch_request` and `VercelAIAdapter.dispatch_request` on the Python server. Select the wire version deliberately: Vercel `sdk_version=7` matches the current recipe; approval streaming requires v6 or newer. Configure agent dependencies and durable history in the server owner. Follow the [Pydantic AI integration](https://pydantic.dev/docs/ai/integrations/ui/overview/) for server installation and its current Python dependencies. These are maintained server integrations, not new Ghost runtime packages. The verified Ghost boundary is the **AG-UI or current Vercel UI-message** frontend path; the examples do not claim a live Python deployment was tested.
+
+## First React integration [#react]
+
+For AG-UI, complete the [native client recipe](/docs/ai-runtime-ag-ui) with your endpoint URL and real thread ID. For Vercel, use the [Vercel recipe](/docs/ai-runtime-vercel) with `DefaultChatTransport` and the configured protocol version. Choose one client/store owner for a conversation.
+
+The working client, send/stop controls and errors are canonical in that recipe. Keep the native client available for shared state, interrupts and richer resume payloads. Validate state before using it in application UI; tool execution, persistence and authorization remain server/caller-owned.
+
+## Customize for the job [#extensions]
+
+Use server-owned history for conversation integrity. Client-submitted approval/history is not an authorization boundary; authorize sensitive actions against the authenticated user inside server tools. Map custom UI data deliberately.
+
+## Troubleshooting [#troubleshooting]
+
+An HTTP success with no answer often means the endpoint speaks a different protocol or protocol version. Confirm the server route, credentials and event content type before changing Ghost. For unavailable native operations, retain the native API or implement a narrow [application adapter](/docs/ai-adapters); do not report unsupported behavior as success. See [Pydantic AI's documentation](https://pydantic.dev/docs/ai/integrations/ui/overview/) and [stability](/docs/ai-stability) for each side of the boundary.

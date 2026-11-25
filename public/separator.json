@@ -1,0 +1,29 @@
+{
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "Separate adjacent content.",
+  "dependencies": [
+    "@base-ui/react@1.8.0"
+  ],
+  "registryDependencies": [
+    "ghost-tokens",
+    "foundation",
+    "base-styled"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/separator.tsx",
+      "type": "registry:component",
+      "target": "@ui/separator.tsx",
+      "content": "\"use client\";\n\nimport { Separator as BaseSeparator } from \"@base-ui/react/separator\";\n\nimport { styled } from \"./base-styled\";\nimport \"./separator.css\";\n\nexport const Separator = /* @__PURE__ */ styled(BaseSeparator, \"ui-separator\");\n"
+    },
+    {
+      "path": "src/components/ui/separator.css",
+      "type": "registry:file",
+      "target": "@ui/separator.css",
+      "content": ".ui-separator {\n  display: block;\n  flex: 0 0 auto;\n  width: 100%;\n  height: 0.5px;\n  margin: var(--space-2) 0;\n  border: 0;\n  background: var(--input);\n}\n\n.ui-separator[data-orientation=\"vertical\"] {\n  align-self: center;\n  width: 0.5px;\n  height: var(--space-5);\n  min-height: var(--space-5);\n  margin: 0 var(--space-2);\n}\n\n@media (forced-colors: active) {\n  .ui-separator {\n    background: currentColor;\n  }\n}\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

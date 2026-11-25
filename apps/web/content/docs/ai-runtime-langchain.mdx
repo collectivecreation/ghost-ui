@@ -1,0 +1,26 @@
+---
+title: LangChain useStream
+crumb: LangChain useStream
+lede: "Use native graph state, messages and interrupts without another transcript store."
+description: "Use native graph state, messages and interrupts without another transcript store."
+---
+
+import { CodeBlock } from "@web/docs/CodeBlock";
+
+## Bind the React hook [#start]
+
+Install `@langchain/react@1.2.9` and its native peers; see [checked versions](/docs/ai-stability#versions) and [view setup](/docs/ai#installation). Supply your deployed graph's `apiUrl`, `assistantId` and native thread ID. Keep credentials in your application proxy.
+
+<CodeBlock language="tsx" filename="langchain-conversation.tsx" code={"import { useState } from \"react\";\nimport { Button } from \"@ghost-ui/core/components/button\";\nimport { useStream } from \"@langchain/react\";\nimport { createLangChainAdapter } from \"@ghost-ui/core/chat-adapter-langchain\";\nimport { useChatAdapter } from \"@ghost-ui/core/chat-runtime-react\";\nimport { Message, MessageBody } from \"@ghost-ui/core/components/message\";\nimport { MessageParts } from \"@ghost-ui/core/components/message-parts\";\nconst adapter = createLangChainAdapter();\nexport function LangChainConversation({ apiUrl, assistantId, threadId, revision }: {\n  apiUrl: string; assistantId: string; threadId: string; revision: number;\n}) {\n  const stream = useStream({ apiUrl, assistantId, threadId });\n  const runtime = useChatAdapter(adapter, stream, { identity: { threadId, revision } });\n  const [error, setError] = useState<unknown>();\n  return <>\n    {runtime.messages.map(message => <Message key={message.id} actor={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}\n    <Button disabled={runtime.capabilities.send.support !== \"supported\" || !runtime.capabilities.send.available}\n      onClick={() => { setError(undefined); void Promise.resolve().then(() => runtime.controller.send({ text: \"Review the brief\", attachments: [] })).catch(setError); }}>Review brief</Button>\n    {runtime.capabilities.stop.support === \"supported\" && runtime.capabilities.stop.available &&\n      <Button onClick={() => { void Promise.resolve().then(() => runtime.controller.stop?.()).catch(setError); }}>Stop</Button>}\n    {(error || runtime.controller.error) ? <p role=\"alert\">The request could not complete.</p> : null}\n  </>;\n}\n"} />
+
+The adapter reads actual `BaseMessage` instances or serialized messages, including tool IDs and removal records. It binds text send to native `submit({ messages: [...] })` and stop to native `stop()`. Compose [Composer](/components/composer) with `runtime.controller` for input; the native hook remains available in the same component.
+
+## Fork and resume deliberately [#native]
+
+<CodeBlock language="tsx" filename="langchain-native-commands.ts" code={"import type { UseStreamReturn } from \"@langchain/react\";\nexport function forkAt(stream: UseStreamReturn, checkpointId: string, text: string) {\n  return stream.submit({ messages: [{ type: \"human\", id: crypto.randomUUID(), content: text }] }, { forkFrom: checkpointId });\n}\nexport function resumeInterrupt(stream: UseStreamReturn, interruptId: string, response: unknown) {\n  return stream.respond(response, { interruptId });\n}\n"} />
+
+`stream.values` holds custom graph state; validate it for your application panel. `isThreadLoading` hydrates history and disables send; `isLoading` describes active work. Native `stop()` requests server cancellation; `disconnect()` stops observing without the same cancellation meaning. Checkpoint editing, branch navigation and typed interrupts remain native capabilities, not aliases for Ghost retry/edit/approval.
+
+## Troubleshooting [#troubleshooting]
+
+Missing IDs need a stable application `getId` mapping, not positional keys. Keep one hook owner per [thread/revision](/docs/ai-threads), and preserve native checkpoint IDs across persistence. If you own the client outside React, use the [direct LangGraph recipe](/docs/ai-runtime-langgraph). See [LangChain frontend documentation](https://docs.langchain.com/oss/javascript/langchain/streaming/frontend) for native configuration and reconnection.

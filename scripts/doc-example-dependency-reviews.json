@@ -1,0 +1,302 @@
+{
+ "apps/web/content/docs/blocks.mdx": {
+  "fingerprint": "fcb12da8796a2dc503537b85b8cf1e83bd1f4ae48836365a3ba4e9d95bd48b5d",
+  "activation": "Sources show filter chips and clear controls after applying a filter, sort and pin indicators after changing column actions, and retained-results alerts after a failed request. The enrichment block opens its layered detail and shows its loader during the selected rows' run."
+ },
+ "apps/web/src/demos/library/agent-runtime.tsx": {
+  "fingerprint": "f8a3a0e4cbd6962d6ad9b3f072e5e0c5f6f4c6f3c274ed2746c03576a1e91fca",
+  "activation": "Send/replay enters ThinkingActivity and emits the recorded tool call; AgentWork renders Tool/ToolOutput after that part arrives. Current caller-owned approval and stopped-state branches retain those imports."
+ },
+ "apps/web/src/demos/library/attachment.tsx": {
+  "fingerprint": "0cfe651eee58a7bbd7308ff3cc0d7502ea278091f3590a9ccfa6b8878e7982f4",
+  "activation": "LocalThumbnail replaces the image with FileImage on the actual image error event."
+ },
+ "apps/web/src/demos/library/autocomplete-async-search.tsx": {
+  "fingerprint": "f0f5ebc8dbc4b16ed35ffdbbf9e434d6ee782588e9c2c1c99c2328de129e7055",
+  "activation": "Typing error reaches the error branch containing Retry Button and RotateCcw; retry invokes search(query). These imports support recovery after the initial SSR, so retain them."
+ },
+ "apps/web/src/demos/library/autocomplete-grouped.tsx": {
+  "fingerprint": "7824cae5cfef79d7622ba18addf0599f2b27e8220648adad995da2cdfaff1767",
+  "activation": "Opening grouped results invokes the collection callback; index>0 adds Separator between groups. Initial closed-popup SSR does not exercise that callback."
+ },
+ "apps/web/src/demos/library/chat-sdk.tsx": {
+  "fingerprint": "b3a80f732b7e5c2abd50b359586c1288f86a5c2d41b0bff2cb3a70fcc99df0eb",
+  "activation": "Current error branches use ChatStatus; normalized timestamps reach the retained conversation messageTimestamp helper. No SDK execution is inferred from the initial SSR audit. Source review only; not native gesture or physical-device acceptance."
+ },
+ "apps/web/src/demos/library/chat.tsx": {
+  "fingerprint": "3bfddf6000b07c22f1961c8a683187224416a0059a3c54659d3ce9631b66583b",
+  "activation": "Start the simulated stream to render Shimmer while waiting; Stop sets the assistant item status to stopped and mounts MessageFooter. The recipe still includes both reachable branches."
+ },
+ "apps/web/src/demos/library/combobox-async-multiple.tsx": {
+  "fingerprint": "a809dc9fe121ec1fac2337f9bde2ce210ef065bf18280331d064fc5cf92a69c9",
+  "activation": "Selecting reviewers populates chips whose remove buttons render X. A failed search mounts Retry Button calling search.retry; both imports are state-reachable after the initial empty selection."
+ },
+ "apps/web/src/demos/library/combobox-async-single.tsx": {
+  "fingerprint": "b629beadf90f549f4b6a6ebb8d12010b8e4a691cb195a096175050e3da7c6065",
+  "activation": "The search.status===error branch mounts Retry Button with search.retry; pending and results remain separate branches."
+ },
+ "apps/web/src/demos/library/combobox-creatable.tsx": {
+  "fingerprint": "f56f17487157af839d4df2d80eea9dec48f82e4492d732cc54aa754d8a698e19",
+  "activation": "Type a new value absent from the catalog to show the create row and its plus icon."
+ },
+ "apps/web/src/demos/library/combobox-grouped.tsx": {
+  "fingerprint": "6c1fd1252d66edbfe74a4b055f1c6c09406dad33caed01230a8417883995d44b",
+  "activation": "The list collection renders Combobox.Separator with the canonical Separator only for index>0; opening grouped results reaches this branch."
+ },
+ "apps/web/src/demos/library/combobox-multiple.tsx": {
+  "fingerprint": "08046622ed7a73b9f2f45bc71946ed7fdc48de1deacac4f19aa98ce70a446b7a",
+  "activation": "Open the option list and toggle a selection to reach the option checkmark."
+ },
+ "apps/web/src/demos/library/combobox.tsx": {
+  "fingerprint": "2045d8247d617634eca208eb9ea96a7b011a7b28be5a36e7678e02925c39e3e5",
+  "activation": "Open the list and select a value. The selected option's indicator uses Check when the popup is open again."
+ },
+ "apps/web/src/demos/library/command-async.tsx": {
+  "fingerprint": "c94fa040a4394528e664a5929425cbf0314226a6bd90f0a2b3378a51504bdac8",
+  "activation": "Open command search and type a query. The in-flight response state renders Loader before the result list."
+ },
+ "apps/web/src/demos/library/command-groups.tsx": {
+  "fingerprint": "dbebafc70d275c13a6f71cb207e356415bcc80c6f7ca12bbb0974384c42183a0",
+  "activation": "Open the grouped command list. Items with a defined shortcut render their Kbd hint through the collection callback."
+ },
+ "apps/web/src/demos/library/composer.tsx": {
+  "fingerprint": "018bb7d62c98b00bc973341398cd60fb07e26667f24e0437aaaa5a0f533b37e5",
+  "activation": "Submit the draft to add a real message, then start and stop the local response to expose its message, content, footer, and control states."
+ },
+ "apps/web/src/demos/library/diagram.tsx": {
+  "fingerprint": "3880f12358964df73aadfdb3b2d4501a165ef3c22e17d0606d8f17f1c2545612",
+  "activation": "Interactive organizations render their PersonCard through the diagram's node renderer after mount. Start empty and add a person to reach the Avatar."
+ },
+ "apps/web/src/demos/library/dialog-variants.tsx": {
+  "fingerprint": "cfa6a5e36f86ba6eabaf313d944d1909b1b1996ef2be4cb9383bec37aa06b6c3",
+  "activation": "Current editor state retains its explicit first-save failure Banner and retry path; responsive surface changes do not remove that branch. Source review only; not native gesture or physical-device acceptance."
+ },
+ "apps/web/src/demos/library/drawer-variants.tsx": {
+  "fingerprint": "d4701cf94049e0610cc3c4359f550a48b6b5e4aac15c699cf0b9aaf0d4ef0472",
+  "activation": "Current NestedSettings renders actual Field/Select/Check/ChevronDown after opening; CloseablePanel mounts the X IconButton action in its open panel. Source review only; not native gesture or physical-device acceptance."
+ },
+ "apps/web/src/demos/library/drawer.tsx": {
+  "fingerprint": "80b263fd21fc965a73a3125ea3b1800fc77f82498fb1d314c18f37b75032dafa",
+  "activation": "Open the task drawer. Its checklist renders Check for completed choices; the trigger starts closed, so initial SSR does not construct that glyph."
+ },
+ "apps/web/src/demos/library/dropdown-menu.tsx": {
+  "fingerprint": "329838f198fddab7adcbc8aff52460b0411077aa119a20a486ecc5d04db5ee2d",
+  "activation": "Open radio/checkbox or nested destination menus to reach SingleChoiceMark/CheckMark Check glyphs. The destructive example shows an Undo Button after local deletion. Reordered recipe IDs do not make these state imports dead."
+ },
+ "apps/web/src/demos/library/edge-path.tsx": {
+  "fingerprint": "0a7b9db0b9bc689b1e5711a36acf82944db400c65bea9351bf192c3297f4e2e8",
+  "activation": "Main route and cable paths pass dataType text/image to NodePath so each edge shares its endpoint port color; source and cable outputs carry their dataType and render neutral while open, colored when connected. Choice still mounts Field and Select with side-by-side left placement on desktop; mobile branches mount the actual Drawer. Source review plus Orca-browser visual check of colored edges, side-by-side controls and cable bundle; not physical-device acceptance."
+ },
+ "apps/web/src/demos/library/file-upload.tsx": {
+  "fingerprint": "3b0f9bde472d27f43ee07a93e08351033b258772b6817824e67b4d90f69bc107",
+  "activation": "Add or drop a file to show Attachment rows and reject an invalid file to show SelectionErrors. Transfer fixtures can remove or cancel their entries and return to the intake UI. A disabled intake can still show its supplied attachment or remove controls when the fixture permits them."
+ },
+ "apps/web/src/demos/library/input.tsx": {
+  "fingerprint": "24caa8587dc1d3a58d416782ac45eeb21b4f7df02529b97504e218fb76c2ec92",
+  "activation": "Toggle password visibility to switch from Eye to EyeOff."
+ },
+ "apps/web/src/demos/library/kanban.tsx": {
+  "fingerprint": "2073eac95c0e650b54deddedaf7a0dd01471c27f4fe4078c34dadc2cff3491b6",
+  "activation": "Add task opens CreateTask with its InputGroup, submit arrow and cancel. Task and column action menus still expose move commands. Clearing search or returning to manual order can reveal cards, handles and drop slots. Failed saves use TaskNotice with Banner and retry. Loading and recovery can bring back Skeleton, task details and the board. No-result search now uses a status line and Clear search. The standalone stage navigation menu was removed."
+ },
+ "apps/web/src/demos/library/markdown.tsx": {
+  "fingerprint": "e14ed4aa7ae795046d91a2411b014d2b398db858120234f3d3f89afc649757ba",
+  "activation": "Start partial input playback. Appended chunks render Markdown inside the actual Message, which has a corresponding footer when stopped."
+ },
+ "apps/web/src/demos/library/message-actions.tsx": {
+  "fingerprint": "fd0eec8ed5a36c0842ba27e8553f9b5f86e11633240a0b7b49ffa1ea0c7a1858",
+  "activation": "Open the message editor or confirm a change. The editing and rejected-save examples render the edit surface and its pending Loader or message parts when the state changes."
+ },
+ "apps/web/src/demos/library/message-scroller.tsx": {
+  "fingerprint": "36b3b1e05224975e3680eec34d8af7fc4d076eb056a8440d8ffeeeacff3871e5",
+  "activation": "Current history/participant branches call otherSpeaker and ConversationMessageFrame/ActionConversationMessageFrame. These compose actual avatars, headers, body/parts/footer, timestamps and action/menu owners for caller rows. Source review only; not native gesture or physical-device acceptance."
+ },
+ "apps/web/src/demos/library/message.tsx": {
+  "fingerprint": "1817d280219ae7951c6fa0d29a6cd2c1240dc9fc2c719f733f20080f11e101e7",
+  "activation": "Enter Edit in ReactionExample to mount MessageEdit. Open the recorded transcript after loading to mount RecordedTranscript and its Transcript owner. Both state paths remain caller-owned."
+ },
+ "apps/web/src/demos/library/navigation-menu.tsx": {
+  "fingerprint": "711e1127ecce774334db9362542769cc53f0f04ad7344daabb61e3500257c7f2",
+  "activation": "Opening Projects reaches NestedTrigger ChevronRight in flyout/split, InlineProjects TreeView for inline disclosure, and ReleasePanel ArrowUpRight on the release destination link."
+ },
+ "apps/web/src/demos/library/node-canvas.tsx": {
+  "fingerprint": "a74b2b3c819a7208fb211592e1db7b374e97c8f2934b36620810f72f55085508",
+  "activation": "React Flow mounts the registered creative nodes, handles and edge renderers after layout. In editable canvases, opening a port badge shows the anchored dropdown. Starting a node draft mounts its controls for the selected node type, including file upload and media actions for image drafts."
+ },
+ "apps/web/src/demos/library/node-port.tsx": {
+  "fingerprint": "f439ba7b03b739ce90caf3afc3ab88f0b758cc9e30da239c722866ca2fe9b1f4",
+  "activation": "The reference card actions use the MoreHorizontal IconButton. Connecting the example ports mounts EdgePath. Each port badge opens its own anchored menu."
+ },
+ "apps/web/src/demos/library/otp-field.tsx": {
+  "fingerprint": "bb303ba059012034c14d3a0ccb1c9f219a28716a74a00f094d019a58e8c69b6d",
+  "activation": "Reveal the entry beside the label to switch the eye affordance to EyeOff."
+ },
+ "apps/web/src/demos/library/preview-card.tsx": {
+  "fingerprint": "d38193cc3ec269b53cb7f1b2d378ccc622a856b3a656f445fca7e6b171dff467",
+  "activation": "Choose Mention in Trigger composition to render Link. Choose Image link or Image and text, then open the hover card to show AspectRatio. The mention and Avatar and text options show Avatar in the popup. Open the Loading popup in Content states to mount Skeleton."
+ },
+ "apps/web/src/demos/library/progress.tsx": {
+  "fingerprint": "c3536ee9362378db533167df2c729350f568a8069014e57bb919a7935b34568d",
+  "activation": "Pause the autoplay progress to reveal the Play icon and Resume action."
+ },
+ "apps/web/src/demos/library/questionnaire-chat.tsx": {
+  "fingerprint": "a89b31f7d186ad8082b31ea156757db53e581086fbdbe141ea67f3474bacec5d",
+  "activation": "Submit or cancel the attached/docked questions to mount QuestionnaireRecord. Required acknowledgement and continuation state also mounts its Button; initial active-question SSR does not cover those record branches."
+ },
+ "apps/web/src/demos/library/questionnaire.tsx": {
+  "fingerprint": "766d91e647464026ae19d5f183c0785d96f3d86cfbbf9ccd5e4e278cba9ea6da",
+  "activation": "Send the questionnaire through its simulated failure and retry. Its failure state needs the retry button before the acknowledgement."
+ },
+ "apps/web/src/demos/library/select.tsx": {
+  "fingerprint": "e938b8d17a5f373e64a972191a5469f30b491c58385a31347a347b5b10ed83c6",
+  "activation": "Open the option list to call ChoiceItem. Select.ItemIndicator mounts Check for the selected value, including grouped, multiple and disabled-option compositions."
+ },
+ "apps/web/src/demos/library/separator-menubar.tsx": {
+  "fingerprint": "7db8b4eea88c7665ba057be5fb84a6508d977bcdbbd85d97680ae1c7df18224d",
+  "activation": "Open the settings menu and select an option. Its radio choice indicator renders the Check after the menu opens."
+ },
+ "apps/web/src/demos/library/sidebar.tsx": {
+  "fingerprint": "5785d9b3765fa45890c75daa091b31d2a6db8bf33bd0227fe1238a804aee79e4",
+  "activation": "Current row/ProjectDirectory/Content/PanelControls branches mount project Item/Pin/Ellipsis menus, recent-chat Chat and Message regions and close X. Nested-owner and trigger fixes preserve these activation paths. Source review only; not native gesture or physical-device acceptance."
+ },
+ "apps/web/src/demos/library/switch.tsx": {
+  "fingerprint": "09e4aeda002ec94e096a391cf3036ced602f0401da6c12424529cc9a1635de0e",
+  "activation": "Change the controlled setting. The deterministic first save fails on its timer; error state mounts the Try again Button, which calls the same save function."
+ },
+ "apps/web/src/demos/library/timeline.tsx": {
+  "fingerprint": "6f27cfd42c45ba571d72c3cce39c678bea711362298e6349eb81f97f13e25488",
+  "activation": "Open View sources to switch its arrow. The controlled detail opens a document dialog with a close control, the approval variant shows a Check after approval, and retrying the failure renders Timeline events."
+ },
+ "apps/web/src/demos/library/toast.tsx": {
+  "fingerprint": "76cbb77c5e7f1e145bf1f5f9e8ef091623ae716a1b0371fc0d4991273e7677e0",
+  "activation": "Trigger the duplicate event twice to render the queued notification's inline Badge count."
+ },
+ "apps/web/src/demos/library/tool.tsx": {
+  "fingerprint": "52f54cd9c97c29f29002bc13a7f1312a5b489c9fd70943f4f9a6a193f6ec61eb",
+  "activation": "Retry the failed receipt lookup to mount ToolOutput with the recovered result."
+ },
+ "apps/web/src/demos/library/voice-composer.tsx": {
+  "fingerprint": "221ba317cf28f6fbb58257b5f7f0eb0c182f8d80b8d0e5365cca796b21044b74",
+  "activation": "Request recording to show the permission Loader and cancel X; stop a successful recording to reveal the AudioPlayer preview. Send the capture to append a Message and its body."
+ },
+ "apps/web/src/demos/ui/ai-examples.tsx": {
+  "fingerprint": "a3acded0e721e456c4f5aea453c697c1b6190e08eddbf087cea1155ec9ad1278",
+  "activation": "Current composer submission constructs the authored Message/MessageBody only after submitting text. Added scroller timestamps do not change this initially empty branch. Source review only; not native gesture or physical-device acceptance."
+ },
+ "apps/web/src/demos/ui/audio-recorder.tsx": {
+  "fingerprint": "2a3259667944e7e1b481da28b087883a65c8bf20544073127a0dbd8527425c6f",
+  "activation": "Start custom recording. The requesting state shows Loader and cancel before permission, and recording and preview expose the appropriate Button controls."
+ },
+ "apps/web/src/demos/ui/breadcrumb.tsx": {
+  "fingerprint": "fc81d419f20d2ddcc25128762e8b6c7cf50d531c97c6ec0838f4731379d23c9c",
+  "activation": "Open the ancestor hierarchy. A nested branch with remaining ancestors shows ChevronRight before you enter the next level."
+ },
+ "apps/web/src/demos/ui/calendar.tsx": {
+  "fingerprint": "5be0d87d1994ab622748f35172cdf9dac8c1c0bfce334c23b778ba40ef255bbc",
+  "activation": "Current edit/create callbacks render CalendarEventEditor and its actual responsive fields, people controls, repeat choices, clipboard/save/validation actions. These branches remain gated by editable/create and caller-controlled data. Source review only; not native gesture or physical-device acceptance."
+ },
+ "apps/web/src/demos/ui/carousel.tsx": {
+  "fingerprint": "5224c638ad54892c3e884f2443bbce52eff8f933984492fd364930000c437b34",
+  "activation": "Choose another content-family tab to show the Link or Avatar in its cards. In caption display, toggle the information button to show caption controls and close it with X. Nov21 source-delta review: FamilyRail Link/Avatar and ArtworkCaption IconButton/Info/X/TooltipHint activation paths are unchanged by the shared footer and positive-gap marker edits."
+ },
+ "apps/web/src/demos/ui/chart/cursors.tsx": {
+  "fingerprint": "003e9cdf0b5827bcb5750cdc4c8d2f2c37cf8b440782b43df57526cabcd31ad8",
+  "activation": "Focus or point at a continuous-date datum after measurement. AxisBadge constructs Badge and PopoverArrowShape for the date. Changing the success scale to 0–100 does not alter this path."
+ },
+ "apps/web/src/demos/ui/chart/inspection.tsx": {
+  "fingerprint": "b9752d01698419d1c5f21272bde6ef31b4f26173dfb30dd86a8893bb1bd45537",
+  "activation": "Focus a point to invoke ModelInspectionBody. Fragment groups the metric rows. Pinning constructs the Close button and can expose Add to comparison. The success scale now covers 0–100 and the pinned actions use the existing condition."
+ },
+ "apps/web/src/demos/ui/chart/interactions.tsx": {
+  "fingerprint": "a8bd1a28daa1bb835acdf2dc1e884aa9639a3d9c533f4dd69fa5ead3608967e1",
+  "activation": "Focus a weekly point to render Badge and PopoverArrowShape in AxisBadge. Clear all selected models to show EmptyState. Changing the evaluation period from the last day to the last week renders Chart results. Updated stream notes and disclosure indicator classes do not change these activation paths."
+ },
+ "apps/web/src/demos/ui/choice-group.tsx": {
+  "fingerprint": "968eb01609824139fc3712451f16f1eb492c6f7bfff6fbabdd6780bc078cd60e",
+  "activation": "SubmitWithButton reveals continuation/result controls after draft submission. SubmitOnSelection commits a choice and advances locally; the resulting Button belongs to that continuation/completion branch, independent of validation naming."
+ },
+ "apps/web/src/demos/ui/data-grid-workplan.tsx": {
+  "fingerprint": "9b413f528217356db953c274d15b2a3103633aad33c55583ab7a3d9d2a46492d",
+  "activation": "Edit a due-date cell in the editable work plan to use the date Input. The toolbar shows sort indicators when sorting, and Badge, chips, and clear controls after applying a filter or typing a query. Read-only still permits search, filtering, and sorting."
+ },
+ "apps/web/src/demos/ui/dictation.tsx": {
+  "fingerprint": "36e8d01abaff38566ab4e4ffb893a67608aaaf8f2ce079b295ac529aa0008ef6",
+  "activation": "Start dictation to see Stop and cancel controls, then confirm capture or send the draft to append a Message and its body."
+ },
+ "apps/web/src/demos/ui/emoji-icon-picker.tsx": {
+  "fingerprint": "9deb690a9a1bdff5a4a7995e176bdb0ed01507f2ff630c9401f1174a2722726c",
+  "activation": "IconColor supplies Palette/IconButton and DropdownMenu radio Check in the opened provider search. Applying reactions mounts MessageReactions/Badge; metadata Edit mounts MessageEdit; submitting TypingDemo mounts Message/MessageBody/MessageContent. Actual Phosphor, Tabler and Remix catalog render callbacks construct their imported glyphs when those items are drawn."
+ },
+ "apps/web/src/demos/ui/item.tsx": {
+  "fingerprint": "c041f07002807c473535c1f7902fed75e0e06ef5aa34f58d75f2ae8af321b314",
+  "activation": "The thread menu opens the rename input and its dialog, and removing all threads reaches EmptyState. Click an entry to see its detail action; change orientation to reveal the cover and AspectRatio. Image failures use the cover fallback. Creating a prompt opens its fields and Textarea."
+ },
+ "apps/web/src/demos/ui/layer-card-examples.tsx": {
+  "fingerprint": "97bd3efc69a83ff544427e69eb409467ca7b4e25bc9c535359dffdc764d4b004",
+  "activation": "Regenerate a voiceover to render Loader. In the placement tabs, choose a side layout to see its badge and external link decoration."
+ },
+ "apps/web/src/demos/ui/layer-card.tsx": {
+  "fingerprint": "1ae207834f3e5007833dc2b45bb0e0fc89fdff3aa0177b34badc399b50d48448",
+  "activation": "Regenerate the audio from the voiceover card. Its caller-owned timer sets the pending UI with Loader until ready or cancelled."
+ },
+ "apps/web/src/demos/ui/live-voice.tsx": {
+  "fingerprint": "a37fc102231a677ccf969b6b41342325d208f5f9589ff501c9144f1e946354e1",
+  "activation": "Start voice advances the native scripted timeline, adding Transcript inside MessageScrollerItem and MessageSender for the agent. Speaking mounts Square, mute switches Mic/MicOff, end uses PhoneOff, and replay uses RotateCcw. Initial idle SSR cannot construct all live controls or segments."
+ },
+ "apps/web/src/demos/ui/overlays-examples.tsx": {
+  "fingerprint": "3bee4fa569f0fd6242fb08402b1c1297c5379b5fac977f900028c95c8d3f1d47",
+  "activation": "Current destructive confirmation first sets pending and then its local simulated error, mounting Banner; retry can succeed. No backend deletion is claimed. Source review only; not native gesture or physical-device acceptance."
+ },
+ "apps/web/src/demos/ui/table-column-controls.tsx": {
+  "fingerprint": "279cb5b9876b9e2513c730cab0b12329363a89bdd2bdcb241b9e5b4bd13c97df",
+  "activation": "Sort a visible column ascending or descending to show its directional sort icon."
+ },
+ "apps/web/src/demos/ui/table-content.tsx": {
+  "fingerprint": "ead55c70198408c2b6d75575ac4d7cab2638f57199dce453ecac3c56c64b00ce",
+  "activation": "Collapse a tree row to show ChevronRight. Enter a toolbar query for the clear affordance, or edit a numeric cell to mount Input and trigger its validation icon and tooltip."
+ },
+ "apps/web/src/demos/ui/table-cursor.tsx": {
+  "fingerprint": "45644e1a996317e53948621595cb36d706d66c9acc1e9e6be161cb5989f4cb88",
+  "activation": "Go to the next page in the retained-results failure example. The first fetch sets failedOffset and keeps the present page; retry uses the flagged Banner and Button."
+ },
+ "apps/web/src/demos/ui/table-data.tsx": {
+  "fingerprint": "a4bc7c03dba3d36b90788a2f33a9638c9b1b2e65f01bd11e10e5c6539f014c2b",
+  "activation": "Activate the sortable heading to cycle through directions and show ArrowUp or ArrowDown."
+ },
+ "apps/web/src/demos/ui/table-empty.tsx": {
+  "fingerprint": "b7655003d4d8bbf3199c6b7de50c0847e2b66dee8af7fd7b76f3460642c96bbb",
+  "activation": "Choose Invite teammate in the empty table to reveal its email Input."
+ },
+ "apps/web/src/demos/ui/table-feature-examples.tsx": {
+  "fingerprint": "e51f33d61b8e95421f428747e2f3d0b0b5a4270cb7ec8f3e6ebed49a1ebfe58d",
+  "activation": "Open an account's split detail Card or edit a text cell. The opened panel uses its close X, and the editing state uses Input."
+ },
+ "apps/web/src/demos/ui/table-filter-examples.tsx": {
+  "fingerprint": "f16dc4d604101f0a84afcd16a837fe2b7bdb13be2796e5e1fb93effa2b99f5fd",
+  "activation": "Apply filters to show the compact active count Badge. Sort the integrated results for the ascending or descending icon."
+ },
+ "apps/web/src/demos/ui/table-grouped.tsx": {
+  "fingerprint": "7d67b418dc9aeb78cb5d41366d5243e7b2d2744f41231b8c4b1b8cbc3741c2bb",
+  "activation": "Collapse a group to switch its disclosure icon to ChevronRight."
+ },
+ "apps/web/src/demos/ui/table-people.tsx": {
+  "fingerprint": "e5f4225c0a9a7a336a3660870ff3181b767998c89c89e8d196fd89dc04046e66",
+  "activation": "Search for a non-empty query to show Clear, or use the result and page-size controls to reach the pagination area."
+ },
+ "apps/web/src/demos/ui/table-sources.tsx": {
+  "fingerprint": "9536bcd190b2b5aff6d99c5fdf7a89672fc66478baa900242b575c75bd48c092",
+  "activation": "Apply a filter or query for chips and clear, and sort or pin columns for the selected icons. Clear the initially applied no-results filter to reveal file and link rows and pagination."
+ },
+ "apps/web/src/demos/ui/table-states.tsx": {
+  "fingerprint": "58ac2e0ba75c4708359f218d3151d971d7d4312ebcd76378bf668842c08500d7",
+  "activation": "Retry the error row. The timed demo mounts the Skeleton table and then the recovered TableVariantDemo, whose toolbar contains its search and add popover."
+ },
+ "apps/web/src/demos/ui/voice-message.tsx": {
+  "fingerprint": "e1fa013f6bc8f1232b6800501c4e1e80edd1340f9af30ca0f65cfdaf80114aac",
+  "activation": "Open the recorded transcript and let loading succeed, or retry failed transcription. The ready branch mounts RecordedTranscript and its actual Transcript; pending/error branches deliberately omit it."
+ },
+ "apps/web/src/demos/ui/transcript.tsx": {
+  "fingerprint": "c20232069add422868f68ee47a2858f3ead323276212b0ed3bd3677edfa83980",
+  "activation": "Read aloud creates a caller-owned browser utterance. While reading is true the button mounts Square as Stop reading; end/error/stop restores Volume2. Keep Square for this actual event-driven playback state."
+ }
+}

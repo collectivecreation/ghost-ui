@@ -1,0 +1,11 @@
+.file-upload-example { width: min(100%, 460px); min-width: 0; }
+.file-upload-example__heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.file-upload-example__count { flex-shrink: 0; }
+.file-upload-example__inline { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+.file-upload-example__errors { overflow-wrap: anywhere; }
+.file-upload-example__images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.file-upload-example__processing { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--muted-foreground); font-size: var(--font-size-caption); }
+.file-upload-example__submit { display: flex; justify-content: flex-end; }
+.file-upload-example--narrow { max-width: 288px; }
+.file-upload-thumbnail { width: min(100%, 296px); }
+@media (max-width: 360px) { .file-upload-example__images { grid-template-columns: minmax(0, 1fr); } }

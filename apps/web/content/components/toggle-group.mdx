@@ -1,0 +1,102 @@
+---
+title: "Toggle group"
+lede: "Choose one or more related options."
+crumb: "Toggle group"
+description: "Choose one or more related options."
+---
+
+import { ToggleGroupPreview, ToggleGroupMultiple, ToggleGroupText, ToggleGroupIcons, ToggleGroupVertical, ToggleGroupOverrides, ToggleGroupDisabled, ToggleGroupSizes, ToggleGroupCounters } from "@web/demos/library/toggle-group";
+import source from "@web/demos/library/toggle-group.tsx?raw";
+import css from "@/components/ui/toggle-group.css?raw";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/toggle-group.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="toggle-group-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="toggle-group-preview-1.css"><ToggleGroupPreview /></Preview>
+
+## Design guidance [#guidance]
+
+Use related two-state buttons for formatting or independent choices. Familiar symbols such as Bold, Italic and Underline need accessible names, without visible labels. Add text when a symbol's meaning needs explanation. Ghost and outline items retain their own boundaries and selected states.
+
+Values remain arrays in both selection modes. A single-select group can become empty when the pressed item is selected again. If a task requires one choice at all times, enforce that rule in caller state. Use Tabs when the choice navigates between panels.
+
+## Installation [#installation]
+
+<RegistryInstall item="toggle-group" />
+
+Formatting and reaction examples use `lucide-react` with the shared stroke value of 1.5. Filled reactions use the same foreground color as their outline icons.
+
+
+## Basic usage [#usage]
+
+<CodeBlock language="tsx" code={"import { Bold, Italic, Underline } from \"lucide-react\";\nimport { Toggle } from \"@/components/ui/toggle\";\nimport { ToggleGroup } from \"@/components/ui/toggle-group\";\n\nexport function ToggleGroupExample() {\n  return (\n    <ToggleGroup aria-label=\"Text formatting\" multiple defaultValue={[\"bold\"]}>\n      <Toggle value=\"bold\" aria-label=\"Bold\" icon={<Bold />} />\n      <Toggle value=\"italic\" aria-label=\"Italic\" icon={<Italic />} />\n      <Toggle value=\"underline\" aria-label=\"Underline\" icon={<Underline />} />\n    </ToggleGroup>\n  );\n}"} />
+
+## Structures [#structure]
+
+<Structure items={[{"id":"toggle-group-root","label":"ToggleGroup","code":true,"children":[{"id":"toggle-group-item","label":"Toggle (value)","code":true,"children":[{"id":"toggle-group-content","label":"ToggleContent (caller icon, label and counter)","code":false}]}]}]} label="Toggle group structure" />
+
+Each Toggle has its own stable `value`. `ToggleGroup` coordinates selection and presentation defaults; child props can override those defaults.
+
+## Examples [#examples]
+
+### Multiple selection and outline [#multiple]
+
+Set multiple to keep more than one item pressed. Outline keeps a boundary on each item.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="toggle-group-multiple-selection-and-outline-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="toggle-group-multiple-selection-and-outline-2.css"><ToggleGroupMultiple /></Preview>
+
+### Icons with text [#text]
+
+Labels explain the search symbols. Familiar formatting icons remain unlabelled visually.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="toggle-group-icons-with-text-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="toggle-group-icons-with-text-3.css"><ToggleGroupText /></Preview>
+
+### Icon alignment [#icons]
+
+Single selection still permits deselection.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="toggle-group-icon-alignment-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="toggle-group-icon-alignment-4.css"><ToggleGroupIcons /></Preview>
+
+### Counters [#counters]
+
+These four groups place counters right, bottom, left and top. Each example owns its reaction counts and selected values. The group supplies a presentation default; any item can override counterPosition.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} exampleLabel="Ghost counters" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="toggle-group-counters-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="toggle-group-counters-5.css"><ToggleGroupCounters /></Preview>
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} exampleLabel="Outline counters" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="toggle-group-counters-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="toggle-group-counters-6.css"><ToggleGroupCounters variant="outline" /></Preview>
+
+### Toggle group sizes [#sizes]
+
+Each group's controls start at xs 24, sm 28, base 32 or lg 40px. Stacked counters grow to fit their content and padding. Group spacing stays independent of control size.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} exampleLabel="Ghost sizes" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="toggle-group-toggle-group-sizes-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="toggle-group-toggle-group-sizes-7.css"><ToggleGroupSizes /></Preview>
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} exampleLabel="Outline sizes" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="toggle-group-toggle-group-sizes-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="toggle-group-toggle-group-sizes-8.css"><ToggleGroupSizes variant="outline" /></Preview>
+
+### Vertical [#vertical]
+
+Vertical groups keep icon items square.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="toggle-group-vertical-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="toggle-group-vertical-9.css"><ToggleGroupVertical /></Preview>
+
+### Item overrides and wrappers [#overrides]
+
+Defaults reach items through fragments and wrappers; explicit item props win.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="toggle-group-item-overrides-and-wrappers-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="toggle-group-item-overrides-and-wrappers-10.css"><ToggleGroupOverrides /></Preview>
+
+### Disabled item [#disabled]
+
+Unavailable choices remain visible and do not change selection.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="toggle-group-disabled-item-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="toggle-group-disabled-item-11.css"><ToggleGroupDisabled /></Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[{"name":"value / defaultValue","type":"string[]","default":"[]","description":"Controlled or initial selected values, including in single mode."},{"name":"onValueChange","type":"(values: string[], eventDetails) => void","default":"—","description":"Emits the next selected values and Base UI event details. In controlled use, update value in this callback."},{"name":"multiple","type":"boolean","default":"false","description":"Allows independent pressed items."},{"name":"orientation / loopFocus","type":"\"horizontal\" | \"vertical\" / boolean","default":"\"horizontal\" / true","description":"Base UI owns arrow-key navigation and looping."},{"name":"pressedAppearance","type":"\"icon\" | \"background\"","default":"per-item inference","description":"Optional inherited treatment. Each Toggle can override it. Without a default, icon pairs use icon treatment and other items use background treatment."},{"name":"content / variant / size","type":"Toggle presentation props","default":"\"icon\" / \"ghost\" / \"base\"","description":"Defaults for descendants. Ghost/outline only; base is 32px. Explicit item values win through wrappers."},{"name":"counterPosition","type":"\"left\" | \"right\" | \"top\" | \"bottom\"","default":"\"right\"","description":"Shared counter position; an explicit Toggle position wins. Counts and icon pairs belong to each item."},{"name":"disabled","type":"boolean","default":"false","description":"Disables the group; individual Toggle items can also be disabled."},{"name":"render / ref / className / style","type":"Base UI ToggleGroup props","default":"—","description":"Preserves caller root composition and state callbacks."}]} caption="Toggle Group properties" />
+
+Behavior and advanced props follow [Base UI Toggle Group](https://base-ui.com/react/components/toggle-group#api-reference).

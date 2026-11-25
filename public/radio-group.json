@@ -1,0 +1,31 @@
+{
+  "name": "radio-group",
+  "type": "registry:ui",
+  "title": "Radio Group",
+  "description": "Provides shared state to a series of radio buttons.",
+  "dependencies": [
+    "@base-ui/react@1.8.0"
+  ],
+  "registryDependencies": [
+    "ghost-tokens",
+    "foundation",
+    "base-styled",
+    "shared-background",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/radio-group.tsx",
+      "type": "registry:component",
+      "target": "@ui/radio-group.tsx",
+      "content": "\"use client\";\n\nimport { Radio as BaseRadio } from \"@base-ui/react/radio\";\nimport { RadioGroup as BaseRadioGroup } from \"@base-ui/react/radio-group\";\n\nimport { styled, choiceStyled, type ChoiceVariant } from \"./base-styled\";\nimport { SharedBackground } from \"./shared-background\";\nimport { withNativeValidationTooltip } from \"./tooltip\";\nimport \"./radio-group.css\";\n\nexport const RadioGroup = Object.assign(\n  // Preserve Base UI's value inference across the visual adapter.\n  /* @__PURE__ */ choiceStyled(BaseRadioGroup, \"ui-stack ui-radio-group\", \"default\") as\n    <Value>(props: BaseRadioGroup.Props<Value> & { variant?: ChoiceVariant }) => ReturnType<typeof BaseRadioGroup>,\n  {\n    Rows: SharedBackground,\n    Row: /* @__PURE__ */ choiceStyled(\"label\", \"ui-radio-row\"),\n    Item: /* @__PURE__ */ withNativeValidationTooltip(choiceStyled(BaseRadio.Root, \"ui-radio\")),\n    Indicator: /* @__PURE__ */ styled(BaseRadio.Indicator, \"ui-radio-dot\"),\n  },\n);\n"
+    },
+    {
+      "path": "src/components/ui/radio-group.css",
+      "type": "registry:file",
+      "target": "@ui/radio-group.css",
+      "content": ".ui-radio-group {\n  margin-inline: calc(-1 * var(--ui-choice-row-inset, 0px));\n}\n\n.ui-radio-group .ui-shared-background__pill {\n  background: var(--ui-choice-row-hover, transparent);\n}\n\n.ui-radio-group .ui-shared-background > [data-ui-shared-background-row] {\n  width: 100%;\n  background: transparent;\n}\n\n.ui-radio-group .ui-shared-background > [data-ui-shared-background-row]:hover,\n.ui-radio-group .ui-shared-background > [data-ui-shared-background-row]:focus-within {\n  background: transparent;\n}\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

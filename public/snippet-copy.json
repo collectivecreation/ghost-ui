@@ -1,0 +1,17 @@
+{
+  "name": "snippet-copy",
+  "type": "registry:lib",
+  "title": "SnippetCopy",
+  "description": "SnippetCopy provides its canonical documented behavior.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/snippet-copy.ts",
+      "type": "registry:lib",
+      "target": "@ui/snippet-copy.ts",
+      "content": "/** Copy a complete value and report only a verified write. */\nexport async function copySnippetValue(value: string | Promise<string>): Promise<void> {\n  if (typeof value !== \"string\") {\n    // Start the write inside the user gesture; Safari permits promised ClipboardItem data.\n    if (typeof ClipboardItem !== \"undefined\" && typeof navigator !== \"undefined\" && navigator.clipboard?.write) {\n      await navigator.clipboard.write([new ClipboardItem({ \"text/plain\": value.then(text => new Blob([text], { type: \"text/plain\" })) })]);\n      return;\n    }\n    return copySnippetValue(await value);\n  }\n  if (typeof navigator !== \"undefined\" && navigator.clipboard?.writeText) {\n    try { await navigator.clipboard.writeText(value); return; } catch { /* use the DOM fallback */ }\n  }\n  if (typeof document === \"undefined\") throw new Error(\"Clipboard unavailable\");\n  const textarea = document.createElement(\"textarea\");\n  const previousActive = document.activeElement as HTMLElement | null;\n  textarea.value = value;\n  textarea.setAttribute(\"readonly\", \"\");\n  textarea.style.position = \"fixed\";\n  textarea.style.opacity = \"0\";\n  textarea.style.fontSize = \"16px\";\n  document.body.appendChild(textarea);\n  textarea.select();\n  try {\n    if (!document.execCommand(\"copy\")) throw new Error(\"Copy failed\");\n  } finally {\n    textarea.remove();\n    if (previousActive && previousActive.isConnected) previousActive.focus();\n  }\n}\n"
+    }
+  ],
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}

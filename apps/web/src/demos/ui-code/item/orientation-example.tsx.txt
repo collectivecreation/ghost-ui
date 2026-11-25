@@ -1,0 +1,92 @@
+import * as React from "react";
+import { ChevronRight, FileText, Image as ImageIcon } from "lucide-react";
+import { Item } from "@/components/ui/item";
+import { Button } from "@/components/ui/button";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Dialog } from "@/components/ui/dialog";
+import { Tabs } from "@/components/ui/tabs";
+import "./item-example.css";
+type CollectionEntry = {
+    id: string;
+    title: string;
+    description: string;
+    image?: string;
+    kind: "skill" | "app" | "artifact";
+};
+const artifacts: CollectionEntry[] = [
+    { id: "flashcards", title: "The Red Kerchief", description: "A study of winter light", image: "/examples/item/red-kerchief.jpg", kind: "artifact" },
+    { id: "codeverter", title: "Villerville Seen from Le Ratier", description: "A view of the Normandy coast", image: "/examples/item/villerville.jpg", kind: "artifact" },
+    { id: "pylingo", title: "Water Lilies", description: "Reflections and lilies on a pond", image: "/examples/item/water-lilies.jpg", kind: "artifact" },
+    { id: "molecule", title: "Gardener’s House at Antibes", description: "A garden by the Mediterranean", image: "/examples/item/garden-at-antibes.jpg", kind: "artifact" },
+];
+function Cover({ src, alt, ratio = 8 / 5 }: {
+    src: string;
+    alt: string;
+    ratio?: number;
+}) {
+    const [failed, setFailed] = React.useState(false);
+    React.useEffect(() => setFailed(false), [src]);
+    return <AspectRatio ratio={ratio} className="four-item-cover">{failed
+            ? <div className="four-item-cover-fallback" role="img" aria-label={alt ? `${alt} unavailable` : "Preview unavailable"}><ImageIcon aria-hidden="true"/><span>Preview unavailable</span></div>
+            : <img src={src} alt={alt} onError={() => setFailed(true)}/>}</AspectRatio>;
+}
+function CollectionDialog({ entry, onClose }: {
+    entry: CollectionEntry | null;
+    onClose: () => void;
+}) {
+    return <Dialog.Root open={entry !== null} onOpenChange={(open) => {
+            if (!open)
+                onClose();
+        }}>
+    {entry && <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup className="four-item-detail">
+      <Dialog.Header><Dialog.Title>{entry.title}</Dialog.Title><Dialog.Description>{entry.description}</Dialog.Description></Dialog.Header>
+      {entry.kind === "artifact" && entry.image && <Dialog.Core><Cover src={entry.image} alt={entry.title}/></Dialog.Core>}
+      <Dialog.Footer><Dialog.Close render={<Button type="button" variant="outline"/>}>Close</Dialog.Close></Dialog.Footer>
+    </Dialog.Popup></Dialog.Portal>}
+  </Dialog.Root>;
+}
+function EntryRow({ entry, media = "icon", onOpen }: {
+    entry: CollectionEntry;
+    media?: "icon" | "brand";
+    onOpen: (entry: CollectionEntry) => void;
+}) {
+    const mark = entry.kind === "skill" ? <FileText aria-hidden="true"/> : <img src={entry.image} alt="" style={{ display: "block", width: 26, height: 26, objectFit: "contain" }}/>;
+    return <Item.Root render={<button type="button" onClick={() => onOpen(entry)}/>} className="four-item-entry-row">
+    <Item.Media variant={media === "brand" ? "image" : "icon"} className={media === "brand" ? "four-item-brand" : undefined}>{mark}</Item.Media>
+    <Item.Content><Item.Title>{entry.title}</Item.Title>{entry.kind === "app" && <Item.Description>{entry.description}</Item.Description>}</Item.Content>
+    <Item.Actions><ChevronRight aria-hidden="true" className="four-item-row-chevron"/></Item.Actions>
+  </Item.Root>;
+}
+function EntryCollection({ entries, label, media = "icon" }: {
+    entries: CollectionEntry[];
+    label: string;
+    media?: "icon" | "brand";
+}) {
+    const [selected, setSelected] = React.useState<CollectionEntry | null>(null);
+    return <div className="four-item-entry-collection" role="list" aria-label={label}>
+    {entries.map((entry) => <div role="listitem" key={entry.id}><EntryRow entry={entry} media={media} onOpen={setSelected}/></div>)}
+    <CollectionDialog entry={selected} onClose={() => setSelected(null)}/>
+  </div>;
+}
+function ArtifactTile({ entry, onOpen }: {
+    entry: CollectionEntry;
+    onOpen: (entry: CollectionEntry) => void;
+}) {
+    return <Item.Root render={<button type="button" onClick={() => onOpen(entry)}/>} variant="outline" orientation="vertical" align="start" className="four-item-artifact-tile">
+    <Item.Header><Cover src={entry.image ?? ""} alt={`${entry.title} preview`}/></Item.Header>
+    <Item.Content><Item.Title>{entry.title}</Item.Title></Item.Content>
+  </Item.Root>;
+}
+function ArtifactCollection({ grid = false }: {
+    grid?: boolean;
+}) {
+    const [selected, setSelected] = React.useState<CollectionEntry | null>(null);
+    return <>
+    <div className={grid ? "four-item-artifact-grid" : "four-item-artifact-strip"} role="list" aria-label="Recent artifacts">
+      {artifacts.map((entry) => <div role="listitem" key={entry.id}><ArtifactTile entry={entry} onOpen={setSelected}/></div>)}
+    </div>
+    <CollectionDialog entry={selected} onClose={() => setSelected(null)}/>
+  </>;
+}
+function OrientationExample() { return <Tabs defaultValue="rows" style={{ width: "100%" }}><Tabs.List aria-label="Entry orientation"><Tabs.Tab value="rows">Rows</Tabs.Tab><Tabs.Tab value="cards">Cards</Tabs.Tab></Tabs.List><Tabs.Panel value="rows"><EntryCollection entries={artifacts} label="Recent artifacts" media="brand"/></Tabs.Panel><Tabs.Panel value="cards"><ArtifactCollection grid/></Tabs.Panel></Tabs>; }
+export default function Example() { return <OrientationExample />; }

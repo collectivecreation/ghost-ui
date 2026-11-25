@@ -1,0 +1,164 @@
+---
+title: "Meter"
+lede: "Show a measured value within a defined range."
+crumb: "Meter"
+description: "Show a measured value within a defined range."
+---
+
+import Demo, { ContinuousExample, SegmentedExample, SegmentedZeroExample, SegmentedNearLimitExample, ZeroExample, NearLimitExample, FullExample, OverageExample, UnavailableExample, ContextExample, InlineExample, GroupExample, BackgroundExample, BackgroundLowExample, BackgroundFullExample, BackgroundOverageExample, DecimalExample, MinimumExample } from "@web/demos/library/meter";
+import { Preview } from "@web/docs/Preview";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/meter.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="meter-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="meter-preview-1.css"><Demo /></Preview>
+
+<span id="thumbnail"></span>
+
+## Design guidance [#guidance]
+
+Meter represents a measured scalar, such as usage, capacity or a reading within a range. Use Progress for work toward completion. Keep the quantity and units visible; a light background or segmented track supplements the numeric value.
+
+Root uses Base UI's measured range. Background supplies a zero-origin capacity surface. Warnings, thresholds and raw overage copy remain caller-owned. Omitted maximum stays at 100; an unavailable target needs an explicit invalid capacity, such as max=0 with the default zero minimum. Do not label an unknown capacity as zero usage.
+
+## Installation [#installation]
+
+<RegistryInstall item="meter" />
+
+
+## Basic usage [#usage]
+
+Use the continuous track for a simple reading. Label and Value belong to the same Root.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="meter-basic-usage-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="meter-basic-usage-2.css"><ContinuousExample /></Preview>
+
+## Structures [#structure]
+
+<Structure label="Meter parts" items={[{id:"root",label:"Meter.Root",code:true,children:[{id:"label",label:"Meter.Label",code:true},{id:"value",label:"Meter.Value",code:true},{id:"track",label:"Meter.Track",code:true,children:[{id:"indicator",label:"Meter.Indicator",code:true}]},{id:"segments",label:"Meter.SegmentedTrack",code:true}]},{id:"background",label:"Meter.Background",code:true}]} />
+
+Use Track and Indicator together, or replace the track with SegmentedTrack. Segments read the enclosing Root scalar and are decorative; they do not create separate meters. Background is an independent surface with its own measurement and caller-owned content.
+
+## Examples [#examples]
+
+### Presentation [#presentation]
+
+#### Rounded segments [#segments]
+
+Eight intervals preserve the exact measured fraction: 64% fills five intervals and 12% of the sixth.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="meter-rounded-segments-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="meter-rounded-segments-3.css"><SegmentedExample /></Preview>
+
+#### Background surface [#monthly-budget]
+
+A light fill sits behind caller-owned content. The card uses 12px padding and fits its content.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="meter-background-surface-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="meter-background-surface-4.css"><BackgroundExample /></Preview>
+
+### Range and formatting [#formatting]
+
+#### Decimal units [#decimal]
+
+Keep the unit and useful precision in the value text.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="meter-decimal-units-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="meter-decimal-units-5.css"><DecimalExample /></Preview>
+
+#### Nonzero minimum [#range]
+
+The visual fraction is relative to the supplied minimum and maximum.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="meter-nonzero-minimum-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="meter-nonzero-minimum-6.css"><MinimumExample /></Preview>
+
+### Use cases [#compositions]
+
+#### Context budget [#context-budget]
+
+The application owns the changing usage and the limit.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="meter-context-budget-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="meter-context-budget-7.css"><ContextExample /></Preview>
+
+#### Compact inline [#inline]
+
+Compose a short reading into one row.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="meter-compact-inline-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="meter-compact-inline-8.css"><InlineExample /></Preview>
+
+#### Grouped readings [#group]
+
+Each quantity retains its own name, range and single meter semantics.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="meter-grouped-readings-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="meter-grouped-readings-9.css"><GroupExample /></Preview>
+
+### Boundaries [#boundaries]
+
+#### Zero [#zero]
+
+Zero is a valid reading when the range is known.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="meter-zero-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="meter-zero-10.css"><ZeroExample /></Preview>
+
+#### Near capacity [#near-limit]
+
+Remaining capacity stays visible in caller copy.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="meter-near-capacity-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="meter-near-capacity-11.css"><NearLimitExample /></Preview>
+
+#### At capacity [#full]
+
+A full scale remains a measured value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="meter-at-capacity-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="meter-at-capacity-12.css"><FullExample /></Preview>
+
+#### Over capacity [#overage]
+
+Fill and aria-valuenow clamp; the raw overage stays explicit in visible and spoken text.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="meter-over-capacity-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="meter-over-capacity-13.css"><OverageExample /></Preview>
+
+#### Unavailable capacity [#unavailable]
+
+Expose unavailable capacity as status rather than inventing a percentage.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="meter-unavailable-capacity-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="meter-unavailable-capacity-14.css"><UnavailableExample /></Preview>
+
+#### Background at low usage [#background-low]
+
+The same light surface works at a small value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="meter-background-at-low-usage-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="meter-background-at-low-usage-15.css"><BackgroundLowExample /></Preview>
+
+#### Background at capacity [#background-full]
+
+The numeric value carries the reading when the whole surface is filled.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="meter-background-at-capacity-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="meter-background-at-capacity-16.css"><BackgroundFullExample /></Preview>
+
+#### Background over capacity [#background-overage]
+
+Preserve raw usage and the overage message.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="meter-background-over-capacity-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="meter-background-over-capacity-17.css"><BackgroundOverageExample /></Preview>
+
+#### Empty segmented track [#segments-zero]
+
+Zero does not fill a segment.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="meter-empty-segmented-track-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="meter-empty-segmented-track-18.css"><SegmentedZeroExample /></Preview>
+
+#### Fractional final segment [#segments-near-limit]
+
+At 92%, seven intervals and 36% of the eighth are filled.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="meter-fractional-final-segment-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="meter-fractional-final-segment-19.css"><SegmentedNearLimitExample /></Preview>
+
+## API reference [#api]
+
+<ApiTable caption="Meter.Root properties" rows={[{name:"value",type:"number",required:true,description:"Measured scalar. Base UI owns the single meter semantics and bounded accessible value."},{name:"min",type:"number",default:"0",description:"Lower bound."},{name:"max",type:"number",default:"100",description:"Upper bound. Non-finite or empty/inverted ranges report unavailable status."},{name:"locale / format",type:"Base UI Meter props",description:"Formatting for the value."},{name:"getAriaValueText / aria-valuetext",type:"function / string",description:"Readable units or raw overage. The caller owns its meaning."},{name:"Native props / ref / render",type:"Base UI Meter props",description:"Passed to the canonical Root."}]} />
+
+<ApiTable caption="Meter parts" rows={[{name:"Label / Value",type:"Base UI parts",description:"Name and display the one scalar; Value supports a formatting render function."},{name:"Track / Indicator",type:"Base UI parts",description:"Continuous display of the bounded fraction."},{name:"SegmentedTrack.count",type:"number",default:"8",description:"Equal visual intervals, 1–64. Invalid counts use eight. Partial final intervals remain exact."},{name:"SegmentedTrack native props / ref",type:"HTMLAttributes<HTMLDivElement>",description:"Decorative track inside Root; no per-segment meter semantics."},{name:"Background.value",type:"number",default:"0",description:"Zero-origin usage; raw overage remains available to caller copy."},{name:"Background.max",type:"number",default:"100",description:"Omitted or undefined uses 100. Explicit non-positive/non-finite target is unavailable."},{name:"Background.label",type:"string",default:"Meter",description:"Accessible quantity name. Use aria-valuetext for meaningful units."},{name:"Background.children",type:"ReactNode",description:"Caller-owned surface content, composed with the existing card/surface owners."}]} />
+
+`Meter.Root` retains the installed Base UI props and event behavior; see the [Base UI Meter API](https://base-ui.com/react/components/meter#api-reference) for the inherited contract.
+

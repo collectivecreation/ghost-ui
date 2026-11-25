@@ -1,0 +1,29 @@
+.ui-context-target {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: calc(var(--space-12) * 2);
+  width: 100%;
+  padding: var(--space-4);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--muted-foreground);
+  font: var(--font-weight-regular) var(--font-size-base)/var(--space-5) var(--font-sans);
+  text-align: center;
+  cursor: context-menu;
+}
+.ui-context-target:focus-visible { border-color: var(--ring); outline: none; }
+
+@media (pointer: coarse) {
+  .ui-context-target {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .ui-context-target:is(input, textarea, [contenteditable]:not([contenteditable="false"])),
+  .ui-context-target :is(input, textarea, [contenteditable]:not([contenteditable="false"])) {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}

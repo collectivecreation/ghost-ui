@@ -1,0 +1,21 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "ghost-ui-web",
+  "compatibility_date": "2026-09-11",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "dev": { "host": "127.0.0.1" },
+  "routes": [
+    { "pattern": "ghost-ui.com", "custom_domain": true },
+    { "pattern": "www.ghost-ui.com", "custom_domain": true },
+    { "pattern": "ui.collectivecreation.company", "custom_domain": true }
+  ],
+  "main": "./src/worker.ts",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist/client",
+    "run_worker_first": true,
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

@@ -1,0 +1,247 @@
+---
+title: "Tabs"
+lede: "Switch between related views on one page."
+crumb: "Tabs"
+description: "Switch between related views on one page."
+---
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import tabsCss from "@/components/ui/tabs.css?raw";
+import TabsDemo from "@web/demos/ui/tabs";
+import TabsDemoSource from "@web/demos/ui/tabs.tsx?raw";
+import TabsSegmentedDemo from "@web/demos/ui/tabs-segmented";
+import TabsSegmentedDemoSource from "@web/demos/ui/tabs-segmented.tsx?raw";
+import TabsLineDemo from "@web/demos/ui/tabs-line";
+import TabsLineDemoSource from "@web/demos/ui/tabs-line.tsx?raw";
+import TabsGhostDemo from "@web/demos/ui/tabs-ghost";
+import TabsGhostDemoSource from "@web/demos/ui/tabs-ghost.tsx?raw";
+import TabsBaseDemo from "@web/demos/ui/tabs-base";
+import TabsBaseDemoSource from "@web/demos/ui/tabs-base.tsx?raw";
+import TabsSmallDemo from "@web/demos/ui/tabs-small";
+import TabsSmallDemoSource from "@web/demos/ui/tabs-small.tsx?raw";
+import TabsContentWidthDemo from "@web/demos/ui/tabs-width-content";
+import TabsContentWidthDemoSource from "@web/demos/ui/tabs-width-content.tsx?raw";
+import TabsEqualWidthDemo from "@web/demos/ui/tabs-width-equal";
+import TabsEqualWidthDemoSource from "@web/demos/ui/tabs-width-equal.tsx?raw";
+import TabsFullWidthDemo from "@web/demos/ui/tabs-width-full";
+import TabsFullWidthDemoSource from "@web/demos/ui/tabs-width-full.tsx?raw";
+import TabsFullEqualWidthDemo from "@web/demos/ui/tabs-width-full-equal";
+import TabsFullEqualWidthDemoSource from "@web/demos/ui/tabs-width-full-equal.tsx?raw";
+import TabsScrollableDemo from "@web/demos/ui/tabs-scrollable";
+import TabsScrollableDemoSource from "@web/demos/ui/tabs-scrollable.tsx?raw";
+import TabsSelectDemo from "@web/demos/ui/tabs-select";
+import TabsSelectDemoSource from "@web/demos/ui/tabs-select.tsx?raw";
+import TabsVerticalDemo from "@web/demos/ui/tabs-vertical";
+import TabsVerticalDemoSource from "@web/demos/ui/tabs-vertical.tsx?raw";
+import ProgressBackgroundTabs from "@web/demos/ui/progress-background-tabs";
+import ProgressBackgroundTabsSource from "@web/demos/ui/progress-background-tabs.tsx?raw";
+import TabsPanelsDemo from "@web/demos/ui/tabs-panels";
+import TabsPanelsDemoSource from "@web/demos/ui/tabs-panels.tsx?raw";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/tabs.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="tabs-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="tabs-preview-1.css">
+<TabsDemo />
+</Preview>
+
+## Design guidance [#design-guidance]
+
+Use tabs for peer views of one subject. Use links for navigation to another page. Keep labels short and name the list. Arrow keys move focus; Enter or Space selects. Set `activateOnFocus` on the list only when switching panels is immediate.
+
+Group width and item width are independent. A full-width group can keep content-sized items, and a content-sized group can give each item the width of the longest label. Vertical items always share a width and align their content to the start.
+
+## Installation [#installation]
+
+<RegistryInstall item="tabs" />
+
+
+
+## Basic usage [#usage]
+
+<CodeBlock code={"import { Tabs } from \"@/components/ui/tabs\";\n\nexport function TabsExample() {\n  return (\n    <Tabs.Root defaultValue=\"chat\">\n      <Tabs.List aria-label=\"Assistant workspace\">\n        <Tabs.Tab value=\"chat\">Chat</Tabs.Tab>\n        <Tabs.Tab value=\"sources\">Sources</Tabs.Tab>\n      </Tabs.List>\n      <Tabs.Panel value=\"chat\">Start with one clear goal.</Tabs.Panel>\n      <Tabs.Panel value=\"sources\">Product brief.md</Tabs.Panel>\n    </Tabs.Root>\n  );\n}"} language="tsx" />
+
+## Structures [#structures]
+
+<span id="anatomy" />
+
+<Structure items={[{id:"tabs-root",label:"Tabs.Root",code:true,children:[{id:"tabs-list",label:"Tabs.List",code:true,children:[{id:"tabs-tab",label:"Tabs.Tab",code:true}]},{id:"tabs-panel",label:"Tabs.Panel",code:true}]}]} label="Tabs structure" />
+
+Match each tab's `value` with its panel's `value`. Content and selection policy belong to the caller. `Tabs` is also callable as the root. The default list supplies hover feedback and the selected underline; add `Tabs.Indicator` only when a custom list render needs Base UI's measured marker.
+
+## Examples [#examples]
+
+<span id="variants" />
+
+### Appearance [#styling]
+
+#### Segmented [#segmented]
+
+Use a contained switcher for a compact group of peer views. Shared background moves a card-colored hover surface over the rail; only the selected item has an inset border.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="tabs-segmented-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="tabs-segmented-2.css">
+<TabsSegmentedDemo />
+</Preview>
+
+#### Underline [#underline]
+
+Keep the selected underline visible while a separate line follows hover or focus. There is no line across the whole list and no gap between items.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="tabs-underline-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="tabs-underline-3.css">
+<TabsLineDemo />
+</Preview>
+
+#### Ghost [#ghost]
+
+Use a quiet selected surface without a surrounding rail.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="tabs-ghost-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="tabs-ghost-4.css">
+<TabsGhostDemo />
+</Preview>
+
+### Sizing and width [#sizes]
+
+All styles use 2px container padding and regular text. Base items are at least 28px high; small items are at least 24px. Their single-row containers are 32px and 28px high, matching base and small Buttons. These visual sizes also apply on touch screens. Wrapping labels can increase height.
+
+#### Base [#base]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="tabs-base-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="tabs-base-5.css">
+<TabsBaseDemo />
+</Preview>
+
+#### Small [#small]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="tabs-small-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="tabs-small-6.css">
+<TabsSmallDemo />
+</Preview>
+
+### Width [#width]
+
+#### Content items · content group [#width-content]
+
+Both widths follow their content. This is the default.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="tabs-content-items-content-group-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="tabs-content-items-content-group-7.css">
+<TabsContentWidthDemo />
+</Preview>
+
+#### Equal items · content group [#width-equal]
+
+Each item matches the longest label without filling the parent.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="tabs-equal-items-content-group-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="tabs-equal-items-content-group-8.css">
+<TabsEqualWidthDemo />
+</Preview>
+
+#### Content items · full group [#width-full]
+
+The group fills its parent while items retain their own widths.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="tabs-content-items-full-group-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="tabs-content-items-full-group-9.css">
+<TabsFullWidthDemo />
+</Preview>
+
+#### Equal items · full group [#width-full-equal]
+
+Items divide the available group width equally. Long labels wrap rather than disappear.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="tabs-equal-items-full-group-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="tabs-equal-items-full-group-10.css">
+<TabsFullEqualWidthDemo />
+</Preview>
+
+### Controlled value and small screens [#small-screens]
+
+#### Scrollable [#scrollable]
+
+Keep labels at their content width and let the list scroll horizontally. The scrollbar stays hidden. Arrow-key focus brings each tab into view; selection still uses Enter or Space.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="tabs-scrollable-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="tabs-scrollable-11.css">
+<TabsScrollableDemo />
+</Preview>
+
+#### Controlled value · responsive Select [#select]
+
+Below 640px, replace the list with Select. Both controls share one selected value, so the current panel stays open when the viewport changes. The breakpoint belongs to this example, not the Tabs API.
+
+This composition also needs [Select](/components/select).
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="tabs-controlled-value-responsive-select-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="tabs-controlled-value-responsive-select-12.css">
+<TabsSelectDemo />
+</Preview>
+
+### Orientation and overflow [#orientation]
+
+#### Vertical [#vertical]
+
+Items share the list width, with labels aligned to the start. Arrow Up and Arrow Down move focus. In a full-width vertical layout, the list and panel share available space.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="tabs-vertical-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="tabs-vertical-13.css">
+<TabsVerticalDemo />
+</Preview>
+
+### Timed presentation [#special-use-case]
+
+#### Timed background / auto-playing tabs [#timed-background]
+
+Paint elapsed time directly on the active tab's background. `useProgressTimer` from Progress supplies elapsed time. The caller advances selection and resets the shared timer with the selected value. This example pauses on hover, focus, a hidden page, or Pause autoplay. Reduced motion turns autoplay off.
+
+This composition also needs [Progress](/components/progress) and [Button](/components/button).
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="tabs-timed-background-auto-playing-tabs-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="tabs-timed-background-auto-playing-tabs-14.css">
+<ProgressBackgroundTabs />
+</Preview>
+
+### Panel content [#panel-content]
+
+Panels accept caller-owned content. Give panels a consistent responsive width to prevent the group from moving when their content changes. Keep the visible panel connected to its tab and preserve useful headings, lists, and actions inside the panel.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="tabs-panel-content-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="tabs-panel-content-15.css">
+<TabsPanelsDemo />
+</Preview>
+
+## API reference [#api]
+
+### Root [#root-api]
+
+<ApiTable rows={[
+{name:"variant",type:'"segmented" | "line" | "ghost"',default:'"segmented"',description:'Appearance only. The line variant is shown as Underline.'},
+{name:"size",type:'"base" | "sm"',default:'"base"',description:'Item typography and minimum height. List padding stays 2px.'},
+{name:"width",type:'"content" | "full"',default:'"content"',description:'Group width. Full expands the root and its list; item distribution remains independent.'},
+{name:"orientation",type:'"horizontal" | "vertical"',default:'"horizontal"',description:'Layout and arrow-key direction.'},
+{name:"value / defaultValue",type:'TabsPrimitive.Tab.Value | null',description:'Controlled selection or initial uncontrolled selection. Null means no active tab.'},
+{name:"onValueChange",type:'(value, eventDetails) => void',description:'Selection changes, including Base UI automatic fallback when a tab is missing or disabled.'},
+{name:"className / style / render",type:'Native Base UI root styling and composition props',description:'Root className is a string; style may be an object or state function. Render replaces or composes the root element.'}
+]} caption="Root properties" />
+
+### List [#list-api]
+
+<ApiTable rows={[
+{name:"itemWidth",type:'"content" | "equal"',default:'"content"',description:'Horizontal item widths. Equal uses the longest label in a content group or equal shares in a full group. Vertical items always share the list width.'},
+{name:"activateOnFocus",type:'boolean',default:'false',description:'Select the focused tab on arrow-key navigation.'},
+{name:"aria-label / aria-labelledby",type:'string',description:'Provide an accessible name for the group.'},
+{name:"className / style / render / ref",type:'Base UI List props',description:'Native attributes, state styling, forwarded ref and custom list composition. A custom render owns its hover/indicator composition.'}
+]} caption="List properties" />
+
+### Tab [#tab-api]
+
+<ApiTable rows={[
+{name:"value",type:'TabsPrimitive.Tab.Value',required:true,description:'Identity matched by the corresponding panel.'},
+{name:"disabled",type:'boolean',default:'false',description:'Prevents selection; Base UI manages focus and fallback.'},
+{name:"progress",type:'number',description:'Optional elapsed percent, clamped to 0–100. Only the active enabled tab paints a fill. Omitted or non-finite values show no progress. Does not start a timer.'},
+{name:"className / style / render / ref",type:'Base UI Tab props',description:'Native attributes, state styling, forwarded ref and supported element composition.'}
+]} caption="Tab properties" />
+
+### Panel and Indicator [#panel-api]
+
+`Tabs.Panel` matches a tab by `value` and accepts children, native attributes, state styling, `render`, and a forwarded ref. Panels default to `tabIndex={-1}` so Tab moves to their interactive content. Pass `tabIndex={0}` to make a panel itself a Tab stop. Base UI controls panel mounting and visibility. `keepMounted` preserves inactive panel DOM when needed.
+
+`Tabs.Indicator` exposes Base UI's active-tab geometry for custom list renders. The default underline list already draws its selected line and suppresses a duplicate explicit Indicator. Panels, refs, right-to-left direction, focus looping, and selection callbacks retain [Base UI Tabs behavior](https://base-ui.com/react/components/tabs).
+
+<span id="accessibility" />
+
+Arrow keys move focus among enabled tabs. Enter or Space selects. Changing width, style, or progress does not change these semantics. Autoplay examples need a pause control and must not move keyboard focus when they advance.
+
+`useProgressTimer({ active, duration, paused, resetKey, onComplete })` is exported from `@/components/ui/progress`. It returns elapsed percent (0–100). `active` defaults to `true`, `duration` to 5000ms, and `paused` to `false`. Changing `resetKey` or `duration`, or reactivating the timer, starts a new interval. Completion runs once per interval; pause preserves elapsed time.

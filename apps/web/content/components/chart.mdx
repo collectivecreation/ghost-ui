@@ -1,0 +1,735 @@
+---
+title: "Chart"
+lede: "Compare data, follow changes, and inspect values."
+crumb: "Chart"
+description: "Compare data, follow changes, and inspect values."
+---
+
+import { ChartTableExample, ControlledDataViewExample } from "@web/demos/ui/chart/data-views";
+import { NativeFocusExample, NativePlacementExample, LabelContrastExample } from "@web/demos/ui/chart/native-presentation";
+
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { ApiTable } from "@web/docs/ApiTable";
+import exampleCss from "@web/demos/ui/chart/examples.css?raw";
+import BasicChartExample from "@web/demos/ui/chart/basic";
+import basicSource from "@web/demos/ui/chart/basic.tsx?raw";
+import { ChartPreview } from "@web/demos/ui/chart/preview";
+import { LineExample, MultiLineExample, StepExample, AreaExample, RangeAreaExample, AnnotationExample } from "@web/demos/ui/chart/lines";
+import { RankedBarsExample, ColumnsExample, GroupedBarsExample, DivergingExample, LollipopExample, DumbbellExample, WaterfallExample } from "@web/demos/ui/chart/bars";
+import { ScatterExample, BubbleExample, ConnectedScatterExample, RegressionExample } from "@web/demos/ui/chart/relationships";
+import { HistogramExample, BoxplotExample, ViolinExample, EcdfExample, BeeswarmExample, RidgelineExample } from "@web/demos/ui/chart/distributions";
+import { HeatmapExample, CalendarHeatmapExample, HexbinExample, ContourExample } from "@web/demos/ui/chart/density";
+import { ErrorBarsExample, IntervalExample, CandlestickExample } from "@web/demos/ui/chart/intervals";
+import { StackedBarsExample, StackedAreaExample, NormalizedExample, StreamgraphExample, FunnelExample, MosaicExample } from "@web/demos/ui/chart/composition";
+import { FacetsExample, LinkedViewsExample } from "@web/demos/ui/chart/views";
+import { SankeyExample, TreeExample, NetworkExample, TreemapExample, SunburstExample } from "@web/demos/ui/chart/network";
+import { ChoroplethExample, BubbleMapExample, FlowMapExample } from "@web/demos/ui/chart/maps";
+import { DonutExample, PieExample, RadarExample, RadialBarsExample, GaugeExample, RoseExample, PolarLineExample } from "@web/demos/ui/chart/polar";
+import { SharedTooltipExample, KeyboardFocusExample, PointSelectionExample, RangeBrushExample, ZoomedRangeExample, StreamingUpdateExample, SeriesVisibilityExample, DarkThemeExample, MonochromeThemeExample, CustomThemeExample, LoadingExample, EmptyExample, InvalidExample, MissingExample, SinglePointExample, NarrowExample, DataTableExample } from "@web/demos/ui/chart/interactions";
+
+import { TooltipPointExample, TooltipGroupedExample, TooltipRichExample, TooltipPortalExample, TooltipKeyboardExample, TooltipDarkExample, TooltipNarrowExample, TooltipNullableExample, TooltipDismissedExample } from "@web/demos/ui/chart/inspection";
+import { LegendCategoricalExample, LegendContinuousExample, LegendThresholdExample, LegendInteractiveExample, LegendSizeExample, ScaleTimeExample, ScaleLogExample } from "@web/demos/ui/chart/guides";
+import { CursorSharedExample, CursorContinuousExample, FocusGroupYExample, FocusRadialExample, SelectionKeyedExample } from "@web/demos/ui/chart/cursors";
+import { RendererHybridExample, MotionUpdateExample, MotionReducedExample } from "@web/demos/ui/chart/rendering";
+import { ExportChartExample } from "@web/demos/ui/chart/exports";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/chart.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} code={DOC_EXAMPLES["preview-1"].code} language="jsx" filename="chart-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="chart-preview-1.css"><ChartPreview /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use position for comparison, area for magnitude, and a shared scale for repeated views. Start bars at zero. Use a solid value edge with a pastel gradient body for unstacked bars and comparable shapes. Keep stacked, violin, continuous-color and part-to-whole charts in their meaningful native paint. Keep missing observations distinct from zero. Use intervals only when the estimator and population are known. Label retirement ranges as scenarios.
+
+Chart renders a [TanStack Charts definition](https://github.com/TanStack/charts/blob/v1.1.0/docs/concepts/grammar-of-graphics.md). Each mark keeps its own typed rows. The host owns sizing, keyboard focus and theme paint. Your application owns headings, filters, persistent selection and exact-value alternatives. Native definitions compose scales, color legends, focus and tooltip behavior.
+
+Use a band scale for a categorical dimension occupied by bars. Its outer padding keeps the first and last bar inside the plot; ticks stay centered on each category. Keep numeric bar baselines at zero and include every visible endpoint in the numeric domain. Point scales suit dots and line vertices. See [D3 band scales](https://d3js.org/d3-scale/band).
+
+Leave margins automatic for ordinary charts so tick labels reserve only their measured space. Lock margins only when related plots must align. On narrow screens, use concise, recognizable tick labels and retain complete names in inspection or a table. If names still crowd out the values, place category names above horizontal bars rather than shrinking all text. Keep numeric ticks compact and put shared units in the axis title. See [TanStack responsive charts](https://tanstack.com/charts/latest/docs/guides/responsive-charts).
+
+Use regular font weight throughout; establish hierarchy with size and color. Put legends below the coordinate area with their own width and space to wrap. In data tables, wrap names at word boundaries and keep each formatted number and its unit together.
+
+## Installation [#installation]
+
+<RegistryInstall item="chart" />
+
+For the package entry, install `@tanstack/charts@1.1.0` and `@tanstack/react-charts@1.1.0`. Import `Chart` from `@ghost-ui/core/charts`, then import `@ghost-ui/core/styles.css` and `@ghost-ui/core/charts.css`. Advanced recipes use explicit TanStack feature subpaths at their call sites. Map and curve examples also import `d3-geo@3.1.1` and `d3-shape@3.2.0`. UTC/log scales and numeric color ramps use `d3-scale@4.0.2`; TypeScript callers can add `@types/d3-scale@4.0.9`.
+
+
+## Basic usage [#usage]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="chart-basic-usage-2.css" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="chart-basic-usage-2.jsx"><BasicChartExample /></Preview>
+
+Memoize the complete definition when rows or semantic options change. A CSS palette change does not require a new definition. Focus and selection callbacks receive the original datum type.
+
+## Structures [#structures]
+
+`Chart` renders a typed TanStack Charts definition from caller-owned rows, marks, scales, and guides. Compose the exported `ChartToolbar` when callers need shared view controls; tooltip content and persistent selection remain caller decisions.
+
+Supply `ariaLabel` for every plot. Keep important values available in text or a table. Range editors and linked views keep one semantic state in the application. TanStack supplies point focus, keyboard navigation, structured tooltips and native brush/zoom controls. Configure inspection in the definition. Use `renderTooltipBody` to compose a React body from the original datum, or keep its `defaultBody`. Interactive actions belong in pinned content; call `dismiss` to close it.
+
+## Examples [#examples]
+
+Start with a chart family, then choose the data and scales it needs; add tooltip, legend, and selection behavior only when they answer a reader question; finish with rendering and data states. The family links below keep the 102 recipes scannable while preserving their individual previews and anchors.
+
+Browse by [lines and areas](#lines), [bars and rankings](#bars), [relationships](#relationships), [distributions](#distributions), [heatmaps and density](#density), [intervals](#intervals), [composition](#composition), [linked views](#views), [maps](#maps), [interaction](#interactive), or [rendering and data states](#states).
+
+The examples use real AI lab and model names with illustrative evaluation measurements. Finance examples state their assumptions. Every source view includes its caller-owned data and frame; import the accompanying example CSS. These recipes compose the same Chart host.
+
+Install the Ghost components imported by each recipe. Range and cursor examples also use Slider. Axis badges compose Badge and the shared Chart arrow. Table disclosure uses Table and Collapsible; filters use Select, Toggle and Toggle group. Loading uses Skeleton.
+
+### Lines and areas [#lines]
+
+#### Line [#line]
+
+Follow changes in task success across 12 weekly evaluations.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} code={DOC_EXAMPLES["preview-3"].code} language="jsx" filename="chart-line-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="chart-line-3.css"><LineExample /></Preview>
+
+#### Multi line [#multi-line]
+
+Compare model trends on the same evaluation set of 1,200 prompts.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} code={DOC_EXAMPLES["preview-4"].code} language="jsx" filename="chart-multi-line-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="chart-multi-line-4.css"><MultiLineExample /></Preview>
+
+#### Step [#step]
+
+Show a balance that changes at monthly payments, with no new borrowing.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} code={DOC_EXAMPLES["preview-5"].code} language="jsx" filename="chart-step-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="chart-step-5.css"><StepExample /></Preview>
+
+#### Area [#area]
+
+Emphasize the magnitude of daily inference spend over the current week.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} code={DOC_EXAMPLES["preview-6"].code} language="jsx" filename="chart-area-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="chart-area-6.css"><AreaExample /></Preview>
+
+#### Range area [#range-area]
+
+Illustration · $100k start, $800/mo, 4–6% annual returns.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} code={DOC_EXAMPLES["preview-7"].code} language="jsx" filename="chart-range-area-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="chart-range-area-7.css"><RangeAreaExample /></Preview>
+
+### Bars and rankings [#bars]
+
+#### Ranked bars [#ranked-bars]
+
+Support agent · higher is better.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} code={DOC_EXAMPLES["preview-8"].code} language="jsx" filename="chart-ranked-bars-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="chart-ranked-bars-8.css"><RankedBarsExample /></Preview>
+
+#### Columns [#columns]
+
+All models · current week.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} code={DOC_EXAMPLES["preview-9"].code} language="jsx" filename="chart-columns-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="chart-columns-9.css"><ColumnsExample /></Preview>
+
+#### Grouped bars [#grouped-bars]
+
+Success rate · same six weekly evaluation runs.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} code={DOC_EXAMPLES["preview-10"].code} language="jsx" filename="chart-grouped-bars-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="chart-grouped-bars-10.css"><GroupedBarsExample /></Preview>
+
+#### Diverging [#diverging]
+
+Percentage-point change · compared with the previous prompt.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} code={DOC_EXAMPLES["preview-11"].code} language="jsx" filename="chart-diverging-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="chart-diverging-11.css"><DivergingExample /></Preview>
+
+#### Lollipop [#lollipop]
+
+Lightweight ranking · higher is better.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} code={DOC_EXAMPLES["preview-12"].code} language="jsx" filename="chart-lollipop-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="chart-lollipop-12.css"><LollipopExample /></Preview>
+
+#### Dumbbell [#dumbbell]
+
+Task success · grey: before, sky: after.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} code={DOC_EXAMPLES["preview-13"].code} language="jsx" filename="chart-dumbbell-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="chart-dumbbell-13.css"><DumbbellExample /></Preview>
+
+#### Waterfall [#waterfall]
+
+Income, expenses and market movement · USD.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} code={DOC_EXAMPLES["preview-14"].code} language="jsx" filename="chart-waterfall-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="chart-waterfall-14.css"><WaterfallExample /></Preview>
+
+### Relationships [#relationships]
+
+#### Scatter [#scatter]
+
+Support agent · 1,200 evaluation prompts per model.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} code={DOC_EXAMPLES["preview-15"].code} language="jsx" filename="chart-scatter-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="chart-scatter-15.css"><ScatterExample /></Preview>
+
+#### Bubble [#bubble]
+
+Bubble area represents request volume.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} code={DOC_EXAMPLES["preview-16"].code} language="jsx" filename="chart-bubble-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="chart-bubble-16.css"><BubbleExample /></Preview>
+
+#### Connected scatter [#connected-scatter]
+
+R1–R6 · ordered release path.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} code={DOC_EXAMPLES["preview-17"].code} language="jsx" filename="chart-connected-scatter-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="chart-connected-scatter-17.css"><ConnectedScatterExample /></Preview>
+
+#### Regression [#regression]
+
+30 sampled requests · fitted linear trend.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} code={DOC_EXAMPLES["preview-18"].code} language="jsx" filename="chart-regression-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="chart-regression-18.css"><RegressionExample /></Preview>
+
+### Distributions [#distributions]
+
+#### Histogram [#histogram]
+
+1,200 requests · fixed 200ms bins.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} code={DOC_EXAMPLES["preview-19"].code} language="jsx" filename="chart-histogram-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="chart-histogram-19.css"><HistogramExample /></Preview>
+
+#### Boxplot [#boxplot]
+
+Median, quartiles, whiskers and outliers.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} code={DOC_EXAMPLES["preview-20"].code} language="jsx" filename="chart-boxplot-20.jsx" cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="chart-boxplot-20.css"><BoxplotExample /></Preview>
+
+#### Violin [#violin]
+
+Identical density bandwidth across models.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} code={DOC_EXAMPLES["preview-21"].code} language="jsx" filename="chart-violin-21.jsx" cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="chart-violin-21.css"><ViolinExample /></Preview>
+
+#### Cumulative distribution (ECDF) [#ecdf]
+
+Share of observations at or below each response time.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-22"].sourcePath} assetsHref={DOC_EXAMPLES["preview-22"].assetsHref} code={DOC_EXAMPLES["preview-22"].code} language="jsx" filename="chart-cumulative-distribution-ecdf-22.jsx" cssCode={DOC_EXAMPLES["preview-22"].css} cssFilename="chart-cumulative-distribution-ecdf-22.css"><EcdfExample /></Preview>
+
+#### Beeswarm [#beeswarm]
+
+Each point is a sampled request.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-23"].sourcePath} assetsHref={DOC_EXAMPLES["preview-23"].assetsHref} code={DOC_EXAMPLES["preview-23"].code} language="jsx" filename="chart-beeswarm-23.jsx" cssCode={DOC_EXAMPLES["preview-23"].css} cssFilename="chart-beeswarm-23.css"><BeeswarmExample /></Preview>
+
+#### Ridgeline [#ridgeline]
+
+Same response-time bins across models.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-24"].sourcePath} assetsHref={DOC_EXAMPLES["preview-24"].assetsHref} code={DOC_EXAMPLES["preview-24"].code} language="jsx" filename="chart-ridgeline-24.jsx" cssCode={DOC_EXAMPLES["preview-24"].css} cssFilename="chart-ridgeline-24.css"><RidgelineExample /></Preview>
+
+### Heatmaps and density [#density]
+
+#### Heatmap [#heatmap]
+
+Task success by model · shared 0–100% scale.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-25"].sourcePath} assetsHref={DOC_EXAMPLES["preview-25"].assetsHref} code={DOC_EXAMPLES["preview-25"].code} language="jsx" filename="chart-heatmap-25.jsx" cssCode={DOC_EXAMPLES["preview-25"].css} cssFilename="chart-heatmap-25.css"><HeatmapExample /></Preview>
+
+#### Calendar heatmap [#calendar-heatmap]
+
+Requests per day · July–14 October 2026.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-26"].sourcePath} assetsHref={DOC_EXAMPLES["preview-26"].assetsHref} code={DOC_EXAMPLES["preview-26"].code} language="jsx" filename="chart-calendar-heatmap-26.jsx" cssCode={DOC_EXAMPLES["preview-26"].css} cssFilename="chart-calendar-heatmap-26.css"><CalendarHeatmapExample /></Preview>
+
+#### Hexbin [#hexbin]
+
+Binned request concentration.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-27"].sourcePath} assetsHref={DOC_EXAMPLES["preview-27"].assetsHref} code={DOC_EXAMPLES["preview-27"].code} language="jsx" filename="chart-hexbin-27.jsx" cssCode={DOC_EXAMPLES["preview-27"].css} cssFilename="chart-hexbin-27.css"><HexbinExample /></Preview>
+
+#### Contour [#contour]
+
+Contours show estimated density. Tooltips report observed request values.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-28"].sourcePath} assetsHref={DOC_EXAMPLES["preview-28"].assetsHref} code={DOC_EXAMPLES["preview-28"].code} language="jsx" filename="chart-contour-28.jsx" cssCode={DOC_EXAMPLES["preview-28"].css} cssFilename="chart-contour-28.css"><ContourExample /></Preview>
+
+### Intervals and financial data [#intervals]
+
+#### Error bars [#error-bars]
+
+Task success · 95% Wilson intervals, n=1,200.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-29"].sourcePath} assetsHref={DOC_EXAMPLES["preview-29"].assetsHref} code={DOC_EXAMPLES["preview-29"].code} language="jsx" filename="chart-error-bars-29.jsx" cssCode={DOC_EXAMPLES["preview-29"].css} cssFilename="chart-error-bars-29.css"><ErrorBarsExample /></Preview>
+
+#### Interval [#interval]
+
+One scheduled run · time in UTC.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-30"].sourcePath} assetsHref={DOC_EXAMPLES["preview-30"].assetsHref} code={DOC_EXAMPLES["preview-30"].code} language="jsx" filename="chart-interval-30.jsx" cssCode={DOC_EXAMPLES["preview-30"].css} cssFilename="chart-interval-30.css"><IntervalExample /></Preview>
+
+#### Candlestick [#candlestick]
+
+Open, high, low and close · fictional index fund.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-31"].sourcePath} assetsHref={DOC_EXAMPLES["preview-31"].assetsHref} code={DOC_EXAMPLES["preview-31"].code} language="jsx" filename="chart-candlestick-31.jsx" cssCode={DOC_EXAMPLES["preview-31"].css} cssFilename="chart-candlestick-31.css"><CandlestickExample /></Preview>
+
+### Chart composition [#composition]
+
+#### Stacked bars [#stacked-bars]
+
+Total daily spend · three model contributions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-32"].sourcePath} assetsHref={DOC_EXAMPLES["preview-32"].assetsHref} code={DOC_EXAMPLES["preview-32"].code} language="jsx" filename="chart-stacked-bars-32.jsx" cssCode={DOC_EXAMPLES["preview-32"].css} cssFilename="chart-stacked-bars-32.css"><StackedBarsExample /></Preview>
+
+#### Stacked area [#stacked-area]
+
+Requests over time · three model contributions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-33"].sourcePath} assetsHref={DOC_EXAMPLES["preview-33"].assetsHref} code={DOC_EXAMPLES["preview-33"].code} language="jsx" filename="chart-stacked-area-33.jsx" cssCode={DOC_EXAMPLES["preview-33"].css} cssFilename="chart-stacked-area-33.css"><StackedAreaExample /></Preview>
+
+#### Normalized [#normalized]
+
+Daily share · raw totals remain available.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-34"].sourcePath} assetsHref={DOC_EXAMPLES["preview-34"].assetsHref} code={DOC_EXAMPLES["preview-34"].code} language="jsx" filename="chart-normalized-34.jsx" cssCode={DOC_EXAMPLES["preview-34"].css} cssFilename="chart-normalized-34.css"><NormalizedExample /></Preview>
+
+#### Streamgraph [#streamgraph]
+
+Relative profile across weeks · displaced baseline.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-35"].sourcePath} assetsHref={DOC_EXAMPLES["preview-35"].assetsHref} code={DOC_EXAMPLES["preview-35"].code} language="jsx" filename="chart-streamgraph-35.jsx" cssCode={DOC_EXAMPLES["preview-35"].css} cssFilename="chart-streamgraph-35.css"><StreamgraphExample /></Preview>
+
+#### Funnel [#funnel]
+
+Support agent · 1,200 tasks.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-36"].sourcePath} assetsHref={DOC_EXAMPLES["preview-36"].assetsHref} code={DOC_EXAMPLES["preview-36"].code} language="jsx" filename="chart-funnel-36.jsx" cssCode={DOC_EXAMPLES["preview-36"].css} cssFilename="chart-funnel-36.css"><FunnelExample /></Preview>
+
+#### Mosaic [#mosaic]
+
+1,200 tasks · volume and outcome share.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-37"].sourcePath} assetsHref={DOC_EXAMPLES["preview-37"].assetsHref} code={DOC_EXAMPLES["preview-37"].code} language="jsx" filename="chart-mosaic-37.jsx" cssCode={DOC_EXAMPLES["preview-37"].css} cssFilename="chart-mosaic-37.css"><MosaicExample /></Preview>
+
+### Chart and table views [#data-views]
+
+Compose `ChartToolbar` inside the same compact, segmented `Tabs.Root` as the Chart and Table panels. Place it at the far right of the chart header; let it wrap onto its own row on mobile. Its four icons switch views, download the graphic, and copy table data as CSV. Both views use the same caller-owned rows. Keep the section width and panel height stable when the view changes. Chart does not require a table schema.
+
+The examples download SVG through the native chart exporter and copy CSV with the browser clipboard. Successful copy shows a checkmark for two seconds. View state, filenames, rows and clipboard permissions stay with the caller. The last rendered graphic remains available after switching to the table.
+
+#### Model comparison [#chart-table]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-38"].sourcePath} assetsHref={DOC_EXAMPLES["preview-38"].assetsHref} code={DOC_EXAMPLES["preview-38"].code} language="jsx" filename="chart-model-comparison-38.jsx" cssCode={DOC_EXAMPLES["preview-38"].css} cssFilename="chart-model-comparison-38.css"><ChartTableExample /></Preview>
+
+#### Controlled view [#chart-table-controlled]
+
+Keep the active view in application state when it must persist or follow a saved preference. This example starts with the daily spend table. Copy its rows immediately; open its chart once to enable graphic download.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-39"].sourcePath} assetsHref={DOC_EXAMPLES["preview-39"].assetsHref} code={DOC_EXAMPLES["preview-39"].code} language="jsx" filename="chart-controlled-view-39.jsx" cssCode={DOC_EXAMPLES["preview-39"].css} cssFilename="chart-controlled-view-39.css"><ControlledDataViewExample /></Preview>
+
+### Facets and linked views [#views]
+
+#### Facets [#facets]
+
+Weekly agent evaluations · same prompt set.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-40"].sourcePath} assetsHref={DOC_EXAMPLES["preview-40"].assetsHref} code={DOC_EXAMPLES["preview-40"].code} language="jsx" filename="chart-facets-40.jsx" cssCode={DOC_EXAMPLES["preview-40"].css} cssFilename="chart-facets-40.css"><FacetsExample /></Preview>
+
+#### Linked views [#linked-views]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-41"].sourcePath} assetsHref={DOC_EXAMPLES["preview-41"].assetsHref} code={DOC_EXAMPLES["preview-41"].code} language="jsx" filename="chart-linked-views-41.jsx" cssCode={DOC_EXAMPLES["preview-41"].css} cssFilename="chart-linked-views-41.css"><LinkedViewsExample /></Preview>
+
+### Networks and hierarchies [#networks-and-hierarchies]
+
+#### Sankey [#sankey]
+
+Fast and reasoning routes · conserved request totals.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-42"].sourcePath} assetsHref={DOC_EXAMPLES["preview-42"].assetsHref} code={DOC_EXAMPLES["preview-42"].code} language="jsx" filename="chart-sankey-42.jsx" cssCode={DOC_EXAMPLES["preview-42"].css} cssFilename="chart-sankey-42.css"><SankeyExample /></Preview>
+
+#### Tree [#tree]
+
+Parent and child tasks.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-43"].sourcePath} assetsHref={DOC_EXAMPLES["preview-43"].assetsHref} code={DOC_EXAMPLES["preview-43"].code} language="jsx" filename="chart-tree-43.jsx" cssCode={DOC_EXAMPLES["preview-43"].css} cssFilename="chart-tree-43.css"><TreeExample /></Preview>
+
+#### Network [#network]
+
+Connections between agent tools · bounded graph.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-44"].sourcePath} assetsHref={DOC_EXAMPLES["preview-44"].assetsHref} code={DOC_EXAMPLES["preview-44"].code} language="jsx" filename="chart-network-44.jsx" cssCode={DOC_EXAMPLES["preview-44"].css} cssFilename="chart-network-44.css"><NetworkExample /></Preview>
+
+#### Treemap [#treemap]
+
+Area encodes spend · USD.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-45"].sourcePath} assetsHref={DOC_EXAMPLES["preview-45"].assetsHref} code={DOC_EXAMPLES["preview-45"].code} language="jsx" filename="chart-treemap-45.jsx" cssCode={DOC_EXAMPLES["preview-45"].css} cssFilename="chart-treemap-45.css"><TreemapExample /></Preview>
+
+#### Sunburst [#sunburst]
+
+Workspace and model shares.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-46"].sourcePath} assetsHref={DOC_EXAMPLES["preview-46"].assetsHref} code={DOC_EXAMPLES["preview-46"].code} language="jsx" filename="chart-sunburst-46.jsx" cssCode={DOC_EXAMPLES["preview-46"].css} cssFilename="chart-sunburst-46.css"><SunburstExample /></Preview>
+
+### Maps and spatial data [#maps]
+
+These previews use GeoJSON with a `geoEquirectangular` projection. Their source files show the projection, route construction, and attribution data.
+
+#### Choropleth [#choropleth]
+
+Shared color scale · missing regions are distinct from zero.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-47"].sourcePath} assetsHref={DOC_EXAMPLES["preview-47"].assetsHref} code={DOC_EXAMPLES["preview-47"].code} language="jsx" filename="chart-choropleth-47.jsx" cssCode={DOC_EXAMPLES["preview-47"].css} cssFilename="chart-choropleth-47.css"><ChoroplethExample /></Preview>
+
+#### Bubble map [#bubble-map]
+
+Bubble area encodes median response time.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-48"].sourcePath} assetsHref={DOC_EXAMPLES["preview-48"].assetsHref} code={DOC_EXAMPLES["preview-48"].code} language="jsx" filename="chart-bubble-map-48.jsx" cssCode={DOC_EXAMPLES["preview-48"].css} cssFilename="chart-bubble-map-48.css"><BubbleMapExample /></Preview>
+
+#### Flow map [#flow-map]
+
+Source and destination regions.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-49"].sourcePath} assetsHref={DOC_EXAMPLES["preview-49"].assetsHref} code={DOC_EXAMPLES["preview-49"].code} language="jsx" filename="chart-flow-map-49.jsx" cssCode={DOC_EXAMPLES["preview-49"].css} cssFilename="chart-flow-map-49.css"><FlowMapExample /></Preview>
+
+### Polar and radar [#polar]
+
+#### Donut [#donut]
+
+Model share · current month.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-50"].sourcePath} assetsHref={DOC_EXAMPLES["preview-50"].assetsHref} code={DOC_EXAMPLES["preview-50"].code} language="jsx" filename="chart-donut-50.jsx" cssCode={DOC_EXAMPLES["preview-50"].css} cssFilename="chart-donut-50.css"><DonutExample /></Preview>
+
+#### Pie [#pie]
+
+Three outcomes · current evaluation set.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-51"].sourcePath} assetsHref={DOC_EXAMPLES["preview-51"].assetsHref} code={DOC_EXAMPLES["preview-51"].code} language="jsx" filename="chart-pie-51.jsx" cssCode={DOC_EXAMPLES["preview-51"].css} cssFilename="chart-pie-51.css"><PieExample /></Preview>
+
+#### Radar [#radar]
+
+All five axes use the same 0–100 score scale.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-52"].sourcePath} assetsHref={DOC_EXAMPLES["preview-52"].assetsHref} code={DOC_EXAMPLES["preview-52"].code} language="jsx" filename="chart-radar-52.jsx" cssCode={DOC_EXAMPLES["preview-52"].css} cssFilename="chart-radar-52.css"><RadarExample /></Preview>
+
+#### Radial bars [#radial-bars]
+
+Three independent budget limits.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-53"].sourcePath} assetsHref={DOC_EXAMPLES["preview-53"].assetsHref} code={DOC_EXAMPLES["preview-53"].code} language="jsx" filename="chart-radial-bars-53.jsx" cssCode={DOC_EXAMPLES["preview-53"].css} cssFilename="chart-radial-bars-53.css"><RadialBarsExample /></Preview>
+
+#### Gauge [#gauge]
+
+72% of the workspace limit.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-54"].sourcePath} assetsHref={DOC_EXAMPLES["preview-54"].assetsHref} code={DOC_EXAMPLES["preview-54"].code} language="jsx" filename="chart-gauge-54.jsx" cssCode={DOC_EXAMPLES["preview-54"].css} cssFilename="chart-gauge-54.css"><GaugeExample /></Preview>
+
+#### Rose [#rose]
+
+Sector area encodes requests · UTC.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-55"].sourcePath} assetsHref={DOC_EXAMPLES["preview-55"].assetsHref} code={DOC_EXAMPLES["preview-55"].code} language="jsx" filename="chart-rose-55.jsx" cssCode={DOC_EXAMPLES["preview-55"].css} cssFilename="chart-rose-55.css"><RoseExample /></Preview>
+
+#### Polar line [#polar-line]
+
+Cyclic 24-hour comparison · UTC.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-56"].sourcePath} assetsHref={DOC_EXAMPLES["preview-56"].assetsHref} code={DOC_EXAMPLES["preview-56"].code} language="jsx" filename="chart-polar-line-56.jsx" cssCode={DOC_EXAMPLES["preview-56"].css} cssFilename="chart-polar-line-56.css"><PolarLineExample /></Preview>
+
+### Annotations [#annotations]
+
+#### Annotation [#annotation]
+
+Weekly task success · target and prompt-update event.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-57"].sourcePath} assetsHref={DOC_EXAMPLES["preview-57"].assetsHref} code={DOC_EXAMPLES["preview-57"].code} language="jsx" filename="chart-annotation-57.jsx" cssCode={DOC_EXAMPLES["preview-57"].css} cssFilename="chart-annotation-57.css"><AnnotationExample /></Preview>
+
+### Native inspection and composition [#native-composition]
+
+Native definitions own focus, pinning and color guides. Chart prefers tooltip space with less plotted data; native collision handling keeps the surface inside its boundary. Dense plots can still require overlap. Explicit placement and custom portals remain caller-owned. The React body keeps the original datum and caller actions. SVG/PNG actions export the current plot. A mixed Canvas/SVG root supports raster export.
+
+#### Point tooltip [#tooltip-point]
+
+Inspect one measured model result.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-58"].sourcePath} assetsHref={DOC_EXAMPLES["preview-58"].assetsHref} code={DOC_EXAMPLES["preview-58"].code} language="jsx" filename="chart-point-tooltip-58.jsx" cssCode={DOC_EXAMPLES["preview-58"].css} cssFilename="chart-point-tooltip-58.css"><TooltipPointExample /></Preview>
+
+#### Grouped tooltip [#tooltip-grouped]
+
+Compare models at one evaluation date.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-59"].sourcePath} assetsHref={DOC_EXAMPLES["preview-59"].assetsHref} code={DOC_EXAMPLES["preview-59"].code} language="jsx" filename="chart-grouped-tooltip-59.jsx" cssCode={DOC_EXAMPLES["preview-59"].css} cssFilename="chart-grouped-tooltip-59.css"><TooltipGroupedExample /></Preview>
+
+#### Rich tooltip [#tooltip-rich]
+
+Inspect lab/version and commit a model comparison.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-60"].sourcePath} assetsHref={DOC_EXAMPLES["preview-60"].assetsHref} code={DOC_EXAMPLES["preview-60"].code} language="jsx" filename="chart-rich-tooltip-60.jsx" cssCode={DOC_EXAMPLES["preview-60"].css} cssFilename="chart-rich-tooltip-60.css"><TooltipRichExample /></Preview>
+
+#### Tooltip in a portal [#tooltip-portal]
+
+Read a result outside a clipped analytics panel.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-61"].sourcePath} assetsHref={DOC_EXAMPLES["preview-61"].assetsHref} code={DOC_EXAMPLES["preview-61"].code} language="jsx" filename="chart-tooltip-in-a-portal-61.jsx" cssCode={DOC_EXAMPLES["preview-61"].css} cssFilename="chart-tooltip-in-a-portal-61.css"><TooltipPortalExample /></Preview>
+
+#### Categorical legend [#legend-categorical]
+
+Identify stable lab colors after filtering/reorder.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-62"].sourcePath} assetsHref={DOC_EXAMPLES["preview-62"].assetsHref} code={DOC_EXAMPLES["preview-62"].code} language="jsx" filename="chart-categorical-legend-62.jsx" cssCode={DOC_EXAMPLES["preview-62"].css} cssFilename="chart-categorical-legend-62.css"><LegendCategoricalExample /></Preview>
+
+#### Continuous legend [#legend-continuous]
+
+Read the same task-success intensity scale.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-63"].sourcePath} assetsHref={DOC_EXAMPLES["preview-63"].assetsHref} code={DOC_EXAMPLES["preview-63"].code} language="jsx" filename="chart-continuous-legend-63.jsx" cssCode={DOC_EXAMPLES["preview-63"].css} cssFilename="chart-continuous-legend-63.css"><LegendContinuousExample /></Preview>
+
+#### Threshold legend [#legend-threshold]
+
+Read latency thresholds including exact boundaries.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-64"].sourcePath} assetsHref={DOC_EXAMPLES["preview-64"].assetsHref} code={DOC_EXAMPLES["preview-64"].code} language="jsx" filename="chart-threshold-legend-64.jsx" cssCode={DOC_EXAMPLES["preview-64"].css} cssFilename="chart-threshold-legend-64.css"><LegendThresholdExample /></Preview>
+
+#### Interactive legend [#legend-interactive]
+
+Use small ghost Toggle group controls to show or hide AI labs. The chart keeps the same color mapping when a lab is hidden.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-65"].sourcePath} assetsHref={DOC_EXAMPLES["preview-65"].assetsHref} code={DOC_EXAMPLES["preview-65"].code} language="jsx" filename="chart-interactive-legend-65.jsx" cssCode={DOC_EXAMPLES["preview-65"].css} cssFilename="chart-interactive-legend-65.css"><LegendInteractiveExample /></Preview>
+
+#### Size legend [#legend-size]
+
+Read request volume encoded as bubble area.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-66"].sourcePath} assetsHref={DOC_EXAMPLES["preview-66"].assetsHref} code={DOC_EXAMPLES["preview-66"].code} language="jsx" filename="chart-size-legend-66.jsx" cssCode={DOC_EXAMPLES["preview-66"].css} cssFilename="chart-size-legend-66.css"><LegendSizeExample /></Preview>
+
+#### Shared cursor [#cursor-shared]
+
+Inspect success and spend at the same date.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-67"].sourcePath} assetsHref={DOC_EXAMPLES["preview-67"].assetsHref} code={DOC_EXAMPLES["preview-67"].code} language="jsx" filename="chart-shared-cursor-67.jsx" cssCode={DOC_EXAMPLES["preview-67"].css} cssFilename="chart-shared-cursor-67.css"><CursorSharedExample /></Preview>
+
+#### Continuous cursor [#cursor-continuous]
+
+Inspect any UTC date and hour with a plot-aligned Slider. The axis badge follows the native cursor. Its body stays inside the chart at either edge, while its tip stays at the selected time.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-68"].sourcePath} assetsHref={DOC_EXAMPLES["preview-68"].assetsHref} code={DOC_EXAMPLES["preview-68"].code} language="jsx" filename="chart-continuous-cursor-68.jsx" cssCode={DOC_EXAMPLES["preview-68"].css} cssFilename="chart-continuous-cursor-68.css"><CursorContinuousExample /></Preview>
+
+#### Focus by Y value [#focus-group-y]
+
+Compare model outcomes by task category.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-69"].sourcePath} assetsHref={DOC_EXAMPLES["preview-69"].assetsHref} code={DOC_EXAMPLES["preview-69"].code} language="jsx" filename="chart-focus-by-y-value-69.jsx" cssCode={DOC_EXAMPLES["preview-69"].css} cssFilename="chart-focus-by-y-value-69.css"><FocusGroupYExample /></Preview>
+
+#### Radial focus [#focus-radial]
+
+Compare model task profiles at one angle.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-70"].sourcePath} assetsHref={DOC_EXAMPLES["preview-70"].assetsHref} code={DOC_EXAMPLES["preview-70"].code} language="jsx" filename="chart-radial-focus-70.jsx" cssCode={DOC_EXAMPLES["preview-70"].css} cssFilename="chart-radial-focus-70.css"><FocusRadialExample /></Preview>
+
+#### Selection by key [#selection-keyed]
+
+Keep a selected model across score updates.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-71"].sourcePath} assetsHref={DOC_EXAMPLES["preview-71"].assetsHref} code={DOC_EXAMPLES["preview-71"].code} language="jsx" filename="chart-selection-by-key-71.jsx" cssCode={DOC_EXAMPLES["preview-71"].css} cssFilename="chart-selection-by-key-71.css"><SelectionKeyedExample /></Preview>
+
+#### Time scale [#scale-time]
+
+Show actual elapsed time between evaluations.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-72"].sourcePath} assetsHref={DOC_EXAMPLES["preview-72"].assetsHref} code={DOC_EXAMPLES["preview-72"].code} language="jsx" filename="chart-time-scale-72.jsx" cssCode={DOC_EXAMPLES["preview-72"].css} cssFilename="chart-time-scale-72.css"><ScaleTimeExample /></Preview>
+
+#### Logarithmic scale [#scale-log]
+
+Compare positive response-time magnitudes across models.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-73"].sourcePath} assetsHref={DOC_EXAMPLES["preview-73"].assetsHref} code={DOC_EXAMPLES["preview-73"].code} language="jsx" filename="chart-logarithmic-scale-73.jsx" cssCode={DOC_EXAMPLES["preview-73"].css} cssFilename="chart-logarithmic-scale-73.css"><ScaleLogExample /></Preview>
+
+#### Hybrid renderer [#renderer-hybrid]
+
+Inspect a dense request cloud with clear SVG axes.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-74"].sourcePath} assetsHref={DOC_EXAMPLES["preview-74"].assetsHref} code={DOC_EXAMPLES["preview-74"].code} language="jsx" filename="chart-hybrid-renderer-74.jsx" cssCode={DOC_EXAMPLES["preview-74"].css} cssFilename="chart-hybrid-renderer-74.css"><RendererHybridExample /></Preview>
+
+#### Animated updates [#motion-update]
+
+Track model rank changes after an evaluation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-75"].sourcePath} assetsHref={DOC_EXAMPLES["preview-75"].assetsHref} code={DOC_EXAMPLES["preview-75"].code} language="jsx" filename="chart-animated-updates-75.jsx" cssCode={DOC_EXAMPLES["preview-75"].css} cssFilename="chart-animated-updates-75.css"><MotionUpdateExample /></Preview>
+
+#### Export chart [#export-chart]
+
+Use the shared four-icon toolbar to download the current graphic as SVG or copy its table data as CSV.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-76"].sourcePath} assetsHref={DOC_EXAMPLES["preview-76"].assetsHref} code={DOC_EXAMPLES["preview-76"].code} language="jsx" filename="chart-export-chart-76.jsx" cssCode={DOC_EXAMPLES["preview-76"].css} cssFilename="chart-export-chart-76.css"><ExportChartExample /></Preview>
+
+### Interaction [#interactive]
+
+#### Shared tooltip [#shared-tooltip]
+
+Inspect all models at one evaluation week. The bottom badge shares the x-axis label row and points to the focused week.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-77"].sourcePath} assetsHref={DOC_EXAMPLES["preview-77"].assetsHref} code={DOC_EXAMPLES["preview-77"].code} language="jsx" filename="chart-shared-tooltip-77.jsx" cssCode={DOC_EXAMPLES["preview-77"].css} cssFilename="chart-shared-tooltip-77.css"><SharedTooltipExample /></Preview>
+
+#### Keyboard focus [#keyboard-focus]
+
+Inspect weekly results with keyboard focus; the status text reports the focused values.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-78"].sourcePath} assetsHref={DOC_EXAMPLES["preview-78"].assetsHref} code={DOC_EXAMPLES["preview-78"].code} language="jsx" filename="chart-keyboard-focus-78.jsx" cssCode={DOC_EXAMPLES["preview-78"].css} cssFilename="chart-keyboard-focus-78.css"><KeyboardFocusExample /></Preview>
+
+#### Point selection [#point-selection]
+
+Select a model to keep its task-success and cost comparison visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-79"].sourcePath} assetsHref={DOC_EXAMPLES["preview-79"].assetsHref} code={DOC_EXAMPLES["preview-79"].code} language="jsx" filename="chart-point-selection-79.jsx" cssCode={DOC_EXAMPLES["preview-79"].css} cssFilename="chart-point-selection-79.css"><PointSelectionExample /></Preview>
+
+#### Range brush [#range-brush]
+
+Choose evaluation weeks with a plot-aligned range Slider. Tick marks sit inside the rail; the selected weeks sit below it. Dashed chart lines mark the range and the outside area stays muted.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-80"].sourcePath} assetsHref={DOC_EXAMPLES["preview-80"].assetsHref} code={DOC_EXAMPLES["preview-80"].code} language="jsx" filename="chart-range-brush-80.jsx" cssCode={DOC_EXAMPLES["preview-80"].css} cssFilename="chart-range-brush-80.css"><RangeBrushExample /></Preview>
+
+#### Zoomed range [#zoomed-range]
+
+Zoom the selected weeks while the full-period overview keeps both range boundaries visible. The selectors, native zoom and range Slider share one state.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-81"].sourcePath} assetsHref={DOC_EXAMPLES["preview-81"].assetsHref} code={DOC_EXAMPLES["preview-81"].code} language="jsx" filename="chart-zoomed-range-81.jsx" cssCode={DOC_EXAMPLES["preview-81"].css} cssFilename="chart-zoomed-range-81.css"><ZoomedRangeExample /></Preview>
+
+#### Streaming update [#streaming-update]
+
+Evaluation in progress · 846 of 1,200 prompts scored.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-82"].sourcePath} assetsHref={DOC_EXAMPLES["preview-82"].assetsHref} code={DOC_EXAMPLES["preview-82"].code} language="jsx" filename="chart-streaming-update-82.jsx" cssCode={DOC_EXAMPLES["preview-82"].css} cssFilename="chart-streaming-update-82.css"><StreamingUpdateExample /></Preview>
+
+#### Series visibility [#series-visibility]
+
+Show or hide models with the shared small ghost Toggle group. Turn a model back on from the same group when all series are hidden.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-83"].sourcePath} assetsHref={DOC_EXAMPLES["preview-83"].assetsHref} code={DOC_EXAMPLES["preview-83"].code} language="jsx" filename="chart-series-visibility-83.jsx" cssCode={DOC_EXAMPLES["preview-83"].css} cssFilename="chart-series-visibility-83.css"><SeriesVisibilityExample /></Preview>
+
+### Themes [#themes]
+
+#### Dark theme [#dark-theme]
+
+Use shared theme roles to keep the same comparison readable on a dark surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-84"].sourcePath} assetsHref={DOC_EXAMPLES["preview-84"].assetsHref} code={DOC_EXAMPLES["preview-84"].code} language="jsx" filename="chart-dark-theme-84.jsx" cssCode={DOC_EXAMPLES["preview-84"].css} cssFilename="chart-dark-theme-84.css"><DarkThemeExample /></Preview>
+
+#### Monochrome theme [#monochrome-theme]
+
+Use neutral tones and model labels when a multicolor palette would distract.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-85"].sourcePath} assetsHref={DOC_EXAMPLES["preview-85"].assetsHref} code={DOC_EXAMPLES["preview-85"].code} language="jsx" filename="chart-monochrome-theme-85.jsx" cssCode={DOC_EXAMPLES["preview-85"].css} cssFilename="chart-monochrome-theme-85.css"><MonochromeThemeExample /></Preview>
+
+#### Custom theme [#custom-theme]
+
+Supply chart colors from the host palette without changing the plotted data.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-86"].sourcePath} assetsHref={DOC_EXAMPLES["preview-86"].assetsHref} code={DOC_EXAMPLES["preview-86"].code} language="jsx" filename="chart-custom-theme-86.jsx" cssCode={DOC_EXAMPLES["preview-86"].css} cssFilename="chart-custom-theme-86.css"><CustomThemeExample /></Preview>
+
+### Data and layout states [#states]
+
+#### Loading [#loading]
+
+Keep the full chart footprint with Skeleton axes and a plot placeholder.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-87"].sourcePath} assetsHref={DOC_EXAMPLES["preview-87"].assetsHref} code={DOC_EXAMPLES["preview-87"].code} language="jsx" filename="chart-loading-87.jsx" cssCode={DOC_EXAMPLES["preview-87"].css} cssFilename="chart-loading-87.css"><LoadingExample /></Preview>
+
+#### Empty [#empty]
+
+Offer another period when the current one has no results; changing it reveals available evaluations.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-88"].sourcePath} assetsHref={DOC_EXAMPLES["preview-88"].assetsHref} code={DOC_EXAMPLES["preview-88"].code} language="jsx" filename="chart-empty-88.jsx" cssCode={DOC_EXAMPLES["preview-88"].css} cssFilename="chart-empty-88.css"><EmptyExample /></Preview>
+
+#### Invalid [#invalid]
+
+Explain why invalid measurements cannot be plotted instead of showing a misleading value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-89"].sourcePath} assetsHref={DOC_EXAMPLES["preview-89"].assetsHref} code={DOC_EXAMPLES["preview-89"].code} language="jsx" filename="chart-invalid-89.jsx" cssCode={DOC_EXAMPLES["preview-89"].css} cssFilename="chart-invalid-89.css"><InvalidExample /></Preview>
+
+#### Missing [#missing]
+
+Keep missing observations distinct from zero; weeks 6–7 have no measurements.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-90"].sourcePath} assetsHref={DOC_EXAMPLES["preview-90"].assetsHref} code={DOC_EXAMPLES["preview-90"].code} language="jsx" filename="chart-missing-90.jsx" cssCode={DOC_EXAMPLES["preview-90"].css} cssFilename="chart-missing-90.css"><MissingExample /></Preview>
+
+#### Single point [#single-point]
+
+Show the one observed result as a point; one measurement does not establish a trend.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-91"].sourcePath} assetsHref={DOC_EXAMPLES["preview-91"].assetsHref} code={DOC_EXAMPLES["preview-91"].code} language="jsx" filename="chart-single-point-91.jsx" cssCode={DOC_EXAMPLES["preview-91"].css} cssFilename="chart-single-point-91.css"><SinglePointExample /></Preview>
+
+#### Narrow [#narrow]
+
+Use horizontal bars and direct labels to keep model names readable in a narrow panel.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-92"].sourcePath} assetsHref={DOC_EXAMPLES["preview-92"].assetsHref} code={DOC_EXAMPLES["preview-92"].code} language="jsx" filename="chart-narrow-92.jsx" cssCode={DOC_EXAMPLES["preview-92"].css} cssFilename="chart-narrow-92.css"><NarrowExample /></Preview>
+
+#### Data table [#data-table]
+
+Offer the same plotted rows as a table when readers need exact values or another reading format.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-93"].sourcePath} assetsHref={DOC_EXAMPLES["preview-93"].assetsHref} code={DOC_EXAMPLES["preview-93"].code} language="jsx" filename="chart-data-table-93.jsx" cssCode={DOC_EXAMPLES["preview-93"].css} cssFilename="chart-data-table-93.css"><DataTableExample /></Preview>
+
+### Inspection and rendering states [#inspection-states]
+
+#### Keyboard tooltip [#tooltip-keyboard]
+
+Inspect and dismiss the same datum with keyboard.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-94"].sourcePath} assetsHref={DOC_EXAMPLES["preview-94"].assetsHref} code={DOC_EXAMPLES["preview-94"].code} language="jsx" filename="chart-keyboard-tooltip-94.jsx" cssCode={DOC_EXAMPLES["preview-94"].css} cssFilename="chart-keyboard-tooltip-94.css"><TooltipKeyboardExample /></Preview>
+
+#### Dark tooltip [#tooltip-dark]
+
+Read a pinned result in dark analytics UI.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-95"].sourcePath} assetsHref={DOC_EXAMPLES["preview-95"].assetsHref} code={DOC_EXAMPLES["preview-95"].code} language="jsx" filename="chart-dark-tooltip-95.jsx" cssCode={DOC_EXAMPLES["preview-95"].css} cssFilename="chart-dark-tooltip-95.css"><TooltipDarkExample /></Preview>
+
+#### Narrow tooltip [#tooltip-narrow]
+
+Read full model versions and values on a narrow panel.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-96"].sourcePath} assetsHref={DOC_EXAMPLES["preview-96"].assetsHref} code={DOC_EXAMPLES["preview-96"].code} language="jsx" filename="chart-narrow-tooltip-96.jsx" cssCode={DOC_EXAMPLES["preview-96"].css} cssFilename="chart-narrow-tooltip-96.css"><TooltipNarrowExample /></Preview>
+
+#### Missing tooltip metadata [#tooltip-nullable]
+
+Distinguish zero, missing metadata and valid values.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-97"].sourcePath} assetsHref={DOC_EXAMPLES["preview-97"].assetsHref} code={DOC_EXAMPLES["preview-97"].code} language="jsx" filename="chart-missing-tooltip-metadata-97.jsx" cssCode={DOC_EXAMPLES["preview-97"].css} cssFilename="chart-missing-tooltip-metadata-97.css"><TooltipNullableExample /></Preview>
+
+#### Dismissed tooltip [#tooltip-dismissed]
+
+Return from pinned detail to its chart.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-98"].sourcePath} assetsHref={DOC_EXAMPLES["preview-98"].assetsHref} code={DOC_EXAMPLES["preview-98"].code} language="jsx" filename="chart-dismissed-tooltip-98.jsx" cssCode={DOC_EXAMPLES["preview-98"].css} cssFilename="chart-dismissed-tooltip-98.css"><TooltipDismissedExample /></Preview>
+
+#### Reduced motion [#motion-reduced]
+
+Read the updated result with reduced motion.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-99"].sourcePath} assetsHref={DOC_EXAMPLES["preview-99"].assetsHref} code={DOC_EXAMPLES["preview-99"].code} language="jsx" filename="chart-reduced-motion-99.jsx" cssCode={DOC_EXAMPLES["preview-99"].css} cssFilename="chart-reduced-motion-99.css"><MotionReducedExample /></Preview>
+
+### Native presentation escapes [#native-presentation]
+
+Set `focusEmphasis={false}` to retain authored colors during focus. Marks with explicit native states already retain their own state policy.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-100"].sourcePath} assetsHref={DOC_EXAMPLES["preview-100"].assetsHref} exampleLabel="Native focus" code={DOC_EXAMPLES["preview-100"].code} language="jsx" filename="chart-native-presentation-escapes-100.jsx" cssCode={DOC_EXAMPLES["preview-100"].css} cssFilename="chart-native-presentation-escapes-100.css"><NativeFocusExample /></Preview>
+
+Set `tooltipAvoidance="none"` to use native tooltip positioning. An explicit definition placement or a custom portal also takes precedence.
+
+The default body stays close to the point so its arrow can align with the actual source. It uses the shared floating-surface motion timing and respects reduced motion. Set the native definition's `tooltip.motion` to `false` for immediate updates. A supplied motion renderer keeps control of its own transition.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-101"].sourcePath} assetsHref={DOC_EXAMPLES["preview-101"].assetsHref} exampleLabel="Native placement" code={DOC_EXAMPLES["preview-101"].code} language="jsx" filename="chart-native-presentation-escapes-101.jsx" cssCode={DOC_EXAMPLES["preview-101"].css} cssFilename="chart-native-presentation-escapes-101.css"><NativePlacementExample /></Preview>
+
+#### Label contrast [#label-contrast]
+
+Labels inside SVG data shapes select plain light or dark text from the fill beneath them. This applies across color families, transparency and native gradients. Cell colors, scales and glyph outlines stay authored. Labels outside shapes and axes keep their own colors. Custom Canvas renderers own their text paint.
+
+Use the [Switch](/components/switch) to compare automatic colors with `labelContrast={false}`, which keeps authored label colors.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-102"].sourcePath} assetsHref={DOC_EXAMPLES["preview-102"].assetsHref} code={DOC_EXAMPLES["preview-102"].code} language="jsx" filename="chart-label-contrast-102.jsx" cssCode={DOC_EXAMPLES["preview-102"].css} cssFilename="chart-label-contrast-102.css"><LabelContrastExample /></Preview>
+
+## API reference [#api]
+
+<ApiTable rows={[{"name": "labelContrast", "type": "boolean", "description": "Defaults to true. Selects plain light/dark text for labels inside SVG data fills, including native gradients. False retains authored text. SVG surfaces only; custom Canvas text remains renderer-owned."}, {"name": "focusEmphasis", "type": "boolean", "description": "Defaults to true. Mutes unfocused data through native mark states. Explicit authored states take precedence."}, {"name": "tooltipAvoidance", "type": "\"data\" | \"none\"", "description": "Defaults to data. Prefers positions covering less chart data, using native collision handling. Explicit placement and custom portals take precedence."}, {"name": "definition", "type": "DomChartDefinition<TDatum, TX, TY>", "description": "Required. Typed marks, data channels, scales, guides and interaction configuration."}, {"name": "ariaLabel", "type": "string", "description": "Required accessible name."}, {"name": "ariaDescription", "type": "string", "description": "Optional chart description."}, {"name": "height / aspectRatio", "type": "number", "description": "Height defaults to 320 only when both are absent. Explicit aspectRatio uses responsive height."}, {"name": "width / initialWidth", "type": "number", "description": "Optional fixed width. initialWidth defaults to 640 for the first render and SSR."}, {"name": "className / style", "type": "string / CSSProperties", "description": "Host styling. Override --ts-chart-1 through --ts-chart-6 inline, or use inherited --chart-1 through --chart-6."}, {"name": "tabIndex", "type": "number", "description": "Native host tab index; upstream defaults to 0 when keyboard behavior is enabled."}, {"name": "idPrefix", "type": "string", "description": "Optional SVG resource prefix."}, {"name": "onFocusChange", "type": "(point: ChartPoint<TDatum, TX, TY> | null) => void", "description": "Receives the focused original datum or null."}, {"name": "onFocusGroupChange", "type": "(points: readonly ChartPoint<TDatum, TX, TY>[]) => void", "description": "Receives the semantic focus group."}, {"name": "onSelect", "type": "(point: ChartPoint<TDatum, TX, TY> | null) => void", "description": "Point activation. The application owns persistent selection and its result."}, {"name": "onRender", "type": "(context: ChartRenderContext<TDatum, TX, TY>) => void", "description": "SVG-host callback. Receives the resolved scene,container and SVG element. Use onRendererRender when a renderer is supplied."}, {"name": "renderSvg / measureText", "type": "ChartSvgRenderer / ChartTextMeasurer", "description": "Optional upstream renderer and text measurement hooks. Their generic types are preserved."}, {"name": "renderTooltipBody", "type": "(context: ChartTooltipBodyRenderContext<TDatum, TX, TY>) => ReactNode", "description": "Optional native body composition. Receives points,primaryPoint,content,defaultBody,pinned and dismiss. Null/false omit the React body;zero remains valid content."}, {"name": "renderer", "type": "ChartRenderer<TDatum, TX, TY>", "description": "Optional passed native renderer. Import Canvas or motion at its call site. Incompatible with renderSvg and onRender."}, {"name": "onRendererRender", "type": "(context: ChartRendererRenderContext<TDatum, TX, TY>) => void", "description": "Custom-renderer callback. Receives container,scene,surface and interaction. The context does not promise an SVG element."}]} caption="Chart properties" />
+
+`ChartProps<TDatum, TX, TY>` preserves original datum and axis types across the SVG and optional renderer hosts. The component adds no business variants or data schema. See the [released host API](https://github.com/TanStack/charts/blob/v1.1.0/packages/react-charts/src/Chart.tsx) for renderer callback types.
+
+### ChartToolbar [#toolbar-api]
+
+`ChartToolbar` composes the actual Tabs, IconButton and `ButtonGroup` owners. Use tab values `chart` and `table` in the surrounding `Tabs.Root`; each icon keeps an accessible name. Export callbacks receive no business data and may return a promise. The toolbar reports pending, success and error states; the caller chooses the graphic source and browser export APIs.
+
+<ApiTable rows={[{name: "onDownload", type: "() => void | Promise<void>", description: "Required. Download the current graphic."}, {name: "onCopy", type: "() => void | Promise<void>", description: "Required. Copy table data as CSV. Success shows a temporary checkmark."}, {name: "exportDisabled", type: "boolean", description: "Defaults to false. Disable both export actions."}, {name: "downloadDisabled / copyDisabled", type: "boolean", description: "Each defaults to exportDisabled. Disable either action independently."}, {name: "className / native attributes", type: "HTMLAttributes<HTMLDivElement>", description: "Toolbar layout and native container attributes."}]} caption="ChartToolbar properties" />

@@ -1,0 +1,32 @@
+---
+title: Use AI to build with Ghost UI
+lede: Give a coding assistant the task, constraints, and source it needs to make a reviewable change.
+crumb: AI-assisted development
+description: Set up AI coding tools to discover Ghost UI source and produce verifiable changes.
+---
+
+## How do I give an AI coding assistant useful context? [#context]
+
+Start with the outcome a person should achieve, the current component or page, and the limits of the change. Link the relevant Ghost component and setup pages, identify the state the application owns, and ask the assistant to use the existing copyable recipe where one exists. A prompt like “make a settings form clearer on mobile” is more actionable when it names the page, fields, narrow-screen behavior, and what counts as done.
+
+Start at [the page catalog](/llms.txt), or open a page’s Markdown from its Copy menu. That source includes the documentation and code examples without requiring a browser to operate the preview. Ghost distributes component source through its registry. That source is useful to an agent because it can inspect the actual public API instead of inventing props from a screenshot. Use [Component design and technical writing skills](/docs/skill/overview) in your own project to give the assistant a consistent method for building and documenting components. Skills guide a tool; they do not replace source review or grant the application a runtime dependency.
+
+## How is Ghost source installed? [#source]
+
+For an application, follow [Installation](/docs/installation): initialize the documented consumer configuration if needed, then add only the component items the task uses. Registry installation copies editable React source and declared dependencies into the project. The local `@ghost-ui/core` artifact is documented for repository/package consumers with explicit exports and CSS imports. The project does not claim that this local artifact has been published to npm. Do not ask an agent to invent a package command or copy repository-relative imports into a consumer.
+
+## How can I keep generated changes small and reviewable? [#review]
+
+Ask the tool to inspect existing callers before changing a shared component. Have it state the source owner, expected API change, and a direct check. Keep product state and external effects in the application unless the task explicitly changes the component contract. Require the agent to distinguish a local demo from server behavior, and to report which checks it actually performed.
+
+A generated patch should preserve existing style, types, accessible names, and error handling. Review every changed file and compare the rendered outcome when appearance or interaction changed. Build success does not prove that the component answers the user's task. For prose or content changes, review the writing and links directly instead of running unrelated application pipelines.
+
+<CharacterLegend character="lumi"><p>Ask for the smallest change that proves the user outcome.</p></CharacterLegend>
+
+## What should I do when the assistant invents an API? [#troubleshooting]
+
+Ask it to verify the prop and callback against the component's own documentation page and installed source. Use [UI architecture](/docs/ui-architecture) to choose the reusable owner. If the recipe omits a required stylesheet, helper, or state update, it is not complete. Prefer linking the actual page recipe over asking for a fresh snippet. If the component has no suitable composition, describe the gap before changing the public API.
+
+## How do external AI references fit? [#references]
+
+[shadcn/ui](https://ui.shadcn.com/docs) is a useful reference for editable source workflows and documents helpers for Vercel and TanStack AI; its source conventions and APIs are its own. [Untitled UI](https://www.untitledui.com/react) and [ReUI](https://reui.io/) are references for product patterns and content categories. These references do not prove search ranking, code quality, accessibility, or parity. Compare a specific pattern and verify it against Ghost's current source. Use AI as a drafting and navigation aid; a human or responsible maintainer still owns the product decision and final review.

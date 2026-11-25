@@ -1,0 +1,403 @@
+---
+title: "Message scroller"
+lede: "Follow new messages and revisit earlier turns."
+crumb: "Message scroller"
+description: "Follow new messages and revisit earlier turns."
+---
+
+import { MinimalMessageScroller } from "@web/demos/ui/ai-examples";
+
+import MessageScrollerThumbnail, {
+  MessageScrollerEmptyDemo,
+  MessageScrollerHistoryDemo,
+  MessageScrollerLastAnchorDemo,
+  MessageScrollerMultiplayerDemo,
+  MessageScrollerNewTurnDemo,
+  MessageScrollerPreview,
+  MessageScrollerReadingDemo,
+  MessageScrollerStartButtonDemo,
+  MessageScrollerStartDemo,
+} from "@web/demos/library/message-scroller";
+import scrollerSource from "@web/demos/library/message-scroller.tsx?raw";
+import scrollerCss from "@/components/ui/message-scroller.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+import { Terminal } from "lucide-react";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/message-scroller.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx"
+  code={DOC_EXAMPLES["preview-1"].code}
+  filename="message-scroller-preview-1.jsx"
+  cssCode={DOC_EXAMPLES["preview-1"].css}
+  cssFilename="message-scroller-preview-1.css"
+>
+  <MinimalMessageScroller />
+</Preview>
+
+## Design guidance [#design-guidance]
+
+Use Message scroller for a growing conversation whose reader may be reviewing earlier messages. Preserve the reader's position when content arrives and offer a jump to the latest message. Use Scroll area for scrolling content that does not need to follow new messages.
+
+Add `MessageScrollerNavigation` for a turn index. The caller supplies each prompt, reply excerpt, and optional metadata; the component shares the existing viewport and jump behavior. Keep top/bottom buttons for edge navigation. Carousel indicators navigate slides and do not own transcript state.
+
+### Accessibility [#accessibility]
+
+Name the keyboard-reachable viewport. It uses `aria-live="off"`; put summary announcements in a separate status region instead of announcing each streaming token. When a focused jump button becomes unavailable, focus returns to the viewport.
+
+On desktop, turn navigation has one link tab stop. Up/Down and Home/End explore every turn; Enter jumps to and focuses the message. Hover and keyboard focus expand the mark and its nearest neighbors. The rail does not track the currently visible turn. On mobile, the whole bar group opens a bottom drawer with a grip and large turn rows. Toggle search to filter prompts and reply excerpts; Close search clears the filter. Select a row to close the drawer and focus its message. Preview Card provides supplementary excerpts on desktop hover/focus. Keep all previewed information in the destination transcript, including timestamps. Do not put unique information or controls in preview metadata.
+
+## Installation [#installation]
+
+Installation includes Button for edge controls and Preview Card for turn previews. Compose Message, Marker, Avatar, and Chat Composer when the application needs them.
+
+<RegistryInstall item="message-scroller" />
+
+The Message-based examples below also use Message.
+
+<RegistryInstall item="message" />
+
+<Snippet
+  variant="block"
+  title="Source files"
+  icon={<Terminal size={16} />}
+  value={
+    "src/components/ui/message-scroller.tsx\nsrc/components/ui/message-scroller.css\nsrc/components/ui/button.tsx\nsrc/components/ui/button.css"
+  }
+  contentType="text"
+/>
+
+
+## Basic usage [#basic-usage]
+
+Wrap one scroll frame with `MessageScrollerProvider`, then render chronological rows inside `MessageScrollerContent`.
+
+<CodeBlock
+  code={"import {\n  MessageScroller,\n  MessageScrollerContent,\n  MessageScrollerItem,\n  MessageScrollerProvider,\n  MessageScrollerViewport,\n} from \"@/components/ui/message-scroller\";\nimport { Message, MessageBody } from \"@/components/ui/message\";\n\nconst messages = [\n  { id: \"launch-question\", actor: \"user\", text: \"Who owns staging?\" },\n  { id: \"launch-answer\", actor: \"assistant\", text: \"Priya owns staging.\" },\n] as const;\n\nexport function MessageScrollerExample() {\n  return (\n    <MessageScrollerProvider>\n      <MessageScroller style={{ blockSize: \"20rem\" }}>\n        <MessageScrollerViewport label=\"Support conversation\">\n          <MessageScrollerContent>\n            {messages.map((message) => (\n              <MessageScrollerItem key={message.id} messageId={message.id}>\n                <Message actor={message.actor}>\n                  <MessageBody>{message.text}</MessageBody>\n                </Message>\n              </MessageScrollerItem>\n            ))}\n          </MessageScrollerContent>\n        </MessageScrollerViewport>\n      </MessageScroller>\n    </MessageScrollerProvider>\n  );\n}"}
+  language="tsx"
+/>
+
+## Structures [#structures]
+
+The provider owns scroll state. `MessageScroller` fills a height-constrained parent, so give that parent a usable block size. Its viewport owns scrolling and keyboard access; content owns chronological rows. Items can wrap messages, markers, or other content. The optional button uses the shared Button owner.
+
+Give each row a stable `messageId` within its viewport. An HTML `id` remains caller-owned. Use `scrollAnchor` for a new turn that should settle at the reading edge.
+
+<Structure
+  items={[
+    {
+      id: "provider",
+      label: "MessageScrollerProvider",
+      code: true,
+      children: [
+        {
+          id: "scroller",
+          label: "MessageScroller",
+          code: true,
+          children: [
+            {
+              id: "viewport",
+              label: "MessageScrollerViewport",
+              code: true,
+              children: [
+                {
+                  id: "content",
+                  label: "MessageScrollerContent",
+                  code: true,
+                  children: [
+                    { id: "item", label: "MessageScrollerItem", code: true },
+                  ],
+                },
+              ],
+            },
+            { id: "button", label: "MessageScrollerButton", code: true },
+            { id: "navigation", label: "MessageScrollerNavigation (optional turn index)", code: true },
+          ],
+        },
+      ],
+    },
+  ]}
+  label="Message Scroller parts"
+/>
+
+## Examples [#examples]
+
+Examples move from initial position to reading and jump controls, then turn anchors, history, and empty or alternate rows.
+
+### Open at the first message [#open-start]
+
+Use `defaultScrollPosition="start"` for a review transcript that should begin with its earliest row. Following remains off so later output does not move the reader.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx"
+  code={DOC_EXAMPLES["preview-2"].code}
+  filename="message-scroller-open-at-the-first-message-2.jsx"
+  cssCode={DOC_EXAMPLES["preview-2"].css}
+  cssFilename="message-scroller-open-at-the-first-message-2.css"
+>
+  <MessageScrollerStartDemo />
+</Preview>
+
+### Reader position and new output [#reading]
+
+Scroll up to read. New output does not pull the reader away. Use the native jump button or the caller's explicit commands to return to the start or latest response.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx"
+  code={DOC_EXAMPLES["preview-3"].code}
+  filename="message-scroller-reader-position-and-new-output-3.jsx"
+  cssCode={DOC_EXAMPLES["preview-3"].css}
+  cssFilename="message-scroller-reader-position-and-new-output-3.css"
+>
+  <MessageScrollerReadingDemo />
+</Preview>
+
+### Open at the last anchor [#last-anchor]
+
+Choose `defaultScrollPosition="last-anchor"` to open at the last marked turn. Without an anchor, the viewport opens at the end; an empty transcript stays at the start.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx"
+  code={DOC_EXAMPLES["preview-4"].code}
+  filename="message-scroller-open-at-the-last-anchor-4.jsx"
+  cssCode={DOC_EXAMPLES["preview-4"].css}
+  cssFilename="message-scroller-open-at-the-last-anchor-4.css"
+>
+  <MessageScrollerLastAnchorDemo />
+</Preview>
+
+### Jump to the first message [#jump-start]
+
+Set `direction="start"` when the control should return to the beginning of the transcript. The default `direction="end"` control is shown in the Preview and reading examples.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx"
+  code={DOC_EXAMPLES["preview-5"].code}
+  filename="message-scroller-jump-to-the-first-message-5.jsx"
+  cssCode={DOC_EXAMPLES["preview-5"].css}
+  cssFilename="message-scroller-jump-to-the-first-message-5.css"
+>
+  <MessageScrollerStartButtonDemo />
+</Preview>
+
+### New turn anchor [#new-turn]
+
+Mark the first row of a new turn. As that turn grows, the viewport keeps its start visible and leaves room below it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx"
+  code={DOC_EXAMPLES["preview-6"].code}
+  filename="message-scroller-new-turn-anchor-6.jsx"
+  cssCode={DOC_EXAMPLES["preview-6"].css}
+  cssFilename="message-scroller-new-turn-anchor-6.css"
+>
+  <MessageScrollerNewTurnDemo />
+</Preview>
+
+### Load earlier history [#history]
+
+Prepend stable rows while the first visible row keeps its position. `messageId` values must stay stable across the update.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx"
+  code={DOC_EXAMPLES["preview-7"].code}
+  filename="message-scroller-load-earlier-history-7.jsx"
+  cssCode={DOC_EXAMPLES["preview-7"].css}
+  cssFilename="message-scroller-load-earlier-history-7.css"
+>
+  <MessageScrollerHistoryDemo />
+</Preview>
+
+### Empty conversation [#empty]
+
+Keep the empty prompt and composer in the caller's layout. The scroller remains a valid, named viewport with no message rows.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx"
+  code={DOC_EXAMPLES["preview-8"].code}
+  filename="message-scroller-empty-conversation-8.jsx"
+  cssCode={DOC_EXAMPLES["preview-8"].css}
+  cssFilename="message-scroller-empty-conversation-8.css"
+>
+  <MessageScrollerEmptyDemo />
+</Preview>
+
+### Human and agent messages [#participants]
+
+Message, marker, and participant rows share one chronological scroll surface. A marker can also carry `scrollAnchor` when an event should become the reading point.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx"
+  code={DOC_EXAMPLES["preview-9"].code}
+  filename="message-scroller-human-and-agent-messages-9.jsx"
+  cssCode={DOC_EXAMPLES["preview-9"].css}
+  cssFilename="message-scroller-human-and-agent-messages-9.css"
+>
+  <MessageScrollerMultiplayerDemo />
+</Preview>
+
+### Long turn index [#turn-index]
+
+The rail shows up to seven recent turns at rest. Hover or keyboard focus reveals the full index without moving the transcript. Long histories scroll inside the expanded rail. Select a mark to revisit its turn.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx"
+  code={DOC_EXAMPLES["preview-10"].code}
+  filename="message-scroller-long-turn-index-10.jsx"
+  cssCode={DOC_EXAMPLES["preview-10"].css}
+  cssFilename="message-scroller-long-turn-index-10.css"
+>
+  <MinimalMessageScroller history />
+</Preview>
+
+## API reference [#api-reference]
+
+### Provider and frame [#provider-frame]
+
+<ApiTable
+  caption="Provider and frame properties"
+  rows={[
+    {
+      name: "autoScroll",
+      type: "boolean",
+      default: "false",
+      description:
+        "Follows transcript growth only while the reader is at the end and has no active reading intent.",
+    },
+    {
+      name: "defaultScrollPosition",
+      type: "start | end | last-anchor",
+      default: "end",
+      description:
+        "Sets the opening position. last-anchor uses the last MessageScrollerItem marked scrollAnchor and falls back to end.",
+    },
+    {
+      name: "scrollPreviousItemPeek",
+      type: "number",
+      default: "64",
+      description: "Pixels of previous-turn context retained above a newly anchored prompt. Set 0 for exact top alignment.",
+    },
+    {
+      name: "resetKey",
+      type: "string",
+      description:
+        "Reinitializes the viewport when the conversation identity changes.",
+    },
+    {
+      name: "MessageScroller",
+      type: "div props + ref",
+      description:
+        "Fills its height-constrained parent and clips overflow; accepts native div attributes and ref.",
+    },
+    {
+      name: "MessageScrollerViewport.label",
+      type: "string",
+      default: "Conversation messages",
+      description: "Names the keyboard-reachable scrolling region.",
+    },
+    {
+      name: "useMessageScroller(options)",
+      type: "MessageScrollerHandle",
+      description:
+        "Low-level Ghost controller retained for Conversation. Options are follow: when-at-end | never, initialPosition: start | end | last-anchor, optional resetKey and previousItemPeek (default 0); it exposes viewportRef, contentRef, edge state, and start/latest/item commands.",
+    },
+  ]}
+/>
+
+### Content and item [#content-item]
+
+<ApiTable
+  caption="Content and item properties"
+  rows={[
+    {
+      name: "MessageScrollerContent",
+      type: "div props + ref",
+      description:
+        "Contains rows in chronological DOM order and owns anchor padding.",
+    },
+    {
+      name: "messageId",
+      type: "string",
+      required: true,
+      description:
+        "Stable identifier used by jump commands, new-turn anchoring, and history preservation.",
+    },
+    {
+      name: "scrollAnchor",
+      type: "boolean",
+      default: "false",
+      description:
+        "Marks this row as a new-turn anchor. It does not depend on the row's message role.",
+    },
+    {
+      name: "MessageScrollerItem",
+      type: "div props + ref",
+      description:
+        "Wraps a message, marker, tool result, or other chronological row.",
+    },
+  ]}
+/>
+
+### Controls [#controls]
+
+`useMessageScrollerControls` must be called under `MessageScrollerProvider`. `jumpToMessage` does nothing when the id is not mounted. Direct start and message jumps pause automatic following; `jumpToLatest` returns to the live edge and resumes following only when `autoScroll` is true.
+
+Jump buttons sit on the right and use an arrow, `size="icon-sm"`, and the shared `variant="glass"` by default. Pass `children` to show a custom label. The turn explorer floats over the transcript without reserving message width.
+
+<ApiTable
+  caption="Control properties"
+  rows={[
+    {
+      name: "jumpToLatest()",
+      type: "() => void",
+      description: "Moves to the end and restores opted-in following.",
+    },
+    {
+      name: "jumpToStart()",
+      type: "() => void",
+      description: "Moves to the first row and pauses following.",
+    },
+    {
+      name: "jumpToMessage(messageId)",
+      type: "(messageId: string) => void",
+      description: "Moves to the identified mounted row and pauses following.",
+    },
+    {
+      name: "isAway / isAtStart",
+      type: "boolean",
+      description:
+        "Reports whether the viewport has scrollable content away from the end or is at its start edge.",
+    },
+    {
+      name: "MessageScrollerButton.direction",
+      type: "start | end",
+      default: "end",
+      description:
+        "Shows the native Button jump control at the matching edge when movement is available. It is disabled and removed from tab order at that edge.",
+    },
+    {
+      name: "MessageScrollerButton.dataSlot",
+      type: "string",
+      default: "message-scroller-button",
+      description:
+        "Sets the button's data-slot marker when a composed facade must preserve its existing slot selector.",
+    },
+  ]}
+/>
+
+### Turn navigation [#turn-navigation]
+
+Place `MessageScrollerNavigation` beside the viewport, inside the same provider and `MessageScroller`. Pass the user row's `messageId`, a plain-text `prompt`, an optional plain-text `reply`, and optional `metadata`. The rail shares the conversation's normal inline padding: standalone scrollers use 16px by default and 12px on narrow screens, while Chat keeps its existing content padding. Marks are capped to fit inside that padding, leaving a small clear space from the message edge without adding a separate right-side gutter. Applications can set `--ui-message-scroller-padding-inline` on `MessageScroller` when their normal conversation padding differs. At rest, the rail shows up to seven recent turns. Hover or focus reveals every turn, with internal scrolling when the index exceeds the available height.
+
+<CodeBlock code={'<MessageScrollerNavigation\n  items={[\n    {\n      messageId: "launch-question",\n      prompt: "Who owns staging?",\n      reply: "Priya owns staging.",\n      metadata: <time dateTime="2026-11-10T09:11:00+07:00">9:11 AM</time>,\n    },\n  ]}\n/>'} language="jsx" />
+
+The preview shows one prompt line and up to three reply lines. It updates as caller data changes. Omit a missing reply or timestamp instead of inventing completion or a date. Supply an attachment's descriptive name as the prompt when there is no user text. The caller chooses which reply to summarize when a turn has several agents or branches.
+
+Only mounted `MessageScrollerItem` rows are navigable. Unmounted history is unavailable; virtualized applications should load the target through their own controls before offering this index. Empty lists render nothing. Empty and duplicate IDs are ignored, keeping the first entry. Use unique message IDs inside each viewport. Item DOM IDs are generated uniquely unless an explicit `id` is supplied.
+
+<ApiTable caption="Turn navigation properties" rows={[
+  { name: "items", type: "readonly MessageScrollerNavigationItem[]", required: true, description: "Caller-owned turns in transcript order. Updates excerpts without changing transcript data." },
+  { name: "messageId", type: "string", required: true, description: "Identifies the mounted user row. Activation uses the existing jump command and focuses that row." },
+  { name: "prompt", type: "string", required: true, description: "Full accessible link label and single-line preview. Whitespace-only text falls back to the turn number." },
+  { name: "reply", type: "string", description: "Optional reply excerpt, visually clamped to three lines." },
+  { name: "metadata", type: "ReactNode", description: "Optional supplementary text such as a timestamp; keep it available at the linked destination too." },
+  { name: "aria-label", type: "string", default: "Conversation turns", description: "Accessible name for the navigation landmark." },
+  { name: "...props / ref", type: "nav props / HTMLElement ref", description: "Native attributes and ref are forwarded. Prevent the default key event to override internal traversal." },
+]} />
+
+`MessageScroller`, `MessageScrollerViewport`, `MessageScrollerContent`, and `MessageScrollerItem` forward native div attributes and `HTMLDivElement` refs. The viewport defaults to `role="region"`, `tabIndex={0}`, and label `"Conversation messages"`; override `role` or `tabIndex` when your surrounding semantics require it. Items accept native div props/ref and default `tabIndex` to `-1`. `MessageScrollerButton` forwards Button props and an `HTMLButtonElement` ref; `direction` defaults to `"end"`, `dataSlot` to `"message-scroller-button"`, `size` to `"icon-sm"`, and `variant` to `"glass"`.
+

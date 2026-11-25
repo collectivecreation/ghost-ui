@@ -1,0 +1,289 @@
+---
+title: "Data grid"
+lede: "Edit, select, and review structured data in a keyboard-navigable grid."
+crumb: "Data grid"
+description: "Edit, select, and review structured data in a keyboard-navigable grid."
+---
+
+import { MinimalDataGrid } from "@web/demos/ui/data-examples";
+import source from "@web/demos/ui/data-grid-enrichment.tsx?raw";
+import runSource from "@web/demos/ui/data-grid-run-state.ts?raw";
+import filtersSource from "@web/demos/ui/table-grid-filters.tsx?raw";
+import controlsSource from "@web/demos/ui/table-grid-controls.tsx?raw";
+import controlsCss from "@web/demos/ui/table-grid-controls.css?raw";
+import aiEditorSource from "@web/demos/ui/table-grid-ai-editor.tsx?raw";
+import { DataGridExample, ReadOnlyWorkPlanDemo } from "@web/demos/ui/data-grid-workplan";
+import workplanSource from "@web/demos/ui/data-grid-workplan.tsx?raw";
+import { DataGridFeatureExample } from "@web/demos/ui/data-grid-examples";
+import examplesSource from "@web/demos/ui/data-grid-examples.tsx?raw";
+import { DataGridColumnControlsDemo } from "@web/demos/ui/table-column-controls";
+import columnControlsSource from "@web/demos/ui/table-column-controls.tsx?raw";
+import dataGridCss from "@/components/ui/data-grid.css?raw";
+import { Terminal } from "lucide-react";
+import { ApiTable } from "@web/docs/ApiTable";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/data-grid.json";
+
+## Preview [#preview]
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="data-grid-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="data-grid-preview-1.css"><MinimalDataGrid /></Preview>
+
+## Design guidance [#design-guidance]
+
+Use a grid when people need to move between related cells, edit values, select a range, or change row order. Use a native Table for read-only lists and data that does not need spreadsheet interaction. Both Table and Data grid use TanStack Table 9.2.8. Pass a caller-created instance for its row models, sorting, filtering, visibility, order, pinning, and sizing. Keep saved data, transport, aggregates, and sheet controls in the caller. Ghost adds DOM navigation, ranges, validated edit transactions, and presentation.
+
+### Keyboard and pointer behavior [#keyboard-pointer]
+
+The grid uses ARIA grid roles and one roving cell tab stop. Arrow keys move between cells; Home and End move across a row; Control/Command plus Home or End moves to a grid boundary. Shift plus arrows extends a rectangular selection. Double-click an editable cell, or press Enter or F2, to start editing. A single tap or click selects a cell. Double-tap an editable cell to edit it. Hold a cell to open its actions; drag either rounded square selection grip to extend the range. Swiping the cell surface scrolls the grid. Enter commits a valid value and Escape cancels. Invalid input stays open with its message and focus.
+
+Sortable headers expose buttons when the column is `sortable` and `onSort` is supplied. Rows support native drag and drop plus move buttons. Rich column headers combine sort, move, rename and hide in one menu; a separate grip keeps dragging distinct from sorting and resizing. Resize starts at the header boundary. Its actual shared Resizable Grip appears at that boundary and extends down the visible Grid while resizing. Pointer capture and keyboard arrows retain Enter commit and Escape restore. Keep toolbar controls and saved-value updates in the caller.
+
+<CharacterLegend character="hex" title="Also known as" id="also-known-as">
+
+Datagrid, Spreadsheet, Editable data table.
+
+“Spreadsheet” describes the editable grid interaction. It does not promise a formula engine or workbook support. Use [Table](/components/table) for a data table that primarily presents records.
+
+</CharacterLegend>
+
+## Installation [#installation]
+
+<RegistryInstall item="data-grid" />
+
+
+## Basic usage [#basic-usage]
+
+```tsx
+import { useState } from "react";
+import {
+  DataGrid,
+  type DataGridColumn,
+  type DataGridRow,
+} from "@/components/ui/data-grid";
+
+type Source = { name: string; owner: string };
+const columns: DataGridColumn<Source>[] = [
+  { id: "name", label: "Source", editable: true, width: 220 },
+  { id: "owner", label: "Owner", editable: true, width: 160 },
+];
+
+export function MinimalDataGrid() {
+  const [rows, setRows] = useState<DataGridRow<Source>[]>([
+    { id: "handbook", data: { name: "Handbook.pdf", owner: "Mira" } },
+    { id: "help", data: { name: "Help center", owner: "Noah" } },
+  ]);
+  return (
+    <DataGrid
+      ariaLabel="Sources"
+      columns={columns}
+      rows={rows}
+      onCellEdit={({ rowId, columnId, value }) => {
+        setRows((current) =>
+          current.map((row) =>
+            row.id === rowId
+              ? { ...row, data: { ...row.data, [columnId]: value } }
+              : row,
+          ),
+        );
+      }}
+    />
+  );
+}
+```
+
+## Structures [#structures]
+
+`DataGrid` is the public grid owner and `DataGrid.FormulaBar` is an optional, independently composed editor. Headers, row numbers, cells, editors, and aggregate regions are configured or rendered regions, not separately exported parts.
+
+- `DataGrid` renders the accessible grid, header, rows, cells, optional row-number gutter, and optional blank add row.
+- `DataGrid.FormulaBar` (also exported as `DataGridFormulaBar`) renders a separate caller-owned row label and active cell value. It accepts optional `onValueChange` for a controlled formula or value editor.
+- `DataGridRow<T>` in the convenience API has a stable string `id` and caller data in `data`.
+- `DataGridColumn<T>` defines a stable `id`, label, width, optional `minWidth` and `maxWidth`, editability, validation, display rendering, caller-composed editors, alignment, frozen state, and sort direction. An omitted width fits the widest content; the first data column receives remaining space. Set `widthMode="fit"` to keep it intrinsic, or `widthMode="fill"` to fill another column. The default minimum is 96px; explicit widths and TanStack sizing state take precedence. Sorting and editing are off unless enabled by the column and the matching caller callback. The convenience API freezes its first column when no pin is supplied. The TanStack form follows instance pinning and does not infer a first pin.
+- `DataGridSelection` reports selected cell references, anchor, focus, cell count, and the finite numeric sum. `numericSum` is `null` when the total is outside the finite number range.
+
+`renderEditor` receives a typed `DataGridEditorContext`: the draft value, row, column, error, `onChange`, `commit(value?)`, and `cancel`. Compose an existing Input, Select, or date control. The grid still validates before a commit and retains invalid drafts. The preview uses a Select for Lane and a date Input for Due date. Native attributes and ref reach the root grid; native keyboard handlers can prevent the default grid action.
+
+`onActiveCellChange` receives `null` when no visible active cell remains. Selection is empty at rest.
+
+The grid manages DOM focus, edit drafts, validation display, range geometry, and resize interaction. TanStack manages the data features and column sizing state. The application manages saved data, feature registration, row creation, AI lifecycle and aggregates. `onRowsReorder` and `onColumnsReorder` report a proposed stable-ID order; update caller data to apply row reorder. TanStack column reorder updates instance order and reports the callback. `onColumnResize` reports preview and commit changes; the TanStack instance receives each width, including cancellation restoring the starting width. Frozen columns use their accumulated widths. When the container cannot show the frozen area plus one usable field, pinning is suspended so every column remains reachable. Set `wrap` on a column for multiline values; other long values use an ellipsis.
+
+## Examples [#examples]
+
+Each example enables a useful configuration. Interaction states are reached through the cell, header, or boundary that owns them.
+
+### Adoption [#adoption]
+
+#### Data and edit callback · work plan [#work-plan]
+
+Use typed Lane and Due date editors, header sorting, inline row creation, and caller-owned hours. The ordinary grid has no formula bar. The toolbar and final Add row action share one creation and focus transaction.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="data-grid-data-and-edit-callback-work-plan-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="data-grid-data-and-edit-callback-work-plan-2.css"><DataGridExample /></Preview>
+
+### Selection and validation [#selection-validation]
+
+#### Optional formula bar [#formula-bar]
+
+Use an A1-style address for the active cell. Changes in the formula input update that cell through the same validation rules. Invalid drafts stay in the bar until corrected. This composition does not evaluate formulas.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="data-grid-optional-formula-bar-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="data-grid-optional-formula-bar-3.css"><DataGridExample formula /></Preview>
+
+#### Validated text and numbers [#validation]
+
+Keep invalid text or negative/non-finite hours in the editor until the value passes validation.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="data-grid-validated-text-and-numbers-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="data-grid-validated-text-and-numbers-4.css"><DataGridFeatureExample feature="validation" /></Preview>
+
+#### Range selection and aggregates [#range]
+
+Select more than one cell to show the selected cell count, numeric sum, and average. The initial state has no selection summary.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="data-grid-range-selection-and-aggregates-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="data-grid-range-selection-and-aggregates-5.css"><DataGridFeatureExample feature="range" /></Preview>
+
+### Reorder, resize, and freeze [#reorder-resize-freeze]
+
+#### Row reorder [#row-reorder]
+
+Move rows with the accessible move buttons or drag a row to change caller-owned order.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="data-grid-row-reorder-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="data-grid-row-reorder-6.css"><DataGridFeatureExample feature="row-reorder" /></Preview>
+
+#### Column reorder [#column-reorder]
+
+Move columns with their controls or drag a header to change caller-owned order.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="data-grid-column-reorder-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="data-grid-column-reorder-7.css"><DataGridFeatureExample feature="column-reorder" /></Preview>
+
+#### Resize [#resize]
+
+Resize the Task column with its edge handle or focus the handle and use arrow keys.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="data-grid-resize-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="data-grid-resize-8.css"><DataGridFeatureExample feature="resize" /></Preview>
+
+#### Two frozen columns [#frozen]
+
+Scroll horizontally to keep Task and Owner visible while the other columns move.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="data-grid-two-frozen-columns-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="data-grid-two-frozen-columns-9.css"><DataGridFeatureExample feature="frozen" /></Preview>
+
+#### Frozen row [#frozen-row]
+
+Keep one identified row below the heading with an ordinary opaque surface.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="data-grid-frozen-row-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="data-grid-frozen-row-10.css"><DataGridExample frozenRow /></Preview>
+
+### Sorting and cell actions [#sorting-actions]
+
+#### Column actions [#column-actions]
+
+Keep column actions in one menu. Sort requests include an explicit direction; rename and hide are caller-owned requests. The example uses a Dialog for naming and Columns to restore hidden columns. The identity column stays visible.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="data-grid-column-actions-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="data-grid-column-actions-11.css"><DataGridColumnControlsDemo /></Preview>
+
+#### Sorting [#sorting]
+
+Sort Task in ascending or descending order with the header button.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="data-grid-sorting-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="data-grid-sorting-12.css"><DataGridFeatureExample feature="sorting" /></Preview>
+
+#### Cell actions [#cell-actions]
+
+Use the trailing menu for Edit and Copy. When rows can move, the menu adds Move up and Move down in a separate group. The button mode shows at most Edit and Copy plus the menu. Controls stay at the trailing edge; the older `cellActionsSide` input is retained for compatibility. Read-only mode keeps Copy. Keyboard focus reveals the same controls as hover.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="data-grid-cell-actions-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="data-grid-cell-actions-13.css"><DataGridExample actions="buttons" actionsSide="start" /></Preview>
+
+#### Column summaries [#column-summaries]
+
+The compact 32px footer uses the same width and pin as each column. Each configured summary opens from the whole footer cell; its text shares the data inset. Change one field between Count, Sum, Min, Max and Average. The example calculates from visible rows. Count includes non-empty values; numeric summaries ignore blank and nonnumeric values. The muted Add row has a Plus in its numbered cell. Its whole row action creates one blank record and focuses its first editable cell.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="data-grid-column-summaries-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="data-grid-column-summaries-14.css"><DataGridExample /></Preview>
+
+
+### Read-only and states [#readonly-states]
+
+#### Icon row header [#icon-row-header]
+
+Compose a caller-owned icon in the gutter. Row identity and keyboard navigation remain available.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="data-grid-icon-row-header-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="data-grid-icon-row-header-15.css"><DataGridExample iconRows /></Preview>
+
+
+#### Without row numbers [#no-row-numbers]
+
+Remove the row-number gutter when row position does not help the task.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="data-grid-without-row-numbers-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="data-grid-without-row-numbers-16.css"><DataGridFeatureExample feature="no-row-numbers" /></Preview>
+
+#### Empty [#empty]
+
+Keep the column labels visible when the caller has no rows. No add-row control appears unless the caller enables it.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="data-grid-empty-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="data-grid-empty-17.css"><DataGridFeatureExample feature="empty" /></Preview>
+
+#### Read-only [#readonly]
+
+Show caller values without edit, creation, reorder, or resize actions. The caller may still allow sorting.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="data-grid-read-only-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="data-grid-read-only-18.css"><ReadOnlyWorkPlanDemo /></Preview>
+
+#### Long values in a narrow area [#long-narrow]
+
+Keep the grid inside a narrow page area and scroll horizontally to inspect long cell values.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="data-grid-long-values-in-a-narrow-area-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="data-grid-long-values-in-a-narrow-area-19.css"><DataGridFeatureExample feature="long-narrow" /></Preview>
+
+#### Narrow work plan [#narrow-work-plan]
+
+Retain every work-plan field in a 390px container. Scroll within the grid; pinning yields when it would block access.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} maxWidth="wide" language="jsx" code={DOC_EXAMPLES["preview-20"].code} filename="data-grid-narrow-work-plan-20.jsx" cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="data-grid-narrow-work-plan-20.css"><DataGridExample narrow /></Preview>
+
+<span id="enrichment" /><span id="enrichment-helpers" /><span id="workbench-helpers" />
+
+Application-specific enrichment, workbench views, and recovery flows belong in blocks composed around Data grid.
+
+### Workflow recipes [#workflow-recipes]
+
+[Source enrichment](/docs/blocks#data-grid-preview)
+
+## API reference [#api-reference]
+
+<ApiTable rows={[
+  {"name":"table","type":"ReactTable<TFeatures, T, unknown>","description":"Caller-created TanStack Table instance. Mutually exclusive with rows/columns. Uses current row models, visible ordered columns, sorting, sizing and pins."},
+  {"name":"rows","type":"readonly DataGridRow<T>[]","description":"Convenience input with stable IDs and data; backed by an internal TanStack instance."},
+  {"name":"columns","type":"readonly DataGridColumn<T>[]","description":"Caller-owned columns with stable IDs, labels, widths, optional rendering, validation, editability, frozen state, and sorting state."},
+  {"name":"ColumnDef.meta.dataGrid","type":"DataGridColumnMeta<T>","description":"Typed editor/validation/display options for a TanStack column. Identity, width and data access stay in the column definition."},
+  {"name":"cellActions / cellActionsSide","type":"false | \"menu\" | \"buttons\" / \"start\" | \"end\"","default":"false / end","description":"Trailing cell controls. Button mode adds Edit/Copy beside the menu; row movement stays in the menu. cellActionsSide is retained for compatibility; controls use the trailing edge. Read-only cells keep Copy only."},
+  {"name":"footerCells","type":"Readonly<Record<string, React.ReactNode>>","description":"Optional column-ID slots after the Add row. Widths, order and pins match the data columns. Callers calculate summaries over their visible data."},
+  {"name":"DataGridColumn.isAIAffected","type":"(row: DataGridRow<T>) => boolean","description":"Opt-in AI provenance paint and accessible description. Callers mark generated or accepted AI values explicitly; the grid does not infer provenance."},
+  {"name":"readOnly","type":"boolean","default":"false","description":"Blocks edits, creation, reorder and resize even if callbacks exist. Keeps navigation/ranges/inspection and optional sorting."},
+  {"name":"rowHeight / headerHeight / rowHeaderWidth","type":"number","default":"48 / 44 / 64","description":"Composition geometry in pixels. Enrichment uses44/40/44. Wrapped content can grow."},
+  {"name":"renderRowHeader","type":"(row: DataGridRow<T>, index: number) => React.ReactNode","description":"Optional content for the row-header gutter; defaults to the row number."},
+  {"name":"frozenRowId","type":"string","description":"Stable ID of the row pinned immediately below the column heading."},
+  {"name":"ariaLabel","type":"string","default":"Data grid","description":"Accessible name for the grid."},
+  {"name":"emptyContent","type":"React.ReactNode","default":"No rows to show.","description":"Content for the row shown when rows is empty."},
+  {"name":"rowNumbers","type":"boolean","default":"true","description":"Shows the row-header gutter; its default width is 64px. A reorder handle appears beside the number, which remains visible."},
+  {"name":"showAddRow","type":"boolean","default":"false","description":"Enables the optional blank row. The grid shows addRowContent when supplied, or an action that calls onAddRow when content is absent."},
+  {"name":"addRowContent","type":"React.ReactNode","description":"Caller content for the first cell in the optional blank row."},
+  {"name":"addRowLabel","type":"React.ReactNode","default":"Add row","description":"Label for the grid action when addRowContent is absent."},
+  {"name":"onAddRow","type":"() => string | void","description":"Runs the caller-owned add action. Return the new row ID to focus and edit its first editable cell after it appears."},
+  {"name":"onEditStateChange","type":"(state: DataGridEditState | null) => void","description":"Reports the editing cell IDs, draft, original saved value, and error. Null clears the transaction on commit, cancel, or stale-data removal. Use it for caller-owned formula and saved-value feedback."},
+  {"name":"onCellEdit","type":"(change: DataGridEditChange<T>) => void","description":"Receives validated edits with the row, column, stable IDs, previous value, and draft value. Without it, cells are read-only."},
+  {"name":"onActiveCellChange","type":"(cell: (DataGridCellRef & { value: DataGridValue }) | null) => void","description":"Reports the active stable row and column IDs with the current cell value; null clears a removed or filtered active cell."},
+  {"name":"onSelectionChange","type":"(selection: DataGridSelection) => void","description":"Reports selected stable cell refs, anchor, focus, count, and finite numeric sum."},
+  {"name":"onRowsReorder / onColumnsReorder","type":"(change: DataGridReorderChange) => void","description":"Receives axis (row or column), ids (proposed order), sourceId and targetId after drag or move controls. Apply the proposed row order to caller data."},
+  {"name":"onColumnResize","type":"(change: DataGridColumnResizeChange) => void","description":"Receives columnId, width, previousWidth and committed. Previews use committed=false; completion uses true. Cancellation reports the restored starting width."},
+  {"name":"DataGridColumn.renderEditor","type":"(context: DataGridEditorContext<T>) => React.ReactNode","description":"Compose a caller-owned text, number, select, or date editor. Validation and commit/cancel remain in the grid."},
+  {"name":"DataGridColumn.hideable","type":"boolean","default":"true","description":"Set false to disable the hide menu action for an identity column. The caller still owns visible columns."},
+  {"name":"DataGridColumn.wrap","type":"boolean","default":"false","description":"Wrap long cell content rather than using an ellipsis."},
+  {"name":"onSort","type":"(columnId: string) => void","description":"Runs when the caller-enabled sortable header button is activated."},
+  {"name":"onColumnSortChange","type":"(columnId: string, direction: DataGridSortDirection) => void","description":"Explicit ascending, descending or none request from a column menu or sortable heading. Heading activation cycles these states when onSort is absent. The caller owns sorted rows and direction."},
+  {"name":"onColumnRename / onColumnHide","type":"(columnId: string) => void","description":"Optional column menu requests. The caller owns the rename dialog, labels, visibility and identity-column policy."},
+  {"name":"frozenColumnId","type":"string","default":"first column when no column has frozen=true","description":"Convenience API pin. Individual convenience columns can set frozen=true. The TanStack form reads logical start/end instance pins and cumulative widths."},
+  {"name":"minColumnWidth","type":"number","default":"96","description":"Minimum column width in pixels, combined with a column-specific minWidth."},
+  {"name":"DataGridFormulaBar.rowLabel / value","type":"React.ReactNode","description":"Required formula bar label and displayed value. The bar stays outside and above the grid."},
+  {"name":"DataGridFormulaBar.onValueChange","type":"(value: string) => void","description":"Optional callback for caller-controlled formula bar editing."},
+  {"name":"DataGridFormulaBar.error","type":"string","description":"Optional caller-owned validation message for the editable formula value. Invalid drafts remain visible until corrected."},
+  {"name":"DataGridFormulaBar.valueLabel","type":"string","default":"Formula value","description":"Accessible name for the formula bar input when onValueChange is supplied."},
+  {"name":"className / native div props","type":"string / React.HTMLAttributes<HTMLDivElement>","description":"DataGrid forwards standard div props and applies className to the grid root."},
+]} caption="Data grid properties" />

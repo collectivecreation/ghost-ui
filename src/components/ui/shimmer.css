@@ -1,0 +1,25 @@
+.ui-shimmer { color: inherit; }
+/* Tint and sweep width stay caller-owned; the sweep keeps a seamless loop. */
+.ui-shimmer[data-active="true"] {
+  --shimmer-base: var(--muted-foreground);
+  --shimmer-highlight: color-mix(in oklab, var(--muted-foreground) 20%, var(--background));
+  --shimmer-spread: 10%;
+  --shimmer-angle: 100deg;
+  color: var(--shimmer-base);
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .ui-shimmer[data-active="true"] {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background-image: var(--shimmer-image, linear-gradient(var(--shimmer-angle), var(--shimmer-base) calc(50% - var(--shimmer-spread)), var(--shimmer-highlight) 50%, var(--shimmer-base) calc(50% + var(--shimmer-spread))));
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: ui-shimmer-sweep var(--shimmer-duration, 2.4s) linear infinite;
+  }
+  .ui-shimmer[data-active="true"][data-variant="gradient"] {
+    --shimmer-image: linear-gradient(var(--shimmer-angle), var(--color-indigo-500, oklch(58.5% 0.233 277.117)), var(--color-violet-500, oklch(60.6% 0.25 292.717)), var(--color-purple-500, oklch(62.7% 0.265 303.9)), var(--color-fuchsia-500, oklch(66.7% 0.295 322.15)));
+  }
+}
+@keyframes ui-shimmer-sweep { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) { .ui-shimmer[data-active="true"] { color: currentColor; -webkit-text-fill-color: currentColor; background: none; animation: none; } }

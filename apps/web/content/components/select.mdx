@@ -1,0 +1,208 @@
+---
+title: "Select"
+lede: "Choose one or more values from a known set of options."
+crumb: "Select"
+description: "Choose one or more values from a known set of options."
+---
+
+import Demo from "@web/demos/library/select";
+import selectSource from "@web/demos/library/select.tsx?raw";
+import modelSelectSource from "@web/demos/library/model-select.tsx?raw";
+import modelSelectCss from "@web/demos/library/model-select.css?raw";
+import exampleCss from "@web/demos/library/select-examples.css?raw";
+import { ApiTable } from "@web/docs/ApiTable";
+import { Structure } from "@web/docs/Structure";
+import { RegistryInstall } from "@web/docs/RegistryInstall";
+
+import { SubtleSelectDemo } from "@web/demos/ui/calendar-input-variants";
+
+import DOC_EXAMPLES from "@web/demos/ui-code/generated/select.json";
+
+## Preview [#preview]
+
+<span id="model-selection"></span>
+
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="select-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="select-preview-1.css"><Demo /></Preview>
+
+## Design guidance [#design-guidance]
+
+Selected options use a trailing checkmark and regular label weight. Their resting background stays transparent; hover and keyboard focus provide the row highlight.
+
+Use Select when the options are known and the user can choose them without searching. Use Combobox when the list needs filtering or text entry. Keep labels short enough for the trigger; longer labels can wrap in the popup while the trigger keeps the full accessible name.
+
+For multiple values, keep a short caller-owned summary in the trigger. The popup stays open while users choose values. For object values, define label and form serialization explicitly, and compare objects by a stable key.
+
+Select.Trigger has three styling variants: `outline` (the default), `subtle`, and `ghost`. They keep the same padding and rounded corners. An open trigger retains the shared active surface until its popup closes. Subtle uses the shared Input surface; ghost has a transparent resting surface and a subtle hover fill; outline keeps a visible field border. Use `compact` with any variant to fit the trigger to its value. Pass `leadingIcon={<Type />}` to put a decorative icon before the value inside the same hover, focus and open boundary. Keep an accessible label on the trigger.
+
+## Installation [#installation]
+
+Install Select and its declared source dependencies from the Ghost UI registry.
+
+<RegistryInstall item="select" />
+
+
+
+## Basic usage [#usage]
+
+Start with a string value; keep the trigger and popup in the same Root. The selected row shows a trailing checkmark. Multiple values and object values are separate patterns shown in Examples.
+
+<CodeBlock code={"import { ChevronDown } from \"lucide-react\";\nimport { Select } from \"@/components/ui/select\";\n\nconst formats = [\n  { value: \"text\", label: \"Plain text\" },\n  { value: \"markdown\", label: \"Markdown\" },\n];\n\nexport function SelectExample() {\n  return (\n    <Select.Root items={formats} defaultValue=\"text\">\n      <Select.Trigger aria-label=\"Output format\">\n        <Select.Value placeholder=\"Choose a format\" />\n        <Select.Icon>\n          <ChevronDown aria-hidden=\"true\" />\n        </Select.Icon>\n      </Select.Trigger>\n      <Select.Portal>\n        <Select.Positioner>\n          <Select.Popup aria-label=\"Output formats\">\n            {formats.map((item) => (\n              <Select.Item key={item.value} value={item.value}>\n                <Select.ItemText>{item.label}</Select.ItemText>\n                <Select.ItemIndicator />\n              </Select.Item>\n            ))}\n          </Select.Popup>\n        </Select.Positioner>\n      </Select.Portal>\n    </Select.Root>\n  );\n}"} language="tsx" />
+
+## Structures [#structures]
+
+`Select.Separator` separates groups inside `Select.List` or `Select.Popup`.
+
+<Structure items={[{"id":"root","label":"Select.Root (value, form and disabled state)","code":true,"children":[{"id":"trigger","label":"Select.Trigger","code":true,"children":[{"id":"value","label":"Select.Value","code":true},{"id":"icon","label":"Select.Icon (optional)","code":true}]},{"id":"portal","label":"Select.Portal","code":true,"children":[{"id":"positioner","label":"Select.Positioner","code":true,"children":[{"id":"popup","label":"Select.Popup","code":true,"children":[{"id":"list","label":"Select.List (optional for scrolling)","code":true,"children":[{"id":"item","label":"Select.Item","code":true,"children":[{"id":"item-text","label":"Select.ItemText","code":true},{"id":"indicator","label":"Select.ItemIndicator (optional)","code":true}]}]},{"id":"group","label":"Select.Group (optional)","code":true,"children":[{"id":"group-label","label":"Select.GroupLabel","code":true},{"id":"group-item","label":"Select.Item","code":true}]},{"id":"scroll","label":"Select.ScrollUpArrow (optional)","code":true},{"id":"select-part-1","label":"Select.ScrollDownArrow (optional)","code":true}]}]}]}]}]} label="Select structure" />
+
+Root owns the value and hidden form input. The Trigger contains the current value and an optional icon. Positioner controls popup placement; Popup contains options, optional groups, and optional scroll affordances. Put Field.Label and Field.Error around Select when the caller needs a visible field label or validation message.
+
+## Examples [#examples]
+
+### Appearance [#appearance]
+
+#### Ghost [#ghost]
+
+Use `variant="ghost"` for a quiet control in a toolbar or composer. Hover adds a subtle background inside the padded, rounded trigger.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="select-ghost-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="select-ghost-2.css"><Demo example="ghost" /></Preview>
+
+<span id="response-length"></span>
+
+#### Outline [#outline]
+
+Use `variant="outline"` when the choice needs a visible field boundary. This is the default when `variant` is omitted.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="select-outline-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="select-outline-3.css"><Demo example="response-length" /></Preview>
+
+#### Subtle [#subtle]
+
+Use the shared Input surface for choices inside a quiet editor.
+
+```tsx
+import { Select } from "@/components/ui/select";
+
+const formats = [{ value: "text", label: "Plain text" }, { value: "markdown", label: "Markdown" }];
+
+<Select.Root items={formats} defaultValue="text">
+  <Select.Trigger variant="subtle" aria-label="Output format">
+    <Select.Value />
+    <Select.Icon />
+  </Select.Trigger>
+  <Select.Portal>
+    <Select.Positioner>
+      <Select.Popup>{formats.map(format => <Select.Item key={format.value} value={format.value}><Select.ItemText>{format.label}</Select.ItemText><Select.ItemIndicator /></Select.Item>)}</Select.Popup>
+    </Select.Positioner>
+  </Select.Portal>
+</Select.Root>
+```
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} code={DOC_EXAMPLES["preview-4"].code} filename="select-subtle-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="select-subtle-4.css" language="jsx"><SubtleSelectDemo /></Preview>
+
+### Trigger configuration [#trigger-configuration]
+
+#### Compact trigger [#compact-sort]
+
+Use `compact` independently from the outline appearance when the trigger should fit its value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="select-compact-trigger-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="select-compact-trigger-5.css"><Demo example="compact" /></Preview>
+
+#### Align the selected option [#selected-alignment]
+
+Opt into selected-item alignment when the open list should line up with the displayed value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="select-align-the-selected-option-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="select-align-the-selected-option-6.css"><Demo example="selected-alignment" /></Preview>
+
+### Organization [#organization]
+
+#### Groups [#grouped-models]
+
+Use Group and GroupLabel to organize related options into labeled sections. Compose Separator between groups. The compact trigger follows the current value. The popup fits its widest option and stays at least as wide as the trigger.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="select-groups-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="select-groups-7.css"><Demo example="grouped-models" /></Preview>
+
+### Selection [#selection]
+
+#### Multiple choice [#multiple-sources]
+
+Set `multiple` to select more than one item. The caller owns the selected-value summary in the trigger.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="select-multiple-choice-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="select-multiple-choice-8.css"><Demo example="multiple-sources" /></Preview>
+
+#### Object values [#workspace-object]
+
+Provide a display label, serialized form value, and stable equality function for object options.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="select-object-values-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="select-object-values-9.css"><Demo example="workspace-object" /></Preview>
+
+### Edge cases [#edge-cases]
+
+#### Long lists [#scrollable-language]
+
+Use List and scroll arrows when options exceed the available popup height. Select keeps the choices in one scrollable list.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="select-long-lists-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="select-long-lists-10.css"><Demo example="scrollable-language" /></Preview>
+
+#### Long labels [#long-content]
+
+The trigger truncates a long value while preserving its full accessible name. Popup option labels can wrap.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="select-long-labels-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="select-long-labels-11.css"><Demo example="model-long" /></Preview>
+
+#### Empty options [#no-options]
+
+Use a disabled trigger and a caller-owned message when the option list is empty.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="select-empty-options-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="select-empty-options-12.css"><Demo example="no-options" /></Preview>
+
+### Control states [#states]
+
+#### Disabled control [#disabled]
+
+Keep the selected value visible while the caller prevents changes.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="select-disabled-control-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="select-disabled-control-13.css"><Demo example="model-disabled" /></Preview>
+
+#### Disabled option [#disabled-option]
+
+Disable one choice only when the caller can explain why it is unavailable.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="select-disabled-option-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="select-disabled-option-14.css"><Demo example="disabled-option" /></Preview>
+
+#### Invalid state [#required-invalid]
+
+Compose Select with Field for the caller-owned label, required form value, and error message.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="select-invalid-state-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="select-invalid-state-15.css"><Demo example="required-invalid" /></Preview>
+
+## API reference [#api]
+
+The component preserves Base UI 1.8.0 Root generics, refs, render composition, and controlled or uncontrolled values. `items` supplies option labels to Select.Value. For multiple selection, `value` and `onValueChange` use `string[]` (or the chosen item value array). For object values, use `itemToStringLabel`, `itemToStringValue`, and `isItemEqualToValue` when object identity can change.
+
+<ApiTable caption="Select.Root" rows={[
+  { name: "value / defaultValue", type: "Value | Value[] | null", description: "Use value with onValueChange for controlled state. Use defaultValue for uncontrolled state." },
+  { name: "onValueChange", type: "(value, eventDetails) => void", description: "Receives the selected value; with multiple, receives the selected values array." },
+  { name: "items", type: "readonly options[]", description: "Provides option values and labels used by Select.Value." },
+  { name: "multiple", type: "boolean", description: "Enables multiple values. The caller owns a summary suitable for the trigger." },
+  { name: "name / required / form", type: "string / boolean / string", description: "Configure the hidden form input and native form ownership." },
+  { name: "disabled / readOnly", type: "boolean", description: "Disable interaction or prevent changing the current value." },
+  { name: "itemToStringLabel", type: "(value) => string", description: "Formats object values for the trigger." },
+  { name: "itemToStringValue", type: "(value) => string", description: "Serializes object values for form submission." },
+  { name: "isItemEqualToValue", type: "(item, value) => boolean", description: "Compares object options by a stable key when references differ." },
+]} />
+
+<ApiTable caption="Select.Trigger" rows={[
+  { name: "compact", type: "boolean", description: "Controls whether the trigger fits its value. Default: false." },
+  { name: "leadingIcon", type: "React.ReactNode", description: "Decorative content before the value, inside the trigger boundary. Hidden from assistive technology; label the trigger separately. Default: none." },
+  { name: "variant", type: "\"outline\" | \"subtle\" | \"ghost\"", description: "Outline shows a field border; subtle uses the shared Input surface; ghost has a transparent resting surface and subtle hover fill. All preserve padding and rounded corners. Independent of compact width. Default: \"outline\"." },
+  { name: "render", type: "Base UI render prop", description: "Composes a custom rendered element while retaining Select styling, state and forwarded ref." },
+]} />
+
+<ApiTable caption="Select.Positioner" rows={[
+  { name: "alignItemWithTrigger", type: "boolean", description: "Aligns the selected item with trigger value text. Default: false." },
+  { name: "align", type: "\"start\" | \"center\" | \"end\"", description: "Aligns the popup to the trigger. Default: \"start\"." },
+  { name: "sideOffset", type: "number", description: "Sets the gap from the trigger. Default: 4." },
+]} />
+
+Root, Trigger, Positioner, Popup, Item, and the remaining parts preserve Base UI attributes, refs, state, and `render` support. ItemIndicator is optional. It defaults to the same SVG Check icon as Combobox. The shared theme controls indicator size, stroke and color; pass children to use a custom icon. List and scroll arrows are optional and useful for long lists. Select owns option selection; the caller owns labels, helper text, availability messages, and selected-value summaries.
+
+See the [Base UI Select API](https://base-ui.com/react/components/select#api-reference) for inherited props and event details.
