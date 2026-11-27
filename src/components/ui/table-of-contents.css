@@ -64,6 +64,19 @@
 .ui-table-of-contents__panel .ui-tree-view__row.is-active::before { content: ""; position: absolute; inset-inline-start: 0; inset-block: 0; width: 1px; pointer-events: none; }
 .ui-table-of-contents__panel .ui-tree-view > .ui-tree-view__list::before { background: var(--border); }
 .ui-table-of-contents__panel .ui-tree-view__row.is-active::before { background: var(--foreground); }
+/* Inset the hover paint independently of the link and reading rail. */
+.ui-table-of-contents__panel .ui-tree-view--outline { --ui-tree-view-hover: transparent; }
+.ui-table-of-contents__panel .ui-tree-view__content { position: relative; isolation: isolate; }
+.ui-table-of-contents__panel .ui-tree-view__row:not(.is-disabled) .ui-tree-view__content:hover::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--space-1) 0;
+  border-radius: inherit;
+  background: var(--quiet-hover);
+  pointer-events: none;
+  z-index: -1;
+}
 /* Row padding ends 8px inside the panel; pull the marker to the close button's edge. */
 .ui-table-of-contents__panel .ui-tree-view__trailing { margin-inline-end: calc(-1 * var(--ui-tree-view-padding)); }
 

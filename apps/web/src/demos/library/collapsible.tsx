@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Check } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Collapsible } from "@/components/ui/collapsible";
+import "./collapsible-demo.css";
 
 const RECOVERY_KEYS = ["demo-violet-orbit", "demo-silver-maple", "demo-copper-field"];
 
@@ -42,12 +43,20 @@ export function InlineDemo() {
 }
 
 export function HeadingDemo() {
-  return <section aria-labelledby="context-heading">
-    <h2 id="context-heading" style={{fontSize:24, fontWeight:400, margin:'0 0 16px'}}>Project context</h2>
+  const id = useId();
+  return <section aria-labelledby={`${id}-context`}>
+    <h2 id={`${id}-context`} style={{fontSize:24, fontWeight:400, margin:'0 0 16px'}}>Project context</h2>
     <Collapsible.Root variant="plain">
-      <h3 style={{fontSize:20, fontWeight:400, margin:0}}><Collapsible.Trigger className="ui-disclosure" style={{display:'inline-flex', alignItems:'center', gap:8, font:'inherit'}} indicator={<Collapsible.Indicator />}>Supporting sources</Collapsible.Trigger></h3>
-      <p style={{color:'var(--muted-foreground)', margin:'8px 0 16px'}}>Optional references to help the team explore the project.</p>
-      <Collapsible.Panel><ul style={{margin:0, paddingInlineStart:20}}><li>Research notes</li><li>Product decisions</li><li>Technical references</li></ul></Collapsible.Panel>
+      <h3 className="collapsible-heading-demo">
+        <Collapsible.Trigger className="ui-disclosure collapsible-heading-trigger">
+          <span>Supporting sources</span>
+          <Collapsible.Indicator />
+        </Collapsible.Trigger>
+      </h3>
+      <Collapsible.Panel>
+        <p className="collapsible-heading-description">Optional references to help the team explore the project.</p>
+        <ul style={{margin:0, paddingInlineStart:20}}><li>Research notes</li><li>Product decisions</li><li>Technical references</li></ul>
+      </Collapsible.Panel>
     </Collapsible.Root>
   </section>;
 }

@@ -3444,12 +3444,12 @@
           },
           {
             "id": "preview-2",
-            "specimen": "apps/web/src/demos/library/drawer-filters.tsx",
+            "specimen": "apps/web/src/demos/library/drawer.tsx",
             "mode": "source-map"
           },
           {
             "id": "preview-3",
-            "specimen": "apps/web/src/demos/library/drawer-variants.tsx",
+            "specimen": "apps/web/src/demos/library/drawer-filters.tsx",
             "mode": "source-map"
           },
           {
@@ -3514,7 +3514,7 @@
           },
           {
             "id": "preview-16",
-            "specimen": "apps/web/src/demos/library/drawer.tsx",
+            "specimen": "apps/web/src/demos/library/drawer-variants.tsx",
             "mode": "source-map"
           },
           {
@@ -7250,6 +7250,21 @@
           },
           {
             "id": "preview-5",
+            "specimen": "apps/web/src/demos/ui/skeleton.tsx",
+            "mode": "source-map"
+          },
+          {
+            "id": "preview-6",
+            "specimen": "apps/web/src/demos/ui/skeleton.tsx",
+            "mode": "source-map"
+          },
+          {
+            "id": "preview-7",
+            "specimen": "apps/web/src/demos/ui/skeleton.tsx",
+            "mode": "source-map"
+          },
+          {
+            "id": "preview-8",
             "specimen": "apps/web/src/demos/ui/skeleton.tsx",
             "mode": "source-map"
           }

@@ -1,3 +1,4 @@
+import { componentPath } from "../lib/catalog-paths";
 import { useRef, useState, type CSSProperties } from "react";
 import { SiteLink as Link } from "./SiteLink";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -20,14 +21,14 @@ const categories = [
   { id: "all", label: "All" },
   ...COMPONENT_SECTIONS.map(({ id, heading }) => ({ id, label: heading })),
 ];
-const featured = ["accordion", "button", "input", "postcard", "activity"];
 const entries = COMPONENT_SECTIONS.flatMap((section) => section.entries);
 function categoryFor(slug: string) {
   return COMPONENT_SECTIONS.find(section => section.entries.some(entry => entry.slug === slug))?.id;
 }
-function ComponentTile({ entry }: { entry: ComponentEntry }) {
+export function ComponentTile({ entry, forceState }: { entry: ComponentEntry; forceState?: "skeleton" | "displayed" }) {
   const stage = useRef<HTMLDivElement>(null);
-  const visible = usePreviewVisible(stage);
+  const observed = usePreviewVisible(stage);
+  const visible = forceState ? forceState === "displayed" : observed;
   const demo = demos[entry.slug];
   const Specimen = demo?.Tile ?? demo?.Thumbnail ?? demo?.Component;
   return (
@@ -41,8 +42,7 @@ function ComponentTile({ entry }: { entry: ComponentEntry }) {
     >
       <LayerCard.Secondary>
         <Link
-          to="/components/$slug"
-          params={{ slug: entry.slug }}
+          to={componentPath(entry.slug)}
           className="website-tile-link"
         >
           <span>{entry.label}</span>
@@ -60,13 +60,7 @@ function ComponentTile({ entry }: { entry: ComponentEntry }) {
 export function WebsiteHome() {
   const [category, setCategory] = useState("all");
   const ordered = [...entries]
-    .sort((a, b) => {
-      const ai = featured.indexOf(a.slug),
-        bi = featured.indexOf(b.slug);
-      return ai >= 0 || bi >= 0
-        ? (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi)
-        : a.label.localeCompare(b.label);
-    })
+    .sort((a, b) => a.label.localeCompare(b.label))
     .filter(
       (entry) => category === "all" || categoryFor(entry.slug) === category,
     );

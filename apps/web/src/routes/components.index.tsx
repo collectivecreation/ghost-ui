@@ -1,8 +1,8 @@
-import {createFileRoute} from "@tanstack/react-router";
-import {pageMetadata} from "../brand/seo";
-import {ComponentsIndex} from "../website/ComponentsIndex";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { canonicalCatalogHref } from "../lib/catalog-paths";
 
 export const Route = createFileRoute("/components/")({
-  head: () => pageMetadata("/components", "Components · Ghost UI", "Find AI and UI components by name and purpose."),
-  component: ComponentsIndex,
+  beforeLoad: ({location}) => {
+    throw redirect({ href: canonicalCatalogHref("/components" + location.searchStr + (location.hash ? `#${location.hash}` : "")), statusCode: 301 });
+  },
 });

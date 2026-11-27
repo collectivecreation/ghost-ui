@@ -1,9 +1,56 @@
 // Lightweight, per-thumbnail silhouettes. Coordinates use each component's artboard.
-export type SkeletonPart = readonly [x: number, y: number, width: number, height: number, radius?: number];
+export type LegacyTuple = readonly [x: number, y: number, width: number, height: number, radius?: number];
+
+type Bounds = { x: number; y: number; w: number; h: number };
+
+export type GridPart = Bounds & {
+  kind: "grid";
+  rows: number;
+  columns: number;
+  cell?: "line" | "square" | "circle" | "pill";
+  header?: boolean;
+  frame?: boolean;
+};
+export type TipPart = Bounds & {
+  kind: "tip";
+  shape: "tooltip" | "popover" | "badge";
+  placement: "top" | "bottom" | "left" | "right";
+};
+export type BarsPart = Bounds & {
+  kind: "bars";
+  shape: "row" | "circle";
+  count?: number;
+  heights?: readonly number[];
+};
+export type LinePart = Bounds & {
+  kind: "line";
+  arrow?: "start" | "end";
+};
+export type SquarePart = Bounds & {
+  kind: "square";
+  size: number;
+};
+export type SemanticPart = GridPart | TipPart | BarsPart | LinePart | SquarePart;
+export type SkeletonPart = LegacyTuple | SemanticPart;
 export type ThumbnailDefinition = { width: number; height: number; parts: readonly SkeletonPart[] };
+
+// Semantic parts stay iterable as [x, y, w, h] so geometry checks share one shape with legacy tuples.
+const located = <const T extends Bounds>(part: T): T =>
+  Object.assign(part, { *[Symbol.iterator]() { yield part.x; yield part.y; yield part.w; yield part.h; } });
 
 const bar = (x: number, y: number, width: number, height = 6, radius = 3): SkeletonPart => [x, y, width, height, radius];
 const circle = (x: number, y: number, size: number): SkeletonPart => [x, y, size, size, size / 2];
+
+export const grid = (x: number, y: number, w: number, h: number, rows: number, columns: number, options: Partial<Pick<GridPart, "cell" | "header" | "frame">> = {}): GridPart =>
+  located({ kind: "grid", x, y, w, h, rows, columns, ...options });
+export const tip = (x: number, y: number, w: number, h: number, shape: TipPart["shape"], placement: TipPart["placement"]): TipPart =>
+  located({ kind: "tip", x, y, w, h, shape, placement });
+export const bars = (x: number, y: number, w: number, h: number, shape: BarsPart["shape"], heights: readonly number[], count = heights.length): BarsPart =>
+  located({ kind: "bars", x, y, w, h, shape, heights, count });
+export const line = (x: number, y: number, w: number, h: number, arrow: "start" | "end" = "end"): LinePart =>
+  located({ kind: "line", x, y, w, h, arrow });
+export const square = (x: number, y: number, size: number): SquarePart =>
+  located({ kind: "square", x, y, w: size, h: size, size });
 
 export const thumbnailSkeletons: Record<string, ThumbnailDefinition> = {
   'node-card': {width:272, height:144, parts:[[0,0,272,144,8],bar(16,16,128,8),bar(16,34,210,6),circle(16,58,28),circle(50,58,28),bar(90,68,160,6),bar(16,116,120,6),[170,104,86,28,5]]},
@@ -12,7 +59,7 @@ export const thumbnailSkeletons: Record<string, ThumbnailDefinition> = {
   'fill-in-the-blank': { width: 272, height: 84, parts: [bar(0, 4, 246, 7), bar(0, 18, 98, 8), bar(106, 18, 66, 8), bar(180, 18, 82, 8), bar(0, 38, 58, 18, 7), bar(66, 38, 76, 18, 7), bar(150, 38, 62, 18, 7), bar(220, 38, 52, 18, 7), bar(0, 66, 230, 6)] },
   'ranking-field': { width: 272, height: 100, parts: [bar(0, 0, 118, 7), bar(0, 16, 272, 36, 6), bar(12, 28, 18, 12, 3), bar(42, 31, 116), bar(0, 58, 272, 36, 6), bar(12, 70, 18, 12, 3), bar(42, 73, 92)] },
   signature: { width: 272, height: 132, parts: [bar(0, 0, 72, 7), [0, 14, 272, 108, 6], bar(22, 49, 102, 4, 2), bar(22, 70, 190, 4, 2), bar(22, 92, 90, 4, 2)] },
-  'choice-matrix': { width: 272, height: 114, parts: [bar(0, 0, 112, 7), bar(105, 14, 38), bar(171, 14, 44), bar(230, 14, 36), bar(0, 29, 94, 22), [98, 29, 58, 22, 4], [160, 29, 58, 22, 4], [222, 29, 50, 22, 4], bar(0, 55, 94, 22), [98, 55, 58, 22, 4], [160, 55, 58, 22, 4], [222, 55, 50, 22, 4], bar(0, 83, 60), bar(105, 83, 38), bar(171, 83, 44)] },
+  'choice-matrix': { width: 272, height: 114, parts: [bar(0, 0, 112, 7), grid(0, 14, 272, 75, 4, 4, {cell:"pill", header:true})] },
   rating: { width: 272, height: 58, parts: [bar(0, 0, 106, 7), ...[0, 30, 60, 90, 120].map(x => circle(x, 23, 20))] },
   chat: { width: 272, height: 200, parts: [circle(0, 2, 22), bar(31, 5, 116, 30, 8), bar(39, 12, 74, 5), circle(0, 48, 22), bar(31, 50, 158, 34, 8), bar(39, 58, 108, 5), bar(39, 68, 82, 5), [0, 105, 272, 58, 8], bar(12, 118, 194, 6), bar(12, 132, 128, 6), [0, 171, 272, 28, 7], bar(12, 182, 188, 6)] },
   markdown: { width: 280, height: 94, parts: [bar(0, 0, 174, 9), bar(0, 21, 268, 6), bar(0, 34, 244, 6), bar(0, 57, 270, 6), bar(0, 70, 232, 6), bar(0, 83, 148, 6)] },
@@ -33,7 +80,7 @@ export const thumbnailSkeletons: Record<string, ThumbnailDefinition> = {
   'alert-dialog': { width: 112, height: 32, parts: [[0, 0, 112, 32, 5]] },
   autocomplete: { width: 272, height: 56, parts: [bar(0, 0, 84, 7), [0, 20, 272, 36, 5], bar(12, 34, 150)] },
   avatar: { width: 272, height: 124, parts: [...[28, 104, 180].map(x => circle(x, 4, 36)), ...[22, 98, 174].map(x => bar(x, 46, 48, 5)), ...[66, 142].map(x => circle(x, 72, 36)), ...[60, 136].map(x => bar(x, 114, 48, 5))] },
-  badge: { width: 272, height: 66, parts: [[0, 0, 108, 22, 11], [118, 0, 78, 22, 11], [0, 32, 226, 28, 14], circle(10, 39, 12), bar(30, 43, 154, 6)] },
+  badge: { width: 272, height: 66, parts: [[0, 0, 108, 22, 11], [118, 0, 78, 22, 11], tip(0, 32, 226, 28, "badge", "right"), circle(10, 39, 12), bar(30, 43, 154, 6)] },
   'button-group': { width: 272, height: 42, parts: [[0, 4, 132, 34, 5], [132, 4, 132, 34, 5], circle(12, 13, 14), circle(144, 13, 14), bar(36, 17, 72, 7), bar(168, 17, 54, 7)] },
   checkbox: { width: 272, height: 38, parts: [[0, 6, 18, 18, 4], bar(28, 11, 156, 7)] },
   'checkbox-group': { width: 260, height: 132, parts: [bar(0, 0, 64, 7), ...[20, 48, 76, 104].flatMap(y => [[0, y, 18, 18, 4] as SkeletonPart, bar(28, y + 5, 100 + (y % 3) * 14, 7)])] },
@@ -52,15 +99,15 @@ export const thumbnailSkeletons: Record<string, ThumbnailDefinition> = {
   menubar: { width: 272, height: 34, parts: [[0, 0, 272, 34, 5], ...[14, 78, 142, 206].map(x => bar(x, 13, 42, 7))] },
   meter: { width: 260, height: 72, parts: [bar(0, 0, 118, 7), bar(0, 15, 76, 6), [0, 31, 260, 12, 6], [0, 31, 92, 12, 6], bar(0, 53, 120, 6)] },
   'navigation-menu': { width: 272, height: 34, parts: [...[12, 94, 176].map(x => bar(x, 13, 58, 7)), bar(244, 13, 20, 7)] },
-  'number-field': { width: 272, height: 66, parts: [bar(0, 0, 82, 7), [0, 17, 272, 40, 5], bar(12, 33, 142, 7), [222, 17, 24, 40, 4], [248, 17, 24, 40, 4]] },
-  'otp-field': { width: 272, height: 60, parts: [bar(0, 0, 68, 7), ...[0, 36, 72, 108, 144, 180].map(x => [x, 17, 28, 38, 5] as SkeletonPart)] },
-  popover: { width: 176, height: 32, parts: [[0, 0, 176, 32, 5]] },
+  'number-field': { width: 272, height: 66, parts: [bar(0, 0, 82, 7), [0, 17, 184, 40, 5], bar(12, 33, 142, 7), square(192, 17, 40), square(232, 17, 40)] },
+  'otp-field': { width: 272, height: 60, parts: [bar(0, 0, 68, 7), ...[0, 40, 80, 120, 160, 200].map(x => square(x, 17, 38))] },
+  popover: { width: 176, height: 32, parts: [tip(0, 0, 176, 32, "popover", "bottom")] },
   'preview-card': { width: 272, height: 42, parts: [bar(0, 2, 246, 6), bar(76, 18, 108, 7), bar(0, 34, 178, 6)] },
   progress: { width: 272, height: 116, parts: [[0, 0, 272, 116, 8], circle(14, 14, 28), bar(52, 17, 126, 7), bar(52, 31, 88, 6), [14, 55, 244, 9, 5], [14, 55, 152, 9, 5], circle(14, 82, 14), bar(38, 86, 166, 6)] },
   'radio-group': { width: 260, height: 132, parts: [bar(0, 0, 76, 7), ...[20, 48, 76, 104].flatMap(y => [[0, y, 18, 18, 9] as SkeletonPart, bar(28, y + 5, 102 + (y % 3) * 14, 7)])] },
   'scroll-area': { width: 272, height: 144, parts: [[0, 0, 272, 144, 5], ...[14, 35, 56, 77, 98, 119].map((y, i) => bar(14, y, 190 + (i % 2) * 36, 6)), [262, 12, 4, 118, 2]] },
   select: { width: 112, height: 42, parts: [bar(0, 0, 54, 7), circle(66, 0, 14), bar(0, 26, 112, 6)] },
-  separator: { width: 272, height: 66, parts: [bar(0, 0, 48, 7), bar(0, 22, 102, 8), [112, 18, 1, 20, 1], bar(128, 22, 92, 8), [0, 48, 272, 1, 0]] },
+  separator: { width: 180, height: 36, parts: [bar(0, 0, 64, 8), [0, 17, 180, 1, 0], bar(0, 28, 82, 8)] },
   'shared-background': { width: 144, height: 148, parts: [[0, 0, 144, 148, 7], ...[10, 43, 76, 109].map(y => [6, y, 132, 28, 5] as SkeletonPart), ...[17, 50, 83, 116].map((y, i) => bar(18, y, [76, 94, 68, 88][i], 7))] },
   slider: { width: 272, height: 62, parts: [bar(0, 0, 96, 7), [0, 27, 272, 6, 3], [46, 22, 16, 16, 8], [188, 22, 16, 16, 8], bar(0, 49, 28, 5), bar(236, 49, 36, 5)] },
   switch: { width: 300, height: 108, parts: [bar(0, 19, 112, 7), [236, 8, 48, 28, 14], circle(254, 14, 16), bar(0, 71, 124, 7), [236, 60, 48, 28, 14], circle(254, 66, 16)] },
@@ -68,11 +115,11 @@ export const thumbnailSkeletons: Record<string, ThumbnailDefinition> = {
   toggle: { width: 272, height: 48, parts: [[0, 0, 82, 34, 5], circle(12, 10, 14), bar(34, 13, 36, 7)] },
   'toggle-group': { width: 272, height: 42, parts: [[0, 0, 46, 34, 5], [46, 0, 46, 34, 0], [92, 0, 46, 34, 0], [138, 0, 46, 34, 5], ...[16, 62, 108, 154].map(x => bar(x, 13, 16, 8))] },
   toolbar: { width: 272, height: 54, parts: [[0, 4, 210, 42, 7], ...[10, 46, 82, 118, 154].map(x => [x, 13, 30, 24, 5] as SkeletonPart), ...[18, 54, 90, 126, 162].map(x => bar(x, 21, 14, 7))] },
-  tooltip: { width: 272, height: 68, parts: [[84, 0, 104, 30, 6], [128, 29, 16, 8, 2], [116, 46, 40, 20, 5]] },
+  tooltip: { width: 272, height: 68, parts: [tip(84, 0, 104, 38, "tooltip", "bottom"), [116, 46, 40, 20, 5]] },
   tool: { width: 280, height: 110, parts: [[0, 0, 280, 110, 8], circle(14, 14, 22), bar(46, 16, 108, 7), bar(46, 30, 176, 5), [14, 57, 252, 38, 5], bar(24, 73, 132, 6)] },
   'node-canvas': { width: 272, height: 168, parts: [[0, 0, 272, 168, 6], [18, 30, 92, 44, 7], [162, 92, 92, 44, 7], circle(101, 46, 10), circle(157, 108, 10), [108, 50, 58, 2, 1], [108, 112, 58, 2, 1], [162, 50, 2, 58, 1]] },
   'node-port': { width: 272, height: 124, parts: [[24, 28, 98, 62, 7], [150, 28, 98, 62, 7], circle(18, 52, 14), circle(114, 52, 14), circle(144, 52, 14), circle(240, 52, 14), [122, 58, 28, 2, 1]] },
-  'node-path': { width: 272, height: 128, parts: [circle(16, 50, 18), circle(238, 50, 18), [34, 58, 50, 2, 1], [82, 28, 2, 32, 1], [82, 28, 104, 2, 1], [184, 28, 2, 32, 1], [186, 58, 52, 2, 1], circle(128, 20, 16)] },
+  'node-path': { width: 272, height: 128, parts: [circle(16, 50, 18), circle(238, 50, 18), line(34, 58, 50, 2, "end"), [82, 28, 2, 32, 1], [82, 28, 104, 2, 1], [184, 28, 2, 32, 1], [186, 58, 52, 2, 1], circle(128, 20, 16)] },
   diagram: { width: 272, height: 160, parts: [[88, 0, 96, 30, 6], [14, 66, 96, 30, 6], [162, 66, 96, 30, 6], [50, 126, 76, 28, 6], [146, 126, 76, 28, 6], [135, 30, 2, 22, 1], [62, 52, 2, 14, 1], [210, 52, 2, 14, 1], [62, 96, 2, 16, 1], [210, 96, 2, 16, 1]] },
   'time-input': { width: 272, height: 68, parts: [bar(0, 0, 70, 7), [0, 17, 272, 42, 5], bar(13, 34, 42, 10), bar(68, 37, 12, 6), bar(94, 34, 42, 10), bar(155, 37, 24, 6)] },
   'time-picker': { width: 168, height: 244, parts: [[0, 0, 80, 20, 4], [88, 0, 80, 20, 4], ...[0, 1, 2, 3, 4].flatMap(row => [bar(8, 24 + row * 44, 64, 7), bar(96, 24 + row * 44, 64, 7)]), [0, 112, 168, 44, 5]] },
@@ -83,25 +130,25 @@ export const thumbnailSkeletons: Record<string, ThumbnailDefinition> = {
   label: { width: 280, height: 70, parts: [bar(0, 0, 94, 7), [0, 18, 280, 42, 5]] },
   'aspect-ratio': { width: 280, height: 166, parts: [[0, 0, 280, 158, 8], [12, 12, 256, 134, 5]] },
   item: { width: 272, height: 82, parts: [[0, 0, 272, 82, 7], circle(14, 17, 46), bar(74, 18, 126, 7), bar(74, 34, 174, 6), bar(74, 49, 116, 6)] },
-  'audio-player': { width: 272, height: 78, parts: [[0, 0, 272, 78, 7], circle(14, 18, 40), bar(68, 16, 106, 7), bar(68, 31, 168, 5), [68, 49, 190, 5, 3], [68, 49, 94, 5, 3], bar(14, 63, 8, 4), bar(248, 63, 10, 4)] },
-  'audio-recorder': { width: 272, height: 78, parts: [[0, 0, 272, 78, 7], circle(14, 17, 42), bar(68, 18, 112, 7), bar(68, 34, 82, 5), ...[0, 12, 23, 34, 46, 58, 70, 82, 94, 106, 118].map((x, i) => [68 + x, 39 - [0, 8, 15, 5, 18, 9, 22, 12, 18, 7, 0][i] / 2, 4, Math.max(3, [0, 8, 15, 5, 18, 9, 22, 12, 18, 7, 0][i]), 2] as SkeletonPart)] },
-  'voice-indicator': { width: 180, height: 180, parts: [...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map(i => [20 + i * 8, 88 - Math.abs(8 - i) * 6, 4, Math.abs(8 - i) * 12 + 8, 2] as SkeletonPart)] },
+  'audio-player': { width: 272, height: 78, parts: [[0, 0, 272, 78, 7], circle(14, 18, 40), bar(68, 16, 106, 7), bar(68, 31, 168, 5), bars(68, 45, 190, 12, "row", [40, 70, 50, 90, 60, 80, 45, 65, 55, 75]), bar(14, 63, 8, 4), bar(248, 63, 10, 4)] },
+  'audio-recorder': { width: 272, height: 78, parts: [[0, 0, 272, 78, 7], circle(14, 17, 42), bar(68, 18, 112, 7), bar(68, 34, 82, 5), bars(68, 37, 190, 16, "row", [20, 45, 65, 35, 80, 50, 95, 60, 80, 40, 20])] },
+  'voice-indicator': { width: 180, height: 180, parts: [bars(20, 20, 140, 140, "circle", [26, 22, 18, 15, 13, 10, 8, 6, 5, 6, 8, 10, 13, 15, 18, 22, 26], 17)] },
   transcript: { width: 272, height: 148, parts: [bar(0, 0, 74, 7), ...[20, 48, 76, 104].map(y => [0, y, 30, 20, 5] as SkeletonPart), ...[21, 49, 77, 105].flatMap((y, i) => [bar(42, y, [202, 172, 216, 152][i], 6), bar(42, y + 11, [168, 204, 142, 184][i], 5)])] },
   card: { width: 272, height: 142, parts: [[0, 0, 272, 142, 8], [0, 0, 272, 46, 8], circle(14, 12, 22), bar(46, 19, 106, 7), bar(16, 63, 202, 6), bar(16, 78, 236, 6), bar(16, 93, 178, 6), [16, 116, 68, 14, 4]] },
   chart: { width: 272, height: 184, parts: [[0, 0, 272, 184, 7], bar(14, 12, 98, 7), [32, 42, 1, 118, 0], [32, 160, 220, 1, 0], [48, 126, 28, 34, 3], [88, 94, 28, 66, 3], [128, 112, 28, 48, 3], [168, 62, 28, 98, 3], [208, 78, 28, 82, 3], [48, 60, 28, 66, 3], [88, 76, 28, 18, 3], [128, 72, 28, 40, 3], [168, 42, 28, 20, 3], [208, 52, 28, 26, 3]] },
   kbd: { width: 272, height: 44, parts: [[0, 5, 42, 34, 5], [48, 5, 42, 34, 5], [96, 5, 42, 34, 5], [144, 5, 42, 34, 5], [192, 5, 42, 34, 5], [240, 5, 32, 34, 5]] },
-  'data-grid': { width: 272, height: 152, parts: [[0, 0, 272, 152, 6], [0, 0, 272, 28, 6], ...[28, 52, 76, 100, 124].map(y => [0, y, 272, 1, 0] as SkeletonPart), ...[0, 86, 168, 220].map(x => [x, 0, 1, 152, 0] as SkeletonPart), ...[8, 94, 176, 228].flatMap(x => [bar(x, 10, 38, 6), bar(x, 37, 38, 6), bar(x, 61, 38, 6), bar(x, 85, 38, 6), bar(x, 109, 38, 6)])] },
-  'date-picker': { width: 286, height: 180, parts: [[0, 0, 286, 180, 7], bar(14, 12, 82, 7), circle(250, 9, 16), [16, 36, 254, 1, 0], ...[0, 1, 2, 3, 4, 5, 6].map(i => [18 + i * 36, 48, 20, 6, 3] as SkeletonPart), ...[0, 1, 2, 3, 4, 5].flatMap(row => [0, 1, 2, 3, 4, 5, 6].map(col => [16 + col * 36, 64 + row * 18, 24, 14, 4] as SkeletonPart))] },
+  'data-grid': { width: 272, height: 152, parts: [grid(0, 0, 272, 152, 6, 4, {frame:true, header:true})] },
+  'date-picker': { width: 286, height: 180, parts: [[0, 0, 286, 180, 7], bar(14, 12, 82, 7), circle(250, 9, 16), [16, 36, 254, 1, 0], grid(16, 46, 240, 122, 7, 7, {cell:"pill", header:true})] },
   'date-input': { width: 264, height: 62, parts: [bar(0, 0, 62, 7), [0, 17, 264, 38, 5], bar(12, 33, 132, 7), circle(236, 28, 16)] },
   pagination: { width: 272, height: 42, parts: [[0, 4, 34, 34, 5], ...[42, 82, 122, 162, 202].map((x, i) => [x, 4, 34, 34, i === 1 ? 5 : 4] as SkeletonPart), [238, 4, 34, 34, 5]] },
-  calendar: { width: 272, height: 188, parts: [[0, 0, 272, 188, 7], bar(14, 12, 98, 7), circle(238, 8, 16), [12, 35, 248, 1, 0], ...[0, 1, 2, 3, 4, 5, 6].map(i => [18 + i * 34, 46, 18, 5, 2] as SkeletonPart), ...[0, 1, 2, 3, 4, 5].flatMap(row => [0, 1, 2, 3, 4, 5, 6].map(col => [12 + col * 35, 61 + row * 19, 26, 15, 4] as SkeletonPart))] },
+  calendar: { width: 272, height: 188, parts: [[0, 0, 272, 188, 7], bar(14, 12, 98, 7), circle(238, 8, 16), [12, 35, 248, 1, 0], grid(12, 44, 236, 127, 7, 7, {cell:"pill", header:true})] },
   'table-of-contents': { width: 272, height: 152, parts: [bar(0, 0, 102, 7), ...[18, 42, 66, 90, 114, 138].map((y, i) => bar(i > 2 ? 18 : 0, y, [148, 190, 134, 180, 142, 166][i], 6))] },
   'tree-view': { width: 272, height: 160, parts: [bar(0, 0, 76, 7), ...[22, 48, 74, 100, 126].map((y, i) => [i > 2 ? 28 : 8, y, 16, 16, 3] as SkeletonPart), ...[22, 48, 74, 100, 126].map((y, i) => bar(i > 2 ? 52 : 32, y + 5, [146, 118, 176, 132, 160][i], 6)), [30, 78, 1, 26, 0]] },
   snippet: { width: 272, height: 132, parts: [[0, 0, 272, 132, 7], [0, 0, 272, 28, 7], bar(12, 11, 64, 6), circle(244, 7, 14), ...[42, 62, 82, 102, 118].map((y, i) => bar(14 + (i % 2) * 18, y, [182, 204, 158, 224, 116][i], 6))] },
   banner: { width: 272, height: 86, parts: [[0, 0, 272, 86, 8], circle(16, 16, 20), bar(48, 17, 162, 7), bar(48, 34, 194, 6), bar(48, 48, 142, 6)] },
   'emoji-icon-picker': { width: 80, height: 32, parts: [[0, 0, 32, 32, 6], [48, 0, 32, 32, 6]] },
   breadcrumb: { width: 272, height: 34, parts: [bar(0, 13, 62, 7), bar(74, 13, 8, 7), bar(94, 13, 78, 7), bar(184, 13, 8, 7), bar(204, 13, 64, 7)] },
-  stepper: { width: 272, height: 78, parts: [circle(18, 0, 24), circle(124, 0, 24), circle(230, 0, 24), [42, 11, 82, 2, 1], [148, 11, 82, 2, 1], bar(0, 38, 62, 6), bar(106, 38, 62, 6), bar(212, 38, 60, 6), bar(12, 53, 40, 5), bar(118, 53, 40, 5), bar(224, 53, 40, 5)] },
+  stepper: { width: 272, height: 78, parts: [circle(18, 0, 24), circle(124, 0, 24), circle(230, 0, 24), line(42, 11, 82, 2, "end"), [148, 11, 82, 2, 1], bar(0, 38, 62, 6), bar(106, 38, 62, 6), bar(212, 38, 60, 6), bar(12, 53, 40, 5), bar(118, 53, 40, 5), bar(224, 53, 40, 5)] },
   button: { width: 272, height: 164, parts: [[0, 0, 112, 32, 5], [124, 0, 32, 32, 5], [0, 44, 112, 32, 5], [124, 44, 32, 32, 5], [0, 88, 112, 32, 5], [124, 88, 32, 32, 5], [0, 132, 112, 32, 5], [124, 132, 32, 32, 5]] },
   tabs: { width: 272, height: 42, parts: [[0, 0, 64, 34, 6], [64, 0, 98, 34, 6], [162, 0, 104, 34, 6]] },
   postcard: { width: 272, height: 178, parts: [[0, 0, 272, 178, 7], [12, 12, 248, 154, 4]] },
@@ -111,7 +158,7 @@ export const thumbnailSkeletons: Record<string, ThumbnailDefinition> = {
   'tag-group': { width: 272, height: 70, parts: [[0, 0, 92, 28, 14], [98, 0, 104, 28, 14], [0, 36, 86, 28, 14], [92, 36, 74, 28, 14]] },
   'tag-item': { width: 272, height: 36, parts: [[0, 2, 104, 30, 15], bar(14, 14, 76, 6)] },
   'tag-input': { width: 272, height: 58, parts: [[0, 0, 272, 58, 6], [10, 12, 76, 24, 12], [92, 12, 84, 24, 12], bar(186, 21, 64, 6)] },
-  table: { width: 272, height: 152, parts: [[0, 0, 272, 152, 6], [0, 0, 272, 28, 6], ...[28, 52, 76, 100, 124].map(y => [0, y, 272, 1, 0] as SkeletonPart), ...[0, 92, 184].map(x => [x, 0, 1, 152, 0] as SkeletonPart), ...[8, 102, 194].flatMap(x => [bar(x, 10, 72, 6), bar(x, 37, 68, 6), bar(x, 61, 62, 6), bar(x, 85, 70, 6), bar(x, 109, 60, 6)])] },
+  table: { width: 272, height: 152, parts: [grid(0, 0, 272, 152, 6, 3, {frame:true, header:true})] },
   'empty-state': { width: 272, height: 154, parts: [circle(112, 0, 48), bar(82, 62, 108, 8), bar(46, 80, 180, 6), bar(64, 93, 144, 6), [96, 116, 80, 28, 6]] },
   link: { width: 272, height: 38, parts: [bar(0, 8, 54, 6), bar(60, 8, 130, 6), bar(194, 8, 66, 6)] },
   timeline: { width: 272, height: 172, parts: [bar(0, 0, 158, 8), [11, 30, 2, 128, 1], ...[34, 75, 116].flatMap((y, i) => [circle(3, y, 18), bar(32, y, [158, 142, 182][i], 7), bar(32, y + 15, [62, 70, 54][i], 5)])] },

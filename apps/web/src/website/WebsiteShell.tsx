@@ -1,7 +1,8 @@
+import { catalogOverviews, componentSlugFromPath, guidePath } from "../lib/catalog-paths";
 import {PreviewComponentContext} from "./LoadingState";
 import {createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref} from "react";
 import {useRouterState} from "@tanstack/react-router";
-import {ChevronsDown, ChevronsUp, Github, Menu, PanelLeft, Moon, Search, Sun, X} from "lucide-react";
+import {ChevronsDown, ChevronsUp, Github, PanelLeft, Moon, Search, Sun, X} from "lucide-react";
 import {Button, IconButton, buttonVariants} from "@/components/ui/button";
 import {Kbd} from "@/components/ui/kbd";
 import {Sidebar} from "@/components/ui/sidebar";
@@ -13,9 +14,8 @@ import {SiteCommand} from "../docs/SiteCommand";
 import {currentPageDirection, DocsSearch, scrollCurrentPage, type CurrentPageDirection} from "../docs/DocsSearch";
 import {GITHUB_REPOSITORY} from "../docs/source";
 import {ToastDemoProvider} from "../demos/library/toast-provider";
-import {COMPONENT_BY_SLUG, DOC_BY_SLUG} from "../inventory";
+import {DOCS} from "../inventory";
 import type {SidebarState} from "@/components/ui/sidebar";
-import type {WorkspaceLayout} from "./workspace-state";
 import "./website.css";
 import { TooltipHint } from "@/components/ui/tooltip";
 
@@ -38,23 +38,23 @@ const WebsiteContext = createContext({
   sidebarState: "hidden" as SidebarState,
   sidebarReturn: null as ReactNode,
   sidebarSearchVisible: true,
-  sidebarScrolled: false,
   mobile: false,
-  setWorkspaceLayout: (_layout: WorkspaceLayout) => {},
 });
 export function useWebsite() { return useContext(WebsiteContext); }
 
+const guidePaths = new Set([...DOCS.map(page => guidePath(page.slug)), ...catalogOverviews.map(page => page.path), ...brandPages.map(page => page.path)]);
 const documentMarkSlot = <span className="website-document-mark-slot" aria-hidden="true"/>;
 
 function SidebarToggle({label, visibleLabel = label, drawer = false}: {label?:string; visibleLabel?:string; drawer?:boolean}) {
-  const {openNavigation, navigationOpen} = useWebsite();
+  const {openNavigation, navigationOpen, sidebarOpen} = useWebsite();
+  const SidebarIcon = sidebarOpen ? X : PanelLeft;
   const title = label ? `Browse documentation, current ${label}` : "Toggle sidebar";
   const content = label ? <span className="website-component-label">{visibleLabel}</span> : undefined;
   return drawer
     ? <span className="website-drawer-control">{label
       ? <Button onClick={openNavigation} aria-expanded={navigationOpen} aria-haspopup="dialog" data-website-navigation-trigger="" className="website-navigation-toggle" variant="text" size="sm" leadingIcon={documentMarkSlot} aria-label={title}>{content}</Button>
-      : <IconButton onClick={openNavigation} aria-expanded={navigationOpen} aria-haspopup="dialog" data-website-navigation-trigger="" className="website-navigation-toggle" variant="ghost" size="icon-sm" icon={<span className="website-leading-slot"><Menu size={16}/></span>} aria-label="Open navigation"/>}</span>
-    : <span className="website-sidebar-control"><Sidebar.Trigger data-website-navigation-trigger="" className="website-navigation-toggle" variant={label ? "text" : "ghost"} leadingIcon={label ? <span className="website-leading-slot"><PanelLeft size={16}/></span> : undefined} aria-label={title}>{content}</Sidebar.Trigger></span>;
+      : <IconButton onClick={openNavigation} aria-expanded={navigationOpen} aria-haspopup="dialog" data-website-navigation-trigger="" className="website-navigation-toggle" variant="ghost" size="icon-sm" icon={<span className="website-leading-slot"><PanelLeft size={16}/></span>} aria-label="Open navigation"/>}</span>
+    : <span className="website-sidebar-control"><Sidebar.Trigger data-website-navigation-trigger="" className="website-navigation-toggle" variant={label ? "text" : "ghost"} shape={label ? "base" : "square"} leadingIcon={label ? <span className="website-leading-slot"><SidebarIcon size={16}/></span> : undefined} aria-label={title}>{content ?? <SidebarIcon size={16}/>}</Sidebar.Trigger></span>;
 }
 
 function SearchTrigger({inSidebar = false, compact = false, grouped = false, onClick}: {inSidebar?:boolean; compact?:boolean; grouped?:boolean; onClick?:React.MouseEventHandler<HTMLButtonElement>}) {
@@ -64,18 +64,18 @@ function SearchTrigger({inSidebar = false, compact = false, grouped = false, onC
   const activate: React.MouseEventHandler<HTMLButtonElement> = onClick ?? (event => openSearch(event.currentTarget));
   const triggerProps = {"aria-label":"Search documentation", "aria-haspopup":"dialog" as const, "aria-keyshortcuts":"Meta+K Control+K", onClick:activate};
   const icon = <span className="website-leading-slot"><Search size={16}/></span>;
-  const iconButton = <IconButton {...triggerProps} className={compact ? "website-sidebar-search-handoff" : "website-header-search"} variant={grouped ? "subtle" : "ghost"} size="icon-sm" icon={icon}/>;
+  const iconButton = <IconButton {...triggerProps} className={compact ? "website-sidebar-search-handoff" : undefined} variant={grouped ? "subtle" : "ghost"} size="icon-sm" icon={icon}/>;
   return compact || grouped
     ? compact ? <TooltipHint content="Search documentation">{iconButton}</TooltipHint> : iconButton
-    : <Button {...triggerProps} className={`website-search ${inSidebar ? "website-sidebar-search" : "website-header-search"}`} variant="subtle" size={inSidebar ? "base" : "sm"} leadingIcon={icon} trailingIcon={<Kbd variant="plain" aria-label={apple ? "Command K" : "Control K"}>{apple ? "⌘ K" : "Ctrl K"}</Kbd>}><span className="website-search-label">Search components</span></Button>;
+    : <Button {...triggerProps} className={`website-search ${inSidebar ? "website-sidebar-search" : "website-header-search"}`} variant={inSidebar ? "ghost" : "subtle"} size={inSidebar ? "base" : "sm"} leadingIcon={icon} trailingIcon={<Kbd variant="plain" size="sm" aria-label={apple ? "Command K" : "Control K"}>{apple ? "⌘ K" : "Ctrl K"}</Kbd>}><span className="website-search-label">{inSidebar ? "Search components" : "Search"}</span></Button>;
 }
 function GithubLink({compact = false}: {compact?:boolean}) {
   return <TooltipHint content="Star on GitHub"><GhostLink variant="plain" underline="none" className={`${buttonVariants({variant:"ghost",size:compact ? "icon-sm" : "sm"})} website-github`} href={GITHUB_REPOSITORY} target="_blank" rel="noreferrer" icon={false} aria-label="Star Ghost UI on GitHub"><Github size={16} aria-hidden="true"/>{!compact && <span>Star</span>}</GhostLink></TooltipHint>;
 }
-export function WebsiteHeader({children, compact = false, title, mobileTitle = title, alignArticle = false, obscureStart = false, docked = false, scrolled, readerActions, mobileSearchMenu, ref}: {
-  children?:ReactNode; compact?:boolean; title?:string; mobileTitle?:string; alignArticle?:boolean; obscureStart?:boolean; docked?:boolean; scrolled?:boolean; readerActions?:ReactNode; mobileSearchMenu?:(trigger:ReactNode)=>ReactNode; ref?:Ref<HTMLElement>;
+export function WebsiteHeader({children, compact = false, title, mobileTitle = title, alignArticle = false, obscureStart = false, docked = false, scrolled, navigationActions, paginationActions, previewActions, mobileSearchMenu, ref}: {
+  children?:ReactNode; compact?:boolean; title?:string; mobileTitle?:string; alignArticle?:boolean; obscureStart?:boolean; docked?:boolean; scrolled?:boolean; navigationActions?:ReactNode; paginationActions?:ReactNode; previewActions?:ReactNode; mobileSearchMenu?:(trigger:ReactNode)=>ReactNode; ref?:Ref<HTMLElement>;
 }) {
-  const {sidebarOpen, sidebarReturn, sidebarSearchVisible, sidebarScrolled, mobile} = useWebsite();
+  const {sidebarOpen, sidebarReturn, sidebarSearchVisible, mobile} = useWebsite();
   const [windowScrolled, setWindowScrolled] = useState(false);
   const tracksWindow = scrolled === undefined;
   useLayoutEffect(() => {
@@ -90,38 +90,50 @@ export function WebsiteHeader({children, compact = false, title, mobileTitle = t
     ? <>{documentMarkSlot}{!mobile && <Mascot className="website-desktop-document-mark" size={24} variant="filled" float/>}</>
     : undefined;
   const actionsRef = useRef<HTMLDivElement>(null);
+  const readerActionsRef = useRef<HTMLDivElement>(null);
+  const hasReaderActions = Boolean(navigationActions);
   const [actionsWidth, setActionsWidth] = useState(0);
+  const [readerActionsWidth, setReaderActionsWidth] = useState(0);
   useLayoutEffect(() => {
     const actions = actionsRef.current;
-    if (!actions) return;
-    const update = () => setActionsWidth(actions.getBoundingClientRect().width);
+    const readerActions = readerActionsRef.current;
+    if (!actions && !readerActions) return;
+    const update = () => {
+      if (actions) setActionsWidth(actions.getBoundingClientRect().width);
+      setReaderActionsWidth(readerActions?.getBoundingClientRect().width ?? 0);
+    };
     update();
     const observer = new ResizeObserver(update);
-    observer.observe(actions);
+    if (actions) observer.observe(actions);
+    if (readerActions) observer.observe(readerActions);
     return () => observer.disconnect();
-  }, [mobile, title]);
-  return <header ref={ref} data-document={Boolean(title) || undefined} data-docked={docked || undefined} data-scrolled={(scrolled ?? windowScrolled) || undefined} style={{"--website-header-actions-width":`${actionsWidth}px`} as CSSProperties} className={`website-header${compact ? " website-header--reader" : ""}${alignArticle ? " website-header--article" : ""}`}>
+  }, [mobile, title, hasReaderActions]);
+  return <header ref={ref} data-document={Boolean(title) || undefined} data-docked={docked || undefined} data-scrolled={(scrolled ?? windowScrolled) || undefined} style={{"--website-header-actions-width":`${actionsWidth}px`, "--website-reader-actions-width":`${readerActionsWidth}px`} as CSSProperties} className={`website-header${compact ? " website-header--reader" : ""}${alignArticle ? " website-header--article" : ""}`}>
     <div className="website-header-lane" inert={obscureStart && !sidebarOpen} aria-hidden={obscureStart && !sidebarOpen || undefined}>
-      <div className="website-navigation-lane" data-scrolled={sidebarScrolled || undefined}>
+      <div className="website-navigation-lane" data-scrolled={!sidebarSearchVisible || undefined}>
       {title && <Mascot className="website-document-mark" size={20} variant="filled" float={false}/>}
-      {!mobilePageTrigger && <div className="website-brand-slot"><BrandHomeLink className="website-brand" size={mobile ? 20 : 24} markOnly={compact && !sidebarOpen} mark={documentBrandMark}/></div>}
+      {!mobilePageTrigger && <div className="website-brand-slot"><BrandHomeLink className="website-brand" size={mobile ? 20 : 24} markOnly={sidebarOpen ? !sidebarSearchVisible : compact} mark={documentBrandMark}/></div>}
       <div className="website-navigation-control">
-        {mobilePageTrigger ? <SidebarToggle drawer label={title} visibleLabel={mobileTitle}/> : !mobile && <SidebarToggle label={compact && !sidebarOpen && !alignArticle ? title : undefined}/>}
-        {!mobile && sidebarOpen && !sidebarSearchVisible && <SearchTrigger compact/>}
         {!mobile && sidebarOpen && sidebarReturn}
+        {!mobile && sidebarOpen && !sidebarSearchVisible && <SearchTrigger compact/>}
+        {mobilePageTrigger ? <SidebarToggle drawer label={title} visibleLabel={mobileTitle}/> : !mobile && <SidebarToggle label={compact && !sidebarOpen && !alignArticle ? title : undefined}/>}
       </div>
       </div>
       <div className="website-reader-heading" inert={obscureStart} aria-hidden={obscureStart || undefined}>
         <div className="website-header-start">{!mobilePageTrigger && compact && (sidebarOpen || alignArticle) && <TooltipHint content={title}><span className="website-component-label">{title}</span></TooltipHint>}{children}</div>
-        {readerActions && <div className="website-reader-actions">{readerActions}</div>}
       </div>
     </div>
+    {navigationActions && <div ref={readerActionsRef} className="website-reader-actions">{navigationActions}</div>}
+    {previewActions}
     <div ref={actionsRef} className="website-header-actions">
       {!title && <div className="website-mobile-home-actions" hidden><GithubLink/><Separator orientation="vertical"/><ThemeButton/></div>}
-      {mobile && mobileSearchMenu ? mobileSearchMenu(<SearchTrigger grouped/>) : <SearchTrigger/>}
+      <span className="website-header-search-slot">{mobile && mobileSearchMenu ? mobileSearchMenu(<SearchTrigger grouped/>) : <SearchTrigger/>}</span>
+      {paginationActions && <Separator orientation="vertical" className="website-header-actions-divider"/>}
+      {paginationActions && <span className="website-pagination-actions">{paginationActions}</span>}
+      {paginationActions && <Separator orientation="vertical" className="website-header-actions-divider"/>}
       {title && sidebarOpen && <span className="website-mobile-search"><SearchTrigger compact/></span>}
-      <ThemeButton/>
       <GithubLink/>
+      <ThemeButton/>
       {!mobilePageTrigger && <SidebarToggle drawer/>}
     </div>
   </header>;
@@ -173,37 +185,20 @@ export function WebsiteShell({children}: {children: ReactNode}) {
   const sidebarRef = useRef<HTMLElement>(null);
   const [navigationScroller, setNavigationScroller] = useState<HTMLDivElement | null>(null);
   const [sidebarDirection, setSidebarDirection] = useState<CurrentPageDirection>(null);
-  const [sidebarScrolled, setSidebarScrolled] = useState(false);
 
 
   const updateNavigation = useCallback((scroller: HTMLElement) => {
     updateCurrentPage(scroller, setSidebarDirection);
   }, []);
   const [preferences, setPreferences] = useState<Partial<Record<"reading" | "showcase", "expanded" | "hidden">>>({});
-  const [workspace, setWorkspace] = useState<{path:string; layout:WorkspaceLayout}>();
   const searchReturnFocus = useRef<HTMLElement | null>(null);
-  const componentSlug = pathname.startsWith("/components/") ? pathname.slice(12) : "";
-  const componentPage = Boolean(COMPONENT_BY_SLUG[componentSlug]);
-  const guidePage = pathname.replace(/\/$/, "") === "/components" || (pathname.startsWith("/docs/") && Boolean(DOC_BY_SLUG[pathname.slice(6)])) || brandPages.some(page => page.path === pathname.replace(/\/$/, ""));
-  const layout = workspace?.path === pathname ? workspace.layout : "preview";
-  const mode = !componentPage || layout === "docs" ? "reading" : "showcase";
+  const componentPage = Boolean(componentSlugFromPath(pathname));
+  const cleanPath = pathname.replace(/\/$/, "");
+  const guidePage = guidePaths.has(cleanPath);
+  const mode = componentPage ? "showcase" : "reading";
   const desktopState = (preferences[mode] ?? (mode === "reading" ? "expanded" : "hidden")) === "expanded" ? "expanded" : "hidden";
   const sidebarState: SidebarState = mobile ? navigationOpen ? "expanded" : "hidden" : desktopState;
   const sidebarOpen = !mobile && sidebarState === "expanded";
-  useLayoutEffect(() => {
-    const scroller = mobile ? navigationScroller : sidebarRef.current?.querySelector<HTMLElement>(".ui-sidebar__core");
-    const search = scroller?.querySelector<HTMLElement>(".website-sidebar-search");
-    if (!(mobile ? navigationOpen : sidebarOpen) || !scroller || !search) {
-      setSidebarSearchVisible(true);
-      return;
-    }
-    const bounds = scroller.getBoundingClientRect();
-    const target = search.getBoundingClientRect();
-    setSidebarSearchVisible(target.bottom > bounds.top && target.top < bounds.bottom);
-    const observer = new IntersectionObserver(([entry]) => setSidebarSearchVisible(entry.isIntersecting && entry.intersectionRatio > 0), {root:scroller});
-    observer.observe(search);
-    return () => observer.disconnect();
-  }, [sidebarOpen, mobile, pathname, navigationOpen, navigationScroller]);
   useLayoutEffect(() => {
     const scrollers = [
       !mobile && sidebarOpen ? sidebarRef.current?.querySelector<HTMLElement>(".ui-sidebar__core") : null,
@@ -211,12 +206,18 @@ export function WebsiteShell({children}: {children: ReactNode}) {
     ].filter((scroller): scroller is HTMLElement => !!scroller);
     if (!scrollers.length) {
       setSidebarDirection(null);
-      setSidebarScrolled(false);
+      setSidebarSearchVisible(true);
       return;
     }
     const observers: ResizeObserver[] = [];
+    const scrollHandlers = new Map<HTMLElement, () => void>();
     const update = (scroller: HTMLElement) => {
-      setSidebarScrolled(scroller.scrollTop > 0);
+      const search = scroller.querySelector<HTMLElement>(".website-sidebar-search");
+      if (search) {
+        const bounds = scroller.getBoundingClientRect();
+        const target = search.getBoundingClientRect();
+        setSidebarSearchVisible(!bounds.height || !target.height || (target.bottom > bounds.top && target.top < bounds.bottom));
+      }
       if (scroller === navigationScroller) updateNavigation(scroller);
       else updateCurrentPage(scroller, setSidebarDirection);
     };
@@ -227,15 +228,18 @@ export function WebsiteShell({children}: {children: ReactNode}) {
       const navigation = scroller.querySelector<HTMLElement>('[aria-label="All documentation"]');
       if (navigation) observer.observe(navigation);
       observers.push(observer);
+      const onScroll = () => update(scroller);
+      scrollHandlers.set(scroller, onScroll);
+      scroller.addEventListener("scroll", onScroll, {passive:true});
     }
     const resize = () => scrollers.forEach(update);
     window.addEventListener("resize", resize);
     return () => {
       observers.forEach(observer => observer.disconnect());
+      scrollHandlers.forEach((onScroll, scroller) => scroller.removeEventListener("scroll", onScroll));
       window.removeEventListener("resize", resize);
     };
   }, [mobile, sidebarOpen, navigationOpen, pathname, navigationScroller, updateNavigation]);
-  const setWorkspaceLayout = useCallback((value:WorkspaceLayout) => setWorkspace(previous => previous?.path === pathname && previous.layout === value ? previous : {path:pathname, layout:value}), [pathname]);
   useEffect(() => {setNavigationOpen(false); setSearchOpen(false);}, [pathname]);
   useEffect(() => {if (!mobile) setNavigationOpen(false);}, [mobile]);
   useEffect(() => {
@@ -257,7 +261,7 @@ export function WebsiteShell({children}: {children: ReactNode}) {
   const sidebarReturn = (sidebarOpen || mobile && navigationOpen) && sidebarDirection
     ? <CurrentPageButton scroller={currentPageScroller} direction={sidebarDirection}/>
     : null;
-  return <WebsiteContext.Provider value={{openSearch, navigationOpen, openNavigation: () => setNavigationOpen(true), sidebarOpen, sidebarState, sidebarReturn, sidebarSearchVisible, sidebarScrolled, mobile, setWorkspaceLayout}}>
+  return <WebsiteContext.Provider value={{openSearch, navigationOpen, openNavigation: () => setNavigationOpen(true), sidebarOpen, sidebarState, sidebarReturn, sidebarSearchVisible, mobile}}>
     <Sidebar.Root className="site-v2" state={sidebarState} collapseTo="hidden" mobileBreakpoint={959} onStateChange={state => {
       if (mobile) setNavigationOpen(state === "expanded");
       else {
@@ -267,20 +271,15 @@ export function WebsiteShell({children}: {children: ReactNode}) {
       <GhostLink className="web-skip" href="#main" icon={false}>Skip to content</GhostLink>
       {!componentPage && !guidePage && <WebsiteHeader compact={pathname === "/" && !mobile && !sidebarOpen}/>}
       <Sidebar.Panel ref={sidebarRef} className={`website-sidebar${mobile ? " website-sidebar--mobile" : ""}`} aria-label="Documentation navigation">
-          {mobile && <Sidebar.Header className="website-sidebar-controls" data-scrolled={sidebarScrolled || undefined}>
-            <BrandHomeLink className="website-mobile-brand" size={24}/>
+          {mobile && <Sidebar.Header className="website-sidebar-controls" data-scrolled={!sidebarSearchVisible || undefined}>
+            <BrandHomeLink className="website-mobile-brand" size={24} markOnly={!sidebarSearchVisible}/>
             <div className="website-navigation-actions">
-              {!sidebarSearchVisible && <SearchTrigger compact onClick={event => {setNavigationOpen(false);openSearch(document.querySelector<HTMLButtonElement>('[data-website-navigation-trigger]') ?? event.currentTarget);}}/>}{sidebarReturn}
-              <ThemeButton inMenu/><GithubLink compact/>
-              <Sidebar.Trigger targetState="hidden" aria-label="Close navigation"><X size={16}/></Sidebar.Trigger>
+              {sidebarReturn}<ThemeButton inMenu/><GithubLink compact/>
+              {!sidebarSearchVisible && <SearchTrigger compact onClick={event => {setNavigationOpen(false);openSearch(document.querySelector<HTMLButtonElement>('[data-website-navigation-trigger]') ?? event.currentTarget);}}/>}
+              <Sidebar.Trigger targetState="hidden" className="website-navigation-toggle" shape="square" aria-label="Close navigation"><X size={16}/></Sidebar.Trigger>
             </div>
           </Sidebar.Header>}
-          <Sidebar.Core ref={mobile ? setNavigationScroller : undefined} tabIndex={-1} onScroll={event => {
-            const scroller = event.currentTarget;
-            setSidebarScrolled(scroller.scrollTop > 0);
-            if (mobile) updateNavigation(scroller);
-            else updateCurrentPage(scroller, setSidebarDirection);
-          }}>
+          <Sidebar.Core ref={mobile ? setNavigationScroller : undefined} tabIndex={-1}>
             <DocsSearch showHome={mobile} componentPreviews={!mobile} revealCurrent={mobile ? navigationOpen : sidebarOpen} search={<SearchTrigger inSidebar onClick={mobile ? event => {setNavigationOpen(false);openSearch(document.querySelector<HTMLButtonElement>('[data-website-navigation-trigger]') ?? event.currentTarget);} : undefined}/>} onNavigate={() => {if (mobile) setNavigationOpen(false);}}/>
           </Sidebar.Core>
       </Sidebar.Panel>
@@ -290,7 +289,7 @@ export function WebsiteShell({children}: {children: ReactNode}) {
     </Sidebar.Root>
     <SiteCommand open={searchOpen} onOpenChange={setSearchOpen} finalFocus={() => {
       const target = searchReturnFocus.current;
-      if (target?.isConnected && !target.closest("[hidden]")) return target;
+      if (target?.isConnected && !target.closest("[hidden]") && target.getClientRects().length) return target;
       return Array.from(document.querySelectorAll<HTMLElement>('[aria-label="Search documentation"], [data-website-navigation-trigger]')).find(node => !node.closest("[hidden]") && node.getClientRects().length > 0) ?? false;
     }}/>
 

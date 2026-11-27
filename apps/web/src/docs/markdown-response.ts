@@ -1,5 +1,7 @@
 import { COMPONENT_BY_SLUG, DOC_BY_SLUG } from "../inventory";
 import { getPublicMarkdown } from "./markdown";
+import { catalogMarkdown } from "../lib/catalog-overviews";
+import { componentPath, guidePath } from "../lib/catalog-paths";
 import { siteOrigin } from "../site";
 
 type MarkdownSource = {
@@ -14,6 +16,18 @@ export function createMarkdownResponse(collections: {
     const query = new URL(request.url).searchParams;
     const kind = query.get("kind");
     const slug = query.get("slug") ?? "";
+    const response = (body: string, path: string) => new Response(body, {
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "public, max-age=60",
+        "X-Robots-Tag": "noindex, follow",
+        "Link": `<${new URL(path, siteOrigin(new URL(request.url).origin)).href}>; rel="canonical"`,
+      },
+    });
+    if (kind === "catalog" && (slug === "components" || slug === "ai-elements")) {
+      return response(catalogMarkdown(slug), `/${slug}/overview`);
+    }
     if ((kind !== "components" && kind !== "docs") || !/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*$/.test(slug)) {
       return new Response("Not found", { status: 404 });
     }
@@ -28,15 +42,7 @@ export function createMarkdownResponse(collections: {
     }
     try {
       const body = await getPublicMarkdown(page);
-      return new Response(body, {
-        headers: {
-          "Content-Type": "text/markdown; charset=utf-8",
-          "X-Content-Type-Options": "nosniff",
-          "Cache-Control": "public, max-age=60",
-          "X-Robots-Tag": "noindex, follow",
-          "Link": `<${new URL(`/${kind}/${slug}`, siteOrigin(new URL(request.url).origin)).href}>; rel="canonical"`,
-        },
-      });
+      return response(body, kind === "components" ? componentPath(slug) : guidePath(slug));
     } catch {
       return new Response("Markdown is unavailable. Try again.", { status: 503 });
     }

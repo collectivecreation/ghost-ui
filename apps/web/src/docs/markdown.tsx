@@ -4,6 +4,7 @@ import type { MDXComponents } from "mdx/types";
 import type { ApiTableRow } from "./ApiTable";
 import { SITE_ORIGIN } from "../site";
 import { characters, type Character } from "../brand/model";
+import { canonicalCatalogHref } from "../lib/catalog-paths";
 
 type MarkdownPage = {
   data: {
@@ -122,7 +123,7 @@ async function renderMarkdownNode(node: ReactNode): Promise<string> {
   const content = await renderMarkdownNode(props.children);
   if (tag.match(/^h[1-6]$/)) return `${"#".repeat(Number(tag[1]))} ${content.trim()}\n\n`;
   if (tag === "p") return `${content.trim()}\n\n`;
-  if (tag === "a") return `[${content.trim()}](${String(props.href ?? "")})`;
+  if (tag === "a") return `[${content.trim()}](${canonicalCatalogHref(String(props.href ?? ""))})`;
   if (tag === "li") return `- ${content.trim()}\n`;
   if (tag === "ul" || tag === "ol") return `${content}\n`;
   if (tag === "br") return "\n";

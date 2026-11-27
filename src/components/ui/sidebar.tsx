@@ -208,24 +208,23 @@ function SidebarResizeLayout({children, state, setState, minWidth, maxWidth, sid
     collapsible
     collapsedSize={state === "expanded" && !mobile ? railWidth : 0}
     collapsedThreshold={0}
-    onResize={size => {
-      if (mobile) return;
-      if (size.inPixels >= expandedMin) lastExpandedWidth.current = clamp(size.inPixels);
-      const next = size.inPixels <= 0.5 ? "hidden" : size.inPixels < expandedMin ? "collapsed" : "expanded";
-      if (next !== state) {
-        setState(next);
-        setRevision(value => value + 1);
-      } else if (size.inPixels > railWidth + 0.5 && size.inPixels < expandedMin && state === "collapsed") {
-        setRevision(value => value + 1);
-      }
-    }}
   >{sidebar}</Resizable.Panel>;
   const contents = <Resizable.Panel className="ui-sidebar__resize-content" minSize={0}>{rest}</Resizable.Panel>;
   const probeStyle: React.CSSProperties = {position:"absolute", height:0, visibility:"hidden", pointerEvents:"none"};
   return <>
   <span ref={expandedProbe} aria-hidden="true" style={{...probeStyle, width:"var(--sidebar-width, 260px)"}}/>
   <span ref={railProbe} aria-hidden="true" style={{...probeStyle, width:"var(--sidebar-collapsed-width, 48px)"}}/>
-  <Resizable.Group className="ui-sidebar__resize-group" orientation="horizontal">
+  <Resizable.Group className="ui-sidebar__resize-group" orientation="horizontal" onLayoutChanged={(_layout, {isUserInteraction}) => {
+    // Trigger-driven resizes already have an authoritative Sidebar state.
+    if (mobile || !isUserInteraction || !panelRef.current) return;
+    const width = panelRef.current.getSize().inPixels;
+    if (width >= expandedMin) lastExpandedWidth.current = clamp(width);
+    const next = width <= 0.5 ? "hidden" : width < expandedMin ? "collapsed" : "expanded";
+    if (next !== state) setState(next);
+    if (next !== state || (state === "collapsed" && width > railWidth + 0.5 && width < expandedMin)) {
+      setRevision(value => value + 1);
+    }
+  }}>
     {side === "right" ? contents : resizedPanel}
     <Resizable.Handle className="ui-sidebar__resize-handle" grip aria-label="Resize sidebar" />
     {side === "right" ? resizedPanel : contents}

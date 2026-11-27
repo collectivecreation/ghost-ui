@@ -20,10 +20,12 @@ export interface CopyPageActionsProps {
   baseUIUrl?: string;
   title?: string;
   compact?: boolean;
+  shortLabel?: boolean;
   size?: "sm";
   disabled?: boolean;
   className?: string;
-  searchMenu?: { trigger: React.ReactNode; firstItem?: React.ReactNode };
+  searchMenu?: { trigger: React.ReactNode; firstItem?: React.ReactNode; ellipsis?: boolean };
+  galleryMenu?: { trigger: React.ReactNode; firstItem: React.ReactNode; menuTriggerRef?: React.Ref<HTMLButtonElement> };
   previous?: AdjacentPage;
   next?: AdjacentPage;
 }
@@ -44,7 +46,8 @@ function copyPageActionsAiUrl(base: string, pageUrl: string, title: string): str
   return url.toString();
 }
 
-export function CopyPageActions({ markdown, pageUrl, markdownUrl, githubUrl, baseUIUrl, title = "this page", compact = false, size, disabled = false, className, searchMenu, previous, next }: CopyPageActionsProps) {
+export function CopyPageActions({ markdown, pageUrl, markdownUrl, githubUrl, baseUIUrl, title = "this page", compact = false, shortLabel = false, size, disabled = false, className, searchMenu, galleryMenu, previous, next }: CopyPageActionsProps) {
+  const galleryGroupRef = React.useRef<HTMLDivElement>(null);
   const [status, setStatus] = React.useState<CopyPageActionsStatus>("idle");
   const [copiedKind, setCopiedKind] = React.useState<"page" | "link">("page");
   const generation = React.useRef(0);
@@ -107,22 +110,32 @@ export function CopyPageActions({ markdown, pageUrl, markdownUrl, githubUrl, bas
 
   const label = status === "loading" ? "Copying page" : status === "copied" ? "Copied" : status === "failed" ? "Copy failed. Try again." : "Copy page";
   const primaryLabel = compact ? label : status === "loading" ? "Copying page" : status === "copied" ? (copiedKind === "link" ? "Link copied" : "Page copied") : status === "failed" ? "Copy failed" : "Copy page";
+  const shortText = {idle: "Copy", loading: "Copying", copied: "Copied", failed: "Retry"}[status];
+  const buttonText = shortLabel ? shortText : primaryLabel;
+  const actionMenu = galleryMenu ?? searchMenu;
+  const copyButton = (
+    <TooltipHint content={compact ? label : undefined}>
+      <Button size={size} shape={compact ? "square" : "base"} data-icon-only={compact || undefined} type="button" variant="subtle"
+        leadingIcon={status === "copied" ? <Check/> : <Copy/>} aria-label={primaryLabel} aria-busy={status === "loading" || undefined}
+        disabled={!canCopy} onClick={() => void copyPageActionsValue(markdown)}>
+        {compact ? null : buttonText}
+      </Button>
+    </TooltipHint>
+  );
   const aiLinks = safePageUrl && !disabled ? [
     { label: "Open in ChatGPT", href: copyPageActionsAiUrl("https://chatgpt.com/", safePageUrl, title), icon: <ChatGPTMark /> },
     { label: "Open in Claude", href: copyPageActionsAiUrl("https://claude.ai/new", safePageUrl, title), icon: <ClaudeMark /> },
   ] : [];
 
   return (
-    <div className={["web-copy-page-actions", compact ? "web-copy-page-actions--compact" : undefined, className].filter(Boolean).join(" ")} data-status={status}>
-      <ButtonGroup aria-label={searchMenu ? "Search and document actions" : title ? `Page actions for ${title}` : "Page actions"}>
-        {searchMenu?.trigger ?? <TooltipHint content={compact ? label : undefined}><Button size={size} shape={compact ? "square" : "base"} data-icon-only={compact || undefined} type="button" variant="subtle" leadingIcon={status === "copied" ? <Check /> : <Copy />} aria-label={primaryLabel} aria-busy={status === "loading" || undefined} disabled={!canCopy} onClick={() => void copyPageActionsValue(markdown)}>
-          {compact ? null : primaryLabel}
-        </Button></TooltipHint>}
+    <div className={["web-copy-page-actions", compact ? "web-copy-page-actions--compact" : undefined, galleryMenu ? "web-copy-page-actions--gallery" : undefined, className].filter(Boolean).join(" ")} data-status={status}>
+      <ButtonGroup ref={galleryMenu ? galleryGroupRef : undefined} aria-label={galleryMenu ? "Gallery and document actions" : searchMenu ? "Search and document actions" : title ? `Page actions for ${title}` : "Page actions"}>
+        {actionMenu?.trigger ?? copyButton}
         <ButtonGroupSeparator />
-        <DropdownMenu.Root disabled={disabled && !searchMenu}>
-          <DropdownMenu.Trigger render={<IconButton type="button" variant="subtle" size={size === "sm" ? "icon-sm" : "icon"} icon={searchMenu ? <EllipsisVertical /> : <ChevronDown />} aria-label="More page actions" />} />
-          <DropdownMenu.Portal><DropdownMenu.Positioner sideOffset={6} align="end"><DropdownMenu.Popup aria-label="More page actions">
-            {searchMenu?.firstItem && <>{searchMenu.firstItem}<DropdownMenu.Separator /></>}
+        <DropdownMenu.Root disabled={disabled && !actionMenu}>
+          <DropdownMenu.Trigger render={<IconButton ref={galleryMenu?.menuTriggerRef} type="button" variant={galleryMenu ? "solid" : "subtle"} size={size === "sm" ? "icon-sm" : "icon"} icon={searchMenu?.ellipsis ? <EllipsisVertical/> : <ChevronDown/>} aria-label="More page actions" />} />
+          <DropdownMenu.Portal><DropdownMenu.Positioner anchor={galleryMenu ? galleryGroupRef : undefined} sideOffset={6} align={galleryMenu ? "start" : "end"}><DropdownMenu.Popup aria-label="More page actions">
+            {actionMenu?.firstItem && <>{actionMenu.firstItem}<DropdownMenu.Separator /></>}
             {searchMenu && <DropdownMenu.Item disabled={!canCopy} closeOnClick={false} onClick={() => void copyPageActionsValue(markdown)}>
               {status === "copied" && copiedKind === "page" ? <Check size={14}/> : <Copy size={14}/>}
               {status === "idle" || (status === "copied" && copiedKind === "link") ? "Copy to clipboard" : label}
@@ -140,6 +153,7 @@ export function CopyPageActions({ markdown, pageUrl, markdownUrl, githubUrl, bas
           </DropdownMenu.Popup></DropdownMenu.Positioner></DropdownMenu.Portal>
         </DropdownMenu.Root>
       </ButtonGroup>
+      {galleryMenu && copyButton}
       <span className="web-copy-page-actions__status" role={status === "failed" ? "alert" : "status"} aria-live="polite">{status === "copied" ? (copiedKind === "link" ? "Link copied." : "Copied.") : status === "failed" ? "Copy failed. Try again." : ""}</span>
     </div>
   );

@@ -2,18 +2,32 @@
   --ui-preview-hover-background: color-mix(in oklab, var(--secondary), light-dark(var(--palette-200), var(--palette-900)));
 }
 
-.site-v2 {
-  --website-sidebar-width: 320px;
+.site-v2, .website-sidebar--mobile {
   --website-leading-slot: 24px;
   --website-leading-icon: 16px;
   --website-leading-gap: 8px;
+  --website-sidebar-row-gutter: max(var(--space-2), calc(var(--website-page-gutter) - var(--space-2)));
+  --website-sidebar-toggle-inset: calc(var(--website-sidebar-row-gutter) + var(--space-2) + (var(--website-leading-slot) - var(--space-6) - var(--space-1)) / 2);
+}
+
+.site-v2 {
+  --website-sidebar-width: 260px;
   --website-sidebar-offset: 0px;
+  --website-article-width: 720px;
+  --website-outline-width: 184px;
+  --website-outline-display: none;
+  --website-side-lane: 0px;
+  --website-reading-inset: max(var(--website-page-gutter), calc((100vw - max(var(--website-sidebar-offset), var(--website-side-lane)) - var(--website-side-lane) - var(--website-article-width)) / 2));
+  --website-doc-leading: calc(max(0px, var(--website-side-lane) - var(--website-sidebar-offset)) + var(--website-reading-inset));
+  --website-doc-trailing: calc(var(--website-side-lane) + var(--website-reading-inset));
+  --website-outline-inset: max(0px, calc((var(--website-side-lane) - var(--website-outline-width)) / 2));
   --sidebar-width: var(--website-sidebar-width);
   --website-page-gutter: 32px;
   --website-header-height: 64px;
+  --website-component-label-size: 14px;
   --website-content-start: 96px;
   --website-title-line-height: 40px;
-  /* Center the first title line on the base search button. */
+  /* Keep the first title line centered against the base sidebar search. */
   --website-intro-inset: calc(var(--website-content-start) - var(--website-header-height) + (var(--space-8) - var(--website-title-line-height)) / 2);
   min-height: 100dvh;
   color: var(--foreground);
@@ -22,6 +36,7 @@
 }
 /* Single gutter rule: --website-page-gutter only (32px desktop, 12px mobile). No per-page override. */
 .site-v2[data-sidebar-open="true"] { --website-sidebar-offset: var(--website-sidebar-width); }
+.site-v2 :is(.website-guide-outline > .web-toc, .workspace-page-outline) { box-sizing: border-box; padding-inline: 22px; }
 :root:has(.site-v2[data-page="home"][data-sidebar-open="false"]) { scroll-padding-top: 80px; }
 .website-frame { margin-left: var(--website-sidebar-offset); min-width: 0; }
 .website-main { min-height: 100dvh; padding-top: var(--website-header-height); }
@@ -34,16 +49,21 @@
   display: none;
 }
 .website-sidebar { position: fixed; inset: 64px auto 0 0; display: flex; flex-direction: column; min-height: 0; width: var(--website-sidebar-width); height: auto; border-right: 1px solid var(--border); background: var(--background-primary); z-index: 30; }
-.website-sidebar > .ui-sidebar__core { padding: calc(var(--website-content-start) - var(--website-header-height)) var(--website-page-gutter) 8px; overscroll-behavior: contain; }
+.website-sidebar > .ui-sidebar__core { padding: calc(var(--website-content-start) - var(--website-header-height)) var(--website-sidebar-row-gutter) var(--space-2); overscroll-behavior: contain; }
 /* One rule: sidebar inset equals page gutter (32px desktop, 12px mobile). */
 .website-sidebar-controls.ui-sidebar__header { padding: 8px var(--website-page-gutter) 0; justify-content: space-between; }
 .website-sidebar-controls.ui-sidebar__header[data-scrolled] { box-shadow: inset 0 -1px var(--border); }
 .website-sidebar-controls > .website-navigation-actions { margin-inline-start: auto; }
 .website-sidebar-controls + .ui-sidebar__core { padding-top: 8px; }
 .website-search.ui-button { justify-content: flex-start; }
-.website-sidebar-search.ui-button { --ui-button-radius: var(--menu-item-radius); width: 100%; padding-inline: 8px; }
+.website-sidebar-search.ui-button { --ui-button-radius: var(--menu-item-radius); width: 100%; gap: var(--space-2); padding-inline: var(--space-2); background: var(--quiet-hover); }
+.website-sidebar-search > .ui-button-icon:last-child { inline-size: var(--website-leading-slot); justify-content: center; margin-inline-start: auto; }
 .website-search > .ui-button-icon:last-child { margin-inline-start: auto; }
-.website-header { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; height: 64px; background: var(--background-primary); }
+.website-header { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; height: 64px; background: transparent; }
+.website-header[data-scrolled] { background: inherit; }
+.site-v2 .website-workspace[data-layout="docs"] .website-header { background: transparent; }
+.site-v2 .website-workspace[data-layout="docs"] .website-header[data-scrolled] { background: inherit; }
+.site-v2 .website-workspace[data-layout="docs"] :is(.website-header-lane, .website-brand-slot, .website-navigation-control) { background: transparent; }
 .website-header[data-scrolled]::after {
   content: "";
   position: absolute;
@@ -57,7 +77,11 @@
 .website-brand-slot { display: flex; align-items: center; flex-shrink: 0; padding-inline-end: 8px; height: 64px; }
 .website-navigation-control { display: flex; align-items: center; flex-shrink: 0; gap: 4px; height: 64px; }
 .site-v2 :is(.website-navigation-toggle, .website-sidebar-search-handoff, .website-navigation-current) { align-self: center; }
-.website-component-label { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--foreground); font-size: 14px; line-height: 24px; }
+/* Keep the expanded toggle quiet until it receives interaction. */
+:is(.site-v2 .website-header, .website-sidebar-controls) .website-navigation-toggle.ui-button[data-variant="ghost"][aria-expanded="true"]:not(:hover, :active, :focus-visible) {
+  background: transparent;
+}
+.website-component-label { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--foreground); font-size: var(--website-component-label-size); line-height: 24px; }
 .website-leading-slot { display: inline-grid; place-items: center; flex: 0 0 var(--website-leading-slot, 24px); width: var(--website-leading-slot, 24px); height: var(--website-leading-slot, 24px); }
 .website-header .website-leading-slot > svg,
 .website-sidebar .website-leading-slot > svg { width: var(--website-leading-icon, 16px); height: var(--website-leading-icon, 16px); }
@@ -66,12 +90,14 @@
 .website-header[data-document] .website-reader-heading { padding-inline-start: 4px; }
 /* An open desktop sidebar becomes its own lane; the document title needs the full gutter again. */
 @media (min-width: 960px) {
-  .site-v2[data-sidebar-open="true"] .website-header[data-document] .website-reader-heading { padding-inline-start: var(--website-page-gutter); }
+  .site-v2[data-sidebar-open="true"] .website-header[data-document]:not(.website-header--article) .website-reader-heading { padding-inline-start: var(--website-page-gutter); }
 }
 .website-header-start { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .website-header-section-divider { color: var(--muted-foreground); }
-.website-reader-actions { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .website-header-actions { margin-left: auto; padding-inline: var(--website-page-gutter); display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.website-header-actions-divider { margin-inline: 4px; }
+.website-header-search-slot, .website-pagination-actions { display: flex; align-items: center; gap: 4px; }
+.website-reader-actions { position: absolute; inset-inline-end: calc(var(--website-header-border-end, 0px) + var(--website-page-gutter)); inset-block-start: 50%; display: flex; align-items: center; gap: var(--space-2); translate: 0 -50%; }
 .website-mobile-home-actions { display: none; }
 .website-brand .gosh-logo { gap: var(--website-leading-gap, 8px); font-size: 24px; line-height: 32px; white-space: nowrap; }
 .website-navigation-viewport { z-index: 200; --drawer-width: 100%; }
@@ -84,30 +110,50 @@
 .website-navigation-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .website-drawer-control, .website-mobile-search, .website-document-mark-slot, .website-document-mark.brand-mascot { display: none; }
 @media (min-width: 960px) {
-  .site-v2[data-sidebar-open="true"] .website-header-actions > .website-header-search { display: none; }
+  .site-v2[data-sidebar-open="true"] .website-header-actions > :is(.website-header-search-slot, .website-header-search-slot + .website-header-actions-divider) { display: none; }
   .site-v2[data-sidebar-open="true"] .website-navigation-lane { width: var(--website-sidebar-width); border-right: 1px solid var(--border); background: var(--background-primary); }
   .site-v2[data-sidebar-open="true"] .website-brand-slot { flex: 1; min-width: 0; }
-  .site-v2[data-sidebar-open="true"] .website-navigation-control { padding-inline-end: var(--website-page-gutter); }
+  .site-v2[data-sidebar-open="true"] .website-navigation-control { padding-inline-end: var(--website-sidebar-toggle-inset); }
   .site-v2[data-page="home"][data-sidebar-open="true"] > .website-header { position: absolute; }
   .site-v2[data-page="home"][data-sidebar-open="true"] > .website-header::after { content: none; }
   .site-v2[data-page="home"][data-sidebar-open="true"] .website-header-lane { position: fixed; top: 0; left: 0; width: var(--website-sidebar-width); flex: none; background: var(--background-primary); }
   .site-v2[data-page="home"] .website-reader-heading { display: none; }
-  .website-header--article .website-reader-heading { position: absolute; left: calc(var(--website-sidebar-offset) + var(--website-article-gutter, 32px)); right: max(calc(var(--website-sidebar-offset) + var(--website-article-gutter, 32px)), calc(var(--website-header-actions-width, 0px) + 8px)); max-width: 720px; padding-inline: 0; }
-  .website-header--article .website-header-start { flex: 1; }
+  .website-header--article { --website-reader-action-edge: max(var(--website-doc-trailing), calc(var(--website-header-actions-width, 0px) + var(--space-2))); }
+  .website-header--article .website-reader-actions { inset-inline-end: var(--website-reader-action-edge); }
+  .website-header[data-document].website-header--article .website-reader-heading {
+    position: absolute;
+    left: calc(var(--website-sidebar-offset) + var(--website-doc-leading));
+    right: calc(var(--website-reader-action-edge) + var(--website-reader-actions-width, 0px));
+    padding-inline: 0;
+  }
+  .website-header--article .website-reader-heading .website-header-start { flex: 0 1 auto; }
+  .website-header--article .website-navigation-lane[data-scrolled] { box-shadow: none; }
+  .website-guide > .website-header > .website-header-actions {
+    min-inline-size: var(--website-side-lane);
+    justify-content: center;
+    padding-inline: var(--space-2);
+  }
+}
+@media (min-width: 1280px) {
+  .site-v2[data-sidebar-open="false"] { --website-outline-display: block; --website-side-lane: var(--website-sidebar-width); }
+}
+@media (min-width: 1360px) {
+  .site-v2[data-sidebar-open="true"] { --website-side-lane: var(--website-sidebar-width); --website-outline-display: block; }
 }
 @media (max-width: 959px) {
   .website-drawer-control, .website-mobile-search { display: contents; }
   .website-header[data-document] .website-desktop-document-mark.brand-mascot { display: none; }
   .website-sidebar-control { display: none; }
   .site-v2[data-sidebar-open] .website-brand-slot { padding-inline-end: 4px; }
-  .site-v2, .site-v2:is([data-page="home"], [data-page="guide"]) { --website-sidebar-offset: 0px; --website-page-gutter: var(--space-3); }
+  .site-v2, .site-v2:is([data-page="home"], [data-page="guide"]) { --website-sidebar-offset: 0px; }
+  .site-v2, .website-sidebar--mobile { --website-page-gutter: var(--space-3); }
   .website-frame { margin-left: 0; }
   .website-sidebar { display: none; }
-  .website-sidebar.website-sidebar--mobile { --website-leading-slot: 24px; --website-leading-icon: 16px; --website-leading-gap: 8px; position: static; display: flex; width: 100%; height: 100%; border: 0; }
-  .website-sidebar--mobile > .ui-sidebar__core { padding: var(--website-page-gutter); }
-  .website-sidebar--mobile .website-sidebar-controls { min-height: 64px; padding: 8px var(--website-page-gutter); }
+  .website-sidebar.website-sidebar--mobile { --website-sidebar-row-gutter: 0px; position: static; display: flex; box-sizing: border-box; width: 100%; height: 100%; padding-inline: var(--website-page-gutter); border: 0; }
+  .website-sidebar--mobile > .ui-sidebar__core { padding: var(--website-page-gutter) 0; }
+  .website-sidebar--mobile .website-sidebar-controls { min-height: 64px; padding: 8px var(--website-sidebar-toggle-inset) 8px calc(var(--website-sidebar-row-gutter) + var(--space-2)); }
   .website-reader-heading { padding-inline: 4px var(--website-page-gutter); gap: 4px; }
-  .website-header-actions :is(.website-theme, .website-github) { display: none; }
+  .website-header-actions :is(.website-theme, .website-github, .website-pagination-actions, .website-header-actions-divider) { display: none; }
   .website-mobile-home-actions { display: flex; align-items: center; gap: 4px; }
   .website-header-actions .website-mobile-home-actions :is(.website-theme, .website-github) { display: inline-flex; }
   .website-mobile-home-actions > .ui-separator { height: 16px; margin-inline: 4px; }
@@ -138,20 +184,28 @@
   .website-header[data-document] .website-component-label {
     line-height: var(--space-4);
   }
-  .website-header[data-document] .website-reader-heading:has(.workspace-location) {
-    min-inline-size: var(--space-16);
-  }
+
+  .website-header-search-slot { margin-inline-start: auto; }
+  .website-reader-actions { display: none; }
   .website-header[data-document] :is(.gosh-logo > span:last-child, .website-component-label, .workspace-location) {
     transition: opacity var(--motion-short) var(--motion-ease);
   }
   @starting-style {
     .website-header[data-document] :is(.gosh-logo > span:last-child, .website-component-label, .workspace-location) { opacity: 0; }
   }
-  .website-header-search.ui-button { width: 32px; min-width: 32px; padding-inline: 4px; justify-content: center; }
+  .website-header-search.ui-button { width: 32px; min-width: 32px; padding-inline: 4px; justify-content: center; background: transparent; color: var(--foreground); }
+  .ui-button--subtle.website-header-search.ui-button:hover { background: var(--quiet-hover); }
+  .ui-button--subtle.website-header-search.ui-button:active { background: var(--quiet-active); }
   .website-header-search .website-search-label,
   .website-header-search > .ui-button-icon:last-child { display: none; }
   .website-brand .gosh-logo { font-size: 22px; gap: var(--website-leading-gap); }
   .website-mobile-brand .gosh-logo { gap: var(--website-leading-gap); font-size: 22px; line-height: 32px; }
+}
+
+@media (min-width: 960px) {
+  .website-workspace[data-layout="split"] .website-header--reader .website-reader-heading {
+    padding-inline-end: calc(var(--website-reader-actions-width, 0px) + var(--space-2));
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-v2 *, .site-v2 *::before, .site-v2 *::after { scroll-behavior: auto !important; }
@@ -160,6 +214,25 @@
 @media (max-width: 959px) {
   .website-header[data-document] .website-reader-heading { min-width: 0; padding-inline-end: 4px; }
   .website-header--reader .website-header-start { min-width: 0; gap: 4px; }
-  .website-header--reader .website-header-start > .workspace-location { flex: 0 1 auto; justify-content: flex-start; }
+  .website-header-start > .ui-table-of-contents {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  .website-header-start .ui-table-of-contents__trigger.ui-button {
+    inline-size: 100%;
+    justify-content: flex-start;
+  }
+  .website-header-start .ui-table-of-contents__value {
+    flex: 0 1 auto;
+    line-height: var(--space-5);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .website-navigation-actions .ui-separator { margin-inline: 4px; }
+}
+
+@media (hover: none) {
+  .website-sidebar-controls .website-navigation-toggle.ui-button[aria-expanded="true"]:not(:active, :focus-visible) {
+    background: transparent;
+  }
 }

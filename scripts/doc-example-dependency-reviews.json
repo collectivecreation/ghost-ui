@@ -72,8 +72,8 @@
   "activation": "Current editor state retains its explicit first-save failure Banner and retry path; responsive surface changes do not remove that branch. Source review only; not native gesture or physical-device acceptance."
  },
  "apps/web/src/demos/library/drawer-variants.tsx": {
-  "fingerprint": "d4701cf94049e0610cc3c4359f550a48b6b5e4aac15c699cf0b9aaf0d4ef0472",
-  "activation": "Current NestedSettings renders actual Field/Select/Check/ChevronDown after opening; CloseablePanel mounts the X IconButton action in its open panel. Source review only; not native gesture or physical-device acceptance."
+  "fingerprint": "87843f8c44d8469c72c0a7469ad2a1749a3baaebea6ea384b9b590315fb3540b",
+  "activation": "Open Nested Settings to mount Field and Select. In the nested selection, Check and ChevronDown reflect selection and expansion. Open the closeable panel to mount its X IconButton."
  },
  "apps/web/src/demos/library/drawer.tsx": {
   "fingerprint": "80b263fd21fc965a73a3125ea3b1800fc77f82498fb1d314c18f37b75032dafa",
@@ -116,8 +116,8 @@
   "activation": "Enter Edit in ReactionExample to mount MessageEdit. Open the recorded transcript after loading to mount RecordedTranscript and its Transcript owner. Both state paths remain caller-owned."
  },
  "apps/web/src/demos/library/navigation-menu.tsx": {
-  "fingerprint": "711e1127ecce774334db9362542769cc53f0f04ad7344daabb61e3500257c7f2",
-  "activation": "Opening Projects reaches NestedTrigger ChevronRight in flyout/split, InlineProjects TreeView for inline disclosure, and ReleasePanel ArrowUpRight on the release destination link."
+  "fingerprint": "d8d9ed11dfebbff78d49278cb9a605b2fc2ab45378a2dba0b2a6c69a1851c939",
+  "activation": "Open Projects to reach its nested trigger in flyout and split layouts, or its Tree View in inline layout. Open Releases to reach the destination link with ArrowUpRight."
  },
  "apps/web/src/demos/library/node-canvas.tsx": {
   "fingerprint": "a74b2b3c819a7208fb211592e1db7b374e97c8f2934b36620810f72f55085508",

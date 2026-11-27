@@ -1,5 +1,8 @@
 .ui-drawer-indent-scene,
 .ui-drawer-swipe-scene { position: relative; height: 420px; min-height: 0; width: 100%; isolation: isolate; display: grid; place-items: center; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); overflow: hidden; }
+/* This viewport is bounded by the demo scene, including on mobile. */
+.ui-drawer-indent-scene .ui-drawer-portal > .ui-drawer-viewport.ui-drawer-viewport--contained.ui-drawer-viewport--mobile-peek { inset: 0; padding: var(--space-2); }
+.ui-drawer-indent-scene .ui-drawer-viewport--contained > .ui-drawer-backdrop { inset: 0; }
 
 .drawer-media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
 .drawer-media-option { position: relative; flex-direction: column; align-items: stretch; padding: var(--space-1); gap: var(--space-2); }
@@ -19,7 +22,6 @@
 .drawer-session-list li { display: flex; flex-direction: column; }
 .drawer-session-list small { color: var(--muted-foreground); font-size: var(--font-size-xs); line-height: var(--space-4); }
 .drawer-source-note { color: var(--muted-foreground); font-size: var(--font-size-sm); }
-.drawer-reading-result { display: flex; flex-direction: column; gap: var(--space-4); max-width: 60ch; }
 .drawer-workspace { display: flex; flex-direction: column; gap: var(--space-4); width: 100%; max-width: 560px; }
 .drawer-workspace--gallery { max-width: none; }
 .drawer-create-form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden; }
@@ -34,7 +36,6 @@
 .drawer-nav { display: flex; flex-direction: column; gap: var(--space-1); }
 .drawer-nav > .ui-button { justify-content: flex-start; width: 100%; }
 .drawer-nav-link { justify-content: flex-start; gap: var(--space-2); width: 100%; text-align: start; }
-.drawer-nav-icon { display: inline-flex; flex: 0 0 16px; align-items: center; justify-content: center; }
 .drawer-prompt-list > .ui-item { width: 100%; text-align: start; }
 .drawer-task-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-3); padding: 0; margin: 0; }
 .drawer-task-list li { display: flex; flex-direction: column; gap: var(--space-2); }

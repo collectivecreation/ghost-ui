@@ -23,7 +23,6 @@ export function PageContents({
   sectionId,
   selected,
   chooseTarget,
-  sourceContext = false,
   activeExampleId,
 }: {
   items: TableOfContentsItem[];
@@ -32,10 +31,9 @@ export function PageContents({
   sectionId?: string;
   selected?: ContentsExample;
   chooseTarget: (id: string) => void;
-  sourceContext?: boolean;
   activeExampleId?: string;
 }) {
-  const [filter, setFilter] = useState(sourceContext ? "examples" : "all");
+  const [filter, setFilter] = useState("all");
   // Parent components rebuild the examples array on every render; key the
   // derived outline on stable example ids so identical content keeps its
   // element identity instead of reallocating the tree on every scroll.
@@ -47,7 +45,7 @@ export function PageContents({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [filter, items, stableExamples],
   );
-  const activeExample = sourceContext || filter === "examples" ? selected?.id : activeExampleId;
+  const activeExample = filter === "examples" ? selected?.id : activeExampleId;
   const outlined = useMemo(() => outlineLabels(base, stableExamples, activeExample), [base, stableExamples, activeExample]);
   const panelHeader = useMemo(
     () => stableExamples.length ? <Tabs.Root value={filter} onValueChange={v => setFilter(String(v))} size="sm"><Tabs.List aria-label="Outline filter"><Tabs.Tab value="all">All sections</Tabs.Tab><Tabs.Tab value="examples">Examples · {stableExamples.length}</Tabs.Tab></Tabs.List></Tabs.Root> : undefined,
@@ -58,7 +56,7 @@ export function PageContents({
     <DocumentationPreviewGroup>
     <Outline
       items={outlined}
-      activeId={sourceContext || filter === "examples" ? selected?.id : sectionId}
+      activeId={filter === "examples" ? selected?.id : sectionId}
       compact="popover"
       responsive={true}
       renderRow={(id, row) => {
@@ -66,8 +64,8 @@ export function PageContents({
         return example?.preview ? <DocumentationPreview label={`${example.label} preview`} preview={example.preview}>{row}</DocumentationPreview> : row;
       }}
       label=""
-      currentLabel={sourceContext ? selected?.label : current}
-      leading={sourceContext ? null : <Dot className="website-header-section-divider" />}
+      currentLabel={current}
+      leading={<Dot className="website-header-section-divider" />}
       panelHeader={panelHeader}
       searchable
       panelTitle="On this page"

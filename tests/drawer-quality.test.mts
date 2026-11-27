@@ -9,6 +9,7 @@ import React, { act } from 'react';
 
 type DrawerFixtures = {
   BackdropAppearanceDemo: React.ComponentType;
+  StateDemo: React.ComponentType<{side: "bottom"}>;
   AlertDialog: typeof import('../packages/ghost-ui/dist/types/ui/alert-dialog.d.ts').AlertDialog;
   Drawer: typeof import('../packages/ghost-ui/dist/types/ui/drawer.d.ts').Drawer;
 };
@@ -36,10 +37,10 @@ after(() => {
   rmSync(scratch, { recursive: true, force: true });
   assert.equal(existsSync(scratch), false, 'owned fixture scratch must be removed');
 });
-await build({ stdin: { contents: `export {BackdropAppearanceDemo} from './apps/web/src/demos/library/drawer'; export {AlertDialog} from './src/components/ui/alert-dialog'; export {Drawer} from './src/components/ui/drawer';`, resolveDir: rootDir, loader: 'tsx' }, outfile: bundle, bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', packages: 'external', loader: { '.css': 'empty' }, logLevel: 'silent' });
+await build({ stdin: { contents: `export {BackdropAppearanceDemo} from './apps/web/src/demos/library/drawer'; export {StateDemo} from './apps/web/src/demos/library/drawer-variants'; export {AlertDialog} from './src/components/ui/alert-dialog'; export {Drawer} from './src/components/ui/drawer';`, resolveDir: rootDir, loader: 'tsx' }, outfile: bundle, bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', packages: 'external', loader: { '.css': 'empty' }, logLevel: 'silent' });
 assert.ok(existsSync(bundle), 'fixture bundle must be written in owned scratch');
 const require = createRequire(bundle);
-const { AlertDialog, Drawer, BackdropAppearanceDemo } = require(bundle) as DrawerFixtures;
+const { AlertDialog, Drawer, BackdropAppearanceDemo, StateDemo } = require(bundle) as DrawerFixtures;
 const { createRoot } = await import('react-dom/client');
 const h = React.createElement;
 async function mount(element: React.ReactNode) {
@@ -100,5 +101,17 @@ test('the backdrop appearance example changes only dimming while remaining open'
     assert.equal(toggle.getAttribute('aria-checked'), 'false');
     assert.ok(document.querySelector('[role="dialog"]'));
     await click([...document.querySelectorAll('.ui-drawer button')].find(node => node.textContent === 'Done') ?? null);
+  } finally { await view.close(); }
+});
+
+test('the controlled source demo keeps the drawer open when Open document is pressed', async () => {
+  const view = await mount(h(StateDemo, {side: 'bottom'}));
+  try {
+    await click(view.host.querySelector('button'));
+    const popup = document.querySelector('[role="dialog"]');
+    assert.ok(popup);
+    await click([...popup.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Open document') ?? null);
+    assert.equal(document.querySelector('[role="dialog"]'), popup);
+    assert.equal(view.host.querySelector('article'), null);
   } finally { await view.close(); }
 });

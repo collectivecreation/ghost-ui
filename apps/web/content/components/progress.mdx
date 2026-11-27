@@ -5,7 +5,7 @@ crumb: "Progress"
 description: "Show work progress or elapsed time."
 ---
 
-import { TripTasksDemo, BarStates, BarComposition, DialStates, DialComposition, StaticBackgroundDemo, AutoplayBackgroundDemo, ProcessingBackgroundDemo } from "@web/demos/library/progress";
+import { ProgressVariantsDemo, BarStates, BarComposition, DialStates, DialComposition, StaticBackgroundDemo, AutoplayBackgroundDemo, ProcessingBackgroundDemo } from "@web/demos/library/progress";
 import progressSource from "@web/demos/library/progress.tsx?raw";
 import progressCss from "@/components/ui/progress.css?raw";
 import { ApiTable } from "@web/docs/ApiTable";
@@ -16,7 +16,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/progress.json";
 
 ## Preview [#preview]
 
-<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="progress-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="progress-preview-1.css"><TripTasksDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="progress-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="progress-preview-1.css"><ProgressVariantsDemo /></Preview>
 
 ## Design guidance [#accessibility]
 
@@ -77,7 +77,7 @@ Empty, measured progress, processing, and complete.
 
 #### Progress circle composition [#circle-composition]
 
-Progress alone, with a label, and with a label and value. Each composition forms a column; the circles sit side by side.
+Progress alone, with a label, and with a label and value. Each composition puts the label to the left of the ring, like the clock composition; the rows sit side by side.
 
 <Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="progress-progress-circle-composition-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="progress-progress-circle-composition-5.css"><DialComposition shape="circle" /></Preview>
 
@@ -141,13 +141,13 @@ Pass `value={null}` to the bar, circle, either clock shape, or background. Proce
 <ApiTable rows={[
   {"name":"Progress.Root / Label / Value / Track / Indicator","type":"Base UI Progress parts","description":"Accessible compound bar. Use value={null} for indeterminate progress. Label and Value are optional visible parts. Root preserves native attributes, refs and Base UI render support. Label uses Field.Label’s shared presentation."},
   {"name":"Progress.Root.valuePlacement","type":"label | inline","default":"label","description":"Place Value beside Label above the track, or inline to the right of Track. Without Label, inline keeps the track and value in one row."},
-  {"name":"Progress.Circle","type":"ProgressCircleProps","description":"Ring display. value accepts a number or null for processing; max (default 100), label, size (sm | md | lg), showValue (default true)."},
+  {"name":"Progress.Circle","type":"ProgressCircleProps","description":"Compact ring used as an inline indicator beside its data. value accepts a number or null for processing; max (default 100), label, size (sm | md | lg), showValue (default true)."},
   {"name":"Progress.Clock","type":"ProgressClockProps","description":"Fixed 18 × 18px clock. value accepts a number or null for processing; max (default 0), label, shape (circle | rounded-square), showCount (default true). Only a positive target can complete."},
   {"name":"Progress.Background","type":"ProgressBackgroundProps","description":"Host-shaped fill with no card surface. variant=card supports measured values or value=null for processing; without children it is an inert overlay. variant=tab is timed. value,max,label,active,paused,duration,onComplete and optional caller content are supported."},
   {"name":"useProgressTimer","type":"ProgressTimerOptions → number","description":"Elapsed percentage with caller-owned active,paused,duration,resetKey and onComplete. Timer completion does not depend on CSS animation."}
 ]} caption="Progress properties" />
 
-Circle sizes are `sm`, `md`, and `lg`; its visible percentage is rounded. Clock uses a fixed 18 × 18px graphic and has `circle` or `rounded-square` shapes. For measured work, a non-positive target cannot complete. Its empty outline is dotted; the outline color stays the same when complete, and partial fills are clipped inside the shape. Visible progress labels share the presentation used by `Field.Label`.
+Circle sizes are `sm`, `md`, and `lg`; the ring is 20, 24, or 32px and its value sits beside it, never inside it. Its visible percentage is rounded. Clock uses a fixed 18 × 18px graphic and has `circle` or `rounded-square` shapes. For measured work, a non-positive target cannot complete. Its empty outline is dotted; the outline color stays the same when complete, and partial fills are clipped inside the shape. Visible progress labels share the presentation used by `Field.Label`.
 
 `Progress.Root` retains the installed Base UI props and event behavior; see the [Base UI Progress API](https://base-ui.com/react/components/progress#api-reference) for the inherited contract.
 
@@ -157,7 +157,7 @@ Circle sizes are `sm`, `md`, and `lg`; its visible percentage is rounded. Clock 
 
 ### Circle [#circle-api]
 
-<ApiTable caption="Progress.Circle properties" rows={[{name:"value",type:"number | null",required:true,description:"Completed work, clamped to the target. Null means processing without a known amount."},{name:"max",type:"number",default:"100",description:"Target for measured work. Non-positive or non-finite targets render an empty ring."},{name:"label",type:"string",default:"Progress",description:"Accessible task name; replace it with the actual task."},{name:"size",type:"'sm' | 'md' | 'lg'",default:"md",description:"Ring size."},{name:"showValue",type:"boolean",default:"true",description:"Shows the rounded percentage for measured work; processing omits it."}]} />
+<ApiTable caption="Progress.Circle properties" rows={[{name:"value",type:"number | null",required:true,description:"Completed work, clamped to the target. Null means processing without a known amount."},{name:"max",type:"number",default:"100",description:"Target for measured work. Non-positive or non-finite targets render an empty ring."},{name:"label",type:"string",default:"Progress",description:"Accessible task name; replace it with the actual task."},{name:"size",type:"'sm' | 'md' | 'lg'",default:"md",description:"Ring size."},{name:"showValue",type:"boolean",default:"true",description:"Shows the rounded percentage beside the ring for measured work; processing omits it."}]} />
 
 Clock and Circle accept native div attributes. They expose a focusable value tooltip; they do not run the task or provide task actions.
 

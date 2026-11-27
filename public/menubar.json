@@ -23,7 +23,7 @@
       "path": "src/components/ui/menubar.css",
       "type": "registry:ui",
       "target": "@ui/menubar.css",
-      "content": ".ui-menubar {\n  display: flex;\n  align-items: center;\n  gap: var(--space-1);\n  width: fit-content;\n  max-width: 100%;\n  flex-wrap: nowrap;\n  overflow-x: auto;\n}\n.ui-menubar[data-orientation=\"vertical\"] {\n  flex-direction: column;\n  align-items: stretch;\n  overflow-x: visible;\n}\n.ui-menubar .ui-button[data-popup-open] { background: var(--background-primary-hover); }\n"
+      "content": ".ui-menubar {\n  display: flex;\n  align-items: center;\n  gap: var(--space-1);\n  width: fit-content;\n  max-width: 100%;\n  flex-wrap: nowrap;\n  overflow-x: auto;\n}\n.ui-menubar[data-orientation=\"vertical\"] {\n  flex-direction: column;\n  align-items: stretch;\n  overflow-x: visible;\n}\n.ui-menubar[data-orientation=\"vertical\"] > .ui-button { align-self: stretch; justify-content: flex-start; }\n.ui-menubar .ui-button[data-popup-open] { background: var(--background-primary-hover); }\n"
     },
     {
       "path": "src/components/ui/base-styled.tsx",

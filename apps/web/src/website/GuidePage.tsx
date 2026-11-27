@@ -19,7 +19,7 @@ export interface GuidePageProps {
   description?: string;
   toc: TableOfContentsItem[];
   actions: PageActionsProps;
-  customIntro?: ReactNode;
+  customIntro?: (actions: ReactNode) => ReactNode;
   rootProps?: HTMLAttributes<HTMLDivElement> & {[key: `data-${string}`]: string | undefined};
   children: ReactNode;
 }
@@ -52,11 +52,11 @@ export function GuidePage({
   }, []);
   useLayoutEffect(() => {
     const title = intro.current?.querySelector("h1");
-    const copy = intro.current?.querySelector(".web-copy-page-actions");
+    const actionRow = intro.current?.querySelector(".website-guide-actions");
     const update = () => {
       const edge = header.current?.getBoundingClientRect().bottom ?? 0;
       setCompact(isAboveReadingEdge(title, edge));
-      setCopyDocked(!mobile && isAboveReadingEdge(copy, edge));
+      setCopyDocked(isAboveReadingEdge(actionRow, edge));
     };
     update();
     window.addEventListener("scroll", update, {passive:true});
@@ -65,7 +65,7 @@ export function GuidePage({
     if (intro.current) observer.observe(intro.current);
     if (header.current) observer.observe(header.current);
     return () => {window.removeEventListener("scroll", update); window.removeEventListener("resize", update); observer.disconnect();};
-  }, [mobile]);
+  }, []);
   function scrollToTarget(id:string, focus = false) {
     const target = readingTarget(article.current, id);
     if (!target) return;
@@ -95,18 +95,33 @@ export function GuidePage({
     window.addEventListener("popstate", fromHistory);
     return () => {cancelAnimationFrame(frame); window.removeEventListener("hashchange", fromHistory); window.removeEventListener("popstate", fromHistory);};
   }, [routerHash]);
+  const pagination = <PageNavigation previous={actions.previous} next={actions.next}/>;
+  const inlineActions = (
+    <div className="website-guide-actions" inert={copyDocked || undefined}>
+      {hasCopySource && <PageCopy actions={actions} shortLabel={mobile} size="sm"/>}
+      {pagination}
+    </div>
+  );
   return (
     <DocNavigation.Provider value={chooseTarget}>
     <div {...rootProps} className={["website-guide", rootProps?.className].filter(Boolean).join(" ")} data-compact={compact}>
-      <WebsiteHeader ref={header} compact={compact} docked={compact || copyDocked} title={title} mobileTitle={title.trim().split(/\s+/, 1)[0]} alignArticle={compact && !mobile} readerActions={!mobile ? <><PageNavigation previous={actions.previous} next={actions.next}/>{copyDocked && hasCopySource && <PageCopy actions={actions} compact size="sm"/>}</> : undefined}>
+      <WebsiteHeader ref={header} compact={compact} docked={compact || copyDocked} title={title} mobileTitle={title.trim().split(/\s+/, 1)[0]} alignArticle={compact && !mobile}
+        navigationActions={!mobile && copyDocked ? <>{hasCopySource && <PageCopy actions={actions} compact size="sm"/>}{pagination}</> : undefined}
+        mobileSearchMenu={mobile && copyDocked ? trigger => <PageCopy actions={actions} compact size="sm" searchMenu={{trigger, ellipsis:true}}/> : undefined}>
         {compact && toc.length > 0 && <PageContents items={toc} current={toc.find(item => item.id === sectionId)?.label} sectionId={sectionId ?? undefined} chooseTarget={chooseTarget}/>}
       </WebsiteHeader>
       <article ref={article} className="website-guide-article web-prose typeset typeset-docs">
-        <header ref={intro} className="website-guide-intro" data-copy-docked={copyDocked || undefined}>{customIntro ?? <><DocHeading as="h1" id="overview">{title}</DocHeading>{description && <p>{description}</p>}{hasCopySource && <PageCopy actions={actions} />}</>}</header>
+        <header ref={intro} className="website-guide-intro" data-copy-docked={copyDocked || undefined}>
+          {customIntro ? customIntro(inlineActions) : <>
+            <DocHeading as="h1" id="overview">{title}</DocHeading>
+            {description && <p>{description}</p>}
+            {inlineActions}
+          </>}
+        </header>
         {children}
         <DocsFooter previous={actions.previous} next={actions.next} />
       </article>
-      <aside className="website-guide-outline" aria-label="On this page"><TableOfContents items={toc} activeId={sectionId} compact="tree" onActiveChange={id => { if (!explicitTarget.current) setSectionId(id); }} onNavigate={chooseTarget}/></aside>
+      {toc.length > 0 && <aside className="website-guide-outline" aria-label="On this page"><TableOfContents items={toc} activeId={sectionId} compact="tree" onActiveChange={id => { if (!explicitTarget.current) setSectionId(id); }} onNavigate={chooseTarget}/></aside>}
     </div>
     </DocNavigation.Provider>
   );

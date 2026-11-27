@@ -1,17 +1,14 @@
 .website-guide {
-  --website-article-gutter: var(--website-page-gutter);
   position: relative;
-  padding: var(--website-intro-inset) calc(var(--website-sidebar-offset) + var(--website-page-gutter)) 64px var(--website-page-gutter);
+  background: var(--background-primary);
+  padding: var(--website-intro-inset) var(--website-doc-trailing) 64px var(--website-doc-leading);
 }
-.website-guide-outline { display: none; position: absolute; top: calc(var(--website-content-start) - var(--website-header-height)); right: 24px; bottom: 64px; width: 208px; }
+.website-guide-outline { display: var(--website-outline-display); position: absolute; top: calc(var(--website-content-start) - var(--website-header-height)); inset-inline-end: var(--website-outline-inset); bottom: 64px; width: var(--website-outline-width); }
 .website-guide-outline > * { position: sticky; top: var(--website-content-start); max-height: calc(100dvh - var(--website-content-start) - 64px); overflow: auto; }
-@media (min-width: 1280px) {
-  .website-guide-outline { display: block; }
-}
 .website-guide-article {
   font-family: var(--font-sans);
   min-width: 0;
-  max-width: 720px;
+  max-width: var(--website-article-width);
   margin-inline: auto;
   font-size: var(--font-size-lg);
   line-height: 24px;
@@ -41,7 +38,8 @@
 .website-guide-intro {
   margin-bottom: 32px;
 }
-.website-guide-intro[data-copy-docked] .web-copy-page-actions { visibility: hidden; }
+.website-guide-actions { display: flex; align-items: center; gap: var(--space-2); }
+.website-guide-intro[data-copy-docked] :is(.website-guide-actions, .web-copy-page-actions) { visibility: hidden; }
 .website-guide-intro > p {
   font-family: var(--font-sans);
   margin: 0 0 24px;
@@ -172,3 +170,20 @@
     grid-template-columns: 1fr;
   }
 }
+
+.website-guide .website-catalog-table {
+  width: 100%;
+  max-width: none;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.website-guide .website-catalog-table :is(th, td) {
+  padding: var(--space-2);
+  border-block-end: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  font-weight: var(--font-weight-regular);
+  overflow-wrap: break-word;
+}
+.website-guide .website-catalog-table thead th { color: var(--muted-foreground); }
+.website-guide .website-catalog-table thead th:first-child { width: 35%; }

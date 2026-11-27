@@ -168,10 +168,6 @@ function ProgressCircle({
   const valueText = indeterminate ? `${label}: in progress` : state.hasTarget
     ? `${label}: ${formatNumber(state.value)} of ${formatNumber(state.max)}, ${percentage}%`
     : `${label}: no target, 0%`;
-  const radius = 42;
-  const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference * (1 - state.percent);
-
   return (
     <ProgressTooltip content={valueText}>
     <div className={cn("ui-progress-circle", `ui-progress-circle--${size}`, className)} data-indeterminate={indeterminate || undefined} tabIndex={0} {...props}>
@@ -184,20 +180,20 @@ function ProgressCircle({
         aria-valuenow={!indeterminate && state.hasTarget ? state.value : undefined}
         aria-valuetext={valueText}
       >
-        <svg className="ui-progress-circle__graphic" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-          <circle className="ui-progress-circle__track" cx="50" cy="50" r={radius} pathLength="100" />
-          {indeterminate ? <circle className="ui-progress-circle__indicator ui-progress-processing__rotor" cx="50" cy="50" r={radius} pathLength="100" strokeDasharray="28 72" /> : <circle
+        <svg className="ui-progress-circle__graphic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle className="ui-progress-circle__track" cx="12" cy="12" r="8" pathLength="100" />
+          {indeterminate ? <circle className="ui-progress-circle__indicator ui-progress-processing__rotor" cx="12" cy="12" r="8" pathLength="100" strokeDasharray="28 72" /> : <circle
             className="ui-progress-circle__indicator"
-            cx="50"
-            cy="50"
-            r={radius}
+            cx="12"
+            cy="12"
+            r="8"
             pathLength="100"
             strokeDasharray="100"
-            strokeDashoffset={state.percent === 0 ? 100 : (dashOffset / circumference) * 100}
+            strokeDashoffset={100 - state.percent * 100}
           />}
         </svg>
-        {showValue && !indeterminate ? <span className="ui-progress-circle__value" aria-hidden="true">{percentage}%</span> : null}
       </div>
+      {showValue && !indeterminate ? <span className="ui-progress-circle__value" aria-hidden="true">{percentage}%</span> : null}
     </div>
     </ProgressTooltip>
   );

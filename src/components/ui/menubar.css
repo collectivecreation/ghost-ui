@@ -12,4 +12,5 @@
   align-items: stretch;
   overflow-x: visible;
 }
+.ui-menubar[data-orientation="vertical"] > .ui-button { align-self: stretch; justify-content: flex-start; }
 .ui-menubar .ui-button[data-popup-open] { background: var(--background-primary-hover); }

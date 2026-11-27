@@ -69,6 +69,6 @@
 .ui-breadcrumb__current > :not(.ui-breadcrumb__label) { flex-shrink: 0; }
 [dir="rtl"] .ui-breadcrumb__separator svg { transform: scaleX(-1); }
 @media (pointer: coarse) {
-  .ui-breadcrumb .ui-breadcrumb__editable { font-size: max(16px, 1em); }
+  .ui-breadcrumb:has(.ui-breadcrumb__editable) { font-size: max(16px, var(--breadcrumb-font-size)); }
 }
 @media (prefers-reduced-motion: reduce) { .ui-breadcrumb__link { transition: none; } }

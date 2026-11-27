@@ -2,7 +2,7 @@ import { Children, isValidElement, type ComponentPropsWithRef, type ReactNode } 
 import type { MDXComponents } from "mdx/types";
 import { SiteLink as Link } from "../website/SiteLink";
 import { Link as GhostLink, type LinkProps } from "../../../../src/components/ui/link";
-import { COMPONENT_BY_SLUG } from "../inventory";
+import { canonicalCatalogHref, componentSlugFromPath } from "../lib/catalog-paths";
 import { componentPageLabel, componentThumbnail, DocumentationPreview } from "../docs/DocumentationPreview";
 import { PageActionIcon, pageActionCategory } from "../docs/page-action-icons";
 import { CodeBlock } from "../docs/CodeBlock";
@@ -28,23 +28,21 @@ export function MdxLink({
 } & Omit<ComponentPropsWithRef<"a">, "href"> & Pick<LinkProps, "variant" | "icon">) {
   const props = {...linkProps, className: ["doc-link", className].filter(Boolean).join(" ")};
   const category = typeof href === "string" ? pageActionCategory(href) : undefined;
-  const componentSlug = category === "component" ? href?.match(/^\/components\/([^/?#]+)/)?.[1] : undefined;
-  const component = componentSlug && COMPONENT_BY_SLUG[componentSlug] ? componentSlug : undefined;
-  const library = category === "library";
+  const component = href && componentSlugFromPath(href);
   const reference = category && typeof href === "string"
     ? <span className="docs-reference"><PageActionIcon href={href} size={14}/><span>{children}</span></span>
     : children;
   const preview = component && !props.download ? componentThumbnail(component) : null;
   if (component && preview && typeof href === "string" && !href.startsWith("//")) {
     return <DocumentationPreview label={componentPageLabel(component)} preview={preview}>
-      <Link to={href} variant="default" icon={false} {...props}>{reference}</Link>
+      <Link to={canonicalCatalogHref(href)} variant="default" icon={false} {...props}>{reference}</Link>
     </DocumentationPreview>;
   }
   if (typeof href === "string" && href.startsWith("/") && !href.startsWith("//")) {
     if (props.download !== undefined) {
       return <GhostLink href={href} {...props}>{children}</GhostLink>;
     }
-    return <Link to={href} variant="default" {...(component || library ? {icon:false} : {})} {...props}>{reference}</Link>;
+    return <Link to={canonicalCatalogHref(href)} variant="default" {...(category ? {icon:false} : {})} {...props}>{reference}</Link>;
   }
   return (
     <DocAnchor href={href} {...props}>

@@ -16,7 +16,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .ui-toggle-state.ui-button[data-variant]:hover:not(:disabled):not([data-disabled]) { background: var(--secondary); }
-  .ui-toggle-state.ui-button[data-variant]:is([data-pressed]:not([data-pressed="false"]), [aria-expanded="true"]):hover:not(:disabled):not([data-disabled]) { background: var(--palette-200); }
+  .ui-toggle-state.ui-button[data-variant]:is([data-pressed]:not([data-pressed="false"]), [aria-expanded="true"]):hover:not(:disabled):not([data-disabled]) { background: var(--control-selected-background, var(--accent)); }
   /* 32px and 40px targets leave room for a 4px inset around the content. */
   .ui-toggle-state.ui-button[data-variant]:is([data-size="base"], [data-size="lg"]):is([data-pressed]:not([data-pressed="false"]), [aria-expanded="true"]):hover:not(:disabled):not([data-disabled]) { background: var(--secondary); }
   .ui-toggle-state.ui-button:is([data-size="base"], [data-size="lg"]):is([data-pressed]:not([data-pressed="false"]), [aria-expanded="true"]):hover:not(:disabled):not([data-disabled])::before {
@@ -24,7 +24,7 @@
     position: absolute;
     inset: var(--space-1);
     border-radius: max(0px, calc(var(--ui-button-radius) - var(--space-1)));
-    background: var(--palette-200);
+    background: var(--control-selected-background, var(--accent));
     pointer-events: none;
     z-index: -1;
   }
