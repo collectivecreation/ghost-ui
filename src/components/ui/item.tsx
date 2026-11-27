@@ -14,6 +14,7 @@ export type ItemRootProps = useRender.ComponentProps<'div'> & {
   orientation?: ItemOrientation
   align?: ItemAlign
 }
+export type ItemHeaderProps = React.ComponentPropsWithoutRef<'div'> & { cover?: 'top' | 'leading' }
 export type ItemMediaProps = React.ComponentPropsWithoutRef<'div'> & { variant?: ItemMediaVariant }
 
 const cx = (base: string, extra?: string) => `${base}${extra ? ` ${extra}` : ''}`
@@ -25,6 +26,9 @@ function part<Tag extends keyof HTMLElementTagNameMap>(name: string, tag: Tag) {
     return React.createElement(tag as React.ElementType, { ...props, ref, className: cx(`ui-item__${name}`, className) })
   })
 }
+const Header = React.forwardRef<HTMLDivElement, ItemHeaderProps>(function Header({ className, cover, ...props }, ref) {
+  return <div {...props} ref={ref} data-cover={cover} className={cx('ui-item__header', className)} />
+})
 const Media = React.forwardRef<HTMLDivElement, ItemMediaProps>(function Media({ className, variant = 'icon', ...props }, ref) {
   return <div {...props} ref={ref} data-variant={variant} className={cx('ui-item__media', className)} />
 })
@@ -34,7 +38,7 @@ const Description = React.forwardRef<HTMLDivElement, React.ComponentPropsWithout
 
 export const Item = {
   Root,
-  Header: part('header', 'div'),
+  Header,
   Media,
   Content: part('content', 'div'),
   Title: part('title', 'div'),
@@ -51,6 +55,7 @@ export namespace Item {
   export type Align = ItemAlign
   export type MediaVariant = ItemMediaVariant
   export type RootProps = ItemRootProps
+  export type HeaderProps = ItemHeaderProps
   export type MediaProps = ItemMediaProps
 }
 export default Item

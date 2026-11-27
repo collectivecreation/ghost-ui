@@ -144,7 +144,7 @@ const files = [
   'link.tsx', 'link.css', 'link-part.tsx',
   'sidebar.tsx', 'sidebar.css', 'button.tsx', 'button.css', 'button-group.tsx', 'button-group.css', 'components.tsx', 'postcard.tsx', 'postcard.css',
   'postcard-only.tsx', 'postcard-default.tsx', 'postcard-progress.tsx',
-  'progress.tsx', 'progress.css',
+  'progress.tsx', 'progress.css', 'internal/progress-sector.ts',
   'meter.tsx', 'meter.css',
   'components.css', 'layer-card.tsx', 'layer-card.css',
   'accordion.tsx', 'alert-dialog.tsx', 'autocomplete.tsx', 'autocomplete.css', 'avatar.tsx',

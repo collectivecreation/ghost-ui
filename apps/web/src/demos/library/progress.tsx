@@ -76,11 +76,11 @@ function ProjectRow({ project, checked, open, onToggle }: {
   </Accordion.Item>;
 }
 
-export function ProgressVariantsDemo() {
-  const [todos, setTodos] = useState<Record<string, boolean[]>>(() => Object.fromEntries(projects.map(project => [project.name, [...project.initial]])));
+function ProgressProjects({ rows }: { rows: readonly Project[] }) {
+  const [todos, setTodos] = useState<Record<string, boolean[]>>(() => Object.fromEntries(rows.map(project => [project.name, [...project.initial]])));
   const [open, setOpen] = useState<string[]>([]);
   return <Accordion.Root value={open} onValueChange={setOpen} className="web-progress-demo web-progress-demo--projects">
-    {projects.map(project => <ProjectRow
+    {rows.map(project => <ProjectRow
       key={project.name}
       project={project}
       checked={todos[project.name]}
@@ -90,8 +90,12 @@ export function ProgressVariantsDemo() {
   </Accordion.Root>;
 }
 
+export function ProgressVariantsDemo() {
+  return <ProgressProjects rows={projects} />;
+}
+
 export function Thumbnail() {
-  return <ProgressVariantsDemo />;
+  return <ProgressProjects rows={projects.filter(project => project.indicator !== "circle")} />;
 }
 
 const draftLabel = "Draft sections";

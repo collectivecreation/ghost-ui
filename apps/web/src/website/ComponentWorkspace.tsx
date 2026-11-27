@@ -636,7 +636,7 @@ export function ComponentWorkspace({
           previewActions={!mobile && layout !== "docs" ? <div className="workspace-utilities workspace-header-utilities" role="group" aria-label="Preview controls">{previewControls}</div> : undefined}
           mobileSearchMenu={mobile && (layout === "preview" || docsActionsDocked) ? trigger => <PageCopy actions={actions} compact size="sm" searchMenu={{
             trigger,
-            ellipsis: docsActionsDocked,
+            ellipsis: true,
             firstItem: selected && <DropdownMenu.Item onClick={changeDocLayout}>{layout === "preview" ? <TextInitial size={16}/> : docLayoutIcon}{layout === "preview" ? "Show docs" : docLayoutLabel}</DropdownMenu.Item>,
           }}/> : undefined}>
           {(layout !== "docs" || docsHeaderCompact) && <PageContents {...outlineProps}/>}

@@ -1,10 +1,11 @@
 import { componentPath } from "../lib/catalog-paths";
 import { useRef, useState, type CSSProperties } from "react";
 import { SiteLink as Link } from "./SiteLink";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Asterisk } from "lucide-react";
 import { Tabs } from "@/components/ui/tabs";
 import { LayerCard } from "@/components/ui/layer-card";
 import { SharedBackground } from "@/components/ui/shared-background";
+import { Tooltip, TooltipHint } from "@/components/ui/tooltip";
 import { Mascot } from "../brand/Mascot";
 import {
   COMPONENT_SECTIONS,
@@ -22,6 +23,13 @@ const categories = [
   ...COMPONENT_SECTIONS.map(({ id, heading }) => ({ id, label: heading })),
 ];
 const entries = COMPONENT_SECTIONS.flatMap((section) => section.entries);
+const featured = new Set([
+  "calendar", "chart", "diagram", "data-grid", "emoji-icon-picker", "slider", "switch",
+  "signature", "postcard", "ranking-field", "choice-matrix", "fill-in-the-blank", "voice-indicator",
+]);
+const orderedEntries = [...entries].sort((a, b) =>
+  Number(featured.has(b.slug)) - Number(featured.has(a.slug)) || a.label.localeCompare(b.label),
+);
 function categoryFor(slug: string) {
   return COMPONENT_SECTIONS.find(section => section.entries.some(entry => entry.slug === slug))?.id;
 }
@@ -40,14 +48,22 @@ export function ComponentTile({ entry, forceState }: { entry: ComponentEntry; fo
       className="website-tile"
       data-component={entry.slug}
     >
-      <LayerCard.Secondary>
+      <LayerCard.Secondary className="website-tile-heading">
         <Link
           to={componentPath(entry.slug)}
           className="website-tile-link"
         >
           <span>{entry.label}</span>
-          <ArrowUpRight size={14} aria-hidden="true" />
         </Link>
+        <div className="website-tile-meta">
+          {categoryFor(entry.slug) === "conversational" && <span className="website-tile-ai">AI</span>}
+          {featured.has(entry.slug) && (
+            <TooltipHint content="Featured component">
+              <span className="website-tile-featured" tabIndex={0} role="img" aria-label="Featured component"><Asterisk size={14} aria-hidden="true" /></span>
+            </TooltipHint>
+          )}
+          <ArrowUpRight className="website-tile-arrow" size={14} aria-hidden="true" />
+        </div>
       </LayerCard.Secondary>
       <LayerCard.Primary density="compact" className="website-tile-stage not-typeset" ref={stage}>
         <PreviewComponentContext.Provider value={entry.slug}><div className="website-tile-demo">
@@ -59,9 +75,7 @@ export function ComponentTile({ entry, forceState }: { entry: ComponentEntry; fo
 }
 export function WebsiteHome() {
   const [category, setCategory] = useState("all");
-  const ordered = [...entries]
-    .sort((a, b) => a.label.localeCompare(b.label))
-    .filter(
+  const ordered = orderedEntries.filter(
       (entry) => category === "all" || categoryFor(entry.slug) === category,
     );
   return (
@@ -92,9 +106,11 @@ export function WebsiteHome() {
         aria-live="polite"
         aria-label={`${categories.find((item) => item.id === category)?.label ?? "All"} components`}
       >
-        {ordered.map((entry) => (
-          <ComponentTile key={entry.slug} entry={entry} />
-        ))}
+        <Tooltip.Provider>
+          {ordered.map((entry) => (
+            <ComponentTile key={entry.slug} entry={entry} />
+          ))}
+        </Tooltip.Provider>
       </SharedBackground>
       <footer className="website-home-footer">
         <span>

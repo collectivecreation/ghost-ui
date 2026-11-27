@@ -24,7 +24,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/item.json";
 
 Item owns the appearance and layout of one entry. The caller owns collections, data, empty states, selection, navigation, and actions. Use a neutral Item root for separate primary and menu controls. Render the root as a native anchor for one destination, or a native button for one in-place action. Do not place independent controls inside a linked or button root. Group adds visual stacking only and does not imply list semantics.
 
-`Item.Header` and `Item.Footer` are optional full-width lanes. Use Header with `AspectRatio` for a cover image; use the fixed `Item.Media` lane for an icon, brand, or avatar. Horizontal is the default. Vertical roots center content by default; choose `align="start"` when text and actions should share a leading edge.
+`Item.Header` and `Item.Footer` are optional full-width lanes. Use `Item.Header cover="top"` or `cover="leading"` for an edge-to-edge image. Use the fixed `Item.Media` lane for an icon, brand, avatar, or thumbnail. Horizontal is the default. Vertical roots center content by default; choose `align="start"` when text and actions should share a leading edge.
 
 <CharacterLegend character="hex" title="Also known as" id="also-known-as">
 
@@ -121,7 +121,7 @@ Use an icon for a skill, an avatar for a person, or a contained brand mark for a
 
 #### Image header [#header]
 
-Use `Item.Header` with `AspectRatio` for actual artifact previews; the collection stays horizontally browsable.
+Leading covers extend to the edge of the Item while its text and action retain their padding. The strip scrolls horizontally.
 
 <Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="item-image-header-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="item-image-header-9.css"><HeaderExample /></Preview>
 
@@ -147,9 +147,9 @@ Horizontal is the default. Vertical composition stacks Header, Media, Content, A
 
 <Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="item-group-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="item-group-13.css"><GroupExample /></Preview>
 
-#### Two-column artifact grid [#grid]
+#### Two-column painting grid [#grid]
 
-<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="item-two-column-artifact-grid-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="item-two-column-artifact-grid-14.css"><GridExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="item-two-column-painting-grid-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="item-two-column-painting-grid-14.css"><GridExample /></Preview>
 
 ### Navigation and states [#states]
 
@@ -177,4 +177,4 @@ Horizontal is the default. Vertical composition stacks Header, Media, Content, A
 
 <ApiTable caption="Item.Root properties" rows={[{name:"variant",type:'"ghost" | "outline" | "subtle"',default:'"ghost"',description:"Sets the entry surface."},{name:"size",type:'"sm" | "default"',default:'"default"',description:"Sets spacing and fixed media size."},{name:"orientation",type:'"horizontal" | "vertical"',default:'"horizontal"',description:"Arranges the central row or stacks all parts."},{name:"align",type:'"center" | "start"',default:'"center"',description:"Aligns vertical content; horizontal roots align their parts."},{name:"render",type:"Base UI useRender render prop",description:"Render a native anchor or button when the entry has one primary destination or action."},{name:"ref / native props / className / style",type:"React div props",description:"Forwarded to the selected root."}]} />
 
-<ApiTable caption="Item parts" rows={[{name:"Header / Footer",type:"div",description:"Optional full-width lanes for covers or trailing properties and actions."},{name:"Media",type:'div; variant="icon" | "avatar" | "image"',description:"Optional fixed-size leading lane. Compose Avatar or a brand mark within it."},{name:"Content",type:"div",description:"Flexible text lane with min-width zero."},{name:"Title / Description",type:"div",description:"Primary text and helper description. Description applies ui-hint by default."},{name:"Actions",type:"div",description:"Caller-owned metadata and controls. Keep independent controls outside interactive roots."},{name:"Group",type:"div",description:"Visual stack without implied list semantics."},{name:"Separator",type:"div",description:"Visual divider between grouped entries."}]} />
+<ApiTable caption="Item parts" rows={[{name:"Header / Footer",type:"div",description:"Optional lanes for covers or trailing actions. Header accepts cover='top' or cover='leading' for edge-to-edge media."},{name:"Media",type:'div; variant="icon" | "avatar" | "image"',description:"Optional fixed-size leading lane. Compose Avatar or a brand mark within it."},{name:"Content",type:"div",description:"Flexible text lane with min-width zero."},{name:"Title / Description",type:"div",description:"Primary text and helper description. Description applies ui-hint by default."},{name:"Actions",type:"div",description:"Caller-owned metadata and controls. Keep independent controls outside interactive roots."},{name:"Group",type:"div",description:"Visual stack without implied list semantics."},{name:"Separator",type:"div",description:"Visual divider between grouped entries."}]} />

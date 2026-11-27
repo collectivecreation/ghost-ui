@@ -24,7 +24,8 @@ test('page and preview loading render the canonical Skeleton with accessible sta
     assert.deepEqual(Object.keys(components.thumbnailSkeletons).sort(), Object.keys(components.COMPONENT_BY_SLUG).sort());
     for (const [slug, definition] of Object.entries(components.thumbnailSkeletons)) {
       assert.ok(definition.parts.length > 0, slug);
-      for (const [x,y,w,h] of definition.parts) {
+      for (const part of definition.parts) {
+        const [x,y,w,h] = Array.isArray(part) ? part : [part.x, part.y, part.w, part.h];
         assert.ok([x,y,w,h].every(Number.isFinite) && x >= 0 && y >= 0 && w > 0 && h > 0 && x+w <= definition.width && y+h <= definition.height, slug);
       }
       const html = renderToStaticMarkup(createElement(components.PreviewComponentContext.Provider, {value:slug}, createElement(components.PreviewSkeleton)));

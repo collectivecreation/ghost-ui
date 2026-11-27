@@ -5,8 +5,6 @@ import {
 import { Item } from "@/components/ui/item";
 import { Button, IconButton } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { Badge } from "@/components/ui/badge";
 import { Dialog } from "@/components/ui/dialog";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -19,7 +17,7 @@ import "../four-item-examples.css";
 
 type Thread = { id: string; title: string; time: string; messages: string[] };
 type CollectionEntry = { id: string; title: string; description: string; image?: string; kind: "skill" | "app" | "artifact" };
-type PromptReference = { id: string; title: string; description: string; prompt: string; image: string; version: string; style: string; chaos: string };
+type Painting = CollectionEntry & { image: string; source: string };
 
 const initialThreads: Thread[] = [
   { id: "interview-synthesis", title: "Interview synthesis", time: "Last message 2 minutes ago", messages: ["I grouped the interviews around the moments customers hesitate.", "The clearest theme is uncertainty before the first successful import."] },
@@ -35,23 +33,18 @@ const apps: CollectionEntry[] = [
   { id: "airtable", title: "Landscape archive", description: "Find landscape reference images", image: "/examples/item/low-tide.jpg", kind: "app" },
   { id: "canva", title: "Botanical studies", description: "Collect floral color studies", image: "/examples/item/spring-flowers.jpg", kind: "app" },
 ];
-const artifacts: CollectionEntry[] = [
-  { id: "flashcards", title: "The Red Kerchief", description: "A study of winter light", image: "/examples/item/red-kerchief.jpg", kind: "artifact" },
-  { id: "codeverter", title: "Villerville Seen from Le Ratier", description: "A view of the Normandy coast", image: "/examples/item/villerville.jpg", kind: "artifact" },
-  { id: "pylingo", title: "Water Lilies", description: "Reflections and lilies on a pond", image: "/examples/item/water-lilies.jpg", kind: "artifact" },
-  { id: "molecule", title: "Gardener’s House at Antibes", description: "A garden by the Mediterranean", image: "/examples/item/garden-at-antibes.jpg", kind: "artifact" },
-];
-const promptReferences: PromptReference[] = [
-  { id: "sunset-companions", title: "Low Tide at Pourville", description: "Paint an open beach at low tide with soft clouds and blue water.", prompt: "Paint an open beach at low tide with soft clouds and blue water.", image: "/examples/item/low-tide.jpg", version: "v6.1", style: "Stylize 700", chaos: "Chaos 30" },
-  { id: "tomatoes-at-sunset", title: "Water Lilies", description: "Paint lily pads and cloud reflections drifting across a quiet pond.", prompt: "Paint lily pads and cloud reflections drifting across a quiet pond.", image: "/examples/item/water-lilies.jpg", version: "v6.1", style: "Stylize 700", chaos: "Chaos 30" },
+const artifacts: Painting[] = [
+  { id: "antibes", title: "Gardener’s House at Antibes", description: "Claude Monet · 1888", image: "/images/carousel/garden-at-antibes.jpg", source: "https://www.clevelandart.org/art/1916.1044", kind: "artifact" },
+  { id: "pourville", title: "Low Tide at Pourville", description: "Claude Monet · 1882", image: "/images/carousel/low-tide.jpg", source: "https://www.clevelandart.org/art/1947.196", kind: "artifact" },
+  { id: "water-lilies", title: "Water Lilies (Agapanthus)", description: "Claude Monet · c. 1915–26", image: "/images/carousel/water-lilies.jpg", source: "https://www.clevelandart.org/art/1960.81", kind: "artifact" },
+  { id: "spring-flowers", title: "Spring Flowers", description: "Claude Monet · 1864", image: "/images/carousel/spring-flowers.jpg", source: "https://www.clevelandart.org/art/1953.155", kind: "artifact" },
 ];
 
 function Cover({ src, alt, ratio = 8 / 5 }: { src: string; alt: string; ratio?: number }) {
-  const [failed, setFailed] = React.useState(false);
-  React.useEffect(() => setFailed(false), [src]);
-  return <AspectRatio ratio={ratio} className="four-item-cover">{failed
-    ? <div className="four-item-cover-fallback" role="img" aria-label={alt ? `${alt} unavailable` : "Preview unavailable"}><ImageIcon aria-hidden="true" /><span>Preview unavailable</span></div>
-    : <img src={src} alt={alt} onError={() => setFailed(true)} />}</AspectRatio>;
+  const [failedSource, setFailedSource] = React.useState<string>();
+  return <div className="four-item-cover" style={{ "--item-image-ratio": ratio } as React.CSSProperties}>{failedSource === src
+    ? <div className="four-item-cover-fallback"><ImageIcon aria-hidden="true" /><span>Preview unavailable</span></div>
+    : <img src={src} alt={alt} onError={() => setFailedSource(src)} />}</div>;
 }
 
 function CollectionDialog({ entry, onClose }: { entry: CollectionEntry | null; onClose: () => void }) {
@@ -117,15 +110,15 @@ function ThreadCollection({ compact = false, variant = "ghost", titleOnly = fals
   </div>;
 }
 
-function EntryRow({ entry, media = "icon", mark, onOpen }: { entry: CollectionEntry; media?: "icon" | "brand"; mark?: React.ReactNode; onOpen: (entry: CollectionEntry) => void }) {
-  return <Item.Root render={<button type="button" onClick={() => onOpen(entry)} />} className="four-item-entry-row">
-    <Item.Media variant={media === "brand" ? "image" : "icon"} className={media === "brand" ? "four-item-brand" : undefined}>{mark ?? <img src={entry.image} alt="" style={{ display: "block", width: 26, height: 26, objectFit: "contain" }} />}</Item.Media>
-    <Item.Content><Item.Title>{entry.title}</Item.Title>{entry.kind === "app" && <Item.Description>{entry.description}</Item.Description>}</Item.Content>
+function EntryRow({ entry, media = "icon", mark, onOpen }: { entry: CollectionEntry; media?: "icon" | "brand" | "painting"; mark?: React.ReactNode; onOpen: (entry: CollectionEntry) => void }) {
+  return <Item.Root render={<button type="button" onClick={() => onOpen(entry)} />} className={entry.kind === "artifact" ? "four-item-entry-row four-item-painting-row" : "four-item-entry-row"}>
+    <Item.Media variant={media === "icon" ? "icon" : "image"} className={media === "brand" ? "four-item-brand" : undefined}>{mark ?? (media === "painting" && entry.image ? <Cover src={entry.image} alt="" ratio={1} /> : <img src={entry.image} alt="" style={{ display: "block", width: 26, height: 26, objectFit: "contain" }} />)}</Item.Media>
+    <Item.Content><Item.Title>{entry.title}</Item.Title>{entry.kind !== "skill" && <Item.Description>{entry.description}</Item.Description>}</Item.Content>
     <Item.Actions><ChevronRight aria-hidden="true" className="four-item-row-chevron" /></Item.Actions>
   </Item.Root>;
 }
 
-function EntryCollection({ entries, label, media = "icon", mark }: { entries: CollectionEntry[]; label: string; media?: "icon" | "brand"; mark?: React.ReactNode }) {
+function EntryCollection({ entries, label, media = "icon", mark }: { entries: CollectionEntry[]; label: string; media?: "icon" | "brand" | "painting"; mark?: React.ReactNode }) {
   const [selected, setSelected] = React.useState<CollectionEntry | null>(null);
   return <div className="four-item-entry-collection" role="list" aria-label={label}>
     {entries.map((entry) => <div role="listitem" key={entry.id}><EntryRow entry={entry} media={media} mark={mark} onOpen={setSelected} /></div>)}
@@ -135,15 +128,15 @@ function EntryCollection({ entries, label, media = "icon", mark }: { entries: Co
 
 function ArtifactTile({ entry, onOpen }: { entry: CollectionEntry; onOpen: (entry: CollectionEntry) => void }) {
   return <Item.Root render={<button type="button" onClick={() => onOpen(entry)} />} variant="outline" orientation="vertical" align="start" className="four-item-artifact-tile">
-    <Item.Header><Cover src={entry.image ?? ""} alt={`${entry.title} preview`} /></Item.Header>
-    <Item.Content><Item.Title>{entry.title}</Item.Title></Item.Content>
+    <Item.Header cover="top"><Cover src={entry.image ?? ""} alt="" /></Item.Header>
+    <Item.Content><Item.Title>{entry.title}</Item.Title><Item.Description>{entry.description}</Item.Description></Item.Content>
   </Item.Root>;
 }
 
 function ArtifactCollection({ grid = false }: { grid?: boolean }) {
   const [selected, setSelected] = React.useState<CollectionEntry | null>(null);
   return <>
-    <div className={grid ? "four-item-artifact-grid" : "four-item-artifact-strip"} role="list" aria-label="Recent artifacts">
+    <div className={grid ? "four-item-artifact-grid" : "four-item-artifact-strip"} role="list" aria-label="Paintings">
       {artifacts.map((entry) => <div role="listitem" key={entry.id}><ArtifactTile entry={entry} onOpen={setSelected} /></div>)}
     </div>
     <CollectionDialog entry={selected} onClose={() => setSelected(null)} />
@@ -153,11 +146,12 @@ function ArtifactCollection({ grid = false }: { grid?: boolean }) {
 function ArtifactHeaderCollection() {
   const [selected, setSelected] = React.useState<CollectionEntry | null>(null);
   return <>
-    <div className="four-item-artifact-strip four-item-artifact-header-strip" role="list" aria-label="Recent artifacts with image headers">
+    <div className="four-item-artifact-strip four-item-artifact-header-strip" role="list" aria-label="Paintings with image headers">
       {artifacts.slice(0, 3).map((entry) => <div role="listitem" key={entry.id} style={{ flex: "0 0 280px", minWidth: 0 }}>
-        <Item.Root render={<button type="button" onClick={() => setSelected(entry)} />} variant="outline">
-          <Item.Header style={{ flex: "0 0 112px", width: 112 }}><Cover src={entry.image ?? ""} alt={`${entry.title} preview`} ratio={8 / 5} /></Item.Header>
+        <Item.Root render={<button type="button" onClick={() => setSelected(entry)} />} variant="outline" className="four-item-leading-painting">
+          <Item.Header cover="leading"><Cover src={entry.image} alt="" /></Item.Header>
           <Item.Content><Item.Title>{entry.title}</Item.Title><Item.Description>{entry.description}</Item.Description></Item.Content>
+          <Item.Actions><ChevronRight className="four-item-row-chevron" aria-hidden="true" /></Item.Actions>
         </Item.Root>
       </div>)}
     </div>
@@ -165,39 +159,32 @@ function ArtifactHeaderCollection() {
   </>;
 }
 
-function PromptCard({ reference, onUse }: { reference: PromptReference; onUse: (reference: PromptReference, kind: "prompt" | "image", trigger: HTMLButtonElement) => void }) {
+function PromptCard({ reference, onUse }: { reference: Painting; onUse: (reference: Painting, trigger: HTMLButtonElement) => void }) {
   return <Item.Root variant="outline" orientation="vertical" align="start" className="four-item-prompt-card">
-    <Item.Header><Cover src={reference.image} alt={`${reference.title} image`} ratio={4 / 3} /></Item.Header>
-    <Item.Content><Item.Title>{reference.title}</Item.Title><p className="four-item-prompt-text">{reference.description}</p></Item.Content>
-    <Item.Footer><div className="four-item-prompt-properties"><Badge variant="subtle" size="sm">{reference.version}</Badge><Badge variant="subtle" size="sm">{reference.style}</Badge><Badge variant="subtle" size="sm">{reference.chaos}</Badge></div>
-      <div className="four-item-prompt-actions"><Button type="button" variant="subtle" size="sm" onClick={(event) => onUse(reference, "prompt", event.currentTarget)}>Use prompt</Button><Button type="button" variant="ghost" size="sm" onClick={(event) => onUse(reference, "image", event.currentTarget)}>Use image</Button></div>
+    <Item.Header cover="top"><Cover src={reference.image} alt="" ratio={5 / 3} /></Item.Header>
+    <Item.Content><Item.Title>{reference.title}</Item.Title><Item.Description>{reference.description}</Item.Description></Item.Content>
+    <Item.Footer className="four-item-prompt-actions">
+      <Button type="button" variant="subtle" size="sm" onClick={event => onUse(reference, event.currentTarget)}>Add reference</Button>
+      <Button render={<a href={reference.source} />} nativeButton={false} variant="ghost" size="sm">View source</Button>
     </Item.Footer>
   </Item.Root>;
 }
 
 function PromptCollection() {
-  const [draftOpen, setDraftOpen] = React.useState(false);
-  const [draft, setDraft] = React.useState("");
-  const [draftTitle, setDraftTitle] = React.useState("");
-  const [draftKind, setDraftKind] = React.useState<"prompt" | "image">("prompt");
-  const [draftImage, setDraftImage] = React.useState<PromptReference | null>(null);
-  const returnFocus = React.useRef<HTMLButtonElement | null>(null);
-  const useReference = (reference: PromptReference, kind: "prompt" | "image", trigger: HTMLButtonElement) => {
+  const [draftImage, setDraftImage] = React.useState<Painting | null>(null);
+  const returnFocus = React.useRef<HTMLButtonElement>(null);
+  const useReference = (reference: Painting, trigger: HTMLButtonElement) => {
     returnFocus.current = trigger;
-    setDraftTitle(reference.title);
-    setDraftKind(kind);
-    setDraft(kind === "prompt" ? reference.prompt : "");
-    setDraftImage(kind === "image" ? reference : null);
-    setDraftOpen(true);
+    setDraftImage(reference);
   };
   return <>
-    <div className="four-item-prompt-grid" role="list" aria-label="Saved image prompts">
-      {promptReferences.map((reference) => <div role="listitem" key={reference.id}><PromptCard reference={reference} onUse={useReference} /></div>)}
+    <div className="four-item-prompt-grid" role="list" aria-label="Saved image references">
+      {artifacts.slice(0, 2).map(reference => <div role="listitem" key={reference.id}><PromptCard reference={reference} onUse={useReference} /></div>)}
     </div>
-    <Dialog.Root open={draftOpen} onOpenChange={setDraftOpen}>
-      {draftOpen && <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup className="four-item-detail" finalFocus={returnFocus}>
-        <Dialog.Header><Dialog.Title>{draftKind === "prompt" ? "Prompt draft" : "Image reference draft"}</Dialog.Title><Dialog.Description>{draftTitle} · Local draft</Dialog.Description></Dialog.Header>
-        <Dialog.Core>{draftImage && <div className="four-item-draft-image"><Cover src={draftImage.image} alt={`${draftImage.title} reference`} ratio={4 / 3} /><span className="ui-hint">{draftImage.title}</span></div>}<Field.Root><Field.Label>{draftKind === "image" ? "Describe changes" : "Draft text"}</Field.Label><Textarea rows={4} value={draft} onChange={(event) => setDraft(event.target.value)} /></Field.Root></Dialog.Core>
+    <Dialog.Root open={draftImage !== null} onOpenChange={open => { if (!open) setDraftImage(null); }}>
+      {draftImage && <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup className="four-item-detail" finalFocus={returnFocus}>
+        <Dialog.Header><Dialog.Title>Reference draft</Dialog.Title><Dialog.Description>{draftImage.title}</Dialog.Description></Dialog.Header>
+        <Dialog.Core><div className="four-item-draft-image"><Cover src={draftImage.image} alt="" ratio={4 / 3} /></div><Field.Root><Field.Label>Description</Field.Label><Textarea rows={4} placeholder="Describe the image you want to create…" /></Field.Root></Dialog.Core>
         <Dialog.Footer><Dialog.Close render={<Button type="button" variant="outline" />}>Close draft</Dialog.Close></Dialog.Footer>
       </Dialog.Popup></Dialog.Portal>}
     </Dialog.Root>
@@ -225,7 +212,18 @@ export function HeaderExample() { return <div className="four-item-artifact-gall
 export function FooterExample() { return <div className="four-item-prompt-gallery"><PromptCollection /></div>; }
 export function TrailingMetadataExample() { return <Item.Group role="list" aria-label="Recent conversations">{initialThreads.map(thread => <Item.Root role="listitem" key={thread.id}><Item.Content><Item.Title>{thread.title}</Item.Title></Item.Content><Item.Actions><span className="ui-hint">{thread.time.replace("Last message ", "")}</span></Item.Actions></Item.Root>)}</Item.Group>; }
 export function LinkExample() { return <Item.Group role="list" aria-label="Item documentation">{[{title:"Basic usage",href:"/components/item#usage"},{title:"Item parts",href:"/components/item#structure"}].map(entry => <div key={entry.href} role="listitem"><Item.Root render={<Link href={entry.href} underline="hover" iconVisibility="always" />}><Item.Content><Item.Title>{entry.title}</Item.Title></Item.Content></Item.Root></div>)}</Item.Group>; }
-export function OrientationExample() { return <Tabs defaultValue="rows" style={{ width: "100%" }}><Tabs.List aria-label="Entry orientation"><Tabs.Tab value="rows">Rows</Tabs.Tab><Tabs.Tab value="cards">Cards</Tabs.Tab></Tabs.List><Tabs.Panel value="rows"><EntryCollection entries={artifacts} label="Recent artifacts" media="brand" /></Tabs.Panel><Tabs.Panel value="cards"><ArtifactCollection grid /></Tabs.Panel></Tabs>; }
+export function OrientationExample() {
+  const scroller = React.useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = React.useState(false);
+  return <Tabs defaultValue="rows" variant="line" size="sm" width="full" className="four-item-orientation"
+    data-scrolled={scrolled || undefined} onValueChange={() => { if (scroller.current) scroller.current.scrollTop = 0; setScrolled(false); }}>
+    <Tabs.List aria-label="Entry orientation"><Tabs.Tab value="rows">Rows</Tabs.Tab><Tabs.Tab value="cards">Cards</Tabs.Tab></Tabs.List>
+    <div ref={scroller} className="four-item-orientation-body" onScroll={event => setScrolled(event.currentTarget.scrollTop > 0)}>
+      <Tabs.Panel value="rows"><EntryCollection entries={artifacts} label="Paintings" media="painting" /></Tabs.Panel>
+      <Tabs.Panel value="cards"><ArtifactCollection grid /></Tabs.Panel>
+    </div>
+  </Tabs>;
+}
 export function FocusExample() { return <div className="four-item-preview"><ThreadCollection /></div>; }
 export function DisabledExample() { return <div className="four-item-preview"><ThreadCollection disabledId="onboarding-review" /></div>; }
 export function ActionsExample() { return <div className="four-item-preview"><ThreadCollection /></div>; }
