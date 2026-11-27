@@ -5,7 +5,7 @@ crumb: "Skeleton"
 description: "Reserve space for content while it loads."
 ---
 
-import Demo, { ShapeComparisonExample, MotionExample, CardAndListRecipesExample } from "@web/demos/ui/skeleton";
+import Demo, { ShapeComparisonExample, MotionExample, CardAndListRecipesExample, FoundationsExample, LinesAndTipsExample, AudioShapesExample } from "@web/demos/ui/skeleton";
 import css from "@/components/ui/skeleton.css?raw";
 import { ApiTable } from "@web/docs/ApiTable";
 import { RegistryInstall } from "@web/docs/RegistryInstall";
@@ -18,7 +18,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/skeleton.json";
 
 ## Design guidance [#design-guidance]
 
-Use Skeleton when the shape of the arriving content is known. Use [Loader](/components/loader) for activity without a useful content outline, or [Progress](/components/progress) when completion can be represented truthfully. Match the expected layout so replacement feels stable; do not display fabricated content as if it has loaded.
+Use Skeleton when the shape of the arriving content is known. Use [Loader](/components/loader) for activity without a useful content outline, or [Progress](/components/progress) when completion can be represented truthfully. Match the expected layout so replacement feels stable; do not display fabricated content as if it has loaded. For relational layouts, keep lines inside Grid cells and compose Bars into waveforms or voice orbs.
 
 ## Installation [#installation]
 
@@ -59,8 +59,27 @@ Use several shapes together when the host has a known card or row layout.
 
 <Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="skeleton-card-and-list-layouts-5.css" language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="skeleton-card-and-list-layouts-5.jsx"><CardAndListRecipesExample /></Preview>
 
+### Tables and grids [#foundations]
+
+Grid cells own their lines. A header line stays inside its cell, so it cannot become an orphan above the grid. Square variants keep number fields and OTP controls at 1:1.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="skeleton-tables-and-grids-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="skeleton-tables-and-grids-6.jsx"><FoundationsExample /></Preview>
+
+### Lines, arrows and tips [#lines-and-tips]
+
+An arrow points at the named end of a line. Tips add a point for tooltip, popover and badge shells; placement chooses the side that points at the content.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="skeleton-lines-arrows-and-tips-7.css" language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="skeleton-lines-arrows-and-tips-7.jsx"><LinesAndTipsExample /></Preview>
+
+### Audio bars and voice orb [#audio-shapes]
+
+Bars are the foundational unit. Compose them into a horizontal waveform or arrange the same bars around a circle for a voice orb.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="skeleton-audio-bars-and-voice-orb-8.css" language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="skeleton-audio-bars-and-voice-orb-8.jsx"><AudioShapesExample /></Preview>
+
 <span id="text"></span><span id="circle"></span><span id="rectangle"></span><span id="no-animation"></span><span id="avatar-and-answer"></span><span id="loaded"></span><span id="card"></span><span id="list"></span>
+<span id="square"></span><span id="pill"></span><span id="grid"></span><span id="tooltip"></span><span id="popover"></span><span id="badge"></span><span id="bars"></span><span id="voice-orb"></span>
 
 ## API reference [#api]
 
-<ApiTable caption="Skeleton properties" rows={[{name:"variant",type:'"text" | "circle" | "rectangle"',default:'"text"',description:"Selects deterministic placeholder geometry. Text reserves a 12px line height."},{name:"animation",type:'"pulse" | "none"',default:'"pulse"',description:"Controls the pulse. Reduced-motion preferences disable animation."},{name:"style / native props / ref / className",type:"React div props",description:"Set dimensions and forward native div attributes. aria-hidden is always true."}]} />
+<ApiTable caption="Skeleton properties" rows={[{name:"variant",type:'"text" | "square" | "circle" | "rectangle" | "pill"',default:'"text"',description:"Selects deterministic placeholder geometry. Text reserves a 12px line height."},{name:"animation",type:'"pulse" | "none"',default:'"pulse"',description:"Controls the pulse. Reduced-motion preferences disable animation."},{name:"arrow",type:'"start" | "end"',description:"Adds a pointed arrow to the named end of a line."},{name:"Skeleton.Grid",type:'rows: number; columns: number; cell?: "line" | "square" | "circle" | "pill"; header?: boolean; frame?: boolean',default:'cell: "line"',description:"Renders cells so a header line stays inside its cell instead of becoming an orphan."},{name:"Skeleton.Tip",type:'shape?: "tooltip" | "popover" | "badge"; placement?: "top" | "bottom" | "left" | "right"',default:'shape: "tooltip"; placement: "bottom"',description:"Renders a pointy placeholder tip on the named side."},{name:"Skeleton.Bars",type:'shape?: "row" | "circle"; count?: number; heights?: readonly number[]',default:'shape: "row"',description:"Composes pill bars into a waveform row or a voice orb."},{name:"style / native props / ref / className",type:"React div props",description:"Set dimensions and forward native div attributes. aria-hidden is always true."}]} />

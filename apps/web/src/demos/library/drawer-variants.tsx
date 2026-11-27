@@ -211,7 +211,6 @@ function SourceDocument({ document = "brief" }: { document?: DocumentKey }) {
 
 export function StateDemo({ side = "right" }: { side?: Side } = {}) {
   const [open, setOpen] = React.useState(false);
-  const [reading, setReading] = React.useState(false);
   return (
     <div className="ui-stack">
       <Drawer.Root
@@ -228,13 +227,7 @@ export function StateDemo({ side = "right" }: { side?: Side } = {}) {
           description="Fieldwork · Spring 2027"
           footer={
             <>
-              <Button
-                variant="solid"
-                onClick={() => {
-                  setReading(true);
-                  setOpen(false);
-                }}
-              >
+              <Button variant="solid">
                 Open document
               </Button>
               <Drawer.Close render={<Button variant="outline" />}>
@@ -246,12 +239,6 @@ export function StateDemo({ side = "right" }: { side?: Side } = {}) {
           <SourceDocument />
         </CloseablePanel>
       </Drawer.Root>
-      {reading && (
-        <article className="drawer-reading-result">
-          <h3>Trailpack launch brief</h3>
-          <SourceDocument />
-        </article>
-      )}
     </div>
   );
 }
@@ -855,13 +842,11 @@ export function MobileNavigationDemo() {
                             <Button
                               variant="ghost"
                               className="drawer-nav-link"
+                              leadingIcon={<Icon aria-hidden="true" />}
                               aria-current={view === name ? "page" : undefined}
                             />
                           }
                         >
-                          <span className="drawer-nav-icon" aria-hidden="true">
-                            <Icon size={16} />
-                          </span>
                           {name}
                         </Drawer.Close>
                     ))}
@@ -878,13 +863,11 @@ export function MobileNavigationDemo() {
                               <Button
                                 variant="ghost"
                                 className="drawer-nav-link"
+                                leadingIcon={<Folder aria-hidden="true" />}
                                 aria-current={view === name ? "page" : undefined}
                               />
                             }
                           >
-                            <span className="drawer-nav-icon" aria-hidden="true">
-                              <Folder size={16} />
-                            </span>
                             {name}
                           </Drawer.Close>
                         ),

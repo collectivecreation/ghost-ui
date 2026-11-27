@@ -1,15 +1,19 @@
 .web-progress-demo { display: grid; gap: var(--space-4); width: min(100%, 456px); min-width: 0; margin-inline: auto; }
-.web-progress-demo__heading { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
-.web-progress-demo__title { font-size: var(--font-size-lg); }
-.web-progress-demo__tasks { display: grid; gap: 0; }
+.web-progress-demo--projects { gap: 0; }
+.web-progress-demo--projects .ui-disclosure { align-items: center; --ui-disclosure-open-icon-hover: transparent; }
+.web-progress-demo--projects .ui-disclosure[data-panel-open] > .ui-disclosure-indicator { background: transparent; }
+.web-progress-demo__project { position: relative; isolation: isolate; min-width: 0; border-radius: var(--radius-lg); }
+.web-progress-demo__row { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.web-progress-demo__project-label { flex: 1; min-width: 0; color: var(--foreground); font-size: var(--font-size-base); }
+.web-progress-demo__count { flex: none; color: var(--muted-foreground); font-size: var(--font-size-base); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.web-progress-demo__tasks { display: grid; gap: 0; padding-block: var(--space-1) var(--space-2); padding-inline-start: var(--space-6); }
+.web-progress-demo__bar { width: 100%; }
+.web-progress-demo__bar--short { flex: 0 0 var(--space-12); width: var(--space-12); }
 .web-progress-demo__task-label { font-size: var(--font-size-base); color: var(--foreground); }
 .web-progress-demo__task-label[data-complete="true"] { text-decoration: line-through; color: var(--muted-foreground); }
 .web-progress-demo--states { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--space-6); }
 .web-progress-demo--bars { display: grid; justify-content: normal; }
-.web-progress-demo__bar { width: 100%; }
 .web-progress-demo__composition { display: flex; align-items: center; justify-content: center; gap: var(--space-2); }
-.web-progress-demo--circle-composition { display: flex; align-items: flex-end; justify-content: center; flex-wrap: wrap; gap: var(--space-6); }
-.web-progress-demo--circle-composition .web-progress-demo__composition { flex-direction: column; }
 .web-progress-demo__card { --ui-radius-outer: var(--radius-surface); position: relative; isolation: isolate; width: 100%; }
 .web-progress-demo__summary { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
 .web-progress-demo__summary > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }

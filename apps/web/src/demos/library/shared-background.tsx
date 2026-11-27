@@ -40,7 +40,7 @@ export default function Demo({ presentation = "surface" }: { presentation?: "sur
 export function HorizontalRowsExample() {
   const [current, setCurrent] = useState("Overview");
   return <SharedBackground as="ul" orientation="horizontal" aria-label="Project sections" inset={0} style={{ display: "flex", gap: 4, width: "100%", overflowX: "auto" }}>
-    {["Overview", "Activity", "Research notes and findings", "Files"].map(label => <li key={label} style={{ display: "flex", maxWidth: 132, flex: "0 0 auto" }}>
+    {["Overview", "Activity", "Notes", "Files"].map(label => <li key={label} style={{ display: "flex", flex: "0 0 auto" }}>
       <Button variant="ghost" aria-pressed={current === label} data-active={current === label ? "" : undefined} onClick={() => setCurrent(label)} style={{ whiteSpace: "normal", lineHeight: "20px", height: "auto", minHeight: 44, paddingBlock: "var(--space-3)", alignSelf: "stretch" }}>{label}</Button>
     </li>)}
   </SharedBackground>;

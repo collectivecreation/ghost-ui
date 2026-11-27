@@ -8,7 +8,7 @@ export const characters = data.characters;
 export const emotions = data.emotions as Array<{key: Emotion; name: string; use: string}>;
 export const characterNames = Object.keys(characters) as Character[];
 export const brandPages = [
-  {path: '/brand', label: 'Brand guidelines', description: 'A quiet kind of presence. The Ghost UI identity, voice, and visual language.'},
+  {path: '/brand/overview', label: 'Brand guidelines', description: 'A quiet kind of presence. The Ghost UI identity, voice, and visual language.'},
   {path: '/brand/characters', label: 'Gosh and friends', description: 'Meet the five Ghost UI Spirits: Gosh, Lumi, Ember, Jack, and Hex.'},
   {path: '/brand/assets', label: 'Brand assets', description: 'Download Ghost UI logos, icons, static and animated Spirits, and social artwork.'},
 ] as const;

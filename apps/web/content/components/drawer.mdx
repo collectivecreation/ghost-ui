@@ -90,6 +90,12 @@ For a bottom drawer with search results, set `search` on `Drawer.Root`. When `sn
 | Containment | Indented source details | Local portal container |
 | Modality | Non-modal assistant and modal task drawers | `modal` and Backdrop |
 
+### Backdrop appearance [#backdrop-appearance]
+
+Backdrop dims the page by default. Set `dimmed={false}` for a transparent backdrop while keeping focus trapping, scroll lock, and outside-interaction behavior controlled by Root.
+
+<Preview code={DOC_EXAMPLES["preview-2"].code} filename="drawer-backdrop-appearance-2.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="drawer-backdrop-appearance-2.css" sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} exampleId="drawer-backdrop-dimming" exampleLabelHidden><BackdropAppearanceDemo/></Preview>
+
 ### Placement [#placement]
 
 The swipe direction matches the edge where each drawer opens. The right, left, top, and bottom previews use independent content and state. Navigation uses canonical Button controls. Base UI owns Drawer gesture and snap state; each caller owns collection changes such as adding and removing images.
@@ -98,49 +104,49 @@ The swipe direction matches the edge where each drawer opens. The right, left, t
 
 Filter campaign tasks by search, status, assignee, due date, and priority. Apply updates the results. Cancel keeps the applied filters. Reset edits the draft back to its defaults.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-2"].sourcePath} assetsHref={DOC_EXAMPLES["preview-2"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-2"].code} filename="drawer-right-task-filters-2.jsx" cssCode={DOC_EXAMPLES["preview-2"].css} cssFilename="drawer-right-task-filters-2.css"><FilterDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="drawer-right-task-filters-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="drawer-right-task-filters-3.css"><FilterDemo /></Preview>
 
 #### Left · Navigation [#navigation]
 
 Open workspace sections and recent campaigns. Canonical Button controls use fixed icon lanes, mark the current destination, close the drawer, and retain the current destination. This example uses a 280px panel.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="drawer-left-navigation-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="drawer-left-navigation-3.css"><MobileNavigationDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="drawer-left-navigation-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="drawer-left-navigation-4.css"><MobileNavigationDemo /></Preview>
 
 #### Top · Saved prompts [#saved-prompts]
 
 Select one of three saved instructions and insert it into the read-only preview. Cancel and Close keep the previous inserted text.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="drawer-top-saved-prompts-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="drawer-top-saved-prompts-4.css"><TopPlacementDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="drawer-top-saved-prompts-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="drawer-top-saved-prompts-5.css"><TopPlacementDemo /></Preview>
 
 #### Bottom · Controlled source [#controlled-state]
 
-Open the full launch brief, then show its contents in the page. This is a controlled bottom drawer with local result state.
+This bottom drawer keeps its open state in the caller. Cancel or use the close control to dismiss it.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="drawer-bottom-controlled-source-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="drawer-bottom-controlled-source-5.css"><StateDemo side="bottom" /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="drawer-bottom-controlled-source-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="drawer-bottom-controlled-source-6.css"><StateDemo side="bottom" /></Preview>
 
 ### Optional grip [#optional-grip]
 
 Top and bottom drawers include a grip by default. Bottom drawers place it in Header; top drawers place it in Footer. Side grips are optional. Set `grip={false}` on Popup to hide the default. Keep a custom Grip inside Header or Footer so Base UI owns dragging while Core text remains selectable.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="drawer-optional-grip-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="drawer-optional-grip-6.css"><OptionalGripDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="drawer-optional-grip-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="drawer-optional-grip-7.css"><OptionalGripDemo /></Preview>
 
 ### Snap points [#snap-points]
 
 Keep this non-modal image collection open while browsing. Its count, order, and contents update together. The Core grows between the header and pinned footer, which stays at the visible bottom. Base UI owns Drawer gesture and snap state; the caller owns adding and removing images. Use in campaign carries the current selection into the page. Images are local example assets.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="drawer-snap-points-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="drawer-snap-points-7.css"><SnapDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="drawer-snap-points-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="drawer-snap-points-8.css"><SnapDemo /></Preview>
 
 ### Nested drawers [#nested-settings]
 
 Each placement opens four levels: Preferences → Security settings → Session settings → Trusted device. The full-width footer action opens the next level. Back closes one level and restores the previous panel. Top and bottom keep an 8px parent strip.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="drawer-nested-drawers-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="drawer-nested-drawers-8.css"><NestedDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="drawer-nested-drawers-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="drawer-nested-drawers-9.css"><NestedDemo /></Preview>
 
 ### Indented page [#indent]
 
 The contained portal shows source file facts and one Done action. Its short content leaves the page indent visible around the sheet.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="drawer-indented-page-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="drawer-indented-page-9.css"><IndentDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="drawer-indented-page-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="drawer-indented-page-10.css"><IndentDemo /></Preview>
 
 ### Modality and related behavior [#modality]
 
@@ -148,43 +154,37 @@ The contained portal shows source file facts and one Done action. Its short cont
 
 Edit the email while chatting in a non-modal side drawer. Conversation owns the message list and Composer accepts revision requests. Replies are deterministic local demo responses; no AI service is connected. The drawer has no Footer.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="drawer-non-modal-assistant-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="drawer-non-modal-assistant-10.css"><NonModalDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="drawer-non-modal-assistant-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="drawer-non-modal-assistant-11.css"><NonModalDemo /></Preview>
 
 #### Keyboard-aware draft [#keyboard-aware-draft]
 
 The virtual keyboard provider keeps the focused field and action in reach.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="drawer-keyboard-aware-draft-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="drawer-keyboard-aware-draft-11.css"><KeyboardDraftDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="drawer-keyboard-aware-draft-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="drawer-keyboard-aware-draft-12.css"><KeyboardDraftDemo /></Preview>
 
 #### Swipe to open [#swipe-to-open]
 
 The edge gesture has a visible button alternative.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="drawer-swipe-to-open-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="drawer-swipe-to-open-12.css"><SwipeOpenDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="drawer-swipe-to-open-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="drawer-swipe-to-open-13.css"><SwipeOpenDemo /></Preview>
 
 #### Unsaved changes [#close-confirmation]
 
 Saving keeps the text in the saved result. Discard clears it. Keep editing retains the input.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="drawer-unsaved-changes-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="drawer-unsaved-changes-13.css"><CloseConfirmationDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="drawer-unsaved-changes-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="drawer-unsaved-changes-14.css"><CloseConfirmationDemo /></Preview>
 
 #### Action sheet [#action-sheet]
 
 Use a vertical Button group with outline Buttons. Nest groups to separate related actions, conversation management, and Cancel. This sheet has no grip, header, or footer; `aria-label` names the dialog. Copy failure closes the sheet and shows an error on the page.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="drawer-action-sheet-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="drawer-action-sheet-14.css"><ActionSheetDemo /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="drawer-action-sheet-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="drawer-action-sheet-15.css"><ActionSheetDemo /></Preview>
 
 #### Detached triggers [#detached-triggers]
 
 Detached triggers open the same panel from separate caller locations.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="drawer-detached-triggers-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="drawer-detached-triggers-15.css"><DetachedDemo /></Preview>
-
-### Backdrop appearance [#backdrop-appearance]
-
-Backdrop dims the page by default. Set `dimmed={false}` for a transparent backdrop while keeping focus trapping, scroll lock, and outside-interaction behavior controlled by Root.
-
-<Preview code={DOC_EXAMPLES["preview-16"].code} filename="drawer-backdrop-appearance-16.jsx" language="jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="drawer-backdrop-appearance-16.css" sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} exampleId="drawer-backdrop-dimming" exampleLabelHidden><BackdropAppearanceDemo/></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="drawer-detached-triggers-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="drawer-detached-triggers-16.css"><DetachedDemo /></Preview>
 
 ### Mobile responsiveness [#mobile-responsiveness]
 

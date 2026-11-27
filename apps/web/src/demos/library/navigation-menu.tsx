@@ -42,7 +42,7 @@ function NestedTrigger({ children }: { children: ReactNode }) {
     {children}<NavigationMenu.Icon><ChevronRight aria-hidden="true" /></NavigationMenu.Icon>
   </NavigationMenu.Trigger>;
 }
-function DemoFrame({ children, popupClassName, docs = false }: { children: ReactNode; popupClassName?: string; docs?: boolean }) {
+function DemoFrame({ children, popupClassName, docs = false, className }: { children: ReactNode; popupClassName?: string; docs?: boolean; className?: string }) {
   const [value, setValue] = useState<string | null>(null);
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const keepDemoHere = (event: MouseEvent<HTMLDivElement>) => {
@@ -50,7 +50,7 @@ function DemoFrame({ children, popupClassName, docs = false }: { children: React
     event.preventDefault();
     if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) setValue(null);
   };
-  return <div ref={setContainer} className="web-navigation-menu-demo" onClick={keepDemoHere} onAuxClick={keepDemoHere}>
+  return <div ref={setContainer} className={["web-navigation-menu-demo", className].filter(Boolean).join(" ")} onClick={keepDemoHere} onAuxClick={keepDemoHere}>
     <NavigationMenu.Root aria-label="Workspace navigation" value={value} onValueChange={setValue}>
       <NavigationMenu.List>{children}{docs && <NavigationMenu.Item><Button variant="ghost" nativeButton={false} render={<NavigationMenu.Link href="#" />}>Docs</Button></NavigationMenu.Item>}</NavigationMenu.List>
       <MenuShell className={popupClassName} container={container} boundary={container?.closest(".workspace-stage")} />
@@ -167,7 +167,7 @@ function ReleasePanel() {
   </div>;
 }
 export function ContentStructures() {
-  return <DemoFrame>
+  return <DemoFrame className="web-navigation-menu-demo--organization">
     <MenuItem value="projects" label="Projects"><Destinations items={projects} /></MenuItem>
     <MenuItem value="templates" label="Templates"><TemplateGroups /></MenuItem>
     <MenuItem value="explore" label="Explore" className="web-navigation-content--grid"><Destinations items={templateGroups.flatMap(group => group.items).map(({ icon: _icon, ...item }) => item)} /></MenuItem>

@@ -50,6 +50,7 @@
   padding-inline: var(--sidebar-page-inset);
 }
 .sidebar-demo__header { justify-content: space-between; container: ghost-chat-header / inline-size; }
+.sidebar-demo__panel[data-state="collapsed"]:not([data-peek]) > .sidebar-demo__header { justify-content: center; padding-inline: 0; }
 .sidebar-demo__header-actions { display: flex; flex: none; align-items: center; gap: 2px; }
 .sidebar-demo__header-actions[hidden] { display: none; }
 .sidebar-demo__header-actions .ui-button, .sidebar-demo__toolbar .ui-button { align-self: center; }

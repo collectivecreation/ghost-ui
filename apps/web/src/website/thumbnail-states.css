@@ -1,0 +1,12 @@
+.thumbnail-states-control {
+  display: grid;
+  gap: 6px;
+  padding: 12px 0 16px;
+  border-top: 1px solid var(--border);
+  background: var(--background-primary-subtle);
+}
+.thumbnail-states-control-label {
+  padding-inline: 8px;
+  font-size: 10px;
+  color: var(--muted-foreground);
+}

@@ -1,7 +1,9 @@
 import type * as React from "react";
-import { BookOpen, Component, Footprints, House, Shapes, createLucideIcon } from "lucide-react";
+import { Component, Footprints, House, LibraryBig, Shapes, createLucideIcon } from "lucide-react";
 import { brandPages } from "../brand/model";
-import { COMPONENT_BY_SLUG, DOC_BY_SLUG, DOC_GROUPS, LIBRARIES, LIBRARY_GUIDE_SLUGS } from "../inventory";
+import { DOC_BY_SLUG } from "../inventory";
+import { Astroid } from "@/components/ui/internal/astroid";
+import { canonicalCatalogHref, componentSlugFromPath } from "../lib/catalog-paths";
 
 // shortcut: Lucide square-text (ISC) is newer than our installed package; use its export after upgrade.
 // Source: https://github.com/lucide-icons/lucide/blob/main/icons/square-text.svg
@@ -12,34 +14,33 @@ const SquareText = createLucideIcon("square-text", [
   ["path", {d:"M7 16h6",key:"third"}],
 ]);
 
-export type PageActionCategory = "component" | "library" | "getting-started" | "article" | "brand" | "home";
+export const pageCategoryIcons = {
+  component: Component,
+  "ai-element": Astroid,
+  library: LibraryBig,
+  "getting-started": Footprints,
+  article: SquareText,
+  brand: Shapes,
+  home: House,
+};
+
+export type PageActionCategory = keyof typeof pageCategoryIcons;
 
 export function pageActionCategory(href: string): PageActionCategory | undefined {
-  const path = href.split(/[?#]/, 1)[0];
+  const path = canonicalCatalogHref(href).split(/[?#]/, 1)[0];
   if (path === "/") return "home";
-  const component = path.match(/^\/components\/([^/]+)$/)?.[1];
-  if (component && COMPONENT_BY_SLUG[component]) return "component";
-  const doc = path.match(/^\/docs\/(.+)$/)?.[1];
-  if (doc && DOC_BY_SLUG[doc]) {
-    if (doc === "libraries" || LIBRARY_GUIDE_SLUGS.has(doc) || LIBRARIES.some(library => library.overview === doc)) return "library";
-    if (DOC_GROUPS.some(group => group.id !== "articles" && group.entries.some(entry => entry.slug === doc))) return "getting-started";
-    if (DOC_GROUPS.some(group => group.id === "articles" && group.entries.some(entry => entry.slug === doc))) return "article";
-  }
+  if (path.startsWith("/ai-elements/") && (path.endsWith("/overview") || componentSlugFromPath(path))) return "ai-element";
+  if (path === "/components/overview" || componentSlugFromPath(path)) return "component";
+  if (path.startsWith("/libraries/")) return "library";
+  if (path.startsWith("/articles/")) return "article";
+  if (path.startsWith("/docs/") && Object.hasOwn(DOC_BY_SLUG, path.slice(6))) return "getting-started";
   if (brandPages.some(page => page.path === path.replace(/\/$/, ""))) return "brand";
 }
 
 export function PageActionIcon({ href, size = 16, className }: { href: string; size?: number; className?: string }) {
   const category = pageActionCategory(href);
-  const props = { size, className, "aria-hidden": true as const };
-  switch (category) {
-    case "component": return <Component {...props} />;
-    case "library": return <BookOpen {...props} />;
-    case "getting-started": return <Footprints {...props} />;
-    case "article": return <SquareText {...props} />;
-    case "brand": return <Shapes {...props} />;
-    case "home": return <House {...props} />;
-    default: return null;
-  }
+  const Icon = category && pageCategoryIcons[category];
+  return Icon ? <Icon size={size} className={className} aria-hidden="true"/> : null;
 }
 
 type MarkProps = React.SVGProps<SVGSVGElement>;

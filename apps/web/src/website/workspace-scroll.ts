@@ -10,12 +10,15 @@ export interface PreviewGesture { lastAt: number; total: number; committed: bool
 /** Commit once per wheel burst; momentum must not skip several examples. */
 export function previewPageDirection(gesture: PreviewGesture, delta: number, now: number): -1 | 0 | 1 {
   if (!Number.isFinite(delta) || !delta) return 0;
-  if (now - gesture.lastAt > 180 || Math.sign(delta) !== Math.sign(gesture.total)) {
+  // Keep trackpad momentum in the same burst through short pauses in delivery.
+  if (now - gesture.lastAt > 320) {
     gesture.total = 0; gesture.committed = false;
   }
   gesture.lastAt = now;
+  if (gesture.committed) return 0;
+  if (Math.sign(delta) !== Math.sign(gesture.total)) gesture.total = 0;
   gesture.total += delta;
-  if (gesture.committed || Math.abs(gesture.total) < 56) return 0;
+  if (Math.abs(gesture.total) < 56) return 0;
   gesture.committed = true;
   return delta > 0 ? 1 : -1;
 }

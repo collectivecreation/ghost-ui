@@ -1,7 +1,7 @@
 import { useEffect, useId, useState, type ComponentProps, type CSSProperties, type ReactNode } from "react";
+import { Accordion } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Collapsible } from "@/components/ui/collapsible";
 import { Progress } from "@/components/ui/progress";
 import { useProgressTimer } from "@/components/ui/progress";
 import { IconButton } from "@/components/ui/button";
@@ -12,10 +12,18 @@ import "./progress-demo.css";
 
 export type ProgressExample = "preview" | "bar" | "bar-composition" | "circle" | "circle-composition" | "clock" | "clock-composition" | "square" | "square-composition" | "background-static" | "background-processing" | "background-autoplay";
 type Shape = "bar" | "circle" | "clock" | "square";
-const tripTasks = ["Book the train", "Reserve the guesthouse", "Save places to visit"];
+type Indicator = "clock" | "circle" | "bar" | "background";
+type Project = { name: string; prefix: string; firstTask: number; indicator: Indicator; initial: boolean[] };
+
+const projects: Project[] = [
+  { name: "Project A", prefix: "A", firstTask: 1, indicator: "clock", initial: [true, false, false] },
+  { name: "Project B", prefix: "B", firstTask: 1, indicator: "circle", initial: [true, true, false] },
+  { name: "Project C", prefix: "C", firstTask: 2, indicator: "bar", initial: [false, false, false] },
+  { name: "Project D", prefix: "D", firstTask: 3, indicator: "background", initial: [true, false, false] },
+];
 
 export default function ProgressDemo({ example = "preview" }: { example?: ProgressExample }) {
-  if (example === "preview") return <TripTasksDemo />;
+  if (example === "preview") return <ProgressVariantsDemo />;
   if (example === "background-static") return <StaticBackgroundDemo />;
   if (example === "background-processing") return <ProcessingBackgroundDemo />;
   if (example === "background-autoplay") return <AutoplayBackgroundDemo />;
@@ -23,27 +31,67 @@ export default function ProgressDemo({ example = "preview" }: { example?: Progre
   return example.endsWith("-composition") ? <ProgressComposition shape={shape} /> : <ProgressStates shape={shape} />;
 }
 
-export function TripTasksDemo() {
-  const [checked, setChecked] = useState([true, false, false]);
+function ProjectRow({ project, checked, open, onToggle }: {
+  project: Project;
+  checked: boolean[];
+  open: boolean;
+  onToggle: (index: number, value: boolean) => void;
+}) {
+  const max = checked.length;
   const completed = checked.filter(Boolean).length;
-  return <Collapsible.Root className="web-progress-demo web-progress-demo--tasks" defaultOpen hoverBackground={false} aria-label="Plan Kyoto trip">
-    <Collapsible.Trigger aria-label={`Plan Kyoto trip, ${completed} of ${tripTasks.length} tasks complete`}>
-      <span className="web-progress-demo__heading">
-        <span className="web-progress-demo__title">Plan Kyoto trip</span>
-        <Progress.Clock value={completed} max={tripTasks.length} label="Kyoto trip tasks" tabIndex={-1} />
-      </span>
-    </Collapsible.Trigger>
-    <Collapsible.Panel>
+  const label = `${project.name} tasks`;
+  const indicator = project.indicator === "clock"
+    ? <Progress.Clock value={completed} max={max} label={label} showCount={false} tabIndex={-1} />
+    : project.indicator === "circle"
+      ? <Progress.Circle value={completed} max={max} label={label} showValue={false} size="sm" tabIndex={-1} />
+      : project.indicator === "bar"
+        ? <Progress.Root value={completed} max={max} aria-label={label} tabIndex={-1} className="web-progress-demo__bar web-progress-demo__bar--short"><Progress.Track><Progress.Indicator /></Progress.Track></Progress.Root>
+        : null;
+  const isBackground = project.indicator === "background";
+  return <Accordion.Item
+    value={project.name}
+    className={`web-progress-demo__project${isBackground ? " web-progress-demo__project--background" : ""}`}
+    style={isBackground ? { "--ui-progress-background-duration": "var(--motion-standard)" } as CSSProperties : undefined}
+  >
+    {isBackground ? <Progress.Background value={completed} max={max} label={label} /> : null}
+    <Accordion.Header>
+      <Accordion.Trigger aria-label={`${project.name}, ${completed} of ${max} tasks complete`}>
+        <span className="web-progress-demo__row">
+          <span className="web-progress-demo__project-label">{project.name}</span>
+          {indicator}
+          {!(isBackground && open) ? <span className="web-progress-demo__count">{completed} / {max}</span> : null}
+        </span>
+      </Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>
       <div className="web-progress-demo__tasks">
-        {tripTasks.map((task, index) => <Checkbox.Row key={task}>
-          <Checkbox.Root checked={checked[index]} onCheckedChange={value => setChecked(current => current.map((state, i) => i === index ? value === true : state))}>
+        {checked.map((done, index) => <Checkbox.Row key={index}>
+          <Checkbox.Root checked={done} onCheckedChange={value => onToggle(index, value === true)}>
             <Checkbox.Indicator />
           </Checkbox.Root>
-          <span className="web-progress-demo__task-label" data-complete={checked[index] ? "true" : undefined}>{task}</span>
+          <span className="web-progress-demo__task-label" data-complete={done ? "true" : undefined}>Todo {project.prefix}{project.firstTask + index}</span>
         </Checkbox.Row>)}
       </div>
-    </Collapsible.Panel>
-  </Collapsible.Root>;
+    </Accordion.Panel>
+  </Accordion.Item>;
+}
+
+export function ProgressVariantsDemo() {
+  const [todos, setTodos] = useState<Record<string, boolean[]>>(() => Object.fromEntries(projects.map(project => [project.name, [...project.initial]])));
+  const [open, setOpen] = useState<string[]>([]);
+  return <Accordion.Root value={open} onValueChange={setOpen} className="web-progress-demo web-progress-demo--projects">
+    {projects.map(project => <ProjectRow
+      key={project.name}
+      project={project}
+      checked={todos[project.name]}
+      open={open[0] === project.name}
+      onToggle={(index, value) => setTodos(current => ({ ...current, [project.name]: current[project.name].map((state, i) => i === index ? value : state) }))}
+    />)}
+  </Accordion.Root>;
+}
+
+export function Thumbnail() {
+  return <ProgressVariantsDemo />;
 }
 
 const draftLabel = "Draft sections";
@@ -89,7 +137,7 @@ export function BarComposition() {
 }
 
 export function DialComposition({ shape }: { shape: Exclude<Shape, "bar"> }) {
-  return <div className={`web-progress-demo${shape === "circle" ? " web-progress-demo--circle-composition" : ""}`}>
+  return <div className="web-progress-demo">
     <ExampleDial shape={shape} />
     <ExampleDial shape={shape} label={<Label>{draftLabel}</Label>} />
     <ExampleDial shape={shape} label={<Label>{draftLabel}</Label>} showValue />

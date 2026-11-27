@@ -2,6 +2,7 @@ import {createIsomorphicFn} from '@tanstack/react-start';
 import {getRequest} from '@tanstack/react-start/server';
 import {ogAssetPath} from './model';
 import revision from './revision.json';
+import {catalogOverviews, componentSlugFromPath, guideSlugFromPath, markdownHrefForPath} from '../lib/catalog-paths';
 import {SITE_ORIGIN, siteOrigin} from '../site';
 
 const getOrigin = createIsomorphicFn().server(() => new URL(getRequest().url).origin).client(() => window.location.origin);
@@ -9,13 +10,17 @@ const getOrigin = createIsomorphicFn().server(() => new URL(getRequest().url).or
 export function pageMetadata(path: string, title: string, description: string) {
   // Prerender uses a temporary loopback server; published heads must use the public origin.
   const origin = import.meta.env.PROD ? SITE_ORIGIN : siteOrigin(getOrigin());
-  const image = new URL(`${ogAssetPath(path)}?v=${revision.revision}`,origin).href;
+  const component = componentSlugFromPath(path);
+  const guide = guideSlugFromPath(path);
+  const assetPath = component ? `/components/${component}` : guide ? `/docs/${guide}`
+    : catalogOverviews.some(page => page.path === path) ? "/"
+    : path === "/brand/overview" ? "/brand" : path;
+  const image = new URL(`${ogAssetPath(assetPath)}?v=${revision.revision}`,origin).href;
   const url = new URL(path,origin).href;
-  const kind = path.startsWith('/components/') ? 'components' : path.startsWith('/docs/') ? 'docs' : undefined;
-  const markdown = kind ? `/api/markdown?kind=${kind}&slug=${encodeURIComponent(path.split('/').at(-1)!)}` : undefined;
+  const markdown = markdownHrefForPath(path);
   const website = {'@type':'WebSite','@id':`${origin}/#website`,url:`${origin}/`,name:'Ghost UI',inLanguage:'en'};
   const graph = path === '/' ? [website] : [website, {
-    '@type':kind ? 'TechArticle' : 'WebPage', '@id':`${url}#page`, url,
+    '@type':(component || guide) ? 'TechArticle' : 'WebPage', '@id':`${url}#page`, url,
     name:title, headline:title, description, inLanguage:'en',
     isPartOf:{'@id':website['@id']}, mainEntityOfPage:url,
     ...(markdown ? {encoding:{'@type':'MediaObject',encodingFormat:'text/markdown',contentUrl:new URL(markdown,origin).href}} : {}),

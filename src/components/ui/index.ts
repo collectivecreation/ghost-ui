@@ -181,7 +181,19 @@ export type { AspectRatioProps, AspectRatioFit } from "./aspect-ratio";
 export { Label } from "./label";
 export type { LabelProps } from "./label";
 export { Skeleton } from "./skeleton";
-export type { SkeletonProps } from "./skeleton";
+export type {
+  SkeletonProps,
+  SkeletonVariant,
+  SkeletonAnimation,
+  SkeletonArrow,
+  SkeletonCell,
+  SkeletonTipShape,
+  SkeletonTipPlacement,
+  SkeletonBarsShape,
+  SkeletonGridProps,
+  SkeletonTipProps,
+  SkeletonBarsProps,
+} from "./skeleton";
 export { Loader, Ellipsis, TypingDots } from "./loader";
 export type { LoaderProps, LoaderType, EllipsisProps, TypingDotsProps } from "./loader";
 

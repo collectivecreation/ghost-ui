@@ -2,6 +2,7 @@
 
 .web-navigation-menu-demo { width: 100%; min-height: 40px; display: flex; align-items: flex-start; color: var(--foreground); }
 .web-navigation-menu-demo .ui-navigation { max-width: 100%; }
+.web-navigation-menu-demo--organization .ui-navigation-positioner { z-index: 2; }
 .web-navigation-destinations { display: grid; gap: var(--space-1); }
 .web-navigation-content--grid { --ui-navigation-width: 26rem; }
 .web-navigation-content--grid .web-navigation-destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); }
@@ -35,6 +36,7 @@
 .web-navigation-agent-result > span:last-child { width: 65%; }
 .web-navigation-split > .ui-navigation-viewport[hidden] { display: none; }
 @media (max-width: 640px) {
+  .web-navigation-menu-demo--organization .ui-navigation-list { flex-wrap: wrap; }
   .web-navigation-split { width: 100%; flex-direction: column; }
   .web-navigation-split > .ui-navigation-list { flex-direction: row; flex-wrap: wrap; min-width: 0; }
   .web-navigation-split > .ui-navigation-list > .ui-navigation-item { flex: 1 1 auto; }

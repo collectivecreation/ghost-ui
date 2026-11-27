@@ -1,9 +1,15 @@
 import { discoveryRank } from "../../docs/discovery-rank";
 import { createFileRoute } from "@tanstack/react-router";
 import { createSearchAPI } from "fumadocs-core/search/server";
-import documents from "../../docs/search-index.generated.json";
+import indexedDocuments from "../../docs/search-index.generated.json";
+import { canonicalCatalogHref } from "../../lib/catalog-paths";
 import type { SearchHit } from "../../docs/search-contract";
 export type { SearchHit } from "../../docs/search-contract";
+
+const documents = indexedDocuments.map(document => {
+  const url = canonicalCatalogHref(document.url);
+  return {...document, url, id: url};
+});
 
 // Fumadocs searches prebuilt prose; requests never import the MDX/demo catalogue.
 // Workers prohibit the indexer's async scheduler at module initialization.

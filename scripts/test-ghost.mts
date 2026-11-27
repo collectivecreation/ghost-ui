@@ -13,6 +13,7 @@ try {
     'polish-p1',
     'graph-editor',
     'targeted-date-picker',
+    'skeleton-foundations',
     'snippet',
     'snippet-preview',
   ]

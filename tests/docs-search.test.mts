@@ -45,9 +45,12 @@ test("real search handler initializes inside a Worker request and serves repeate
       const {results} = await response.json() as { results: { url: string }[] };
       assert.ok(results.length>0,query);
       const expected = {Calendar:"calendar", Hovercard:"preview-card", "File tree":"tree-view", "Permission confirmation":"tool", "Time wheel":"time-picker", Chips:"tag-group", Thread:"conversation", "Message bubble":"message", Spreadsheet:"data-grid", Sidepanel:"sidebar", Spinner:"loader", "Voice orb":"voice-indicator", "Prompt input":"composer", "Harvey ball":"progress", "Notification bar":"banner", "Agent todos":"todo-list", Dropzone:"file-upload", "List item":"item", "Event calendar":"calendar", Callout:"banner", Admonition:"banner"}[query];
-      if (expected) assert.equal(results[0].url, `/components/${expected}`, query);
+      if (expected) {
+        const ai = ["tool", "conversation", "message", "voice-indicator", "composer", "todo-list"].includes(expected);
+        assert.equal(results[0].url, `/${ai ? "ai-elements" : "components"}/${expected}`, query);
+      }
       if (query === "Calendar") assert.ok(results.some(result => result.url === "/components/date-picker"), "Calendar also discovers Date picker");
-      assert.ok(results.every(result=>result.url.startsWith("/components/")||result.url.startsWith("/docs/")));
+      assert.ok(results.every(result=>/^\/(?:components|ai-elements|docs|libraries|articles)\//.test(result.url)));
     }
     const empty=await worker.dispatchFetch("http://localhost/api/search?q=");assert.deepEqual(await empty.json(),{results:[]});
     const long=await worker.dispatchFetch("http://localhost/api/search?q="+"a".repeat(257));assert.equal(long.status,400);

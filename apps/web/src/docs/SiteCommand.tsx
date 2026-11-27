@@ -13,15 +13,17 @@ import { PageActionIcon } from "./page-action-icons";
 import "./command-discovery.css";
 import pageSummaries from "./page-summaries.generated.json";
 
+import { catalogOverviews, canonicalCatalogHref, componentPath, guidePath } from "../lib/catalog-paths";
 import { discoveryRank } from "./discovery-rank";
 
 interface Result { id: string; label: string; url: string; group: string; description?: string; aliases?: readonly string[]; }
 const descriptions: Record<string, string> = pageSummaries;
 const catalog: Result[] = [
   { id: "home", label: "Homepage", url: "/", group: "Quick access", description: "Explore Ghost UI components." },
+  ...catalogOverviews.map(page => ({ id: page.path, label: page.label, url: page.path, group: "Quick access" })),
   ...brandPages.map(page => ({ id: `brand-${page.path}`, label: page.label, url: page.path, group: "Brand" })),
-  ...DOCS.map(item => ({ id: `doc-${item.slug}`, label: item.label, url: `/docs/${item.slug}`, group: "Documentation", description: descriptions[`/docs/${item.slug}`] })),
-  ...COMPONENT_SECTIONS.flatMap(section => section.entries.map(item => ({ aliases: (componentAliases as Record<string, string[]>)[item.slug], id: `component-${item.slug}`, label: item.label, url: `/components/${item.slug}`, group: section.heading, description: descriptions[`/components/${item.slug}`] }))),
+  ...DOCS.map(item => ({ id: `doc-${item.slug}`, label: item.label, url: guidePath(item.slug), group: "Documentation", description: descriptions[`/docs/${item.slug}`] })),
+  ...COMPONENT_SECTIONS.flatMap(section => section.entries.map(item => ({ aliases: (componentAliases as Record<string, string[]>)[item.slug], id: `component-${item.slug}`, label: item.label, url: componentPath(item.slug), group: section.heading, description: descriptions[`/components/${item.slug}`] }))),
 ];
 
 function groupResults(items: Result[]) {
@@ -50,7 +52,7 @@ export function SiteCommand({ open, onOpenChange, finalFocus }: { open: boolean;
         .then(response => { if (!response.ok) throw new Error("Search unavailable"); return response.json(); })
         .then((data: { results: SearchHit[] }) => {
           if (!current) return;
-          const items = data.results.filter(hit => hit.url.startsWith("/docs/") || hit.url.startsWith("/components/")).map(hit => ({ id: `hit-${hit.id}`, label: hit.title, url: hit.url, group: "Page matches", description: hit.excerpt }));
+          const items = data.results.filter(hit => /^\/(?:docs|components|ai-elements|libraries|articles)\//.test(hit.url)).map(hit => ({ id: `hit-${hit.id}`, label: hit.title, url: canonicalCatalogHref(hit.url), group: "Page matches", description: hit.excerpt }));
           setSearch({ query: searchQuery, items, status: "ready" });
         }).catch(() => { if (current) setSearch({ query: searchQuery, items: [], status: "error" }); });
     }, 200);
@@ -62,10 +64,10 @@ export function SiteCommand({ open, onOpenChange, finalFocus }: { open: boolean;
       ...catalog.filter(item => item.url === "/"),
       ...catalog.filter(item => item.url === "/docs/installation"),
       ...DOC_GROUPS.filter(group => group.id === "getting-started" || group.id === "guides")
-        .flatMap(group => group.entries.filter(entry => entry.slug !== "installation").map(entry => catalog.find(item => item.url === `/docs/${entry.slug}`)!)),
-      catalog.find(item => item.url === "/docs/libraries")!,
-      ...LIBRARIES.map(library => catalog.find(item => item.url === `/docs/${library.overview}`)!),
-      ...COMPONENT_SECTIONS.flatMap(section => section.entries.map(item => catalog.find(result => result.url === `/components/${item.slug}`)!)),
+        .flatMap(group => group.entries.filter(entry => entry.slug !== "installation").map(entry => catalog.find(item => item.url === guidePath(entry.slug))!)),
+      catalog.find(item => item.url === guidePath("libraries"))!,
+      ...LIBRARIES.map(library => catalog.find(item => item.url === guidePath(library.overview))!),
+      ...COMPONENT_SECTIONS.flatMap(section => section.entries.map(item => catalog.find(result => result.url === componentPath(item.slug))!)),
     ].filter(item => item.url !== pathname);
     const direct = !text ? defaultItems : catalog.filter(item => `${item.label} ${item.url} ${item.aliases?.join(" ") ?? ""}`.toLocaleLowerCase().includes(text));
     if (text) direct.sort((a, b) => discoveryRank(a, text) - discoveryRank(b, text));

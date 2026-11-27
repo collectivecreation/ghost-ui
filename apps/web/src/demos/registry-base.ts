@@ -80,6 +80,7 @@ const PopoverThumbnail = lazyDemo(() => import("./library/popover"), "Thumbnail"
 const PreviewCardDemo = lazyDemo(() => import("./library/preview-card"), "default");
 const PreviewCardThumbnail = lazyDemo(() => import("./library/preview-card"), "Thumbnail");
 const ProgressDemo = lazyDemo(() => import("./library/progress"), "default");
+const ProgressThumbnail = lazyDemo(() => import("./library/progress"), "Thumbnail");
 const RadioGroupDemo = lazyDemo(() => import("./library/radio-group"), "default");
 const ScrollAreaDemo = lazyDemo(() => import("./library/scroll-area"), "default");
 const SelectDemo = lazyDemo(() => import("./library/select"), "default");
@@ -150,7 +151,7 @@ export const demosBase: DemoMap = {
   "otp-field": { title: "OTP Field", Component: OtpFieldDemo, Thumbnail: OtpFieldThumbnail },
   popover: { title: "Popover", Component: PopoverDemo, Thumbnail: PopoverThumbnail },
   "preview-card": { title: "Preview Card", Component: PreviewCardDemo, Thumbnail: PreviewCardThumbnail },
-  progress: { title: "Progress", Component: ProgressDemo },
+  progress: { title: "Progress", Component: ProgressDemo, Thumbnail: ProgressThumbnail },
   "radio-group": { title: "Radio Group", Component: RadioGroupDemo },
   "scroll-area": { title: "Scroll Area", Component: ScrollAreaDemo },
   select: { title: "Select", Component: SelectDemo },

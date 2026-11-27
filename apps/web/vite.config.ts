@@ -9,7 +9,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 import { resolve } from "node:path";
 import { cloudflare } from "@cloudflare/vite-plugin";
-import { COMPONENT_BY_SLUG, DOCS } from "./src/inventory";
+import { publicPages } from "./src/lib/public-pages";
 
 // Isolated P1a production shell. Root is this directory so file-based
 // routing, codegen, and build output stay under apps/web. Shared Ghost
@@ -86,7 +86,7 @@ export default defineConfig({
       projects: ["./tsconfig.json"],
     }),
     tanstackStart({
-      pages: ["/", ...Object.keys(COMPONENT_BY_SLUG).map(slug => `/components/${slug}`), ...DOCS.map(page => `/docs/${page.slug}`)].map(path => ({ path })),
+      pages: publicPages.map(({path}) => ({path})),
       prerender: { enabled: true, autoStaticPathsDiscovery: false, crawlLinks: false, concurrency: 1, retryCount: 0, failOnError: true },
     }),
     viteReact(),

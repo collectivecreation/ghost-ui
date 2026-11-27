@@ -11,7 +11,7 @@ export default function Demo() {
   return <ul aria-label="AI context files" style={{ width: "min(100%, 320px)", margin: 0, padding: 0, listStyle: "none" }}>
     {files.map((file, index) => <li key={file}>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-        <FileText size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
+        <FileText aria-hidden="true" style={{ flex: "none", width: "var(--icon-size)", height: "var(--icon-size)", strokeWidth: "var(--icon-stroke)" }} />
         <span style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{file}</span>
         <IconButton variant="ghost" size="icon-sm" aria-label={`Remove ${file}`} icon={<X />}
           onClick={() => setFiles(current => current.filter(value => value !== file))} />

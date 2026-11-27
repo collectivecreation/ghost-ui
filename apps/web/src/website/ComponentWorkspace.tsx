@@ -15,17 +15,22 @@ import {motion, useReducedMotion} from "motion/react";
 import { ClientOnly, useLocation, useNavigate } from "@tanstack/react-router";
 import type { MDXContent } from "mdx/types";
 import {
+  ArrowRight,
   BookOpen,
   Code2,
+  GalleryVerticalEnd,
   Maximize2,
   Minimize2,
   Terminal,
+  TextInitial,
   X,
 } from "lucide-react";
 import { Button, IconButton } from "@/components/ui/button";
 import { Carousel } from "@/components/ui/carousel";
 import { Drawer } from "@/components/ui/drawer";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { Toggle } from "@/components/ui/toggle";
+import { ToggleGroup } from "@/components/ui/toggle-group";
 import { TableOfContents as Outline } from "@/components/ui/table-of-contents";
 import { Snippet } from "@/components/ui/snippet";
 import { TooltipHint } from "@/components/ui/tooltip";
@@ -45,6 +50,7 @@ import type { PageActionsProps } from "../docs/PageActions";
 import {PageNavigation} from "../docs/PageActions";
 import type { TableOfContentsItem } from "../docs/TableOfContents";
 import { PageCopy } from "./PageCopy";
+import { SiteLink } from "./SiteLink";
 import { WebsiteHeader, useWebsite, useMobile } from "./WebsiteShell";
 import { isAboveReadingEdge, previewPageDirection, previewScrollIsOwned, readingTarget } from "./workspace-scroll";
 import {DocHeading, DocNavigation} from "../docs/DocHeading";
@@ -154,7 +160,7 @@ export function ComponentWorkspace({
     initialWorkspace,
   );
   const mobile = useMobile();
-  const {setWorkspaceLayout, sidebarOpen} = useWebsite();
+  const {sidebarOpen} = useWebsite();
   useLayoutEffect(() => {
     // Keep the inline example mounted when its narrow reading layout widens.
     if (mobile && state.layout === "split" && !state.utility) dispatch({type:"layout", layout:"docs"});
@@ -182,6 +188,7 @@ export function ComponentWorkspace({
   const [portal, setPortal] = useState<HTMLDivElement | null>(null);
   const sourceTrigger = useRef<HTMLButtonElement>(null);
   const installTrigger = useRef<HTMLButtonElement>(null);
+  const galleryMenuTrigger = useRef<HTMLButtonElement>(null);
   const closeTrigger = useRef<HTMLButtonElement>(null);
   const codeId = useId(),
     installId = useId(),
@@ -429,7 +436,6 @@ export function ComponentWorkspace({
       scheduleReadingHash();
     } else cancelReadingHash();
   }
-  useLayoutEffect(() => setWorkspaceLayout(layout), [layout, setWorkspaceLayout]);
 
   useEffect(() => {
     const stage = stageRef.current, reader = readRef.current;
@@ -458,16 +464,31 @@ export function ComponentWorkspace({
       const delta = event.deltaY * (event.deltaMode === 1 ? 24 : event.deltaMode === 2 ? reader.clientHeight : 1);
       if (forward(delta)) event.preventDefault();
     };
-    let touch:{x:number;y:number} | null = null;
-    const start = (event:TouchEvent) => {touch = event.touches.length === 1 ? {x:event.touches[0].clientX, y:event.touches[0].clientY} : null; previewGesture.current = {lastAt:0,total:0,committed:false};};
+    let touch:{x:number;y:number; paging:boolean} | null = null;
+    const start = (event:TouchEvent) => {
+      touch = event.touches.length === 1 ? {x:event.touches[0].clientX, y:event.touches[0].clientY, paging:false} : null;
+    };
     const move = (event:TouchEvent) => {
       if (!touch || event.touches.length !== 1 || event.defaultPrevented) {touch = null; return;}
       const next = event.touches[0], deltaY = touch.y - next.clientY, deltaX = touch.x - next.clientX;
-      if (Math.max(Math.abs(deltaY),Math.abs(deltaX)) < 8) return;
-      touch = {x:next.clientX, y:next.clientY};
+      if (!touch.paging && Math.max(Math.abs(deltaY),Math.abs(deltaX)) < 8) return;
+      if (layout === "preview") {
+        if (!touch.paging && previewScrollIsOwned(event.target, stage, deltaY, deltaX)) {touch = null; return;}
+        if (!event.cancelable) {touch = null; return;}
+        touch.paging = true;
+        event.preventDefault();
+        return;
+      }
+      touch = {x:next.clientX, y:next.clientY, paging:false};
       if (previewScrollIsOwned(event.target, stage, deltaY, deltaX)) return;
       if (forward(deltaY)) event.preventDefault();
     };
+    const end = (event:TouchEvent) => {
+      const last = event.changedTouches[0];
+      if (touch?.paging && last && Math.abs(touch.y - last.clientY) >= 32) forward(touch.y - last.clientY, true);
+      touch = null;
+    };
+    const cancel = () => {touch = null;};
     const key = (event:KeyboardEvent) => {
       if (event.target !== stage || event.ctrlKey || event.metaKey || event.altKey) return;
       const delta = event.key === "PageDown" || (event.key === " " && !event.shiftKey) ? reader.clientHeight * .8 : event.key === "PageUp" || (event.key === " " && event.shiftKey) ? -reader.clientHeight * .8 : event.key === "ArrowDown" ? 48 : event.key === "ArrowUp" ? -48 : 0;
@@ -476,8 +497,10 @@ export function ComponentWorkspace({
     stage.addEventListener("wheel", wheel, {passive:false});
     stage.addEventListener("touchstart", start, {passive:true});
     stage.addEventListener("touchmove", move, {passive:false});
+    stage.addEventListener("touchend", end, {passive:true});
+    stage.addEventListener("touchcancel", cancel, {passive:true});
     stage.addEventListener("keydown", key);
-    return () => {stage.removeEventListener("wheel", wheel);stage.removeEventListener("touchstart", start);stage.removeEventListener("touchmove", move);stage.removeEventListener("keydown", key);};
+    return () => {stage.removeEventListener("wheel", wheel);stage.removeEventListener("touchstart", start);stage.removeEventListener("touchmove", move);stage.removeEventListener("touchend", end);stage.removeEventListener("touchcancel", cancel);stage.removeEventListener("keydown", key);};
   }, [layout, state.hasEntered, state.sectionId, state.utility, mobile, selected?.id, examples, resumeReading]);
 
 
@@ -526,8 +549,10 @@ export function ComponentWorkspace({
     activeExampleId,
   };
   const mobilePreviewControls = mobile && (layout === "preview" || state.returnLayout === "preview");
-  const docLayoutLabel = layout === "preview" ? "Show docs" : layout === "docs" ? "Minimize docs" : "Maximize docs";
-  const docLayoutIcon = layout === "preview" ? <BookOpen size={16}/> : layout === "docs" ? <Minimize2 size={16}/> : <Maximize2 size={16}/>;
+  const pageNavigation = <PageNavigation previous={actions.previous} next={actions.next}/>;
+  const nextPage = layout !== "docs" && !state.utility && stageExample === examples.at(-1) ? actions.next : undefined;
+  const docLayoutLabel = mobile ? "Show gallery" : layout === "preview" ? "Show docs" : layout === "docs" ? "Minimize docs" : "Maximize docs";
+  const docLayoutIcon = mobile ? <GalleryVerticalEnd size={16}/> : layout === "preview" ? <BookOpen size={16}/> : layout === "docs" ? <Minimize2 size={16}/> : <Maximize2 size={16}/>;
   const changeDocLayout = () => {
     dispatch(mobile ? {type:"docs", mobile} : {type:"layout", layout:layout === "docs" ? "split" : "docs"});
     if (mobile) {
@@ -535,40 +560,49 @@ export function ComponentWorkspace({
       requestAnimationFrame(() => destination.current?.focus({preventScroll:true}));
     }
   };
-  const docActions = (compact: boolean) => <>
+  const docActions = (compact: boolean) => mobile && selected ? (
+    <PageCopy actions={actions} compact galleryMenu={{
+      trigger: <Button className="workspace-show-gallery" variant="solid" aria-label={docLayoutLabel} leadingIcon={docLayoutIcon} onClick={changeDocLayout}>{docLayoutLabel}</Button>,
+      firstItem: <DropdownMenu.Item onClick={() => toggleUtility("install")}><Terminal size={16} aria-hidden="true"/>Install component</DropdownMenu.Item>,
+      menuTriggerRef: galleryMenuTrigger,
+    }}/>
+  ) : <>
+    <PageCopy actions={actions} compact={compact} shortLabel={mobile} size={compact ? "sm" : undefined}/>
     {selected && compact && <TooltipHint content={docLayoutLabel}><IconButton variant="ghost" size="icon-sm" aria-label={docLayoutLabel} icon={docLayoutIcon} onClick={changeDocLayout}/></TooltipHint>}
-    <PageCopy actions={actions} compact={compact} size={compact ? "sm" : undefined}/>
-    {selected && !compact && <Button variant="ghost" aria-label={docLayoutLabel} leadingIcon={docLayoutIcon} onClick={changeDocLayout}>{docLayoutLabel}</Button>}
+    {selected && !compact && !mobile && <Button variant="ghost" aria-label={docLayoutLabel} leadingIcon={docLayoutIcon} onClick={changeDocLayout}>{docLayoutLabel}</Button>}
   </>;
-  const utilityControls = <>
-    {selected && <Button
-      ref={sourceTrigger}
-      className="workspace-utility-button"
-      size={mobile ? "base" : "sm"}
-      id={codeId}
-      variant={state.utility === "code" ? "subtle" : "ghost"}
-      leadingIcon={<Code2 size={16}/>}
-      aria-label={`Code${selected ? ` for ${selected.label}` : ""}`}
-      aria-pressed={state.utility === "code"}
-      aria-expanded={state.utility === "code"}
-      aria-controls={state.utility === "code" ? drawerId : undefined}
-      disabled={!selected || !selected.code}
-      onClick={() => toggleUtility("code")}
-    >Code</Button>}
-    <Button
-      ref={installTrigger}
-      className="workspace-utility-button"
-      size={mobile ? "base" : "sm"}
-      id={installId}
-      variant={state.utility === "install" ? "subtle" : "ghost"}
-      leadingIcon={<Terminal size={16}/>}
-      aria-label="Install"
-      aria-pressed={state.utility === "install"}
-      aria-expanded={state.utility === "install"}
-      aria-controls={state.utility === "install" ? drawerId : undefined}
-      onClick={() => toggleUtility("install")}
-    >Install</Button>
-  </>;
+  const paneValues = [
+    ...(layout !== "docs" ? ["gallery"] : []),
+    ...(layout !== "preview" && !state.utility ? ["docs"] : []),
+    ...(state.utility === "code" ? ["code"] : []),
+    ...(state.utility === "install" ? ["install"] : []),
+  ];
+  const changeGalleryPane = () => {
+    dispatch({type:"layout", layout: layout === "docs" ? (mobile ? "preview" : "split") : "docs"});
+    if (mobile) {
+      const destination = layout === "docs" ? stageRef : readRef;
+      requestAnimationFrame(() => destination.current?.focus({preventScroll:true}));
+    }
+  };
+  const changeDocsPane = () => {
+    dispatch(state.utility ? {type:"layout", layout:mobile ? "docs" : "split"} : {type:"docs", mobile});
+    if (mobile) requestAnimationFrame(() => readRef.current?.focus({preventScroll:true}));
+  };
+  const changePanes = (next: string[]) => {
+    const changed = next.find(value => !paneValues.includes(value)) ?? paneValues.find(value => !next.includes(value));
+    if (changed === "gallery") changeGalleryPane();
+    else if (changed === "docs") changeDocsPane();
+    else if (changed === "code") toggleUtility("code");
+    else if (changed === "install") toggleUtility("install");
+  };
+  const previewControls = <div className="workspace-utility-tabs">
+    <ToggleGroup multiple content="icon-text" variant="ghost" size={mobile ? "base" : "sm"} aria-label="Documentation views" value={paneValues} onValueChange={changePanes}>
+      <Toggle value="gallery" aria-label="Gallery" icon={<GalleryVerticalEnd size={16}/>}>Gallery</Toggle>
+      <Toggle value="docs" aria-label="Docs" icon={<TextInitial size={16}/>} disabled={!examples.length}>Docs</Toggle>
+      <Toggle ref={sourceTrigger} value="code" id={codeId} aria-label={`Code${selected ? ` for ${selected.label}` : ""}`} icon={<Code2 size={16}/>} aria-expanded={state.utility === "code"} aria-controls={state.utility === "code" ? drawerId : undefined} disabled={!selected || !selected.code}>Code</Toggle>
+      <Toggle ref={installTrigger} value="install" id={installId} aria-label="Install" icon={<Terminal size={16}/>} aria-expanded={state.utility === "install"} aria-controls={state.utility === "install" ? drawerId : undefined}>Install</Toggle>
+    </ToggleGroup>
+  </div>;
 
   return (
     <Drawer.Root
@@ -597,10 +631,13 @@ export function ComponentWorkspace({
       >
         <ScrollSpy rootRef={readRef} ids={trackedIds} exclude=".web-preview" enabled={layout !== "preview" && !state.utility} offset={readingOffset} onChange={({activeId}) => { if (activeId) readSection(activeId); }}/>
         <WebsiteHeader compact={layout !== "docs" || docsHeaderCompact} title={title} alignArticle={!mobile && layout === "docs" && docsHeaderCompact} obscureStart={Boolean(state.utility)} docked={layout === "split" || docsHeaderCompact || docsActionsDocked} scrolled={layout !== "preview" && !state.utility && docsScrolled}
-          readerActions={!mobile && (actions.previous || actions.next || docsActionsDocked) ? <><PageNavigation previous={actions.previous} next={actions.next}/>{docsActionsDocked && docActions(true)}</> : undefined}
+          navigationActions={!mobile && docsActionsDocked ? <>{docActions(true)}{pageNavigation}</> : undefined}
+          paginationActions={!mobile && layout === "preview" && (actions.previous || actions.next) ? pageNavigation : undefined}
+          previewActions={!mobile && layout !== "docs" ? <div className="workspace-utilities workspace-header-utilities" role="group" aria-label="Preview controls">{previewControls}</div> : undefined}
           mobileSearchMenu={mobile && (layout === "preview" || docsActionsDocked) ? trigger => <PageCopy actions={actions} compact size="sm" searchMenu={{
             trigger,
-            firstItem: selected && <DropdownMenu.Item onClick={changeDocLayout}>{docLayoutIcon}{docLayoutLabel}</DropdownMenu.Item>,
+            ellipsis: docsActionsDocked,
+            firstItem: selected && <DropdownMenu.Item onClick={changeDocLayout}>{layout === "preview" ? <TextInitial size={16}/> : docLayoutIcon}{layout === "preview" ? "Show docs" : docLayoutLabel}</DropdownMenu.Item>,
           }}/> : undefined}>
           {(layout !== "docs" || docsHeaderCompact) && <PageContents {...outlineProps}/>}
         </WebsiteHeader>
@@ -630,7 +667,10 @@ export function ComponentWorkspace({
                 >
                   <DocHeading as="h1" anchorId="overview">{title}</DocHeading>
                   {description && <p>{description}</p>}
-                  <div ref={docActionsRef} className="workspace-document-actions" data-docked={docsActionsDocked || undefined}>{docActions(false)}</div>
+                  <div ref={docActionsRef} className="workspace-document-actions" data-docked={docsActionsDocked || undefined} inert={docsActionsDocked || undefined}>
+                    {docActions(false)}
+                    {!docsActionsDocked && pageNavigation}
+                  </div>
                 </section>
                 {previewError && (
                   <p role="status">
@@ -688,13 +728,14 @@ export function ComponentWorkspace({
             </PreviewContents>
           </section>
         )}
-        {(mobile ? mobilePreviewControls : layout !== "docs") && <footer className="workspace-utilities" aria-label="Preview controls">
-          <Button className="workspace-utility-button" variant={layout !== "preview" && !state.utility ? "subtle" : "ghost"} size={mobile ? "base" : "sm"} leadingIcon={<BookOpen size={16}/>} aria-pressed={layout !== "preview" && !state.utility} disabled={!examples.length} onClick={() => {
-            dispatch(state.utility ? {type:"layout", layout:mobile ? "docs" : "split"} : {type:"docs", mobile});
-            if (mobile) requestAnimationFrame(() => readRef.current?.focus({preventScroll:true}));
-          }}>Docs</Button>
-          {utilityControls}
-        </footer>}
+        {mobilePreviewControls && <footer className="workspace-utilities workspace-footer-utilities" aria-label="Preview controls">{previewControls}</footer>}
+        {nextPage && (
+          <footer className="workspace-next-footer">
+            <Button nativeButton={false} render={<SiteLink to={nextPage.href} icon={false}/>} variant="ghost" size={mobile ? "base" : "sm"} className="workspace-next-page" trailingIcon={<ArrowRight aria-hidden="true"/>}>
+              <span className="workspace-next-label">Next: {nextPage.label}</span>
+            </Button>
+          </footer>
+        )}
         {portal && (
           <Drawer.Portal container={portal} className="workspace-drawer-portal">
             <Drawer.Viewport className="ui-drawer-viewport--contained workspace-drawer-viewport">
@@ -709,7 +750,7 @@ export function ComponentWorkspace({
                   document.activeElement?.closest(".workspace-utilities, .workspace-reading")
                     ? false
                     : lastUtility.current === "install"
-                      ? installTrigger.current
+                      ? installTrigger.current ?? galleryMenuTrigger.current
                       : sourceTrigger.current
                 }
               >
@@ -718,9 +759,6 @@ export function ComponentWorkspace({
                     <Drawer.Title>
                       {state.utility === "install" ? "Install" : "Code"}
                     </Drawer.Title>
-                    {state.utility === "code" && (
-                      <PageContents {...outlineProps} sourceContext />
-                    )}
                     <Drawer.Close
                       render={
                         <IconButton

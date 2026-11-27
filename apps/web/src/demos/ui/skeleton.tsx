@@ -61,3 +61,63 @@ export function CardAndListRecipesExample() {
     <ListExample />
   </div>
 }
+
+export function FoundationsExample() {
+  return <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24, width: '100%' }}>
+    <div style={{ display: 'grid', gap: 8 }}>
+      <span style={{ fontSize: 13, color: 'var(--muted-foreground)' }}>Table</span>
+      <div style={{ height: 176, width: '100%' }}>
+        <Skeleton.Grid rows={4} columns={3} cell="line" header frame />
+      </div>
+    </div>
+    <div style={{ display: 'grid', gap: 8 }}>
+      <span style={{ fontSize: 13, color: 'var(--muted-foreground)' }}>Date matrix</span>
+      <div style={{ height: 176, width: '100%' }}>
+        <Skeleton.Grid rows={6} columns={7} cell="pill" header />
+      </div>
+    </div>
+    <div style={{ display: 'grid', gap: 8 }}>
+      <span style={{ fontSize: 13, color: 'var(--muted-foreground)' }}>Verification code</span>
+      <div style={{ display: 'flex', gap: 8 }}>
+        {[0, 1, 2, 3, 4, 5].map((index) => <Skeleton key={index} variant="square" style={{ width: 32 }} />)}
+      </div>
+    </div>
+  </div>
+}
+
+export function LinesAndTipsExample() {
+  return <div style={{ display: 'grid', gap: 32, width: 'min(100%, 420px)' }}>
+    <div style={{ display: 'grid', gap: 8 }}>
+      <span style={{ fontSize: 13, color: 'var(--muted-foreground)' }}>Line with end arrow</span>
+      <Skeleton arrow="end" style={{ width: '100%' }} />
+    </div>
+    <div style={{ display: 'grid', gap: 8 }}>
+      <span style={{ fontSize: 13, color: 'var(--muted-foreground)' }}>Tips</span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 40, padding: 16 }}>
+        <Skeleton.Tip shape="tooltip" placement="top" />
+        <Skeleton.Tip shape="popover" placement="right" />
+        <Skeleton.Tip shape="badge" placement="bottom" />
+      </div>
+    </div>
+  </div>
+}
+
+const WAVE_HEIGHTS = [30, 48, 62, 40, 74, 90, 56, 38, 66, 82, 46, 58, 94, 70, 44, 60, 78, 52, 36, 68, 86, 50, 42, 64] as const;
+const ORB_HEIGHTS = [20, 16, 24, 14, 26, 18, 22, 12, 25, 15, 21, 17, 28, 13, 23, 18, 19] as const;
+
+export function AudioShapesExample() {
+  return <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 32, width: '100%' }}>
+    <div style={{ display: 'grid', gap: 8 }}>
+      <span style={{ fontSize: 13, color: 'var(--muted-foreground)' }}>Waveform</span>
+      <div style={{ height: 96, width: '100%' }}>
+        <Skeleton.Bars shape="row" count={24} heights={WAVE_HEIGHTS} />
+      </div>
+    </div>
+    <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
+      <span style={{ fontSize: 13, color: 'var(--muted-foreground)' }}>Voice orb</span>
+      <div style={{ width: 120, height: 120 }}>
+        <Skeleton.Bars shape="circle" count={17} heights={ORB_HEIGHTS} />
+      </div>
+    </div>
+  </div>
+}
