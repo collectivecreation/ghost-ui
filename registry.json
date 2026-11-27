@@ -988,6 +988,11 @@
           "target": "@ui/progress.tsx"
         },
         {
+          "path": "src/components/ui/internal/progress-sector.ts",
+          "type": "registry:component",
+          "target": "@ui/internal/progress-sector.ts"
+        },
+        {
           "path": "src/components/ui/select.css",
           "type": "registry:ui",
           "target": "@ui/select.css"
@@ -1099,6 +1104,11 @@
           "path": "src/components/ui/progress.tsx",
           "type": "registry:component",
           "target": "@ui/progress.tsx"
+        },
+        {
+          "path": "src/components/ui/internal/progress-sector.ts",
+          "type": "registry:component",
+          "target": "@ui/internal/progress-sector.ts"
         },
         {
           "path": "src/components/ui/progress.css",
@@ -1874,6 +1884,11 @@
           "path": "src/components/ui/meter.tsx",
           "type": "registry:component",
           "target": "@ui/meter.tsx"
+        },
+        {
+          "path": "src/components/ui/internal/progress-sector.ts",
+          "type": "registry:component",
+          "target": "@ui/internal/progress-sector.ts"
         },
         {
           "path": "src/components/ui/meter.css",

@@ -51,8 +51,15 @@
 .website-sidebar { position: fixed; inset: 64px auto 0 0; display: flex; flex-direction: column; min-height: 0; width: var(--website-sidebar-width); height: auto; border-right: 1px solid var(--border); background: var(--background-primary); z-index: 30; }
 .website-sidebar > .ui-sidebar__core { padding: calc(var(--website-content-start) - var(--website-header-height)) var(--website-sidebar-row-gutter) var(--space-2); overscroll-behavior: contain; }
 /* One rule: sidebar inset equals page gutter (32px desktop, 12px mobile). */
-.website-sidebar-controls.ui-sidebar__header { padding: 8px var(--website-page-gutter) 0; justify-content: space-between; }
-.website-sidebar-controls.ui-sidebar__header[data-scrolled] { box-shadow: inset 0 -1px var(--border); }
+.website-sidebar-controls.ui-sidebar__header { position: relative; padding: 8px var(--website-page-gutter) 0; justify-content: space-between; }
+.website-sidebar-controls.ui-sidebar__header[data-scrolled]::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(-1 * var(--website-page-gutter));
+  inset-block-end: 0;
+  border-block-end: 1px solid var(--border);
+  pointer-events: none;
+}
 .website-sidebar-controls > .website-navigation-actions { margin-inline-start: auto; }
 .website-sidebar-controls + .ui-sidebar__core { padding-top: 8px; }
 .website-search.ui-button { justify-content: flex-start; }
@@ -187,11 +194,11 @@
 
   .website-header-search-slot { margin-inline-start: auto; }
   .website-reader-actions { display: none; }
-  .website-header[data-document] :is(.gosh-logo > span:last-child, .website-component-label, .workspace-location) {
+  .website-header[data-document] :is(.gosh-logo-type, .website-component-label, .workspace-location) {
     transition: opacity var(--motion-short) var(--motion-ease);
   }
   @starting-style {
-    .website-header[data-document] :is(.gosh-logo > span:last-child, .website-component-label, .workspace-location) { opacity: 0; }
+    .website-header[data-document] :is(.gosh-logo-type, .website-component-label, .workspace-location) { opacity: 0; }
   }
   .website-header-search.ui-button { width: 32px; min-width: 32px; padding-inline: 4px; justify-content: center; background: transparent; color: var(--foreground); }
   .ui-button--subtle.website-header-search.ui-button:hover { background: var(--quiet-hover); }

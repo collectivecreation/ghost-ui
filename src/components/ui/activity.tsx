@@ -42,7 +42,6 @@ function stateLabel(value: unknown) {
   return state === "unknown" ? "status unavailable" : stateLabels[state];
 }
 const ActivityStatusContext = React.createContext<ActivityState | undefined>(undefined);
-const ActivityHierarchyContext = React.createContext(0);
 
 export interface ActivityProps extends Omit<
   React.ComponentPropsWithoutRef<typeof Collapsible.Root>,
@@ -103,7 +102,6 @@ export const ActivityLine = React.forwardRef<
   ActivityLineProps
 >(function ActivityLine({ state, icon, className, children, ...props }, ref) {
   const inheritedState = React.useContext(ActivityStatusContext);
-  const hierarchyDepth = React.useContext(ActivityHierarchyContext);
   const value = state ?? inheritedState;
   const rendered = value === undefined ? undefined : normalizeState(value);
   return (
@@ -114,7 +112,6 @@ export const ActivityLine = React.forwardRef<
         className={cx("ui-activity-line", className)}
         data-state={rendered}
         active={rendered === "active"}
-        variant={hierarchyDepth < 2 ? "gradient" : "default"}
       >
         {children}
         {rendered && rendered !== "complete" ? (
@@ -255,16 +252,11 @@ export type ActivityGroupProps = React.HTMLAttributes<HTMLElement> & {
 };
 export const ActivityGroup = React.forwardRef<HTMLElement, ActivityGroupProps>(
   function ActivityGroup({ as: Tag = "div", className, ...props }, ref) {
-    const depth = React.useContext(ActivityHierarchyContext);
-    return (
-      <ActivityHierarchyContext.Provider value={depth + 1}>
-        {React.createElement(Tag, {
-          ...props,
-          ref,
-          className: cx("ui-activity-group", className),
-        })}
-      </ActivityHierarchyContext.Provider>
-    );
+    return React.createElement(Tag, {
+      ...props,
+      ref,
+      className: cx("ui-activity-group", className),
+    });
   },
 );
 
@@ -292,9 +284,7 @@ export const ActivityContent = React.forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<typeof Collapsible.Panel>
 >(function ActivityContent({ children, className, ...props }, ref) {
-  const depth = React.useContext(ActivityHierarchyContext);
   return (
-    <ActivityHierarchyContext.Provider value={Math.max(2, depth + 1)}>
     <Collapsible.Panel
       {...props}
       ref={ref}
@@ -302,7 +292,6 @@ export const ActivityContent = React.forwardRef<
     >
       <div className="ui-activity-content__inner">{children}</div>
     </Collapsible.Panel>
-    </ActivityHierarchyContext.Provider>
   );
 });
 

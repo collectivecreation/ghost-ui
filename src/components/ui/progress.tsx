@@ -11,6 +11,7 @@ import { labelPresentationClassName } from "./internal/label-presentation";
 import { Tooltip, TooltipContent } from "./tooltip";
 
 import "./label.css";
+import { progressSector } from "./internal/progress-sector";
 import "./progress.css";
 
 export type ProgressCircleSize = "sm" | "md" | "lg";
@@ -57,15 +58,6 @@ function normalizeProgress(value: NumericValue, max: NumericValue) {
     complete: safeMax > 0 && rawValue >= safeMax,
     hasTarget: safeMax > 0,
   };
-}
-
-function progressSector(percent: number, radius = 6) {
-  if (percent <= 0) return "";
-  const angle = percent * Math.PI * 2 - Math.PI / 2;
-  const x = 9 + radius * Math.cos(angle);
-  const y = 9 + radius * Math.sin(angle);
-  const largeArcFlag = percent > 0.5 ? 1 : 0;
-  return `M 9 9 L 9 ${9 - radius} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x} ${y} Z`;
 }
 
 export interface ProgressClockProps extends React.HTMLAttributes<HTMLDivElement> {

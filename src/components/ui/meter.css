@@ -5,8 +5,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  column-gap: var(--space-3);
-  row-gap: var(--space-4);
+  gap: var(--space-2);
   min-width: 0;
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -14,15 +13,15 @@
 .ui-meter-label {
   min-width: 0;
   overflow-wrap: anywhere;
-  color: var(--muted-foreground);
-  font-size: var(--font-size-lg);
-  line-height: var(--leading-copy);
+  color: var(--foreground);
+  font-size: var(--font-size-xs);
+  line-height: var(--space-5);
   font-weight: var(--font-weight-regular);
 }
 .ui-meter-value {
-  color: var(--muted-foreground);
+  color: var(--foreground);
   font-size: var(--font-size-base);
-  line-height: var(--leading-copy);
+  line-height: var(--space-5);
   font-weight: var(--font-weight-regular);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -30,6 +29,7 @@
 .ui-meter-track {
   grid-column: 1 / -1;
   width: 100%;
+  position: relative;
   height: var(--space-2);
   overflow: hidden;
   border-radius: calc(var(--radius-sm) / 2);
@@ -37,7 +37,7 @@
 }
 .ui-meter-indicator {
   height: 100%;
-  border-radius: inherit;
+  border-radius: 0;
   background: var(--primary);
   transition: width var(--motion-short) var(--motion-ease);
 }
@@ -76,4 +76,58 @@
   .ui-meter-background__fill {
     transition: none;
   }
+}
+
+.ui-meter-root[data-unavailable] .ui-meter-track,
+.ui-meter-root[data-unavailable] .ui-meter-indicator { display: none; }
+.ui-meter-root[data-marker] .ui-meter-track { overflow: visible; }
+.ui-meter-root[data-marker] .ui-meter-track::after,
+.ui-meter-background__marker {
+  position: absolute;
+  inset-inline-start: var(--ui-meter-marker);
+  border-inline-start: 1px dashed var(--color-warning);
+  pointer-events: none;
+}
+.ui-meter-root[data-marker] .ui-meter-track::after { content: ""; inset-block: -3px; }
+.ui-meter-root[data-marker] .ui-meter-indicator,
+.ui-meter-background[data-marker] .ui-meter-background__fill {
+  background: linear-gradient(var(--ui-meter-fill-direction, to right),
+    var(--ui-meter-neutral) 0 var(--ui-meter-neutral-fill),
+    var(--ui-meter-warning) var(--ui-meter-neutral-fill));
+}
+.ui-meter-root:dir(rtl), .ui-meter-background:dir(rtl) { --ui-meter-fill-direction: to left; }
+.ui-meter-root[data-marker] .ui-meter-indicator {
+  --ui-meter-neutral: var(--primary);
+  --ui-meter-warning: var(--color-warning);
+  border-radius: inherit;
+}
+.ui-meter-background[data-marker] .ui-meter-background__fill {
+  --ui-meter-neutral: var(--background-secondary);
+  --ui-meter-warning: var(--color-warning-soft);
+}
+.ui-meter-background__marker { inset-block: 0; border-inline-start-color: var(--border); opacity: .42; }
+.ui-meter-circle, .ui-meter-clock { display: block; flex: none; }
+.ui-meter-circle { width: 28px; height: 28px; }
+.ui-meter-clock { width: 18px; height: 18px; }
+.ui-meter-circle:dir(rtl), .ui-meter-clock:dir(rtl) { transform: scaleX(-1); }
+.ui-meter-ring-track, .ui-meter-ring-fill, .ui-meter-ring-warning, .ui-meter-clock-outline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 1.2;
+}
+.ui-meter-ring-track { stroke: var(--border); }
+.ui-meter-ring-fill { stroke: var(--primary); }
+.ui-meter-ring-warning { stroke: var(--color-warning); }
+.ui-meter-clock-outline { stroke: var(--input); stroke-width: 1; }
+.ui-meter-clock-inner { fill: var(--choice-fill); }
+.ui-meter-clock-fill { fill: var(--palette-500); }
+.ui-meter-clock-warning { fill: var(--color-warning); }
+@media (forced-colors: active) {
+  .ui-meter-track, .ui-meter-segmented-track__segment, .ui-meter-clock-inner { forced-color-adjust: none; background: Canvas; fill: Canvas; }
+  .ui-meter-indicator, .ui-meter-segmented-track__fill, .ui-meter-background__fill { forced-color-adjust: none; background: Highlight; }
+  .ui-meter-root[data-marker] .ui-meter-indicator, .ui-meter-background[data-marker] .ui-meter-background__fill { --ui-meter-neutral: Highlight; --ui-meter-warning: Mark; }
+  .ui-meter-ring-track, .ui-meter-clock-outline { forced-color-adjust: none; stroke: CanvasText; }
+  .ui-meter-ring-fill, .ui-meter-ring-warning { forced-color-adjust: none; stroke: Highlight; }
+  .ui-meter-clock-fill, .ui-meter-clock-warning { forced-color-adjust: none; fill: Highlight; }
+  .ui-meter-background__marker { opacity: 1; }
 }

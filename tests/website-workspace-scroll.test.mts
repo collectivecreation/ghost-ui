@@ -367,7 +367,7 @@ test("explicit example survives pane changes; real reading updates preview after
     assert.ok(sectionIcons[1].classList.contains('lucide-chevron-down'));
     const previewActions = mustQuery(document, '.website-header-actions [aria-label="Search and document actions"]');
     const previewMore = mustQuery(previewActions, 'button[aria-label="More page actions"]');
-    assert.ok(mustQuerySvg(previewMore, '.ui-icon-button-icon > svg.lucide-chevron-down'));
+    assert.ok(mustQuerySvg(previewMore, '.ui-icon-button-icon > svg.lucide-ellipsis-vertical'));
     assert.equal(mustQuery(document, '.website-navigation-control .website-component-label').textContent,'Accordion examples');
     const mobilePageTrigger = mustQuery(document, '.website-navigation-control .website-drawer-control button');
     assert.ok(mustQuery(document, '.website-navigation-lane > .website-document-mark[data-character="gosh"]'));
@@ -418,7 +418,7 @@ test("explicit example survives pane changes; real reading updates preview after
       await React.act(async()=>mustQuery(document, '.workspace-utilities button[aria-label="Install"]').click());
       await settle(80);
       if(mobile)assert.deepEqual([...mustQueryAll(document, '.workspace-utilities button')].map(button=>button.textContent),['Gallery','Docs','Code','Install'],'the footer stays available while the drawer is open');
-      await React.act(async()=>[...mustQueryAll(document, '.workspace-utilities button')].find(button=>button.textContent === "Docs").click());
+      await React.act(async()=>mustQuery(document, '.workspace-utilities button[aria-label="Docs"]').click());
       await settle(50);
       assert.equal(workspace().dataset.layout,mobile?'docs':'split','Doc opens reading directly from a utility drawer');
       assert.equal(workspace().hasAttribute('data-utility'),false);
@@ -501,7 +501,7 @@ test("explicit example survives pane changes; real reading updates preview after
       ...tableExamples.map(example=>React.createElement('section',{id:example.id,key:example.id,className:'workspace-example','data-example-id':example.id},React.createElement('h3',null,example.label))),
       React.createElement('h2',{id:'properties'},'Properties'),React.createElement('h2',{id:'api'},'API reference'));
     await React.act(async()=>appRoot.render(React.createElement(RouterContextProvider,{router,children:null},React.createElement(WebsiteShell,null,React.createElement(ComponentWorkspace,{key:'table-end',slug:'table',title:'Table',toc:[{id:'examples',label:'Examples',depth:2},{id:'properties',label:'Properties',depth:2},{id:'api',label:'API reference',depth:2}],actions:{pageUrl:'/components/table',markdown:'# Table',markdownUrl:'/components/table.md',title:'Table'},examples:tableExamples,Body:TableBody})))));
-    await React.act(async()=>[...mustQueryAll(document, '.workspace-utilities button')].find(button=>button.textContent === "Docs").click());
+    await React.act(async()=>mustQuery(document, '.workspace-utilities button[aria-label="Docs"]').click());
     const tableReader=mustQuery(document, '.workspace-reading');
     await React.act(async()=>userScroll(tableReader, {top:offsets['table-42']-260}));await settle(60);
     assert.equal(current(),'table-42','the penultimate Table example is selected before the end jump');

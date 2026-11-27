@@ -175,7 +175,7 @@ export type * from "./message-actions";
 export { Card } from "./card";
 export type { CardVariant, CardDensity, CardRootProps } from "./card";
 export { Item } from "./item";
-export type { ItemVariant, ItemSize, ItemRootProps } from "./item";
+export type { ItemVariant, ItemSize, ItemRootProps, ItemHeaderProps } from "./item";
 export { AspectRatio } from "./aspect-ratio";
 export type { AspectRatioProps, AspectRatioFit } from "./aspect-ratio";
 export { Label } from "./label";

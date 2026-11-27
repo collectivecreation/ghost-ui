@@ -5,7 +5,7 @@ crumb: "Meter"
 description: "Show a measured value within a defined range."
 ---
 
-import Demo, { ContinuousExample, SegmentedExample, SegmentedZeroExample, SegmentedNearLimitExample, ZeroExample, NearLimitExample, FullExample, OverageExample, UnavailableExample, ContextExample, InlineExample, GroupExample, BackgroundExample, BackgroundLowExample, BackgroundFullExample, BackgroundOverageExample, DecimalExample, MinimumExample } from "@web/demos/library/meter";
+import Demo, { ContinuousExample, SegmentedExample, SegmentedZeroExample, SegmentedNearLimitExample, ZeroExample, NearLimitExample, FullExample, OverageExample, UnavailableExample, ContextExample, InlineExample, GroupExample, BackgroundExample, BackgroundLowExample, BackgroundFullExample, BackgroundOverageExample, DecimalExample, MinimumExample, UsedRemainingExample, StackedExample, SupportExample, RelativeExample, ActionBelowExample, ActionByLabelExample, TextExample, CircleExample, SegmentedCircleExample, ReminderBarExample, ReminderRingExample, ReminderClockExample, BackgroundComparisonExample, DepletedExample, NarrowExample } from "@web/demos/library/meter";
 import { Preview } from "@web/docs/Preview";
 import { ApiTable } from "@web/docs/ApiTable";
 import { Structure } from "@web/docs/Structure";
@@ -44,19 +44,128 @@ Use Track and Indicator together, or replace the track with SegmentedTrack. Segm
 
 ## Examples [#examples]
 
-### Presentation [#presentation]
+<span id="presentation"></span>
+<span id="compositions"></span>
+
+### What the meter tells you [#goal-orientation-and-polarity]
+
+#### Used and remaining [#used-remaining]
+
+Used rises as credits are consumed. Remaining falls.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="meter-used-and-remaining-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="meter-used-and-remaining-3.css"><UsedRemainingExample /></Preview>
+
+### Information hierarchy and composition [#information-hierarchy-and-composition]
+
+#### Compact inline [#inline]
+
+Compose a short reading into one row.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="meter-compact-inline-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="meter-compact-inline-4.css"><InlineExample /></Preview>
+
+#### Stacked label and value [#stacked-value]
+
+The full-width bar follows the value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="meter-stacked-label-and-value-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="meter-stacked-label-and-value-5.css"><StackedExample /></Preview>
+
+#### Complement and reset [#complement-reset]
+
+Show the remaining amount and the reset time in the supporting row.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="meter-complement-and-reset-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="meter-complement-and-reset-6.css"><SupportExample /></Preview>
+
+#### Relative percentage [#relative-percentage]
+
+The percentage badge sits before the value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="meter-relative-percentage-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="meter-relative-percentage-7.css"><RelativeExample /></Preview>
+
+#### Action below [#action-below]
+
+A full-width action follows the reading.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="meter-action-below-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="meter-action-below-8.css"><ActionBelowExample /></Preview>
+
+#### Action beside the label [#action-by-label]
+
+With a stacked reading, the action can sit on the label row.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="meter-action-beside-the-label-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="meter-action-beside-the-label-9.css"><ActionByLabelExample /></Preview>
+
+#### Context budget [#context-budget]
+
+The application owns the changing usage and the limit.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="meter-context-budget-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="meter-context-budget-10.css"><ContextExample /></Preview>
+
+#### Grouped readings [#group]
+
+Each quantity retains its own name, range and single meter semantics.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="meter-grouped-readings-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="meter-grouped-readings-11.css"><GroupExample /></Preview>
+
+### Visual indicator [#visual-indicator]
+
+#### Text only [#text-only]
+
+The visible value is sufficient when space is limited.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="meter-text-only-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="meter-text-only-12.css"><TextExample /></Preview>
+
+#### Continuous bar [#continuous-bar]
+
+Use a full-width bar to show the measured fraction.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="meter-continuous-bar-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="meter-continuous-bar-13.css"><ContinuousExample /></Preview>
 
 #### Rounded segments [#segments]
 
-Eight intervals preserve the exact measured fraction: 64% fills five intervals and 12% of the sixth.
+Compare empty, partial and full readings. At 64%, six of the ten intervals fill and the seventh fills to 40%.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-3"].sourcePath} assetsHref={DOC_EXAMPLES["preview-3"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-3"].code} filename="meter-rounded-segments-3.jsx" cssCode={DOC_EXAMPLES["preview-3"].css} cssFilename="meter-rounded-segments-3.css"><SegmentedExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="meter-rounded-segments-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="meter-rounded-segments-14.css"><SegmentedExample /></Preview>
+
+#### Circle [#circle]
+
+Place the ring immediately before the value.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="meter-circle-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="meter-circle-15.css"><CircleExample /></Preview>
+
+#### Segmented circle [#segmented-circle]
+
+Rounded arcs show ten intervals around the circle.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="meter-segmented-circle-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="meter-segmented-circle-16.css"><SegmentedCircleExample /></Preview>
+
+#### Bar reminder [#bar-reminder]
+
+The dashed marker shows where the amber fill starts.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="meter-bar-reminder-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="meter-bar-reminder-17.css"><ReminderBarExample /></Preview>
+
+#### Usage ring reminder [#ring-reminder]
+
+Two rounded arcs divide the ring at the reminder.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="meter-usage-ring-reminder-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="meter-usage-ring-reminder-18.css"><ReminderRingExample /></Preview>
+
+#### Renewal clock [#clock-reminder]
+
+The elapsed cycle fills the middle. The outer border splits at the reminder.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="meter-renewal-clock-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="meter-renewal-clock-19.css"><ReminderClockExample /></Preview>
+
+#### Background reminders [#surface-fill]
+
+The surface border is continuous. A faint dashed line divides the neutral and amber fills.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-20"].sourcePath} assetsHref={DOC_EXAMPLES["preview-20"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-20"].code} filename="meter-background-reminders-20.jsx" cssCode={DOC_EXAMPLES["preview-20"].css} cssFilename="meter-background-reminders-20.css"><BackgroundComparisonExample /></Preview>
 
 #### Background surface [#monthly-budget]
 
 A light fill sits behind caller-owned content. The card uses 12px padding and fits its content.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-4"].sourcePath} assetsHref={DOC_EXAMPLES["preview-4"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-4"].code} filename="meter-background-surface-4.jsx" cssCode={DOC_EXAMPLES["preview-4"].css} cssFilename="meter-background-surface-4.css"><BackgroundExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-21"].sourcePath} assetsHref={DOC_EXAMPLES["preview-21"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-21"].code} filename="meter-background-surface-21.jsx" cssCode={DOC_EXAMPLES["preview-21"].css} cssFilename="meter-background-surface-21.css"><BackgroundExample /></Preview>
 
 ### Range and formatting [#formatting]
 
@@ -64,101 +173,93 @@ A light fill sits behind caller-owned content. The card uses 12px padding and fi
 
 Keep the unit and useful precision in the value text.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-5"].sourcePath} assetsHref={DOC_EXAMPLES["preview-5"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-5"].code} filename="meter-decimal-units-5.jsx" cssCode={DOC_EXAMPLES["preview-5"].css} cssFilename="meter-decimal-units-5.css"><DecimalExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-22"].sourcePath} assetsHref={DOC_EXAMPLES["preview-22"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-22"].code} filename="meter-decimal-units-22.jsx" cssCode={DOC_EXAMPLES["preview-22"].css} cssFilename="meter-decimal-units-22.css"><DecimalExample /></Preview>
 
 #### Nonzero minimum [#range]
 
 The visual fraction is relative to the supplied minimum and maximum.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-6"].code} filename="meter-nonzero-minimum-6.jsx" cssCode={DOC_EXAMPLES["preview-6"].css} cssFilename="meter-nonzero-minimum-6.css"><MinimumExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-23"].sourcePath} assetsHref={DOC_EXAMPLES["preview-23"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-23"].code} filename="meter-nonzero-minimum-23.jsx" cssCode={DOC_EXAMPLES["preview-23"].css} cssFilename="meter-nonzero-minimum-23.css"><MinimumExample /></Preview>
 
-### Use cases [#compositions]
-
-#### Context budget [#context-budget]
-
-The application owns the changing usage and the limit.
-
-<Preview sourcePath={DOC_EXAMPLES["preview-7"].sourcePath} assetsHref={DOC_EXAMPLES["preview-7"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-7"].code} filename="meter-context-budget-7.jsx" cssCode={DOC_EXAMPLES["preview-7"].css} cssFilename="meter-context-budget-7.css"><ContextExample /></Preview>
-
-#### Compact inline [#inline]
-
-Compose a short reading into one row.
-
-<Preview sourcePath={DOC_EXAMPLES["preview-8"].sourcePath} assetsHref={DOC_EXAMPLES["preview-8"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-8"].code} filename="meter-compact-inline-8.jsx" cssCode={DOC_EXAMPLES["preview-8"].css} cssFilename="meter-compact-inline-8.css"><InlineExample /></Preview>
-
-#### Grouped readings [#group]
-
-Each quantity retains its own name, range and single meter semantics.
-
-<Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="meter-grouped-readings-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="meter-grouped-readings-9.css"><GroupExample /></Preview>
-
-### Boundaries [#boundaries]
+### Meter states [#boundaries]
 
 #### Zero [#zero]
 
 Zero is a valid reading when the range is known.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-10"].sourcePath} assetsHref={DOC_EXAMPLES["preview-10"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-10"].code} filename="meter-zero-10.jsx" cssCode={DOC_EXAMPLES["preview-10"].css} cssFilename="meter-zero-10.css"><ZeroExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-24"].sourcePath} assetsHref={DOC_EXAMPLES["preview-24"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-24"].code} filename="meter-zero-24.jsx" cssCode={DOC_EXAMPLES["preview-24"].css} cssFilename="meter-zero-24.css"><ZeroExample /></Preview>
 
 #### Near capacity [#near-limit]
 
 Remaining capacity stays visible in caller copy.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="meter-near-capacity-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="meter-near-capacity-11.css"><NearLimitExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-25"].sourcePath} assetsHref={DOC_EXAMPLES["preview-25"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-25"].code} filename="meter-near-capacity-25.jsx" cssCode={DOC_EXAMPLES["preview-25"].css} cssFilename="meter-near-capacity-25.css"><NearLimitExample /></Preview>
 
 #### At capacity [#full]
 
 A full scale remains a measured value.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-12"].sourcePath} assetsHref={DOC_EXAMPLES["preview-12"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-12"].code} filename="meter-at-capacity-12.jsx" cssCode={DOC_EXAMPLES["preview-12"].css} cssFilename="meter-at-capacity-12.css"><FullExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-26"].sourcePath} assetsHref={DOC_EXAMPLES["preview-26"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-26"].code} filename="meter-at-capacity-26.jsx" cssCode={DOC_EXAMPLES["preview-26"].css} cssFilename="meter-at-capacity-26.css"><FullExample /></Preview>
 
 #### Over capacity [#overage]
 
 Fill and aria-valuenow clamp; the raw overage stays explicit in visible and spoken text.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-13"].sourcePath} assetsHref={DOC_EXAMPLES["preview-13"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-13"].code} filename="meter-over-capacity-13.jsx" cssCode={DOC_EXAMPLES["preview-13"].css} cssFilename="meter-over-capacity-13.css"><OverageExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-27"].sourcePath} assetsHref={DOC_EXAMPLES["preview-27"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-27"].code} filename="meter-over-capacity-27.jsx" cssCode={DOC_EXAMPLES["preview-27"].css} cssFilename="meter-over-capacity-27.css"><OverageExample /></Preview>
+
+#### Depleted [#depleted]
+
+Zero remaining is a valid reading.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-28"].sourcePath} assetsHref={DOC_EXAMPLES["preview-28"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-28"].code} filename="meter-depleted-28.jsx" cssCode={DOC_EXAMPLES["preview-28"].css} cssFilename="meter-depleted-28.css"><DepletedExample /></Preview>
 
 #### Unavailable capacity [#unavailable]
 
 Expose unavailable capacity as status rather than inventing a percentage.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-14"].code} filename="meter-unavailable-capacity-14.jsx" cssCode={DOC_EXAMPLES["preview-14"].css} cssFilename="meter-unavailable-capacity-14.css"><UnavailableExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-29"].sourcePath} assetsHref={DOC_EXAMPLES["preview-29"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-29"].code} filename="meter-unavailable-capacity-29.jsx" cssCode={DOC_EXAMPLES["preview-29"].css} cssFilename="meter-unavailable-capacity-29.css"><UnavailableExample /></Preview>
+
+#### Long label [#long-label]
+
+The label wraps while the value and denominator stay together.
+
+<Preview sourcePath={DOC_EXAMPLES["preview-30"].sourcePath} assetsHref={DOC_EXAMPLES["preview-30"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-30"].code} filename="meter-long-label-30.jsx" cssCode={DOC_EXAMPLES["preview-30"].css} cssFilename="meter-long-label-30.css"><NarrowExample /></Preview>
 
 #### Background at low usage [#background-low]
 
 The same light surface works at a small value.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-15"].sourcePath} assetsHref={DOC_EXAMPLES["preview-15"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-15"].code} filename="meter-background-at-low-usage-15.jsx" cssCode={DOC_EXAMPLES["preview-15"].css} cssFilename="meter-background-at-low-usage-15.css"><BackgroundLowExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-31"].sourcePath} assetsHref={DOC_EXAMPLES["preview-31"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-31"].code} filename="meter-background-at-low-usage-31.jsx" cssCode={DOC_EXAMPLES["preview-31"].css} cssFilename="meter-background-at-low-usage-31.css"><BackgroundLowExample /></Preview>
 
 #### Background at capacity [#background-full]
 
 The numeric value carries the reading when the whole surface is filled.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-16"].sourcePath} assetsHref={DOC_EXAMPLES["preview-16"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-16"].code} filename="meter-background-at-capacity-16.jsx" cssCode={DOC_EXAMPLES["preview-16"].css} cssFilename="meter-background-at-capacity-16.css"><BackgroundFullExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-32"].sourcePath} assetsHref={DOC_EXAMPLES["preview-32"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-32"].code} filename="meter-background-at-capacity-32.jsx" cssCode={DOC_EXAMPLES["preview-32"].css} cssFilename="meter-background-at-capacity-32.css"><BackgroundFullExample /></Preview>
 
 #### Background over capacity [#background-overage]
 
 Preserve raw usage and the overage message.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-17"].sourcePath} assetsHref={DOC_EXAMPLES["preview-17"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-17"].code} filename="meter-background-over-capacity-17.jsx" cssCode={DOC_EXAMPLES["preview-17"].css} cssFilename="meter-background-over-capacity-17.css"><BackgroundOverageExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-33"].sourcePath} assetsHref={DOC_EXAMPLES["preview-33"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-33"].code} filename="meter-background-over-capacity-33.jsx" cssCode={DOC_EXAMPLES["preview-33"].css} cssFilename="meter-background-over-capacity-33.css"><BackgroundOverageExample /></Preview>
 
 #### Empty segmented track [#segments-zero]
 
 Zero does not fill a segment.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-18"].sourcePath} assetsHref={DOC_EXAMPLES["preview-18"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-18"].code} filename="meter-empty-segmented-track-18.jsx" cssCode={DOC_EXAMPLES["preview-18"].css} cssFilename="meter-empty-segmented-track-18.css"><SegmentedZeroExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-34"].sourcePath} assetsHref={DOC_EXAMPLES["preview-34"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-34"].code} filename="meter-empty-segmented-track-34.jsx" cssCode={DOC_EXAMPLES["preview-34"].css} cssFilename="meter-empty-segmented-track-34.css"><SegmentedZeroExample /></Preview>
 
 #### Fractional final segment [#segments-near-limit]
 
 At 92%, seven intervals and 36% of the eighth are filled.
 
-<Preview sourcePath={DOC_EXAMPLES["preview-19"].sourcePath} assetsHref={DOC_EXAMPLES["preview-19"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-19"].code} filename="meter-fractional-final-segment-19.jsx" cssCode={DOC_EXAMPLES["preview-19"].css} cssFilename="meter-fractional-final-segment-19.css"><SegmentedNearLimitExample /></Preview>
+<Preview sourcePath={DOC_EXAMPLES["preview-35"].sourcePath} assetsHref={DOC_EXAMPLES["preview-35"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-35"].code} filename="meter-fractional-final-segment-35.jsx" cssCode={DOC_EXAMPLES["preview-35"].css} cssFilename="meter-fractional-final-segment-35.css"><SegmentedNearLimitExample /></Preview>
 
 ## API reference [#api]
 
-<ApiTable caption="Meter.Root properties" rows={[{name:"value",type:"number",required:true,description:"Measured scalar. Base UI owns the single meter semantics and bounded accessible value."},{name:"min",type:"number",default:"0",description:"Lower bound."},{name:"max",type:"number",default:"100",description:"Upper bound. Non-finite or empty/inverted ranges report unavailable status."},{name:"locale / format",type:"Base UI Meter props",description:"Formatting for the value."},{name:"getAriaValueText / aria-valuetext",type:"function / string",description:"Readable units or raw overage. The caller owns its meaning."},{name:"Native props / ref / render",type:"Base UI Meter props",description:"Passed to the canonical Root."}]} />
+<ApiTable caption="Meter.Root properties" rows={[{name:"value",type:"number",required:true,description:"Measured scalar. Base UI owns the single meter semantics and bounded accessible value."},{name:"min",type:"number",default:"0",description:"Lower bound."},{name:"max",type:"number",default:"100",description:"Upper bound. Non-finite or empty/inverted ranges report unavailable status."},{name:"marker",type:"number",description:"Optional caller-defined reminder inside the range."},{name:"locale / format",type:"Base UI Meter props",description:"Formatting for the value."},{name:"getAriaValueText / aria-valuetext",type:"function / string",description:"Readable units or raw overage. The caller owns its meaning."},{name:"Native props / ref / render",type:"Base UI Meter props",description:"Passed to the canonical Root."}]} />
 
-<ApiTable caption="Meter parts" rows={[{name:"Label / Value",type:"Base UI parts",description:"Name and display the one scalar; Value supports a formatting render function."},{name:"Track / Indicator",type:"Base UI parts",description:"Continuous display of the bounded fraction."},{name:"SegmentedTrack.count",type:"number",default:"8",description:"Equal visual intervals, 1–64. Invalid counts use eight. Partial final intervals remain exact."},{name:"SegmentedTrack native props / ref",type:"HTMLAttributes<HTMLDivElement>",description:"Decorative track inside Root; no per-segment meter semantics."},{name:"Background.value",type:"number",default:"0",description:"Zero-origin usage; raw overage remains available to caller copy."},{name:"Background.max",type:"number",default:"100",description:"Omitted or undefined uses 100. Explicit non-positive/non-finite target is unavailable."},{name:"Background.label",type:"string",default:"Meter",description:"Accessible quantity name. Use aria-valuetext for meaningful units."},{name:"Background.children",type:"ReactNode",description:"Caller-owned surface content, composed with the existing card/surface owners."}]} />
+<ApiTable caption="Meter parts" rows={[{name:"Label / Value",type:"Base UI parts",description:"Name and display the one scalar; Value supports a formatting render function."},{name:"Track / Indicator",type:"Base UI parts",description:"Continuous display of the bounded fraction."},{name:"SegmentedTrack.count",type:"number",default:"8",description:"Equal visual intervals, 1–64. Invalid counts use eight. Partial final intervals remain exact."},{name:"SegmentedTrack native props / ref",type:"HTMLAttributes<HTMLDivElement>",description:"Decorative track inside Root; no per-segment meter semantics."},{name:"Circle / Clock",type:"SVG props",description:"Decorative circular or cycle reading inside Root. Circle.count accepts 1–16. A marker divides the circle into two arcs."},{name:"Background.marker",type:"number",description:"Optional reminder within the capacity, shown as a dashed line and split fill."},{name:"Background.value",type:"number",default:"0",description:"Zero-origin usage; raw overage remains available to caller copy."},{name:"Background.max",type:"number",default:"100",description:"Omitted or undefined uses 100. Explicit non-positive/non-finite target is unavailable."},{name:"Background.label",type:"string",default:"Meter",description:"Accessible quantity name. Use aria-valuetext for meaningful units."},{name:"Background.children",type:"ReactNode",description:"Caller-owned surface content, composed with the existing card/surface owners."}]} />
 
 `Meter.Root` retains the installed Base UI props and event behavior; see the [Base UI Meter API](https://base-ui.com/react/components/meter#api-reference) for the inherited contract.
 

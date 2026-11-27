@@ -5,12 +5,12 @@
 .four-meter-inline__track { flex: 1 1 120px; width: auto; }
 .four-meter-group { display: grid; gap: 18px; width: min(100%, 420px); }
 .four-meter-budget { display: grid; gap: 12px; padding: 20px; color: var(--muted-foreground); }
-.four-meter-budget strong { color: var(--foreground); font-size: var(--font-size-2xl); font-weight: var(--font-weight-medium); }
+.four-meter-budget strong { color: var(--foreground); font-size: var(--font-size-2xl); font-weight: var(--font-weight-regular); }
 .four-meter-budget small { font-size: var(--font-size-base); font-weight: var(--font-weight-regular); }
 
 .four-meter { width: min(100%, 420px); min-width: 0; }
 .four-meter__header { display: grid; gap: 4px; margin-block-end: 24px; }
-.four-meter__header h3 { margin: 0; font-size: var(--font-size-xl); line-height: 28px; font-weight: var(--font-weight-medium); }
+.four-meter__header h3 { margin: 0; font-size: var(--font-size-xl); line-height: 28px; font-weight: var(--font-weight-regular); }
 .four-meter__header > span, .four-meter__caption { color: var(--muted-foreground); font-size: var(--font-size-sm); line-height: 20px; }
 .four-meter__caption { grid-column: 1 / -1; }
 .four-meter-surface { width: min(100%, 420px); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); }

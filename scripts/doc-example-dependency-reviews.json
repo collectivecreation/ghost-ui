@@ -115,6 +115,10 @@
   "fingerprint": "1817d280219ae7951c6fa0d29a6cd2c1240dc9fc2c719f733f20080f11e101e7",
   "activation": "Enter Edit in ReactionExample to mount MessageEdit. Open the recorded transcript after loading to mount RecordedTranscript and its Transcript owner. Both state paths remain caller-owned."
  },
+ "apps/web/src/demos/library/meter.tsx": {
+  "fingerprint": "5e52da1148709e9e64c3da4ad35f94182313110ca72708372b74f25cb7607c7c",
+  "activation": "The Action below example shows ChevronRight beside Buy credits; the compact action beside the label deliberately omits it."
+ },
  "apps/web/src/demos/library/navigation-menu.tsx": {
   "fingerprint": "d8d9ed11dfebbff78d49278cb9a605b2fc2ab45378a2dba0b2a6c69a1851c939",
   "activation": "Open Projects to reach its nested trigger in flyout and split layouts, or its Tree View in inline layout. Open Releases to reach the destination link with ArrowUpRight."
@@ -228,8 +232,8 @@
   "activation": "IconColor supplies Palette/IconButton and DropdownMenu radio Check in the opened provider search. Applying reactions mounts MessageReactions/Badge; metadata Edit mounts MessageEdit; submitting TypingDemo mounts Message/MessageBody/MessageContent. Actual Phosphor, Tabler and Remix catalog render callbacks construct their imported glyphs when those items are drawn."
  },
  "apps/web/src/demos/ui/item.tsx": {
-  "fingerprint": "c041f07002807c473535c1f7902fed75e0e06ef5aa34f58d75f2ae8af321b314",
-  "activation": "The thread menu opens the rename input and its dialog, and removing all threads reaches EmptyState. Click an entry to see its detail action; change orientation to reveal the cover and AspectRatio. Image failures use the cover fallback. Creating a prompt opens its fields and Textarea."
+  "fingerprint": "1818d59fdc1e38aa56dcccaa33413325a855aaa501792557605f120387bb012f",
+  "activation": "Open an item to reach the close button, open Add reference to reach Field and Textarea, remove the last thread to reach the empty state, and fail a cover image to reach its Image glyph."
  },
  "apps/web/src/demos/ui/layer-card-examples.tsx": {
   "fingerprint": "97bd3efc69a83ff544427e69eb409467ca7b4e25bc9c535359dffdc764d4b004",

@@ -26,11 +26,11 @@ export function GoshHello({size = 208, night = false}: {size?: number; night?: b
 }
 
 export function BrandHomeLink({className, size = 36, markOnly = false, mark}: {className?: string; size?: number; markOnly?:boolean; mark?:React.ReactNode} = {}) {
-  return <Link to="/" className={`web-brand brand-home-link brand-reactive ${className ?? ''}`} aria-label="Ghost UI home"><span className="gosh-logo">{mark ?? <Mascot size={size} emotion="rest" variant="filled" float />}{!markOnly && <span>ghost <span className="gosh-logo-ui">ui</span></span>}</span></Link>;
+  return <Link to="/" className={`web-brand brand-home-link brand-reactive ${className ?? ''}`} aria-label="Ghost UI home"><span className="gosh-logo">{mark ?? <Mascot size={size} emotion="rest" variant="filled" float />}{!markOnly && <span className="gosh-logo-type">ghost <span className="gosh-logo-ui">ui</span></span>}</span></Link>;
 }
 
 export function BrandLogo({size = 26, mark = true}: {size?: number; mark?: boolean}) {
-  return <span className="gosh-logo">{mark ? <Mascot size={size} variant="filled" float={false} /> : null}<span>ghost <span className="gosh-logo-ui">ui</span></span></span>;
+  return <span className="gosh-logo">{mark ? <Mascot size={size} variant="filled" float={false} /> : null}<span className="gosh-logo-type">ghost <span className="gosh-logo-ui">ui</span></span></span>;
 }
 
 export function CharacterLegend({character, title, id, children}: {character: Character; title?: string; id?: string; children: React.ReactNode}) {
