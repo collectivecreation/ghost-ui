@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, Asterisk } from "lucide-react";
 import { Tabs } from "@/components/ui/tabs";
 import { LayerCard } from "@/components/ui/layer-card";
 import { SharedBackground } from "@/components/ui/shared-background";
-import { Tooltip, TooltipHint } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider } from "@/components/ui/tooltip";
 import { Mascot } from "../brand/Mascot";
 import {
   COMPONENT_SECTIONS,
@@ -58,9 +58,10 @@ export function ComponentTile({ entry, forceState }: { entry: ComponentEntry; fo
         <div className="website-tile-meta">
           {categoryFor(entry.slug) === "conversational" && <span className="website-tile-ai">AI</span>}
           {featured.has(entry.slug) && (
-            <TooltipHint content="Featured component">
-              <span className="website-tile-featured" tabIndex={0} role="img" aria-label="Featured component"><Asterisk size={14} aria-hidden="true" /></span>
-            </TooltipHint>
+            <Tooltip.Root>
+              <Tooltip.Trigger render={<span className="website-tile-featured" tabIndex={0} role="img" aria-label="Featured component"><Asterisk size={14} aria-hidden="true" /></span>} />
+              <TooltipContent>Featured component</TooltipContent>
+            </Tooltip.Root>
           )}
           <ArrowUpRight className="website-tile-arrow" size={14} aria-hidden="true" />
         </div>
@@ -106,11 +107,11 @@ export function WebsiteHome() {
         aria-live="polite"
         aria-label={`${categories.find((item) => item.id === category)?.label ?? "All"} components`}
       >
-        <Tooltip.Provider>
+        <TooltipProvider>
           {ordered.map((entry) => (
             <ComponentTile key={entry.slug} entry={entry} />
           ))}
-        </Tooltip.Provider>
+        </TooltipProvider>
       </SharedBackground>
       <footer className="website-home-footer">
         <span>
