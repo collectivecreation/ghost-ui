@@ -169,6 +169,15 @@ test("Input appearance dependency keeps its exact internal source and install ta
   }
 });
 
+test("Meter and Progress install the shared sector helper at its internal path", () => {
+  const source = "src/components/ui/internal/progress-sector.ts";
+  const relative = validateSourcePath(source);
+  assert.equal(relative, "internal/progress-sector.ts");
+  assert.equal(validateTarget("@ui/internal/progress-sector.ts", relative, source), "@ui/internal/progress-sector.ts");
+  assert.deepEqual(findForbiddenImports(["./internal/progress-sector"]), []);
+  assert.equal(findForbiddenImports(["./internal/progress-sector/other"])[0]?.reason, "foreign-local-path");
+});
+
 test("Textarea control keeps its exact internal source and parent import closure", () => {
   const source = "src/components/ui/internal/textarea-control.tsx";
   const relative = validateSourcePath(source);
