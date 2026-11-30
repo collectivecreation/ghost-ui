@@ -13,7 +13,7 @@ import { ChartFrame, chartTheme, colors, modelColor, labColors } from './shared'
 import { models, type ModelDatum } from './data';
 import { modelTooltipContent } from './inspection-format';
 
-const labs=['OpenAI','Anthropic','Google DeepMind'];
+const labs=['OpenAI','Anthropic','Google'];
 
 const label=(value:string)=>models.find(row=>row.model===value)?.shortLabel??value;
 function labDefinition(rows:readonly ModelDatum[],metric:'latency'|'score',legend?:ReturnType<typeof colorLegend>) {

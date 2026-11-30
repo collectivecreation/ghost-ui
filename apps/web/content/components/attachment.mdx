@@ -109,7 +109,7 @@ Omit size and media type when the caller does not know them.
 
 #### Long and unknown names [#long-filename]
 
-Long names remain intact in the DOM. A 64px non-image tile wraps its filename to two 9px lines and clamps overflow; ordinary rows keep their larger text. Hover any card for the complete filename. Unknown metadata stays omitted.
+When a name is too long, the card shows its start and end. If the metadata shows the file format, the card omits the matching extension from the visible name. The tooltip and accessible text keep the full name. The card omits unknown metadata.
 
 <Preview sourcePath={DOC_EXAMPLES["preview-11"].sourcePath} assetsHref={DOC_EXAMPLES["preview-11"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-11"].code} filename="attachment-long-and-unknown-names-11.jsx" cssCode={DOC_EXAMPLES["preview-11"].css} cssFilename="attachment-long-and-unknown-names-11.css"><Demo variant="long" /></Preview>
 

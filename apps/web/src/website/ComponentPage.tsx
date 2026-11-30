@@ -87,5 +87,6 @@ export function ComponentPage({slug}: {slug: string}) {
   const examples = useMemo<WorkspaceExample[]>(() => page || !Demo ? indexed.examples : [{ id: "preview", exampleLegacyId: `example-${slug}`, label: entry.label, headingId: "preview", code: "", children: <Demo /> }], [page, Demo, indexed.examples, slug, entry.label]);
   const toc = useMemo(() => toTableOfContentsItems(content?.toc ?? []), [content]);
   const adjacent = adjacentPages(slug, "components");
-  return <ComponentWorkspace key={slug} slug={slug} title={page?.data.title ?? entry.label} description={page?.data.lede} toc={toc} examples={examples} previewError={indexed.previewError} Body={content?.body} fallback={Demo ? <Demo /> : null} actions={{ markdown, pageUrl: componentPath(slug), markdownUrl: `/api/markdown?kind=components&slug=${encodeURIComponent(slug)}`, title: page?.data.title ?? entry.label, source: sourceMetadata(entry), previous: adjacent.previous, next: adjacent.next }} />;
+  const source = sourceMetadata(entry, page ? `apps/web/content/components/${page.path}` : undefined);
+  return <ComponentWorkspace key={slug} slug={slug} title={page?.data.title ?? entry.label} description={page?.data.lede} toc={toc} examples={examples} previewError={indexed.previewError} Body={content?.body} fallback={Demo ? <Demo /> : null} actions={{ markdown, pageUrl: componentPath(slug), markdownUrl: `/api/markdown?kind=components&slug=${encodeURIComponent(slug)}`, title: page?.data.title ?? entry.label, source, previous: adjacent.previous, next: adjacent.next }} />;
 }

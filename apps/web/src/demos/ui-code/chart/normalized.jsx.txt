@@ -18,8 +18,8 @@ var models = [
   { id: "claude-sonnet-4-6", model: "Claude Sonnet 4.6", lab: "Anthropic", family: "Claude Sonnet", version: "4.6", shortLabel: "Sonnet 4.6", score: 88.4, cost: 6.9, volume: 540, latency: 1.4, sampleCount: 1200 },
   { id: "gpt-5.4-mini", model: "GPT-5.4 mini", lab: "OpenAI", family: "GPT mini", version: "5.4", shortLabel: "GPT-5.4 mini", score: 87.1, cost: 3.2, volume: 1200, latency: 0.9, sampleCount: 1200 },
   { id: "claude-haiku-4-5-20251001", model: "Claude Haiku 4.5", lab: "Anthropic", family: "Claude Haiku", version: "4.5", shortLabel: "Haiku 4.5", score: 84.2, cost: 1.4, volume: 680, latency: 0.7, sampleCount: 1200 },
-  { id: "gemini-3.5-flash", model: "Gemini 3.5 Flash", lab: "Google DeepMind", family: "Gemini Flash", version: "3.5", shortLabel: "Gemini 3.5 Flash", score: 81.5, cost: 2.4, volume: 420, latency: 1.1, sampleCount: 1200 },
-  { id: "gemini-3.1-flash-lite", model: "Gemini 3.1 Flash-Lite", lab: "Google DeepMind", family: "Gemini Flash-Lite", version: "3.1", shortLabel: "Gemini 3.1 Flash-Lite", score: 78.9, cost: 0.6, volume: 910, latency: 0.5, sampleCount: 1200 }
+  { id: "gemini-3.5-flash", model: "Gemini 3.5 Flash", lab: "Google", family: "Gemini Flash", version: "3.5", shortLabel: "Gemini 3.5 Flash", score: 81.5, cost: 2.4, volume: 420, latency: 1.1, sampleCount: 1200 },
+  { id: "gemini-3.1-flash-lite", model: "Gemini 3.1 Flash-Lite", lab: "Google", family: "Gemini Flash-Lite", version: "3.1", shortLabel: "Gemini 3.1 Flash-Lite", score: 78.9, cost: 0.6, volume: 910, latency: 0.5, sampleCount: 1200 }
 ];
 var frontier = models.filter((row) => !models.some((other) => other.cost <= row.cost && other.score >= row.score && (other.cost < row.cost || other.score > row.score))).sort((a, b) => a.cost - b.cost);
 var scores = [[61, 65, 64, 71, 69, 78, 76, 84, 87, 86, 89, 91], [58, 62, 63, 65, 67, 71, 74, 75, 80, 82, 85, 87], [51, 56, 54, 62, 60, 65, 68, 71, 74, 76, 79, 82]];

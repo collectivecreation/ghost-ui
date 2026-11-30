@@ -99,9 +99,9 @@ function sourcePathFromEntry(entry: { source: string }): string | undefined {
   return byExport?.source;
 }
 
-export function sourceMetadata(entry: { source: string }): SourceMetadata {
+export function sourceMetadata(entry: { source: string }, docPath?: string): SourceMetadata {
   const [, rawExport] = entry.source.split(" → ", 2);
-  const path = sourcePathFromEntry(entry);
+  const path = sourcePathFromEntry(entry) ?? docPath;
   if (!path) return {};
   const inferredExport = rawExport?.trim() || entry.source.split("/").at(-1)?.replace(/\.tsx$/, "");
   const exportName = normalizeExport(inferredExport ?? "");

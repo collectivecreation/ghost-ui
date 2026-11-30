@@ -166,12 +166,14 @@ export function ComponentWorkspace({
     if (mobile && state.layout === "split" && !state.utility) dispatch({type:"layout", layout:"docs"});
   }, [mobile, state.layout, state.utility]);
   const layout = mobile && state.layout === "split" ? "docs" : state.layout;
-  const [documentReady, setDocumentReady] = useState(layout !== "preview");
+  const [documentLoaded, setDocumentLoaded] = useState(false);
+  const readerVisible = layout !== "preview" && !state.utility;
+  const documentReady = readerVisible || documentLoaded;
   const [previewMotion, setPreviewMotion] = useState(false);
   useEffect(() => {
-    // Keep loaded reading state; utility drawers request MDX after their opening transition.
-    if (layout !== "preview" && !state.utility) setDocumentReady(true);
-  }, [layout, state.utility]);
+    // Keep the document mounted across pane changes once the reader has opened.
+    if (readerVisible) setDocumentLoaded(true);
+  }, [readerVisible]);
   const selected =
     examples.find((example) => example.id === state.exampleId) ?? examples[0];
   const stageExample = selected;
@@ -611,7 +613,7 @@ export function ComponentWorkspace({
         if (!open) closeUtility();
       }}
       onOpenChangeComplete={(open) => {
-        if (open) setDocumentReady(true);
+        if (open) setDocumentLoaded(true);
       }}
       modal={false}
       disablePointerDismissal

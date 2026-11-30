@@ -7,8 +7,7 @@ import type { TableOfContentsItem } from "../docs/TableOfContents";
 import { adjacentPages } from "../docs/navigation";
 import { DOC_CONTENT } from "../docs/content";
 import { source } from "../lib/source";
-import { GITHUB_DEFAULT_BRANCH, GITHUB_REPOSITORY } from "../docs/source";
-import { REPOSITORY_PUBLIC } from "../site";
+import { githubSourceHref } from "../docs/source";
 import { mdxComponents } from "../components/mdx";
 import {guidePath} from "../lib/catalog-paths";
 import {headingFragment} from "../docs/doc-navigation";
@@ -87,9 +86,9 @@ export function DocPageRoute({slug}: {slug: string}) {
   const content = DOC_CONTENT[slug];
   if (!Object.hasOwn(DOC_BY_SLUG, slug) || (!page && !content)) throw notFound();
   const adjacent = adjacentPages(slug, "docs");
-  const sourcePath = `apps/web/content/docs/${slug}.mdx`;
+  const sourcePath = page ? `apps/web/content/docs/${page.path}` : "apps/web/src/docs/content.tsx";
   const title = page?.data.title ?? content?.title ?? entry.label;
   const MdxBody = mdx?.body;
   const FallbackBody = content?.Body;
-  return <GuidePage key={slug} slug={slug} title={title} description={page?.data.lede ?? content?.lede} toc={page ? toTableOfContentsItems(mdx!.toc) : content?.toc ?? []} actions={{ markdown, pageUrl: guidePath(slug), markdownUrl: `/api/markdown?kind=docs&slug=${encodeURIComponent(slug)}`, title, source: { path: sourcePath, githubUrl: REPOSITORY_PUBLIC ? `${GITHUB_REPOSITORY}/blob/${GITHUB_DEFAULT_BRANCH}/${sourcePath}` : undefined }, previous: adjacent.previous, next: adjacent.next }}>{MdxBody ? <MdxBody components={mdxComponents} /> : FallbackBody ? <FallbackBody /> : null}</GuidePage>;
+  return <GuidePage key={slug} slug={slug} title={title} description={page?.data.lede ?? content?.lede} toc={page ? toTableOfContentsItems(mdx!.toc) : content?.toc ?? []} actions={{ markdown, pageUrl: guidePath(slug), markdownUrl: `/api/markdown?kind=docs&slug=${encodeURIComponent(slug)}`, title, source: { path: sourcePath, githubUrl: githubSourceHref(sourcePath) }, previous: adjacent.previous, next: adjacent.next }}>{MdxBody ? <MdxBody components={mdxComponents} /> : FallbackBody ? <FallbackBody /> : null}</GuidePage>;
 }
