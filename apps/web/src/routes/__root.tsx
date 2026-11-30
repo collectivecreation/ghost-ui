@@ -15,6 +15,7 @@ import "../web.css";
 import sansFont from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
 import {BrandHomeLink} from "../brand/Mascot";
 import { WebsiteShell } from "../website/WebsiteShell";
+import { trackPage } from "../website/analytics";
 import { NotFoundPage } from "../website/NotFoundPage";
 
 const THEME_KEY = "ui-theme";
@@ -60,6 +61,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 
 function WebsiteVersionShell({ children }: { children: React.ReactNode }) {
   const path = useRouterState({ select: state => state.matches.at(-1)?.pathname ?? state.location.pathname });
+  const resolved = useRouterState({ select: state => state.status === "idle" && !state.isLoading });
+  useEffect(() => {
+    if (!resolved) return;
+    const frame = requestAnimationFrame(() => trackPage(path.replace(/\/$/, "") || "/", document.title));
+    return () => cancelAnimationFrame(frame);
+  }, [path, resolved]);
   // Internal design tools retain their studio shell; brand pages use the public site shell.
   return path.startsWith("/design") ? <SiteShell>{children}</SiteShell> : <WebsiteShell>{children}</WebsiteShell>;
 }
