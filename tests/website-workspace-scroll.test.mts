@@ -226,7 +226,7 @@ test("explicit example survives pane changes; real reading updates preview after
     assert.ok(document.activeElement === toggle, "expansion preserves the focused main toggle");
     assert.ok(document.querySelector('.website-sidebar-rail') === null, "documentation has no icon state");
     assert.ok(document.querySelector('button[aria-label="Minimize sidebar"]') === null, "documentation exposes only its main toggle");
-    assert.deepEqual([...mustQueryAll(document, '.docs-sidebar-section')].map(label => label.textContent), ["Getting started", "AI Elements", "UI Components", "Libraries", "Articles", "Brand"]);
+    assert.deepEqual([...mustQueryAll(document, '.docs-sidebar-section')].map(label => label.textContent), ["Getting started", "AI elements", "UI components", "Libraries", "Articles", "Brand"]);
     await React.act(async () => toggle.dispatchEvent(new dom.window.MouseEvent("click", {bubbles:true})));
     assert.equal(sidebar.dataset.sidebarOpen, "false");
     assert.ok(document.activeElement === toggle, "hiding preserves the same visible toggle");

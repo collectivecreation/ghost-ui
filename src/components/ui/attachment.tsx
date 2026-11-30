@@ -11,6 +11,7 @@ import "./attachment.css";
 import { TooltipHint } from "./tooltip";
 
 type AttachmentAction = (file: AttachmentFile) => void | Promise<void>;
+const filenameSegmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
 export interface AttachmentProps extends React.HTMLAttributes<HTMLDivElement> {
   file: AttachmentFile;
@@ -81,6 +82,8 @@ function formatMediaType(mediaType: unknown, filename: string): string | null {
   if (extension === "ts" || extension === "tsx") return "TypeScript";
   if (extension === "csv") return "CSV";
   if (extension === "json") return "JSON";
+  if (extension === "txt") return "Text";
+  if (extension === "zip") return "ZIP";
   if (extension === "jpg" || extension === "jpeg") return "JPG";
   if (extension === "png" || extension === "gif" || extension === "webp") return extension.toUpperCase();
   return null;
@@ -88,6 +91,18 @@ function formatMediaType(mediaType: unknown, filename: string): string | null {
 
 function safeFilename(name: unknown): string {
   return typeof name === "string" && name.trim() ? name : "Unnamed file";
+}
+
+function displayedFilename(filename: string, mediaType: string | null) {
+  const trimmed = filename.trim();
+  const withoutExtension = mediaType && formatMediaType(null, trimmed) === mediaType
+    ? trimmed.replace(/\.[a-z0-9]+$/i, "")
+    : trimmed;
+  const name = withoutExtension || trimmed;
+  const characters = Array.from(filenameSegmenter.segment(name), ({segment}) => segment);
+  return characters.length <= 5
+    ? [name, ""]
+    : [characters.slice(0, -4).join(""), characters.slice(-4).join("")];
 }
 
 function actionLabel(action: "remove" | "retry" | "cancel" | "open", name: string): string {
@@ -143,6 +158,7 @@ export const Attachment = React.forwardRef<HTMLDivElement, AttachmentProps>(func
   const [mediaFailed, setMediaFailed] = React.useState(false);
   const formattedBytes = formatBytes(file.size);
   const mediaType = formatMediaType(file.mediaType, filename);
+  const [filenameStart, filenameEnd] = displayedFilename(filename, mediaType);
   const metadata = [mediaType, formattedBytes].filter(Boolean).join(" · ");
   const progress = safeProgress(file.progress);
   const compactSafe = status === "ready" && (children == null || children === false) && !onRemove && !onRetry && !onCancel && !onOpen && actionError === null;
@@ -246,7 +262,13 @@ export const Attachment = React.forwardRef<HTMLDivElement, AttachmentProps>(func
       </span>
       <div className="ui-attachment__body">
         {tileDocument && metadata ? <span className="ui-attachment__metadata">{metadata}</span> : null}
-        <div className="ui-attachment__heading"><strong className="ui-attachment__name">{filename}</strong></div>
+        <div className="ui-attachment__heading">
+          <strong className="ui-attachment__name">
+            <span className="ui-sr-only">{filename}</span>
+            <span className="ui-attachment__name-start" aria-hidden="true">{filenameStart}</span>
+            {filenameEnd && <span className="ui-attachment__name-end" aria-hidden="true">{filenameEnd}</span>}
+          </strong>
+        </div>
         {!tileDocument && metadata ? <span className="ui-attachment__metadata">{metadata}</span> : null}
         {status === "error" ? (
           <span

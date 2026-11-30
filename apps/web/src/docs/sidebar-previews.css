@@ -10,6 +10,16 @@
   padding-inline-start: var(--space-2);
 }
 
+.docs-sidebar-navigation .ui-sidebar__group-trigger.ui-button:not(.docs-sidebar-section) {
+  height: auto;
+  padding-block: 6px;
+}
+
+.docs-sidebar-navigation .ui-sidebar__group-trigger.ui-button:not(.docs-sidebar-section) > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .docs-sidebar-navigation .docs-sidebar-section.ui-button {
   --control-selected-background: transparent;
   display: flex;

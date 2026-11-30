@@ -118,11 +118,11 @@ export function DocsSearch({onNavigate, componentPreviews = true, search, reveal
       {docLinks(gettingStarted.entries)}
       {docGroups.filter(group => group.id !== "articles").map(group => <Group key={group.id} label={group.label} active={docActive(group.entries)}>{docLinks(group.entries)}</Group>)}
     </Section>
-    <Section label="AI Elements" icon={pageCategoryIcons["ai-element"]} active={path === "/ai-elements/overview" || componentActive(aiComponents.map(entry => entry.slug))}>
+    <Section label="AI elements" icon={pageCategoryIcons["ai-element"]} active={path === "/ai-elements/overview" || componentActive(aiComponents.map(entry => entry.slug))}>
       <Sidebar.List><li><Link to="/ai-elements/overview" onClick={navigate} activeProps={{"aria-current":"page"}}>Overview</Link></li></Sidebar.List>
       {componentLinks(aiComponents)}
     </Section>
-    <Section label="UI Components" icon={pageCategoryIcons.component} active={path === "/components/overview" || componentActive(uiComponents.map(entry => entry.slug))}>
+    <Section label="UI components" icon={pageCategoryIcons.component} active={path === "/components/overview" || componentActive(uiComponents.map(entry => entry.slug))}>
       <Sidebar.List><li><Link to="/components/overview" onClick={navigate} activeOptions={{exact:true}} activeProps={{"aria-current":"page"}}>Overview</Link></li></Sidebar.List>
       {componentLinks(uiComponents)}
     </Section>
