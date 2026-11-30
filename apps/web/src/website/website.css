@@ -88,6 +88,9 @@
 :is(.site-v2 .website-header, .website-sidebar-controls) .website-navigation-toggle.ui-button[data-variant="ghost"][aria-expanded="true"]:not(:hover, :active, :focus-visible) {
   background: transparent;
 }
+.site-v2 .website-sidebar-control .website-navigation-toggle.ui-button.ui-button--ghost[aria-expanded="true"]:not(:hover) {
+  background: transparent;
+}
 .website-component-label { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--foreground); font-size: var(--website-component-label-size); line-height: 24px; }
 .website-leading-slot { display: inline-grid; place-items: center; flex: 0 0 var(--website-leading-slot, 24px); width: var(--website-leading-slot, 24px); height: var(--website-leading-slot, 24px); }
 .website-header .website-leading-slot > svg,
