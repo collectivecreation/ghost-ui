@@ -204,15 +204,15 @@
   "activation": "Choose another content-family tab to show the Link or Avatar in its cards. In caption display, toggle the information button to show caption controls and close it with X. Nov21 source-delta review: FamilyRail Link/Avatar and ArtworkCaption IconButton/Info/X/TooltipHint activation paths are unchanged by the shared footer and positive-gap marker edits."
  },
  "apps/web/src/demos/ui/chart/cursors.tsx": {
-  "fingerprint": "003e9cdf0b5827bcb5750cdc4c8d2f2c37cf8b440782b43df57526cabcd31ad8",
+  "fingerprint": "aab95b6ad5c3675615e6f2fd189c4c1c506272957b558d14986da2664a9416e6",
   "activation": "Focus or point at a continuous-date datum after measurement. AxisBadge constructs Badge and PopoverArrowShape for the date. Changing the success scale to 0–100 does not alter this path."
  },
  "apps/web/src/demos/ui/chart/inspection.tsx": {
-  "fingerprint": "b9752d01698419d1c5f21272bde6ef31b4f26173dfb30dd86a8893bb1bd45537",
+  "fingerprint": "c586e9de24c4fa457df622c888b5e5e2ec4879ae3d544753a63ff77d42b0bdf1",
   "activation": "Focus a point to invoke ModelInspectionBody. Fragment groups the metric rows. Pinning constructs the Close button and can expose Add to comparison. The success scale now covers 0–100 and the pinned actions use the existing condition."
  },
  "apps/web/src/demos/ui/chart/interactions.tsx": {
-  "fingerprint": "a8bd1a28daa1bb835acdf2dc1e884aa9639a3d9c533f4dd69fa5ead3608967e1",
+  "fingerprint": "7877471e7c0120450f5b7b08d393c4c19ce1b4aebfef3a183457280e42a73210",
   "activation": "Focus a weekly point to render Badge and PopoverArrowShape in AxisBadge. Clear all selected models to show EmptyState. Changing the evaluation period from the last day to the last week renders Chart results. Updated stream notes and disclosure indicator classes do not change these activation paths."
  },
  "apps/web/src/demos/ui/choice-group.tsx": {
