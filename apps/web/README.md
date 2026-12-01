@@ -19,3 +19,19 @@ Submit `https://ghost-ui.com/sitemap.xml` in Search Console. In Cloudflare, open
 After indexing, run `curl -fsSG https://ghost-ui.com/.well-known/search --data-urlencode 'q=How do I install Button?'` and check the response for canonical Ghost UI sources. Verify authored Markdown separately with `curl -fsS -H 'Accept: text/markdown' https://ghost-ui.com/components/button`.
 
 [Cloudflare Search for Agents](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/) · [Google sitemap submission](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+
+## Release to production
+
+In Cloudflare, open **Workers & Pages → ghost-ui-web → Settings → Builds → Production**. Set these fields:
+
+| Field | Value |
+| --- | --- |
+| Git repository | `collectivecreation/ghost-ui` |
+| Production branch | `main` |
+| Root directory | `apps/web` |
+| Build command | `cd ../.. && npm ci && npm run build` |
+| Deploy command | `cd ../.. && npm run deploy` |
+
+The build installs locked dependencies, stages the registry, and checks the site. The deploy command uses that build, tags the Worker with the Git commit, and checks the active version and live assets on three public pages. Preview builds use their own command.
+
+[Cloudflare build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
