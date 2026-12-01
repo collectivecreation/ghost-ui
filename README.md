@@ -1,54 +1,86 @@
 # Ghost UI
 
-Ghost UI is a React component library for product interfaces and AI workflows. Add a control, compose a data view, or build a chat interface around your existing runtime. Components use Base UI where applicable and share theme tokens you can change.
+![Ghost UI components: calendar, chart, choice matrix, data grid, diagram and an open emoji picker](assets/readme/ghost-ui-hero.png)
 
-[Components](https://ghost-ui.com/components/overview) · [AI interfaces](https://ghost-ui.com/libraries/ai) · [Installation guide](https://ghost-ui.com/docs/installation)
+Ghost UI is a React library for building conversations, agent interactions, and the product UI around them. AI elements and general UI components share the same theme tokens. Install the components you need as editable source with shadcn. [ghost-ui.com](https://ghost-ui.com/)
 
-<a href="https://ghost-ui.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="apps/web/public/brand/og/home-dark.png" />
-    <img src="apps/web/public/brand/og/home-light.png" alt="Ghost UI and its ghost mascot" />
-  </picture>
-</a>
+## Explore the library
 
-## Install with shadcn
+### Components
 
-In a React 19 and TypeScript project with shadcn configured, add Button.
+- **AI elements** cover chat, agent activity, and decisions users need to make during a run. [AI elements catalog](https://ghost-ui.com/ai-elements/overview) · [Streaming chat](https://ghost-ui.com/ai-elements/chat#assistant-stream-and-stop) · [Tool approval](https://ghost-ui.com/ai-elements/tool#approval)
+- **UI components** cover everyday controls and larger workspace surfaces, from form fields and dialogs to data grids, charts, and calendars. [UI components catalog](https://ghost-ui.com/components/overview) · [Data grid](https://ghost-ui.com/components/data-grid) · [Calendar](https://ghost-ui.com/components/calendar)
+
+### Library guides
+
+See which components, data models, and helpers work together for a domain, from AI interfaces to forms, tables, and scheduling. [Library guides](https://ghost-ui.com/libraries/overview)
+
+## Use Ghost UI in your project
+
+### Install your first component
+
+From a React 19 and TypeScript project with shadcn configured, add Message.
 
 ```sh
-npx shadcn@latest add https://ghost-ui.com/r/button.json
+npx shadcn@latest add https://ghost-ui.com/r/message.json
 ```
 
-```tsx
-import { Button } from "@/components/ui/button";
+The registry adds the component, styles, and declared dependencies. Save this as `MessageExample.tsx` and render `<MessageExample />` on a page. Use the UI alias from your `components.json` if it differs from the default below.
 
-export function SaveButton() {
-  return <Button>Save note</Button>;
+```tsx
+import { Message, MessageBody } from "@/components/ui/message";
+
+export function MessageExample() {
+  return (
+    <Message actor="assistant">
+      <MessageBody>Staging passed the retry check.</MessageBody>
+    </Message>
+  );
 }
 ```
 
-The registry adds the source, styles, and dependencies to your project. Adjust the import to match your shadcn alias. Change the local source to fit your product, or use [theme tokens](https://ghost-ui.com/docs/styling) to share style changes across components.
+You should see “Staging passed the retry check.” in an assistant message. [Message examples and API](https://ghost-ui.com/ai-elements/message) · [Installation and setup](https://ghost-ui.com/docs/installation)
 
-## Use the import package
+### Connect and customize
 
-`@ghost-ui/core` provides imports from the same component source. The first npm release is pending. To try the local package, follow the [build and pack guide](packages/ghost-ui/README.md).
+Pass your own data and callbacks to the AI views, or add an adapter for an existing runtime. Your application owns transport, persistence, permissions, and tool execution. Use theme tokens to adapt the visuals to your product. [Choose an AI runtime](https://ghost-ui.com/libraries/ai-runtimes) · [Styling guide](https://ghost-ui.com/docs/styling)
 
-## Develop locally
+Use Ghost’s component design and technical writing skills when extending your component set with a coding agent. [Agent skills](https://ghost-ui.com/docs/skill/overview)
 
-Use Node.js 26 or later with npm.
+## Work in this repository
+
+### Find the source
+
+| Path | Contents |
+| --- | --- |
+| [`src/components/ui/`](src/components/ui/) | Component source, styles, and metadata |
+| [`design-system/`](design-system/) | Shared theme tokens and design system references |
+| [`apps/web/`](apps/web/) | Website, with [documentation content](apps/web/content/) and [interactive demos](apps/web/src/demos/) |
+| [`registry.json`](registry.json) | Source registry metadata |
+| [`packages/ghost-ui/`](packages/ghost-ui/README.md) | Buildable `@ghost-ui/core` package from the same component source |
+
+### Develop locally
+
+Use Node.js 26 or later. From the repository root, run:
 
 ```sh
 ./setup.sh
 npm run dev
 ```
 
-Open [localhost:3110](http://localhost:3110). Run `npm run verify` to check the docs, build the website and distribution files, and run the tests.
+Open [localhost:3110](http://localhost:3110). If that port is busy, use the URL Vite prints.
 
-## Contribute
+Run `npm run verify` to check the docs, build the website and distribution files, and run the tests.
 
-Component source lives in [`src/components/ui/`](src/components/ui/). The docs site and live examples live in [`apps/web/`](apps/web/). See the [contribution guide](CONTRIBUTING.md) for how to submit a fix or improve a component.
+### Contribute
+
+Bring reusable fixes back from consuming apps as focused changes to the component source. Update the affected demo, docs, tests, and registry metadata. See the [contribution guide](CONTRIBUTING.md) for details.
 
 [Architecture](CODE_DOCUMENTATION.md) · [Design principles](DESIGN_PHILOSOPHY.md) · [Report a vulnerability](SECURITY.md)
+
+### Try the import package
+
+`@ghost-ui/core` provides imports from the same component source. The first npm release is pending. To try the local package, follow the [build and pack guide](packages/ghost-ui/README.md).
 
 ## License
 
