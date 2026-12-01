@@ -11,6 +11,7 @@ import type { FunctionComponent, ReactNode } from "react";
 interface NavigationBundle {
   WebsiteShell: FunctionComponent<{ children?: ReactNode }>;
   WebsiteHeader: FunctionComponent;
+  MobileGallery: FunctionComponent;
   GuidePage: FunctionComponent<{
     slug: string;
     title: string;
@@ -174,7 +175,7 @@ test("website navigation, pending route chrome and compact guide headers", async
   try {
     const outfile = join(directory, "shell.cjs");
     buildSync({
-      stdin: {contents:'export {WebsiteShell, WebsiteHeader} from "./apps/web/src/website/WebsiteShell"; export {GuidePage} from "./apps/web/src/website/GuidePage"; export {NotFoundPage} from "./apps/web/src/website/NotFoundPage"; export {ComponentLoadingSkeleton} from "./apps/web/src/website/LoadingState";', resolveDir:process.cwd(), loader:"tsx"},
+      stdin: {contents:'export {WebsiteShell, WebsiteHeader} from "./apps/web/src/website/WebsiteShell"; export {GuidePage} from "./apps/web/src/website/GuidePage"; export {NotFoundPage} from "./apps/web/src/website/NotFoundPage"; export {ComponentLoadingSkeleton} from "./apps/web/src/website/LoadingState"; import {ComponentTile} from "./apps/web/src/website/HomePage"; import {COMPONENT_BY_SLUG} from "./apps/web/src/inventory"; export function MobileGallery() { return <>{["date-input", "date-picker", "calendar", "postcard"].map(slug => <ComponentTile key={slug} entry={COMPONENT_BY_SLUG[slug]} forceState="displayed" />)}</> }', resolveDir:process.cwd(), loader:"tsx"},
       outfile,
       bundle: true,
       platform: "node",
@@ -200,8 +201,8 @@ test("website navigation, pending route chrome and compact guide headers", async
     >>(require, "@tanstack/react-router", [
       "createRouter", "createRootRoute", "createRoute", "createMemoryHistory", "RouterContextProvider",
     ]);
-    const { WebsiteShell, WebsiteHeader, GuidePage, NotFoundPage, ComponentLoadingSkeleton } = requireFunctions<NavigationBundle>(require, outfile, [
-      "WebsiteShell", "WebsiteHeader", "GuidePage", "NotFoundPage", "ComponentLoadingSkeleton",
+    const { WebsiteShell, WebsiteHeader, GuidePage, NotFoundPage, ComponentLoadingSkeleton, MobileGallery } = requireFunctions<NavigationBundle>(require, outfile, [
+      "WebsiteShell", "WebsiteHeader", "GuidePage", "NotFoundPage", "ComponentLoadingSkeleton", "MobileGallery",
     ]);
     const route = createRootRoute({
       component: () => React.createElement(WebsiteShell, null, "Fixture"),
@@ -596,10 +597,12 @@ test("website navigation, pending route chrome and compact guide headers", async
     assert.equal(guide().dataset.compact, "false", "scrolling back restores the full hero header");
     assert.equal(element(guide(), ".website-header").dataset.docked, undefined);
     await React.act(async () => {mobile=true;for(const listener of mediaListeners.values()) listener();});
-    assert.ok(guide().querySelector(".website-header-actions button[aria-label='Open navigation']"), "the initial mobile guide header has a right-side menu");
+    const mobilePageTrigger = () => element(guide(), 'button[aria-label="Browse documentation, current Installation guide"]');
+    assert.equal(mobilePageTrigger().textContent, "Installation guide");
+    assert.ok(guide().querySelector(".website-header .ui-table-of-contents__trigger"), "mobile readers can open the contents before scrolling");
     const documentMark = guide().querySelector(".website-document-mark");
     assert.ok(documentMark?.querySelector(".gosh-svg"));
-    assert.ok(guide().querySelector('a[aria-label="Ghost UI home"] .website-document-mark-slot'));
+    assert.ok(mobilePageTrigger().querySelector('.website-document-mark-slot'));
     await click("Search documentation");
     assert.ok(document.querySelector(".website-command-discovery.ui-command-drawer"), "the guide search opens the shared mobile drawer");
     await closeSearch();
@@ -608,7 +611,7 @@ test("website navigation, pending route chrome and compact guide headers", async
     assert.ok(guide().querySelector(".website-document-mark") === documentMark, "Gosh stays mounted when the guide docks");
     assert.ok(guide().querySelector('button[aria-label="Browse documentation, current Installation guide"] .website-document-mark-slot'));
     assert.equal(guide().querySelectorAll(".website-header .website-component-label").length, 1);
-    assert.equal(element(guide(), ".website-header .website-component-label").textContent, "Installation");
+    assert.equal(element(guide(), ".website-header .website-component-label").textContent, "Installation guide");
     const mobileActions = element(guide(), '.website-header-actions [aria-label="Search and document actions"]');
     assert.ok(mobileActions.querySelector('svg.lucide-ellipsis-vertical'), 'the sticky guide uses the split Search control with an ellipsis');
     assert.equal(mobileActions.querySelector('[aria-label="Copy page"]'),null,'mobile guide Copy is an action in the menu');
@@ -647,7 +650,31 @@ test("website navigation, pending route chrome and compact guide headers", async
     await click("Close navigation");
     await React.act(async () => {titleBottom=65;window.dispatchEvent(new Event("scroll"));});
     assert.ok(guide().querySelector(".website-document-mark") === documentMark, "Gosh stays mounted when the guide undocks");
-    assert.ok(guide().querySelector('a[aria-label="Ghost UI home"] .website-document-mark-slot'));
+    assert.ok(mobilePageTrigger().querySelector('.website-document-mark-slot'));
+    await React.act(async () => mountedRoot().render(withRouter(React.createElement(WebsiteShell, null, React.createElement(MobileGallery)))));
+    for (const slug of ["date-input", "date-picker"]) {
+      const tile = element(document, `[data-component="${slug}"]`);
+      assert.ok(element(tile, ".website-tile-demo").hasAttribute("inert"), "date thumbnails cannot open overlays while the page scrolls");
+      assert.equal(element(tile, ".website-tile-link").closest("[inert]"), null, "the component page link stays available");
+    }
+    await settle();
+    const calendar = element(document, '[data-component="calendar"] .ui-calendar');
+    assert.equal(calendar.dataset.view, "agenda");
+    assert.equal(calendar.querySelectorAll(".ui-calendar__event").length, 2);
+    assert.equal(calendar.querySelector(".ui-calendar__timeline-scroll"), null);
+    const postcard = element(document, '[data-component="postcard"] .ui-postcard-root');
+    await React.act(async () => element(postcard, ".ui-postcard-front").click());
+    assert.equal(postcard.dataset.face, "back");
+    const readMore = element(postcard, ".ui-postcard-toggle");
+    await React.act(async () => readMore.click());
+    assert.equal(readMore.getAttribute("aria-expanded"), "true");
+    const letter = element(postcard, ".ui-postcard-message");
+    assert.equal(readMore.getAttribute("aria-controls"), letter.id);
+    assert.equal(letter.tabIndex, 0);
+    await React.act(async () => letter.click());
+    assert.equal(postcard.dataset.face, "back", "interaction with the expanded letter keeps the back visible");
+    await React.act(async () => {mobile=false; for(const listener of mediaListeners.values()) listener();});
+    assert.equal(document.querySelectorAll(".website-tile-demo[inert]").length, 0, "desktop thumbnails remain interactive");
     dom.window.HTMLElement.prototype.getBoundingClientRect = getRect;
     await React.act(async () => mountedRoot().render(withRouter(React.createElement(NotFoundPage))));
     assert.equal(element(document, '.website-not-found h1').textContent, '404');

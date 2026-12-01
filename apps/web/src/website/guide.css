@@ -151,7 +151,10 @@
   min-width: max-content;
 }
 @media (max-width: 959px) {
+  /* Keep the fixed guide header relative to the viewport. */
+  .site-v2[data-page="guide"] .website-main { container-type: normal; }
   .website-guide { padding-inline: var(--website-page-gutter); }
+  .website-guide .website-navigation-lane { max-inline-size: 50%; }
 }
 @media (max-width: 800px) {
   .website-guide-article .craft-stage {

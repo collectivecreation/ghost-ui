@@ -54,7 +54,7 @@ const DateInputPreviewDemo = lazyDemo(() => import("./ui/date-input"), "DateInpu
 const DateInputThumbnailDemo = lazyDemo(() => import("./ui/date-input"), "DateInputThumbnailDemo");
 const PaginationTargetedDemo = lazyDemo(() => import("./ui/pagination"), "default");
 const CalendarTargetedDemo = lazyDemo(() => import("./ui/calendar"), "default");
-const CalendarThumbnail = lazyDemo(() => import("./ui/calendar"), "Thumbnail");
+const CalendarThumbnail = lazyDemo(() => import("./ui/calendar-thumbnail"), "CalendarThumbnail");
 const NestedTableOfContentsDemo = lazyDemo(() => import("./ui/table-of-contents"), "NestedTableOfContentsDemo");
 import type { DemoMap } from "./demo-type";
 const BannerDemo = lazyDemo(() => import("./ui/banner"), "default");
