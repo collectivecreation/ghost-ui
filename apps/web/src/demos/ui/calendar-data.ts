@@ -24,7 +24,7 @@ export const calendarSpanningMonthEvents:readonly CalendarEvent[]=[
 export const calendarDenseEvents:readonly CalendarEvent[]=[
   {id:"Y",title:"Strategy session",start:"2026-10-21T13:00:00+07:00",end:"2026-10-21T15:00:00+07:00"},
   {id:"Z",title:"Design sync",start:"2026-10-21T14:00:00+07:00",end:"2026-10-21T14:30:00+07:00"},
-  ...[0,1,2,3,4].map((number):CalendarEvent=>({id:`crowded-${number}`,title:["Research review","Customer interview","Planning review","Design handoff","Launch sync"][number],start:`2026-10-21T16:${String(number*5).padStart(2,"0")}:00+07:00`,end:"2026-10-21T17:00:00+07:00"})),
+  ...([["Research review","event"],["Workshop break","break"],["Launch sign-off","milestone"],["Design handoff","event"],["Launch sync","event"]] as const).map(([title,kind],number):CalendarEvent=>({id:`crowded-${number}`,title,kind,start:`2026-10-21T16:${String(number*5).padStart(2,"0")}:00+07:00`,end:"2026-10-21T17:00:00+07:00"})),
 ];
 export const calendarResources: readonly CalendarResource[] = [
   { id: "mina", label: "Mina Patel" },
@@ -43,7 +43,7 @@ const participants = {
 /** The Preview calendar: a product team's next three working days. */
 export const calendarPreviewEvents: readonly CalendarEvent[] = [
   {
-    id: "onboarding-review", title: "Onboarding flow review", subtitle: "Product design",
+    id: "onboarding-review", title: "Onboarding flow review", subtitle: "Product design", kind: "milestone",
     start: "2026-10-21T09:00+07:00", end: "2026-10-21T10:30+07:00", location: "Studio 2",
     href: "https://meet.example.test/onboarding-review", organizer: participants.mina,
     participants: [participants.alex, participants.jo, participants.sam],
@@ -59,6 +59,7 @@ export const calendarPreviewEvents: readonly CalendarEvent[] = [
     id: "customer-interview", title: "Customer interview", start: "2026-10-21T11:30+07:00", end: "2026-10-21T12:15+07:00",
     location: "Google Meet", organizer: participants.jo, participants: [participants.mina],
   },
+  { id: "lunch", title: "Lunch break", kind: "break", start: "2026-10-21T12:15+07:00", end: "2026-10-21T13:00+07:00" },
   {
     id: "focus-suggestion", title: "Protected focus time",
     start: "2026-10-21T13:00+07:00", end: "2026-10-21T14:30+07:00", allDay: false,

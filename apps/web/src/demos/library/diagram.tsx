@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Diagram, NodeCard, applyGraphChange, type GraphValue, type GraphNode } from "@/components/ui/diagram";
 import { GraphViewport } from "@/components/ui/graph-viewport";
 import { Avatar } from "@/components/ui/avatar";
+import { diceAvatarUrl } from "@/components/ui/avatar-starters";
 import { Progress } from "@/components/ui/progress";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -11,18 +12,18 @@ import { ToggleGroup } from "@/components/ui/toggle-group";
 import { Popover } from "@/components/ui/popover";
 import "./diagram-demo.css";
 
-interface Person { role: string; agent?: boolean; note?: string; avatarSeed?: string }
+interface Person { role: string; agent?: boolean; note?: string; avatarSeed?: string; skinColor?: string }
 const people: GraphValue<Person> = {
   nodes: [
-    { id: "maya", label: "Maya Chen", data: { role: "CEO" } },
-    { id: "sam", label: "Sam Rivera", data: { role: "CPO" } },
-    { id: "alex", label: "Alex Morgan", data: { role: "CTO" } },
-    { id: "robin", label: "Robin Park", data: { role: "Head of Design" } },
-    { id: "taylor", label: "Taylor Kim", data: { role: "Head of Research" } },
-    { id: "jordan", label: "Jordan Lee", data: { role: "Platform manager" } },
-    { id: "casey", label: "Casey Allen", data: { role: "Product designer" } },
-    { id: "avery", label: "Avery Singh", data: { role: "User researcher" } },
-    { id: "morgan", label: "Morgan Diaz", data: { role: "Product engineer" } },
+    { id: "maya", label: "Maya Chen", data: { role: "CEO", skinColor: "f3c6a5" } },
+    { id: "sam", label: "Sam Rivera", data: { role: "CPO", skinColor: "c58b62" } },
+    { id: "alex", label: "Alex Morgan", data: { role: "CTO", skinColor: "895235" } },
+    { id: "robin", label: "Robin Park", data: { role: "Head of Design", skinColor: "f9d8c4" } },
+    { id: "taylor", label: "Taylor Kim", data: { role: "Head of Research", skinColor: "dfab81" } },
+    { id: "jordan", label: "Jordan Lee", data: { role: "Platform manager", skinColor: "f3c6a5" } },
+    { id: "casey", label: "Casey Allen", data: { role: "Product designer", skinColor: "a86d4f" } },
+    { id: "avery", label: "Avery Singh", data: { role: "User researcher", skinColor: "c58b62" } },
+    { id: "morgan", label: "Morgan Diaz", data: { role: "Product engineer", skinColor: "dfab81" } },
   ],
   edges: [
     { id: "maya-sam", source: "maya", target: "sam", role: "reporting" },
@@ -38,9 +39,11 @@ const people: GraphValue<Person> = {
 const compactPeople: GraphValue<Person> = { nodes: people.nodes.slice(0, 3), edges: people.edges.slice(0, 2) };
 type PersonLayout = "inline" | "compact" | "stacked" | "centered";
 function PersonCard({ node, layout = "inline" }: { node: GraphNode<Person>; layout?: PersonLayout }) {
+  const seed = node.data?.avatarSeed ?? node.id;
+  const skinColor = node.data?.skinColor;
   return <div className="diagram-demo-person" data-layout={layout}>
     <div className="diagram-demo-person-identity">
-      <Avatar name={node.label} seed={node.data?.avatarSeed ?? node.id} kind={node.data?.agent ? "agent" : "human"} className={layout === "compact" ? "ui-avatar-small" : undefined} aria-hidden="true" />
+      <Avatar name={node.label} seed={seed} src={skinColor && diceAvatarUrl("dylan", { seed, skinColor })} kind={node.data?.agent ? "agent" : "human"} className={layout === "compact" ? "ui-avatar-small" : undefined} aria-hidden="true" />
       <div className="diagram-demo-person-copy"><span className="diagram-demo-name">{node.label}</span><span>{node.data?.role}</span></div>
     </div>
     {node.data?.note && <small className="diagram-demo-person-meta">{node.data.note}</small>}
@@ -71,7 +74,7 @@ const paired: GraphValue<Person> = {
   nodes: [...people.nodes.slice(0,6),
     {id:"research-agent",label:"Research agent",data:{role:"AI agent",agent:true,note:"Paired with Taylor Kim"}},
     {id:"code-agent",label:"Code agent",data:{role:"AI agent",agent:true,note:"Paired with Jordan Lee"}},
-    {id:"partner",label:"Priya Shah",data:{role:"External researcher",note:"Northstar · Contractor"}},
+    {id:"partner",label:"Priya Shah",data:{role:"External researcher",note:"Northstar · Contractor",skinColor:"a86d4f"}},
   ],
   edges:[...people.edges.slice(0,5),
     {id:"taylor-agent",source:"taylor",target:"research-agent",role:"reporting"},
@@ -115,8 +118,8 @@ export function StrategyMap() {
 
 export function NodeCards() {
   const examples: { layout: PersonLayout; label: string; node: GraphNode<Person> }[] = [
-    { layout: "inline", label: "Inline", node: { id: "priya", label: "Priya Shah", data: { role: "External researcher", note: "Northstar · Contractor" } } },
-    { layout: "compact", label: "Smaller avatar", node: { id: "sam", label: "Sam Rivera", data: { role: "CPO", note: "Product organization" } } },
+    { layout: "inline", label: "Inline", node: { id: "priya", label: "Priya Shah", data: { role: "External researcher", note: "Northstar · Contractor", skinColor: "a86d4f" } } },
+    { layout: "compact", label: "Smaller avatar", node: { id: "sam", label: "Sam Rivera", data: { role: "CPO", note: "Product organization", skinColor: "c58b62" } } },
     { layout: "stacked", label: "Avatar row", node: { id: "research", label: "Research agent", data: { role: "AI research", agent: true, note: "Paired with Taylor Kim" } } },
     { layout: "centered", label: "Centered", node: { id: "code", label: "Code agent", data: { role: "AI engineering", agent: true, note: "Paired with Jordan Lee" } } },
   ];

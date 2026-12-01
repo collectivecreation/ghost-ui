@@ -81,7 +81,7 @@ With `multiple={false}`, the caller replaces its file after a valid selection. C
 
 Compose existing vertical Attachments. The caller creates local image URLs and revokes them on removal, replacement and unmount.
 
-Image cards use the shared theme corner recipe. The inner radius is the outer radius minus the full inset, including the border. File details stay below the image. Remove uses Carousel’s glass control paint at the top right.
+Image cards use the shared theme corner recipe. The inner radius is the outer radius minus the full inset, including the border. File details stay below the image. The glass remove button floats at the top right.
 
 <Preview sourcePath={DOC_EXAMPLES["preview-6"].sourcePath} assetsHref={DOC_EXAMPLES["preview-6"].assetsHref} cssFilename="file-upload-image-references-6.css" language="jsx" code={DOC_EXAMPLES["preview-6"].code} cssCode={DOC_EXAMPLES["preview-6"].css} filename="file-upload-image-references-6.jsx"><Demo variant="images" /></Preview>
 
@@ -127,7 +127,7 @@ Use Attachment's compact size in a constrained row. Its full filename remains av
 
 ### Transfer and processing states [#transfer]
 
-These are controlled state examples. Retry moves the file back to Uploading; Cancel stops that state. The examples make no network request. In an application, wire these callbacks to its transfer. Report a percentage only when the transport supplies a known total. Attachment uses `Progress.Background`, so its status stays over the fill without a separate meter row. Rich file rows align the thumbnail and actions at the top.
+These are controlled state examples. Retry moves the file back to Uploading; Cancel stops that state. The examples make no network request. In an application, wire these callbacks to its transfer. Report a percentage only when the transport supplies a known total. Attachment uses `Progress.Background`, so its status stays over the fill without a separate meter row. The glass actions float at the end of the file row.
 
 <Preview sourcePath={DOC_EXAMPLES["preview-14"].sourcePath} assetsHref={DOC_EXAMPLES["preview-14"].assetsHref} exampleLabel="Upload progress" cssFilename="file-upload-transfer-and-processing-states-14.css" language="jsx" code={DOC_EXAMPLES["preview-14"].code} cssCode={DOC_EXAMPLES["preview-14"].css} filename="file-upload-transfer-and-processing-states-14.jsx"><TransferExample /></Preview>
 

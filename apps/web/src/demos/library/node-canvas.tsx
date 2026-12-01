@@ -1,7 +1,9 @@
 import { usePortEndpoints } from "./graph-creative-layout";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Background, BackgroundVariant, getBezierPath, Handle, Position, ReactFlowProvider, useEdges, useEdgesState, useNodes, useNodesInitialized, useNodesState, useReactFlow, useUpdateNodeInternals, type Connection, type Edge, type EdgeProps, type Node, type NodeProps, type OnConnectEnd } from "@xyflow/react";
-import { Button } from "../../../../../src/components/ui/button";
+import { Maximize, Minus, Plus } from "lucide-react";
+import { Button, IconButton } from "../../../../../src/components/ui/button";
+import { ButtonGroup } from "../../../../../src/components/ui/button-group";
 import { Textarea } from "../../../../../src/components/ui/textarea";
 import { DropdownMenu } from "../../../../../src/components/ui/dropdown-menu";
 import { NodeCard } from "../../../../../src/components/ui/node-card";
@@ -314,7 +316,34 @@ function CanvasExample({ renderers, compact = false, withReference = true, readO
   </div>;
 }
 export default function Demo({ portLimits }: { portLimits?: NodeCanvasPortLimits } = {}) { return <ReactFlowProvider><CanvasExample renderers={editableNodeTypes} portLimits={portLimits} /></ReactFlowProvider>; }
-export function Thumbnail() { const scene = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null); const endpoints = usePortEndpoints(scene, svg); return <div className="graph-creative-demo graph-creative-demo__thumbnail" inert aria-hidden="true"><div ref={scene} className="graph-creative-demo__thumbnail-canvas"><NodeCard.Root variant="outline" className="graph-creative-demo__thumbnail-node"><NodeCard.Header><NodeCard.Title>Brief</NodeCard.Title></NodeCard.Header><NodePortGroup side="right"><NodePort label="Brief" direction="output" variant="core" dataType="text" connected /></NodePortGroup></NodeCard.Root><svg ref={svg} viewBox="0 0 160 200" preserveAspectRatio="none" aria-hidden="true"><NodePath d={`M ${endpoints?.sources[0]?.x ?? 0} ${endpoints?.sources[0]?.y ?? 100} L ${endpoints?.targets[0]?.x ?? 160} ${endpoints?.targets[0]?.y ?? 100}`} /></svg><NodeCard.Root variant="outline" className="graph-creative-demo__thumbnail-node"><NodeCard.Header><NodeCard.Title>Image</NodeCard.Title></NodeCard.Header><NodePortGroup side="left"><NodePort label="Prompt" direction="input" variant="core" dataType="text" connected /></NodePortGroup></NodeCard.Root></div></div>; }
+export function Thumbnail() {
+  const scene = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null);
+  const endpoints = usePortEndpoints(scene, svg);
+  const [zoom, setZoom] = useState(0.82);
+  const changeZoom = (delta: number) => setZoom(value => Math.min(1.4, Math.max(0.5, Math.round((value + delta) * 100) / 100)));
+  const dot = .5 * zoom;
+  return <div className="graph-creative-demo graph-creative-demo__thumbnail" style={{
+    backgroundImage: `radial-gradient(circle, color-mix(in oklab, var(--muted-foreground) 60%, transparent) ${dot}px, transparent ${dot}px)`,
+    backgroundSize: `${20 * zoom}px ${20 * zoom}px`,
+  }}>
+    <div className="graph-creative-demo__thumbnail-surface" style={{ transform: `scale(${zoom})` }}>
+      <div ref={scene} className="graph-creative-demo__thumbnail-canvas" inert aria-hidden="true">
+        <NodeCard.Root variant="outline" className="graph-creative-demo__thumbnail-node"><NodeCard.Header><NodeCard.Title>Brief</NodeCard.Title></NodeCard.Header><NodePortGroup side="right"><NodePort label="Brief" direction="output" variant="core" dataType="text" connected /></NodePortGroup></NodeCard.Root>
+        <svg ref={svg} viewBox="0 0 160 200" preserveAspectRatio="none" aria-hidden="true"><NodePath d={`M ${endpoints?.sources[0]?.x ?? 0} ${endpoints?.sources[0]?.y ?? 100} L ${endpoints?.targets[0]?.x ?? 160} ${endpoints?.targets[0]?.y ?? 100}`} /></svg>
+        <NodeCard.Root variant="outline" className="graph-creative-demo__thumbnail-node"><NodeCard.Header><NodeCard.Title>Image</NodeCard.Title></NodeCard.Header><NodePortGroup side="left"><NodePort label="Prompt" direction="input" variant="core" dataType="text" connected /></NodePortGroup></NodeCard.Root>
+      </div>
+    </div>
+    <div className="ui-graph-controls graph-creative-demo__thumbnail-controls" role="group" aria-label="Canvas view">
+      <Button variant="ghost">Add card</Button>
+      <ButtonGroup aria-label="Zoom controls">
+        <IconButton icon={<Plus />} size="icon" variant="ghost" aria-label="Zoom in" onClick={() => changeZoom(.1)} />
+        <IconButton icon={<Minus />} size="icon" variant="ghost" aria-label="Zoom out" onClick={() => changeZoom(-.1)} />
+      </ButtonGroup>
+      <IconButton icon={<Maximize />} size="icon" variant="ghost" aria-label="Fit view" onClick={() => setZoom(.82)} />
+      <span className="ui-graph-zoom">{Math.round(zoom * 100)}%</span>
+    </div>
+  </div>;
+}
 export function WithReference() { return <ReactFlowProvider><CanvasExample renderers={editableNodeTypes} withReference /></ReactFlowProvider>; }
 export function ReadOnly() { return <ReactFlowProvider><CanvasExample renderers={nodeTypes} readOnly /></ReactFlowProvider>; }
 export function WithoutReference() { return <ReactFlowProvider><CanvasExample renderers={editableNodeTypes} withReference={false} /></ReactFlowProvider>; }

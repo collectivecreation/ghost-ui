@@ -20,7 +20,7 @@
   --website-reading-inset: max(var(--website-page-gutter), calc((100vw - max(var(--website-sidebar-offset), var(--website-side-lane)) - var(--website-side-lane) - var(--website-article-width)) / 2));
   --website-doc-leading: calc(max(0px, var(--website-side-lane) - var(--website-sidebar-offset)) + var(--website-reading-inset));
   --website-doc-trailing: calc(var(--website-side-lane) + var(--website-reading-inset));
-  --website-outline-inset: max(0px, calc((var(--website-side-lane) - var(--website-outline-width)) / 2));
+  --website-outline-inset: var(--website-page-gutter);
   --sidebar-width: var(--website-sidebar-width);
   --website-page-gutter: 32px;
   --website-header-height: 64px;
@@ -92,6 +92,7 @@
   background: transparent;
 }
 .website-component-label { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--foreground); font-size: var(--website-component-label-size); line-height: 24px; }
+.website-reader-heading .ui-table-of-contents__trigger { font-size: var(--website-component-label-size); color: var(--muted-foreground); }
 .website-leading-slot { display: inline-grid; place-items: center; flex: 0 0 var(--website-leading-slot, 24px); width: var(--website-leading-slot, 24px); height: var(--website-leading-slot, 24px); }
 .website-header .website-leading-slot > svg,
 .website-sidebar .website-leading-slot > svg { width: var(--website-leading-icon, 16px); height: var(--website-leading-icon, 16px); }
@@ -106,6 +107,7 @@
 .website-header-section-divider { color: var(--muted-foreground); }
 .website-header-actions { margin-left: auto; padding-inline: var(--website-page-gutter); display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .website-header-actions-divider { margin-inline: 4px; }
+.website-header[data-scrolled] .website-github > span { display: none; }
 .website-header-search-slot, .website-pagination-actions { display: flex; align-items: center; gap: 4px; }
 .website-reader-actions { position: absolute; inset-inline-end: calc(var(--website-header-border-end, 0px) + var(--website-page-gutter)); inset-block-start: 50%; display: flex; align-items: center; gap: var(--space-2); translate: 0 -50%; }
 .website-mobile-home-actions { display: none; }

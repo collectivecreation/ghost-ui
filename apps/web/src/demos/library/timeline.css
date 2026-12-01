@@ -20,7 +20,7 @@
 .timeline-after-list { padding-inline-start: 36px; }
 .timeline-history-window { width: 100%; max-width: 568px; height: 420px; overflow: auto; padding: 4px; }
 .timeline-thumbnail { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 304px; }
-.timeline-thumbnail > h3 { margin: 0; font-size: 16px; line-height: 22px; font-weight: inherit; }
+.timeline-thumbnail > h3 { margin: 0; font-size: var(--font-size-lg); line-height: 24px; font-weight: inherit; }
 .timeline-skeletons { display: flex; flex-direction: column; gap: var(--space-6); }
 .timeline-skeleton-row { display: flex; align-items: flex-start; gap: var(--space-3); }
 .timeline-skeleton-body { display: flex; flex-direction: column; gap: var(--space-3); flex: 1; min-width: 0; padding-block-start: 6px; }
