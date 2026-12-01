@@ -27,7 +27,7 @@
     "preweb:typecheck": "node scripts/ensure-web-routes.mts",
     "web:check": "node scripts/check-web-boundary.mts",
     "predeploy": "test \"${WORKERS_CI_BRANCH:-main}\" = main",
-    "deploy": "npm run web:release:prepare -- --origin https://ghost-ui.com && npm run web:build && npm run web:check:build && wrangler deploy --config apps/web/dist/server/wrangler.json --keep-vars --tag \"$(git rev-parse HEAD)\" && node scripts/verify-web-deploy.mts",
+    "deploy": "wrangler deploy --config apps/web/dist/server/wrangler.json --keep-vars --tag \"$(git rev-parse HEAD)\" && node scripts/verify-web-deploy.mts",
     "web:check:build": "node scripts/check-web-boundary.mts --check-build",
     "web:search-index": "node scripts/build-doc-search.mts",
     "web:release:prepare": "node scripts/prepare-web-release.mts",

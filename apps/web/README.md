@@ -22,8 +22,16 @@ After indexing, run `curl -fsSG https://ghost-ui.com/.well-known/search --data-u
 
 ## Release to production
 
-In Cloudflare, open **Workers & Pages → ghost-ui-web → Settings → Builds**. Connect `collectivecreation/ghost-ui` and set the production branch to `main`. Run commands from the repository root. Leave the production build command empty and set the production deploy command to `npm run deploy`. Keep preview builds on the preview command.
+In Cloudflare, open **Workers & Pages → ghost-ui-web → Settings → Builds → Production**. Set these fields:
 
-The production command stages and checks the registry, builds the site, and deploys the Worker tagged with the Git commit. It checks that the tagged version serves all production traffic and that the live home, Introduction, and Button pages serve the new JavaScript and CSS. A successful preview cannot pass these checks.
+| Field | Value |
+| --- | --- |
+| Git repository | `collectivecreation/ghost-ui` |
+| Production branch | `main` |
+| Root directory | `apps/web` |
+| Build command | `cd ../.. && npm ci && npm run build` |
+| Deploy command | `cd ../.. && npm run deploy` |
+
+The build installs locked dependencies, stages the registry, and checks the site. The deploy command uses that build, tags the Worker with the Git commit, and checks the active version and live assets on three public pages. Preview builds use their own command.
 
 [Cloudflare build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
