@@ -4,18 +4,19 @@ import { scaleLinear } from "@tanstack/charts/scales/linear";
 import { tooltip } from "@tanstack/charts/tooltip";
 import { portal } from "@tanstack/charts/tooltip/portal";
 import { Chart } from "@/components/ui/chart";
-import { ChartFrame, Legend, chartTheme, modelColor } from "./shared";
+import { ChartFrame, Legend, chartTheme } from "./shared";
+import "./request-mix.css";
 
 const providers = [
-  { label: "Meta", model: "Muse Wonder", color: "#047AFE" },
-  { label: "Google", model: "Gemini 3.5 Flash", color: modelColor("Gemini 3.5 Flash") },
-  { label: "Anthropic", model: "Claude Sonnet 4.6", color: modelColor("Claude Sonnet 4.6") },
-  { label: "OpenAI", model: "GPT-5.4", color: modelColor("GPT-5.4") },
-  { label: "Qwen", model: "Qwen 4", color: "#FF7018" },
-  { label: "Grok", model: "Grok 4.7", color: "#736CD3" },
-  { label: "Step", model: "Step 5", color: "#00F5E7" },
-  { label: "Tencent", model: "Hy4", color: "#5CB9FF" },
-  { label: "Nvidia", model: "Nemotron 3.5", color: "#76B900" },
+  { label: "Meta", model: "Muse Wonder", color: "#4D93F5" },
+  { label: "Google", model: "Gemini 3.5 Flash", color: "#E8B522" },
+  { label: "Anthropic", model: "Claude Sonnet 4.6", color: "#E8969D" },
+  { label: "OpenAI", model: "GPT-5.4", color: "#858795" },
+  { label: "Qwen", model: "Qwen 4", color: "#F78945" },
+  { label: "Grok", model: "Grok 4.7", color: "#A17CE3" },
+  { label: "Step", model: "Step 5", color: "#2CBDAD" },
+  { label: "Tencent", model: "Hy4", color: "#88CDF4" },
+  { label: "Nvidia", model: "Nemotron 3.5", color: "#9FC653" },
 ];
 
 // Illustrative weekly request counts in provider order.
@@ -72,6 +73,10 @@ function requestMixSpec(compact: boolean) {
 
 const requestMixTooltip = {
   use: tooltip,
+  className: "chart-request-mix-tooltip",
+  anchor: { x: "point", y: "plot-center" },
+  sort: "color-domain",
+  motion: false,
   content: (points, { primaryPoint }) => ({
     title: points[0]?.datum.week,
     rows: points.map(({ datum, key }) => ({
@@ -99,7 +104,7 @@ export function ChartPreview() {
 
 export const thumbnailDefinition = defineChart(requestMixSpec(true), {
   focus: "group-x",
-  tooltip: { ...requestMixTooltip, portal, sticky: false, motion: false },
+  tooltip: { ...requestMixTooltip, portal, sticky: false },
 });
 
 export function ChartThumbnail() {

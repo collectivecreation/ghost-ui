@@ -66,15 +66,15 @@ function Legend({ items }) {
 
 // apps/web/src/demos/ui/chart/preview.tsx
 var providers = [
-  { label: "Meta", model: "Muse Wonder", color: "#047AFE" },
-  { label: "Google", model: "Gemini 3.5 Flash", color: modelColor("Gemini 3.5 Flash") },
-  { label: "Anthropic", model: "Claude Sonnet 4.6", color: modelColor("Claude Sonnet 4.6") },
-  { label: "OpenAI", model: "GPT-5.4", color: modelColor("GPT-5.4") },
-  { label: "Qwen", model: "Qwen 4", color: "#FF7018" },
-  { label: "Grok", model: "Grok 4.7", color: "#736CD3" },
-  { label: "Step", model: "Step 5", color: "#00F5E7" },
-  { label: "Tencent", model: "Hy4", color: "#5CB9FF" },
-  { label: "Nvidia", model: "Nemotron 3.5", color: "#76B900" }
+  { label: "Meta", model: "Muse Wonder", color: "#4D93F5" },
+  { label: "Google", model: "Gemini 3.5 Flash", color: "#E8B522" },
+  { label: "Anthropic", model: "Claude Sonnet 4.6", color: "#E8969D" },
+  { label: "OpenAI", model: "GPT-5.4", color: "#858795" },
+  { label: "Qwen", model: "Qwen 4", color: "#F78945" },
+  { label: "Grok", model: "Grok 4.7", color: "#A17CE3" },
+  { label: "Step", model: "Step 5", color: "#2CBDAD" },
+  { label: "Tencent", model: "Hy4", color: "#88CDF4" },
+  { label: "Nvidia", model: "Nemotron 3.5", color: "#9FC653" }
 ];
 var weeks = [
   ["Aug 17", [88, 77, 55, 57, 30, 25, 13, 14, 10]],
@@ -135,6 +135,10 @@ function requestMixSpec(compact) {
 }
 var requestMixTooltip = {
   use: tooltip,
+  className: "chart-request-mix-tooltip",
+  anchor: { x: "point", y: "plot-center" },
+  sort: "color-domain",
+  motion: false,
   content: (points, { primaryPoint }) => ({
     title: points[0]?.datum.week,
     rows: points.map(({ datum, key }) => ({
@@ -157,7 +161,7 @@ function ChartPreview() {
 }
 var thumbnailDefinition = defineChart(requestMixSpec(true), {
   focus: "group-x",
-  tooltip: { ...requestMixTooltip, portal, sticky: false, motion: false }
+  tooltip: { ...requestMixTooltip, portal, sticky: false }
 });
 export {
   ChartPreview as default

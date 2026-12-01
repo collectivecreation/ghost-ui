@@ -27,6 +27,7 @@ export {rangeDefinition,rangeOverviewDefinition} from './apps/web/src/demos/ui/c
 export {stackedBarsDefinition,funnelDefinition} from './apps/web/src/demos/ui/chart/composition';
 export {requestMixDefinition,thumbnailDefinition} from './apps/web/src/demos/ui/chart/preview';
 export {resolveChartPointerFocus} from './node_modules/@tanstack/charts/dist/interaction.js';
+export {orderChartTooltipPoints,resolveChartTooltipAnchor} from '@tanstack/charts/tooltip/model';
 export {waterfallDefinition,netWorthWaterfallRows} from './apps/web/src/demos/ui/chart/bars';
 export {primaryWeekly} from './apps/web/src/demos/ui/chart/data';
 export {scaleLinear} from '@tanstack/charts/scales/linear';
@@ -80,9 +81,11 @@ type ChartFixture = {
  requestMixDefinition: typeof import('../apps/web/src/demos/ui/chart/preview.js').requestMixDefinition;
  thumbnailDefinition: typeof import('../apps/web/src/demos/ui/chart/preview.js').thumbnailDefinition;
  resolveChartPointerFocus: typeof import('../node_modules/@tanstack/charts/dist/interaction.js').resolveChartPointerFocus;
+ orderChartTooltipPoints: typeof import('@tanstack/charts/tooltip/model').orderChartTooltipPoints;
+ resolveChartTooltipAnchor: typeof import('@tanstack/charts/tooltip/model').resolveChartTooltipAnchor;
  waterfallDefinition: ChartDefinition<WaterfallDatum>; netWorthWaterfallRows: readonly WaterfallDatum[];
 };
-const {emphasizeChart,avoidChartData,chooseTooltipPlacement,tooltipArrow,chartObstacles,defineChart,createChartScene,createChartRuntime,dot,lineY,barX,barY,boxX,cell,focusedSceneNodes,resolveMarkStateScene,scaleLinear,scalePoint,scaleBand,subtleFill,subtleGradients,softlyRoundedCells,colors,modelColor,modelColors,labColors,routingDefinition,treemapDefinition,choroplethDefinition,bubbleMapDefinition,flowMapDefinition,buildScatterDefinition,models,latencies,contourDefinition,heatmapDefinition,benchmarkCells,boxDefinition,rangeDefinition,rangeOverviewDefinition,primaryWeekly,stackedBarsDefinition,funnelDefinition,requestMixDefinition,thumbnailDefinition,resolveChartPointerFocus,waterfallDefinition,netWorthWaterfallRows} = await import(pathToFileURL(moduleFile).href) as ChartFixture;
+const {emphasizeChart,avoidChartData,chooseTooltipPlacement,tooltipArrow,chartObstacles,defineChart,createChartScene,createChartRuntime,dot,lineY,barX,barY,boxX,cell,focusedSceneNodes,resolveMarkStateScene,scaleLinear,scalePoint,scaleBand,subtleFill,subtleGradients,softlyRoundedCells,colors,modelColor,modelColors,labColors,routingDefinition,treemapDefinition,choroplethDefinition,bubbleMapDefinition,flowMapDefinition,buildScatterDefinition,models,latencies,contourDefinition,heatmapDefinition,benchmarkCells,boxDefinition,rangeDefinition,rangeOverviewDefinition,primaryWeekly,stackedBarsDefinition,funnelDefinition,requestMixDefinition,thumbnailDefinition,resolveChartPointerFocus,orderChartTooltipPoints,resolveChartTooltipAnchor,waterfallDefinition,netWorthWaterfallRows} = await import(pathToFileURL(moduleFile).href) as ChartFixture;
 const rows=[{id:'a',x:1,y:3},{id:'b',x:2,y:5},{id:'c',x:3,y:2}];
 const definition=()=>defineChart({marks:[dot(rows,{x:'x',y:'y',key:'id',fill:'#0369a1',r:5})],scales:{x:{scale:scaleLinear},y:{scale:scaleLinear}}});
 const scene=<TDatum,TX extends ChartValue,TY extends ChartValue>(definition: ChartDefinition<TDatum,TX,TY>) => createChartRuntime<TDatum,TX,TY>().render(definition,{width:400,height:300});
@@ -324,19 +327,39 @@ test('weekly request stacks use all nine providers and fill the percent axis', (
  }
 });
 
-test('the preview and thumbnail inspect the full hovered week with one active model', () => {
+test('request mix inspection keeps the card anchor and model order stable', () => {
+ const googleTint = '#E8B522';
+ const metaTint = '#4D93F5';
  for (const definition of [requestMixDefinition, thumbnailDefinition]) {
   const chart = scene(definition);
-  const google = leaves(chart.nodes).find(node => isRect(node) && node.style?.fill === 'var(--chart-gemini, #FBBC05)');
-  assert.ok(google && isRect(google));
-  const group = resolveChartPointerFocus(chart, definition.focus, google.x + google.width / 2, google.y + google.height / 2, Infinity);
-  assert.ok(group);
-  assert.equal(group.length, 9);
-  assert.ok(group.every(point => point.datum.week === 'Aug 17'));
-  const content = tooltipContent(definition)(group, { ...tooltipContext, primaryPoint: group[0] });
-  assert.equal(content.title, 'Aug 17');
-  assert.equal(content.rows.length, 9);
-  assert.deepEqual(content.rows.filter(row => row.active), [{ label: 'Gemini 3.5 Flash', value: '20.9%', color: 'var(--chart-gemini, #FBBC05)', active: true }]);
+  const tooltip = definition.tooltip;
+  assert.ok(tooltip && 'use' in tooltip);
+  assert.equal(tooltip.motion, false);
+  const segments = leaves(chart.nodes).filter(isRect);
+  const google = segments.find(node => node.style?.fill === googleTint);
+  assert.ok(google);
+  const meta = segments.find(node => node.x === google.x && node.style?.fill === metaTint);
+  assert.ok(meta);
+  const inspect = (segment: typeof google) => {
+   const group = resolveChartPointerFocus(chart, definition.focus, segment.x + segment.width / 2, segment.y + segment.height / 2, Infinity);
+   assert.ok(group?.length);
+   assert.equal(group.length, 9);
+   assert.ok(group.every(point => point.datum.week === 'Aug 17'));
+   const primary = group[0]!;
+   const ordered = orderChartTooltipPoints(group, chart, tooltip.sort);
+   return {
+    anchor: resolveChartTooltipAnchor(primary, ordered, chart, null, tooltip),
+    content: tooltipContent(definition)(ordered, { ...tooltipContext, primaryPoint: primary }),
+   };
+  };
+  const first = inspect(google);
+  const second = inspect(meta);
+  assert.equal(first.content.title, 'Aug 17');
+  assert.deepEqual(first.anchor, second.anchor);
+  assert.equal(first.anchor.y, chart.chart.y + chart.chart.height / 2);
+  assert.deepEqual(first.content.rows.map(row => row.label), second.content.rows.map(row => row.label));
+  assert.deepEqual(first.content.rows.filter(row => row.active), [{ label: 'Gemini 3.5 Flash', value: '20.9%', color: googleTint, active: true }]);
+  assert.deepEqual(second.content.rows.filter(row => row.active), [{ label: 'Muse Wonder', value: '23.8%', color: metaTint, active: true }]);
  }
  const thumbnailTooltip = thumbnailDefinition.tooltip;
  assert.ok(thumbnailTooltip && 'portal' in thumbnailTooltip && thumbnailTooltip.portal && 'id' in thumbnailTooltip.portal);
