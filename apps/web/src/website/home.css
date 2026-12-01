@@ -135,6 +135,17 @@
 }
 @media (max-width: 959px) {
   .website-home { padding-inline: var(--website-page-gutter); }
+  .website-tile-stage { scrollbar-width: none; }
+  .website-tile:is([data-component="calendar"], [data-component="chart"], [data-component="data-grid"], [data-component="postcard"]) .website-tile-stage {
+    height: auto;
+    min-height: 200px;
+    overflow: clip;
+  }
+  .website-tile:is([data-component="calendar"], [data-component="chart"], [data-component="data-grid"], [data-component="postcard"]) .website-tile-demo { height: auto; }
+  .website-tile[data-component="chart"] .chart-example-small { padding: var(--space-1); gap: var(--space-2); }
+  .website-tile[data-component="chart"] .chart-example-header > p,
+  .website-tile[data-component="postcard"] .postcard-switcher { display: none; }
+  .website-tile[data-component="data-grid"] .table-grid-thumbnail .ui-data-grid { overflow: clip; }
 }
 @media (max-width: 600px) {
   .website-home { padding-bottom: 24px; }

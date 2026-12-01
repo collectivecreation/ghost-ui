@@ -14,6 +14,7 @@ import {
 } from "../inventory";
 import { demos } from "../demos/registry";
 import "./home.css";
+import { useWebsite } from "./WebsiteShell";
 import { usePreviewVisible } from "./use-preview-visible";
 
 import { PreviewSkeleton, PreviewComponentContext } from "./LoadingState";
@@ -34,6 +35,8 @@ function categoryFor(slug: string) {
   return COMPONENT_SECTIONS.find(section => section.entries.some(entry => entry.slug === slug))?.id;
 }
 export function ComponentTile({ entry, forceState }: { entry: ComponentEntry; forceState?: "skeleton" | "displayed" }) {
+  const { mobile } = useWebsite();
+  const staticDateTile = mobile && (entry.slug === "date-input" || entry.slug === "date-picker");
   const stage = useRef<HTMLDivElement>(null);
   const observed = usePreviewVisible(stage);
   const visible = forceState ? forceState === "displayed" : observed;
@@ -67,7 +70,7 @@ export function ComponentTile({ entry, forceState }: { entry: ComponentEntry; fo
         </div>
       </LayerCard.Secondary>
       <LayerCard.Primary density="compact" className="website-tile-stage not-typeset" ref={stage}>
-        <PreviewComponentContext.Provider value={entry.slug}><div className="website-tile-demo">
+        <PreviewComponentContext.Provider value={entry.slug}><div className="website-tile-demo" inert={staticDateTile || undefined}>
           {visible ? (Specimen ? <Specimen /> : <Mascot size={56} variant="filled" />) : <PreviewSkeleton />}
         </div></PreviewComponentContext.Provider>
       </LayerCard.Primary>
