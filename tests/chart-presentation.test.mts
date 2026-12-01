@@ -45,6 +45,7 @@ type RoutingDatum = { sourceKey: string; targetKey: string; value: number } | { 
 type TreemapDatum = { data: { name: string }; sourceIndexes: readonly number[]; value: number };
 type MapDatum = { properties: { name: string; requests?: number | null; requestsBand?: string; latency?: number; latitude?: number; longitude?: number } };
 type WaterfallDatum = { start: number; end: number };
+type RequestMixDefinition = DomChartDefinition<{ week: string }, string, number>;
 type Bounds = {left:number;top:number;right:number;bottom:number};
 type Obstacle = Bounds & {weight:number};
 type ChartFixture = {
@@ -78,8 +79,8 @@ type ChartFixture = {
  rangeDefinition: (range: {start:number;end:number}, zoom?: boolean) => ChartDefinition<Weekly>;
  rangeOverviewDefinition: (range: {start:number;end:number}) => ChartDefinition<Weekly>;
  primaryWeekly: typeof sourcePrimaryWeekly; stackedBarsDefinition: ChartDefinition<unknown>; funnelDefinition: ChartDefinition<unknown>;
- requestMixDefinition: typeof import('../apps/web/src/demos/ui/chart/preview.js').requestMixDefinition;
- thumbnailDefinition: typeof import('../apps/web/src/demos/ui/chart/preview.js').thumbnailDefinition;
+ requestMixDefinition: RequestMixDefinition;
+ thumbnailDefinition: RequestMixDefinition;
  resolveChartPointerFocus: typeof import('../node_modules/@tanstack/charts/dist/interaction.js').resolveChartPointerFocus;
  orderChartTooltipPoints: typeof import('@tanstack/charts/tooltip/model').orderChartTooltipPoints;
  resolveChartTooltipAnchor: typeof import('@tanstack/charts/tooltip/model').resolveChartTooltipAnchor;
@@ -318,9 +319,11 @@ test('large native scatter resolves point-local focus without rebuilding the who
 
 test('weekly request stacks use all nine providers and fill the percent axis', () => {
  const chart = scene(requestMixDefinition);
- const columns = Map.groupBy(leaves(chart.nodes).filter(isRect), rect => rect.x);
+ const bars = leaves(chart.nodes).filter(isRect);
+ const columns = new Set(bars.map(bar => bar.x));
  assert.equal(columns.size, 16);
- for (const segments of columns.values()) {
+ for (const x of columns) {
+  const segments = bars.filter(bar => bar.x === x);
   assert.equal(segments.length, 9);
   assert.ok(Math.abs(segments.reduce((height, segment) => height + segment.height, 0) - chart.chart.height) < 0.01);
   assert.equal(new Set(segments.map(segment => segment.style?.fill)).size, 9);

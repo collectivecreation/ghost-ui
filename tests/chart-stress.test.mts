@@ -185,7 +185,7 @@ test('identity mark mapping keeps native label-driven margins; focused DOM and d
   assert.match(examples, /\.chart-example \.chart-data-disclosure > \.chart-data-indicator > svg[^}]*rotate\(90deg\)/);
   assert.match(examples, /\.chart-example \.chart-data-disclosure\[aria-expanded="true"\] > \.chart-data-indicator > svg[^}]*rotate\(270deg\)/);
   assert.equal((relationships.match(/domain\(\[0, 100\]\)/g) ?? []).length, 3);
-  assert.match(preview, /domain\(\[0,100\]\)/);
+  assert.match(preview, /domain\(\[0, 1\]\)/);
   assert.match(guides, /y:\{scale:scaleLinear\(\)\.domain\(\[0,100\]\),grid:true,axis:\{label:'Task success/);
   assert.match(inspection, /domain\(\[0,100\]\)/);
   assert.match(cursors, /domain\(\[0,100\]\)/);
