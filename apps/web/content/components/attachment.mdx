@@ -22,7 +22,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/attachment.json";
 
 Use Attachment to show a file's name, known metadata, current state, and available file actions. It does not upload, retry, or remove files by itself: callbacks ask the caller to perform those actions. Use Composer when the file belongs to a message draft and its text and send behavior should be composed with it. Message uses the same owner for sent-file previews, compact tiles, and overflow rows; MessageParts decides grouping and count.
 
-Give `AttachmentGroup` or `AttachmentList` an accessible label when nearby context does not already name the files. Hover any card to reveal its full filename; ready cards also open their safe URL or request a host preview with `onOpen`. Remove, retry, and cancel remain separate actions. Supply a meaningful filename; unknown size or media type is omitted rather than guessed. Uploading exposes progress and status, while an error keeps its full message available to assistive technology and in the card's single tooltip.
+Give `AttachmentGroup` or `AttachmentList` an accessible label when nearby context does not already name the files. The card places the format and size beside or below the filename. Long names keep both ends visible, and hovering reveals the full filename with its extension. Ready cards open their safe URL or request a host preview with `onOpen`. The floating remove button appears on hover or keyboard focus and stays visible on touch. Remove, retry, and cancel remain separate actions. Uploading exposes progress and status, and an error keeps its full message available to assistive technology and in the card's tooltip.
 
 ## Installation [#installation]
 
