@@ -27,7 +27,7 @@ async function verify() {
     const file = `apps/web/dist/client${path === '/' ? '' : path}/index.html`;
     const expected = entryAssets(await readFile(file, 'utf8'));
     assert.ok(expected.some(url => url.endsWith('.js')) && expected.some(url => url.endsWith('.css')), `Build has no JS or CSS for ${path}`);
-    const response = await fetch(`https://ghost-ui.com${path}?release=${revision}`, { signal: AbortSignal.timeout(10000) });
+    const response = await fetch(`https://ghost-ui.com${path}`, { signal: AbortSignal.timeout(10000) });
     assert.equal(response.status, 200, `Production route ${path}`);
     assert.deepEqual(entryAssets(await response.text()), expected, `Production JS or CSS differs at ${path}`);
   }
