@@ -24,7 +24,7 @@
   "activation": "Current error branches use ChatStatus; normalized timestamps reach the retained conversation messageTimestamp helper. No SDK execution is inferred from the initial SSR audit. Source review only; not native gesture or physical-device acceptance."
  },
  "apps/web/src/demos/library/chat.tsx": {
-  "fingerprint": "3bfddf6000b07c22f1961c8a683187224416a0059a3c54659d3ce9631b66583b",
+  "fingerprint": "44e510d2afdaa62e7b5762d045646c4364d1257c90d3e5b6e336b32b63c39fa0",
   "activation": "Start the simulated stream to render Shimmer while waiting; Stop sets the assistant item status to stopped and mounts MessageFooter. The recipe still includes both reachable branches."
  },
  "apps/web/src/demos/library/combobox-async-multiple.tsx": {
@@ -60,11 +60,11 @@
   "activation": "Open the grouped command list. Items with a defined shortcut render their Kbd hint through the collection callback."
  },
  "apps/web/src/demos/library/composer.tsx": {
-  "fingerprint": "018bb7d62c98b00bc973341398cd60fb07e26667f24e0437aaaa5a0f533b37e5",
+  "fingerprint": "34058183e8c782a7f080b2febe147494e90f5b811466aa9a16e44eca1e393a8d",
   "activation": "Submit the draft to add a real message, then start and stop the local response to expose its message, content, footer, and control states."
  },
  "apps/web/src/demos/library/diagram.tsx": {
-  "fingerprint": "3880f12358964df73aadfdb3b2d4501a165ef3c22e17d0606d8f17f1c2545612",
+  "fingerprint": "1b0fe0529b316a822681cbddae06efa8a948fede2ae733046acf2fa67eea22f1",
   "activation": "Interactive organizations render their PersonCard through the diagram's node renderer after mount. Start empty and add a person to reach the Avatar."
  },
  "apps/web/src/demos/library/dialog-variants.tsx": {
@@ -96,11 +96,11 @@
   "activation": "Toggle password visibility to switch from Eye to EyeOff."
  },
  "apps/web/src/demos/library/kanban.tsx": {
-  "fingerprint": "2073eac95c0e650b54deddedaf7a0dd01471c27f4fe4078c34dadc2cff3491b6",
+  "fingerprint": "619b2d9fe510ec1230d0cdc71d6b3ce50fd3cb409f89c9cd58b571a3064c8868",
   "activation": "Add task opens CreateTask with its InputGroup, submit arrow and cancel. Task and column action menus still expose move commands. Clearing search or returning to manual order can reveal cards, handles and drop slots. Failed saves use TaskNotice with Banner and retry. Loading and recovery can bring back Skeleton, task details and the board. No-result search now uses a status line and Clear search. The standalone stage navigation menu was removed."
  },
  "apps/web/src/demos/library/markdown.tsx": {
-  "fingerprint": "e14ed4aa7ae795046d91a2411b014d2b398db858120234f3d3f89afc649757ba",
+  "fingerprint": "608de4da729592e2cf8fbcb7758af8e98a2211d42f9d04f61a6f6cf9117aac47",
   "activation": "Start partial input playback. Appended chunks render Markdown inside the actual Message, which has a corresponding footer when stopped."
  },
  "apps/web/src/demos/library/message-actions.tsx": {
@@ -108,7 +108,7 @@
   "activation": "Open the message editor or confirm a change. The editing and rejected-save examples render the edit surface and its pending Loader or message parts when the state changes."
  },
  "apps/web/src/demos/library/message-scroller.tsx": {
-  "fingerprint": "36b3b1e05224975e3680eec34d8af7fc4d076eb056a8440d8ffeeeacff3871e5",
+  "fingerprint": "191f315681072c94075c467eae8df608cbbc3e533f573405de94c00e8a3b06ad",
   "activation": "Current history/participant branches call otherSpeaker and ConversationMessageFrame/ActionConversationMessageFrame. These compose actual avatars, headers, body/parts/footer, timestamps and action/menu owners for caller rows. Source review only; not native gesture or physical-device acceptance."
  },
  "apps/web/src/demos/library/message.tsx": {
@@ -120,7 +120,7 @@
   "activation": "The Action below example shows ChevronRight beside Buy credits; the compact action beside the label deliberately omits it."
  },
  "apps/web/src/demos/library/navigation-menu.tsx": {
-  "fingerprint": "d8d9ed11dfebbff78d49278cb9a605b2fc2ab45378a2dba0b2a6c69a1851c939",
+  "fingerprint": "d5fe2685ab7edc58c2da9c6d1ffc9a303acbd71cb37d64b46984c15f02c128b1",
   "activation": "Open Projects to reach its nested trigger in flyout and split layouts, or its Tree View in inline layout. Open Releases to reach the destination link with ArrowUpRight."
  },
  "apps/web/src/demos/library/node-canvas.tsx": {
@@ -144,7 +144,7 @@
   "activation": "Pause the autoplay progress to reveal the Play icon and Resume action."
  },
  "apps/web/src/demos/library/questionnaire-chat.tsx": {
-  "fingerprint": "a89b31f7d186ad8082b31ea156757db53e581086fbdbe141ea67f3474bacec5d",
+  "fingerprint": "c322aca1f49f3074ec23f320ff4e0136f4185209c75dcc29e06364f1c948f3f9",
   "activation": "Submit or cancel the attached/docked questions to mount QuestionnaireRecord. Required acknowledgement and continuation state also mounts its Button; initial active-question SSR does not cover those record branches."
  },
  "apps/web/src/demos/library/questionnaire.tsx": {
@@ -196,7 +196,7 @@
   "activation": "Open the ancestor hierarchy. A nested branch with remaining ancestors shows ChevronRight before you enter the next level."
  },
  "apps/web/src/demos/ui/calendar.tsx": {
-  "fingerprint": "5be0d87d1994ab622748f35172cdf9dac8c1c0bfce334c23b778ba40ef255bbc",
+  "fingerprint": "80d0ee44fc80ea82e82e4690daa0022b8422a8dd5a819d0a51856fea2fe00228",
   "activation": "Current edit/create callbacks render CalendarEventEditor and its actual responsive fields, people controls, repeat choices, clipboard/save/validation actions. These branches remain gated by editable/create and caller-controlled data. Source review only; not native gesture or physical-device acceptance."
  },
  "apps/web/src/demos/ui/carousel.tsx": {
@@ -204,15 +204,15 @@
   "activation": "Choose another content-family tab to show the Link or Avatar in its cards. In caption display, toggle the information button to show caption controls and close it with X. Nov21 source-delta review: FamilyRail Link/Avatar and ArtworkCaption IconButton/Info/X/TooltipHint activation paths are unchanged by the shared footer and positive-gap marker edits."
  },
  "apps/web/src/demos/ui/chart/cursors.tsx": {
-  "fingerprint": "aab95b6ad5c3675615e6f2fd189c4c1c506272957b558d14986da2664a9416e6",
+  "fingerprint": "865781f94941c30753821eb2e62c6c9784b60459b3bb2288ff9ce4039047779b",
   "activation": "Focus or point at a continuous-date datum after measurement. AxisBadge constructs Badge and PopoverArrowShape for the date. Changing the success scale to 0–100 does not alter this path."
  },
  "apps/web/src/demos/ui/chart/inspection.tsx": {
-  "fingerprint": "c586e9de24c4fa457df622c888b5e5e2ec4879ae3d544753a63ff77d42b0bdf1",
+  "fingerprint": "a01424b9369875932bf02974c702cd2e4fd3ccc2b3ab691f002cb70239f968f4",
   "activation": "Focus a point to invoke ModelInspectionBody. Fragment groups the metric rows. Pinning constructs the Close button and can expose Add to comparison. The success scale now covers 0–100 and the pinned actions use the existing condition."
  },
  "apps/web/src/demos/ui/chart/interactions.tsx": {
-  "fingerprint": "7877471e7c0120450f5b7b08d393c4c19ce1b4aebfef3a183457280e42a73210",
+  "fingerprint": "1af78176cd5e9435eb25ca30e49138d1779951e2866ecab55633bd5cceb8a4a3",
   "activation": "Focus a weekly point to render Badge and PopoverArrowShape in AxisBadge. Clear all selected models to show EmptyState. Changing the evaluation period from the last day to the last week renders Chart results. Updated stream notes and disclosure indicator classes do not change these activation paths."
  },
  "apps/web/src/demos/ui/choice-group.tsx": {
