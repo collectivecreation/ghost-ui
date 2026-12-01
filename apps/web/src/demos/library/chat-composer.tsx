@@ -1,17 +1,13 @@
 import { forwardRef, useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronRight, FolderPlus, Plus } from "lucide-react";
-import { Astroid } from "@/components/ui/internal/astroid";
+import { Plus } from "lucide-react";
 
 import { Composer, ComposerAction, ComposerAttachments, ComposerInput, ComposerSubmit, ComposerToolbar } from "@/components/ui/composer";
 import { FileUpload } from "@/components/ui/file-upload";
 import type { AttachmentFile, ComposerSubmission } from "@/components/ui/chat-model";
-import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { ModelSelect, MODEL_OPTIONS } from "./model-select";
 
 export interface ChatComposerContext {
   model: string;
-  skills: readonly string[];
-  projects: readonly string[];
 }
 
 export interface ChatComposerProps {
@@ -46,7 +42,6 @@ function fileFromNative(file: File, id: string, url?: string): AttachmentFile {
 }
 
 export const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(function ChatComposer({ defaultValue = "", defaultAttachments = [], value, onValueChange, status = "ready", feedbackPlacement = "inline", initialRows, maxRows, disabled, readOnly, error, description, secondary, attachmentSize = "sm", onSubmit, onStop, onRetry }, ref) {
-  const inputRef = useRef<HTMLInputElement>(null);
   const fileCounter = useRef(0);
   const objectUrls = useRef(new Map<string, string>());
   const pendingUrls = useRef(new Map<string, string>());
@@ -55,8 +50,6 @@ export const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(funct
   const [files, setFiles] = useState<readonly AttachmentFile[]>(defaultAttachments);
   const filesRef = useRef<readonly AttachmentFile[]>(files);
   const [model, setModel] = useState<string>(MODEL_OPTIONS[0].value);
-  const [skills, setSkills] = useState<readonly string[]>([]);
-  const [projects, setProjects] = useState<readonly string[]>([]);
 
   useEffect(() => {
     mounted.current = true;
@@ -99,7 +92,7 @@ export const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(funct
       if (file.url) pendingUrls.current.set(file.id, file.url);
     }
     try {
-      await onSubmit(submission, { model, skills, projects });
+      await onSubmit(submission, { model });
       for (const id of submittedIds) pendingUrls.current.delete(id);
       if (!mounted.current) return;
       for (const [id, file] of submittedFiles) {
@@ -159,34 +152,14 @@ export const ChatComposer = forwardRef<HTMLFormElement, ChatComposerProps>(funct
       <ComposerInput placeholder="Ask a follow-up…" />
       <ComposerToolbar>
         <ComposerToolbar.Start>
-          <DropdownMenu.Root>
-            <DropdownMenu.Trigger disabled={disabled || readOnly} render={<ComposerAction aria-label="Add context" icon={<Plus size={14} />} />} />
-            <DropdownMenu.Portal>
-              <DropdownMenu.Positioner>
-                <DropdownMenu.Popup>
-                  <DropdownMenu.Item onClick={() => inputRef.current?.click()}>Upload files</DropdownMenu.Item>
-                  <DropdownMenu.SubmenuRoot>
-                    <DropdownMenu.SubmenuTrigger><Astroid size={14} aria-hidden="true" /> Add skills <ChevronRight size={14} aria-hidden="true" /></DropdownMenu.SubmenuTrigger>
-                    <DropdownMenu.Portal><DropdownMenu.Positioner><DropdownMenu.Popup aria-label="Skills">
-                      {["Receipt review", "Design critique"].map((skill) => <DropdownMenu.CheckboxItem key={skill} checked={skills.includes(skill)} onCheckedChange={(checked) => setSkills((current) => checked ? [...current, skill] : current.filter((item) => item !== skill))}>{skill}</DropdownMenu.CheckboxItem>)}
-                    </DropdownMenu.Popup></DropdownMenu.Positioner></DropdownMenu.Portal>
-                  </DropdownMenu.SubmenuRoot>
-                  <DropdownMenu.SubmenuRoot>
-                    <DropdownMenu.SubmenuTrigger><FolderPlus size={14} aria-hidden="true" /> Add to projects <ChevronRight size={14} aria-hidden="true" /></DropdownMenu.SubmenuTrigger>
-                    <DropdownMenu.Portal><DropdownMenu.Positioner><DropdownMenu.Popup aria-label="Projects">
-                      {["April receipts", "Product refresh"].map((project) => <DropdownMenu.CheckboxItem key={project} checked={projects.includes(project)} onCheckedChange={(checked) => setProjects((current) => checked ? [...current, project] : current.filter((item) => item !== project))}>{project}</DropdownMenu.CheckboxItem>)}
-                    </DropdownMenu.Popup></DropdownMenu.Positioner></DropdownMenu.Portal>
-                  </DropdownMenu.SubmenuRoot>
-                </DropdownMenu.Popup>
-              </DropdownMenu.Positioner>
-            </DropdownMenu.Portal>
-          </DropdownMenu.Root>
-          <ModelSelect disabled={disabled || readOnly} value={model} onValueChange={(value) => { if (value) setModel(value); }} />
+          <FileUpload.Trigger render={<ComposerAction aria-label="Attach files" icon={<Plus />} />} />
         </ComposerToolbar.Start>
-        <ComposerToolbar.End><ComposerSubmit /></ComposerToolbar.End>
+        <ComposerToolbar.End>
+          <ModelSelect disabled={disabled || readOnly} value={model} onValueChange={(value) => { if (value) setModel(value); }} />
+          <ComposerSubmit />
+        </ComposerToolbar.End>
       </ComposerToolbar>
-      <FileUpload.Input ref={inputRef} />
-      {(skills.length || projects.length) ? <span aria-live="polite">Using {[...skills, ...projects].join(" and ")}</span> : null}
+      <FileUpload.Input />
     </Composer>
     </FileUpload.Root>
   );

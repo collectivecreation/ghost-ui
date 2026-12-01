@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, File, FileCode2, FileImage, FileText, RotateCcw, X } from "lucide-react";
+import { File, FileCode2, FileImage, FileText, RotateCcw, X } from "lucide-react";
 
 import { Button, IconButton } from "./button";
 import { Progress } from "./progress";
@@ -11,7 +11,6 @@ import "./attachment.css";
 import { TooltipHint } from "./tooltip";
 
 type AttachmentAction = (file: AttachmentFile) => void | Promise<void>;
-const filenameSegmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
 export interface AttachmentProps extends React.HTMLAttributes<HTMLDivElement> {
   file: AttachmentFile;
@@ -58,7 +57,7 @@ function safeUrl(url: unknown): string | null {
   }
 }
 
-function formatMediaType(mediaType: unknown, filename: string): string | null {
+function formatMediaType(mediaType: unknown, extension?: string): string | undefined {
   if (typeof mediaType === "string") {
     const normalized = mediaType.trim().toLowerCase();
     const known: Record<string, string> = {
@@ -77,32 +76,28 @@ function formatMediaType(mediaType: unknown, filename: string): string | null {
     }
   }
 
-  const extension = filename.trim().match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase();
-  if (extension === "pdf") return "PDF";
   if (extension === "ts" || extension === "tsx") return "TypeScript";
-  if (extension === "csv") return "CSV";
-  if (extension === "json") return "JSON";
-  if (extension === "txt") return "Text";
-  if (extension === "zip") return "ZIP";
-  if (extension === "jpg" || extension === "jpeg") return "JPG";
-  if (extension === "png" || extension === "gif" || extension === "webp") return extension.toUpperCase();
-  return null;
+  return extension === "jpeg" ? "JPG" : extension?.toUpperCase();
+}
+
+const filenameSegmenter = new Intl.Segmenter();
+
+function AttachmentName({ filename, stem }: { filename: string; stem: string }) {
+  const graphemes = Array.from(filenameSegmenter.segment(stem.replace(/[\r\n\t]/g, " ")), ({ segment }) => segment);
+  const middle = Math.ceil(graphemes.length / 2);
+  return (
+    <div className="ui-attachment__heading">
+      <strong className="ui-attachment__name" dir="auto" aria-hidden="true">
+        <span className="ui-attachment__name-start">{graphemes.slice(0, middle).join("")}</span>
+        <span className="ui-attachment__name-end"><bdi>{graphemes.slice(middle).join("")}</bdi></span>
+      </strong>
+      <span className="ui-sr-only">{filename}</span>
+    </div>
+  );
 }
 
 function safeFilename(name: unknown): string {
   return typeof name === "string" && name.trim() ? name : "Unnamed file";
-}
-
-function displayedFilename(filename: string, mediaType: string | null) {
-  const trimmed = filename.trim();
-  const withoutExtension = mediaType && formatMediaType(null, trimmed) === mediaType
-    ? trimmed.replace(/\.[a-z0-9]+$/i, "")
-    : trimmed;
-  const name = withoutExtension || trimmed;
-  const characters = Array.from(filenameSegmenter.segment(name), ({segment}) => segment);
-  return characters.length <= 5
-    ? [name, ""]
-    : [characters.slice(0, -4).join(""), characters.slice(-4).join("")];
 }
 
 function actionLabel(action: "remove" | "retry" | "cancel" | "open", name: string): string {
@@ -153,12 +148,15 @@ export const Attachment = React.forwardRef<HTMLDivElement, AttachmentProps>(func
   const status = file.status ?? "ready";
   const previousStatus = React.useRef(status);
   const filename = safeFilename(file.name);
+  const trimmedName = filename.trim();
+  const suffix = /\.(?:tar\.)?[a-z0-9]+$/i.exec(trimmedName);
+  const extension = suffix && suffix.index > 0 && /[a-z]/i.test(suffix[0]) ? suffix[0].slice(1).toLowerCase() : undefined;
+  const stem = extension ? trimmedName.slice(0, -extension.length - 1) : trimmedName;
   const errorDetail = typeof file.error === "string" ? file.error.trim() : "";
   const url = safeUrl(file.url);
   const [mediaFailed, setMediaFailed] = React.useState(false);
   const formattedBytes = formatBytes(file.size);
-  const mediaType = formatMediaType(file.mediaType, filename);
-  const [filenameStart, filenameEnd] = displayedFilename(filename, mediaType);
+  const mediaType = formatMediaType(file.mediaType, extension);
   const metadata = [mediaType, formattedBytes].filter(Boolean).join(" · ");
   const progress = safeProgress(file.progress);
   const compactSafe = status === "ready" && (children == null || children === false) && !onRemove && !onRetry && !onCancel && !onOpen && actionError === null;
@@ -229,7 +227,6 @@ export const Attachment = React.forwardRef<HTMLDivElement, AttachmentProps>(func
   const hasDetails = status !== "ready" || (children != null && children !== false) || actionError !== null;
   const canOpen = status === "ready" && !disabled && Boolean(onOpen || url);
   const opensInNewTab = canOpen && !onOpen && Boolean(url);
-  const mediaActionProps = effectiveOrientation === "vertical" ? { className: "ui-button-on-media", "data-appearance": "glass" } : {};
   const automaticMedia = url && isImageFile(file) && !mediaFailed ? (
     <img src={url} alt="" onError={() => setMediaFailed(true)} />
   ) : null;
@@ -262,13 +259,7 @@ export const Attachment = React.forwardRef<HTMLDivElement, AttachmentProps>(func
       </span>
       <div className="ui-attachment__body">
         {tileDocument && metadata ? <span className="ui-attachment__metadata">{metadata}</span> : null}
-        <div className="ui-attachment__heading">
-          <strong className="ui-attachment__name">
-            <span className="ui-sr-only">{filename}</span>
-            <span className="ui-attachment__name-start" aria-hidden="true">{filenameStart}</span>
-            {filenameEnd && <span className="ui-attachment__name-end" aria-hidden="true">{filenameEnd}</span>}
-          </strong>
-        </div>
+        <AttachmentName filename={filename} stem={stem} />
         {!tileDocument && metadata ? <span className="ui-attachment__metadata">{metadata}</span> : null}
         {status === "error" ? (
           <span
@@ -283,16 +274,15 @@ export const Attachment = React.forwardRef<HTMLDivElement, AttachmentProps>(func
         {children}
         {actionError ? <span className="ui-attachment__action-error" role="alert">{actionError}</span> : null}
       </div>
-      <div className={`ui-attachment__actions${status === "error" ? " ui-button-tone" : ""}`}>
-        {opensInNewTab ? <span {...mediaActionProps} className={`ui-attachment__open-indicator${orientation === "vertical" ? " ui-button-on-media" : ""}`} aria-hidden="true"><ArrowUpRight /></span> : null}
+      <div className="ui-attachment__actions">
         {status === "uploading" && onCancel ? (
-          <IconButton {...mediaActionProps} type="button" variant="ghost" size="icon-sm" icon={<X />} aria-label={actionLabel("cancel", filename)} disabled={disabled || pendingAction !== null} loading={pendingAction === "cancel"} onClick={() => runAction("cancel", onCancel)} />
+          <IconButton type="button" variant="glass" size="icon-sm" icon={<X />} aria-label={actionLabel("cancel", filename)} disabled={disabled || pendingAction !== null} loading={pendingAction === "cancel"} onClick={() => runAction("cancel", onCancel)} />
         ) : null}
         {status === "error" && onRetry ? (
-          <IconButton {...mediaActionProps} type="button" variant="ghost" size="icon-sm" icon={<RotateCcw />} aria-label={actionLabel("retry", filename)} disabled={disabled || pendingAction !== null} loading={pendingAction === "retry"} onClick={() => runAction("retry", onRetry)} />
+          <IconButton type="button" variant="glass" size="icon-sm" icon={<RotateCcw />} aria-label={actionLabel("retry", filename)} disabled={disabled || pendingAction !== null} loading={pendingAction === "retry"} onClick={() => runAction("retry", onRetry)} />
         ) : null}
         {(status === "ready" || status === "error" || status === "cancelled") && onRemove ? (
-          <IconButton {...mediaActionProps} type="button" variant="ghost" size="icon-sm" icon={<X />} aria-label={actionLabel("remove", filename)} disabled={disabled || pendingAction !== null} loading={pendingAction === "remove"} onClick={() => runAction("remove", onRemove)} />
+          <IconButton className="ui-attachment__remove" type="button" variant="glass" size="icon-sm" icon={<X />} aria-label={actionLabel("remove", filename)} disabled={disabled || pendingAction !== null} loading={pendingAction === "remove"} onClick={() => runAction("remove", onRemove)} />
         ) : null}
       </div>
       {announcement ? <span className="ui-sr-only" role="status" aria-live="polite">{announcement}</span> : null}

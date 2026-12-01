@@ -51,7 +51,7 @@ var retirement = Array.from({ length: 31 }, (_, year) => ({ id: `age-${year + 35
 
 // apps/web/src/demos/ui/chart/shared.tsx
 var colors = [1, 2, 3, 4, 5, 6].map((n) => `var(--ts-chart-${n}, var(--chart-${n}, var(--color-data-${["sky", "emerald", "indigo", "amber", "rose", "slate"][n - 1]}-strong)))`);
-var labColors = ["var(--chart-openai, var(--foreground))", "var(--chart-claude, #D97757)", "var(--chart-gemini, #3186FF)"];
+var labColors = ["var(--chart-openai, var(--foreground))", "var(--chart-claude, #D97757)", "var(--chart-gemini, #FBBC05)"];
 function modelColor(model) {
   const accent = labColors[model.startsWith("Claude") ? 1 : model.startsWith("Gemini") ? 2 : 0];
   return /\b(mini|Haiku|Lite)\b/.test(model) ? `color-mix(in srgb, ${accent} 72%, var(--background-primary))` : accent;

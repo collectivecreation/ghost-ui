@@ -59,6 +59,8 @@
   object-fit: contain;
 }
 .ui-emoji-icon-picker__trigger .ui-icon-button-icon > span[aria-hidden="true"] { font-size: var(--emoji-icon-glyph-size, 16px); line-height: 1; }
+/* Match Command's taller search header so search reads larger than the preview footer. */
+.ui-emoji-icon-picker__search { --search-padding-block: var(--space-2); }
 .ui-emoji-icon-picker__search > .ui-input { width: 0; }
 .ui-emoji-icon-picker__tabs svg {
   width: 14px;
@@ -178,7 +180,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 56px;
   padding: 12px 16px;
   border-top: 1px solid var(--border);
   background: var(--background-primary-subtle);

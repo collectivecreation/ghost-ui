@@ -52,3 +52,5 @@
   .web-navigation-content--grid .web-navigation-destinations, .web-navigation-mixed { grid-template-columns: minmax(0, 1fr); }
   .ui-snippet-preview-stage:has(.web-navigation-menu-demo) { min-height: 160px; }
 }
+.navigation-menu-thumbnail { width: 100%; }
+.navigation-menu-thumbnail .web-navigation-menu-demo { justify-content: center; }

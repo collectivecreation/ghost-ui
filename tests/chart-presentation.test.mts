@@ -25,6 +25,9 @@ export {contourDefinition,heatmapDefinition,benchmarkCells} from './apps/web/src
 export {boxDefinition} from './apps/web/src/demos/ui/chart/distributions';
 export {rangeDefinition,rangeOverviewDefinition} from './apps/web/src/demos/ui/chart/interactions';
 export {stackedBarsDefinition,funnelDefinition} from './apps/web/src/demos/ui/chart/composition';
+export {requestMixDefinition,thumbnailDefinition} from './apps/web/src/demos/ui/chart/preview';
+export {resolveChartPointerFocus} from './node_modules/@tanstack/charts/dist/interaction.js';
+export {orderChartTooltipPoints,resolveChartTooltipAnchor} from '@tanstack/charts/tooltip/model';
 export {waterfallDefinition,netWorthWaterfallRows} from './apps/web/src/demos/ui/chart/bars';
 export {primaryWeekly} from './apps/web/src/demos/ui/chart/data';
 export {scaleLinear} from '@tanstack/charts/scales/linear';
@@ -42,6 +45,7 @@ type RoutingDatum = { sourceKey: string; targetKey: string; value: number } | { 
 type TreemapDatum = { data: { name: string }; sourceIndexes: readonly number[]; value: number };
 type MapDatum = { properties: { name: string; requests?: number | null; requestsBand?: string; latency?: number; latitude?: number; longitude?: number } };
 type WaterfallDatum = { start: number; end: number };
+type RequestMixDefinition = DomChartDefinition<{ week: string }, string, number>;
 type Bounds = {left:number;top:number;right:number;bottom:number};
 type Obstacle = Bounds & {weight:number};
 type ChartFixture = {
@@ -75,9 +79,14 @@ type ChartFixture = {
  rangeDefinition: (range: {start:number;end:number}, zoom?: boolean) => ChartDefinition<Weekly>;
  rangeOverviewDefinition: (range: {start:number;end:number}) => ChartDefinition<Weekly>;
  primaryWeekly: typeof sourcePrimaryWeekly; stackedBarsDefinition: ChartDefinition<unknown>; funnelDefinition: ChartDefinition<unknown>;
+ requestMixDefinition: RequestMixDefinition;
+ thumbnailDefinition: RequestMixDefinition;
+ resolveChartPointerFocus: typeof import('../node_modules/@tanstack/charts/dist/interaction.js').resolveChartPointerFocus;
+ orderChartTooltipPoints: typeof import('@tanstack/charts/tooltip/model').orderChartTooltipPoints;
+ resolveChartTooltipAnchor: typeof import('@tanstack/charts/tooltip/model').resolveChartTooltipAnchor;
  waterfallDefinition: ChartDefinition<WaterfallDatum>; netWorthWaterfallRows: readonly WaterfallDatum[];
 };
-const {emphasizeChart,avoidChartData,chooseTooltipPlacement,tooltipArrow,chartObstacles,defineChart,createChartScene,createChartRuntime,dot,lineY,barX,barY,boxX,cell,focusedSceneNodes,resolveMarkStateScene,scaleLinear,scalePoint,scaleBand,subtleFill,subtleGradients,softlyRoundedCells,colors,modelColor,modelColors,labColors,routingDefinition,treemapDefinition,choroplethDefinition,bubbleMapDefinition,flowMapDefinition,buildScatterDefinition,models,latencies,contourDefinition,heatmapDefinition,benchmarkCells,boxDefinition,rangeDefinition,rangeOverviewDefinition,primaryWeekly,stackedBarsDefinition,funnelDefinition,waterfallDefinition,netWorthWaterfallRows} = await import(pathToFileURL(moduleFile).href) as ChartFixture;
+const {emphasizeChart,avoidChartData,chooseTooltipPlacement,tooltipArrow,chartObstacles,defineChart,createChartScene,createChartRuntime,dot,lineY,barX,barY,boxX,cell,focusedSceneNodes,resolveMarkStateScene,scaleLinear,scalePoint,scaleBand,subtleFill,subtleGradients,softlyRoundedCells,colors,modelColor,modelColors,labColors,routingDefinition,treemapDefinition,choroplethDefinition,bubbleMapDefinition,flowMapDefinition,buildScatterDefinition,models,latencies,contourDefinition,heatmapDefinition,benchmarkCells,boxDefinition,rangeDefinition,rangeOverviewDefinition,primaryWeekly,stackedBarsDefinition,funnelDefinition,requestMixDefinition,thumbnailDefinition,resolveChartPointerFocus,orderChartTooltipPoints,resolveChartTooltipAnchor,waterfallDefinition,netWorthWaterfallRows} = await import(pathToFileURL(moduleFile).href) as ChartFixture;
 const rows=[{id:'a',x:1,y:3},{id:'b',x:2,y:5},{id:'c',x:3,y:2}];
 const definition=()=>defineChart({marks:[dot(rows,{x:'x',y:'y',key:'id',fill:'#0369a1',r:5})],scales:{x:{scale:scaleLinear},y:{scale:scaleLinear}}});
 const scene=<TDatum,TX extends ChartValue,TY extends ChartValue>(definition: ChartDefinition<TDatum,TX,TY>) => createChartRuntime<TDatum,TX,TY>().render(definition,{width:400,height:300});
@@ -145,7 +154,7 @@ test('arrow points to the source projection and never clamps to a misleading cor
  for(const [anchor,side]of [[{x:200,y:70},'top'],[{x:200,y:250},'bottom'],[{x:70,y:160},'left'],[{x:330,y:160},'right']] as const){const arrow=tooltipArrow(anchor,bounds);assert.ok(arrow);assert.equal(arrow.side,side);assert.equal(bounds.left+arrow.x,anchor.x);assert.equal(bounds.top+arrow.y,anchor.y);}
  assert.equal(tooltipArrow({x:350,y:270},bounds),undefined);
 });
-test('narrow actual Preview shifts its body along the edge and keeps adjacent points visible',()=>{
+test('narrow model scatter shifts its tooltip along the edge and keeps adjacent points visible',()=>{
  const s=createChartRuntime<Model>().render(buildScatterDefinition(models),{width:254,height:324});
  const point=s.points.find(p=>p.datum.id==='claude-sonnet-4-6');assert.ok(point);
  const anchor={x:68+point.x,y:182.9375+point.y},size={width:150.234375,height:150.796875};
@@ -308,9 +317,61 @@ test('large native scatter resolves point-local focus without rebuilding the who
 });
 
 
+test('weekly request stacks use all nine providers and fill the percent axis', () => {
+ const chart = scene(requestMixDefinition);
+ const bars = leaves(chart.nodes).filter(isRect);
+ const columns = new Set(bars.map(bar => bar.x));
+ assert.equal(columns.size, 16);
+ for (const x of columns) {
+  const segments = bars.filter(bar => bar.x === x);
+  assert.equal(segments.length, 9);
+  assert.ok(Math.abs(segments.reduce((height, segment) => height + segment.height, 0) - chart.chart.height) < 0.01);
+  assert.equal(new Set(segments.map(segment => segment.style?.fill)).size, 9);
+ }
+});
+
+test('request mix inspection keeps the card anchor and model order stable', () => {
+ const googleTint = '#E8B522';
+ const metaTint = '#4D93F5';
+ for (const definition of [requestMixDefinition, thumbnailDefinition]) {
+  const chart = scene(definition);
+  const tooltip = definition.tooltip;
+  assert.ok(tooltip && 'use' in tooltip);
+  assert.equal(tooltip.motion, false);
+  const segments = leaves(chart.nodes).filter(isRect);
+  const google = segments.find(node => node.style?.fill === googleTint);
+  assert.ok(google);
+  const meta = segments.find(node => node.x === google.x && node.style?.fill === metaTint);
+  assert.ok(meta);
+  const inspect = (segment: typeof google) => {
+   const group = resolveChartPointerFocus(chart, definition.focus, segment.x + segment.width / 2, segment.y + segment.height / 2, Infinity);
+   assert.ok(group?.length);
+   assert.equal(group.length, 9);
+   assert.ok(group.every(point => point.datum.week === 'Aug 17'));
+   const primary = group[0]!;
+   const ordered = orderChartTooltipPoints(group, chart, tooltip.sort);
+   return {
+    anchor: resolveChartTooltipAnchor(primary, ordered, chart, null, tooltip),
+    content: tooltipContent(definition)(ordered, { ...tooltipContext, primaryPoint: primary }),
+   };
+  };
+  const first = inspect(google);
+  const second = inspect(meta);
+  assert.equal(first.content.title, 'Aug 17');
+  assert.deepEqual(first.anchor, second.anchor);
+  assert.equal(first.anchor.y, chart.chart.y + chart.chart.height / 2);
+  assert.deepEqual(first.content.rows.map(row => row.label), second.content.rows.map(row => row.label));
+  assert.deepEqual(first.content.rows.filter(row => row.active), [{ label: 'Gemini 3.5 Flash', value: '20.9%', color: googleTint, active: true }]);
+  assert.deepEqual(second.content.rows.filter(row => row.active), [{ label: 'Muse Wonder', value: '23.8%', color: metaTint, active: true }]);
+ }
+ const thumbnailTooltip = thumbnailDefinition.tooltip;
+ assert.ok(thumbnailTooltip && 'portal' in thumbnailTooltip && thumbnailTooltip.portal && 'id' in thumbnailTooltip.portal);
+ assert.deepEqual([thumbnailTooltip.portal.id, thumbnailTooltip.sticky], ['portal', false]);
+});
+
 test('model marks resolve the same product accents independently of row order',()=>{
  assert.equal(modelColor('Claude Sonnet 4.6'), 'var(--chart-claude, #D97757)');
- assert.equal(modelColor('Gemini 3.5 Flash'), 'var(--chart-gemini, #3186FF)');
+ assert.equal(modelColor('Gemini 3.5 Flash'), 'var(--chart-gemini, #FBBC05)');
  assert.equal(modelColor('GPT-5.4'), 'var(--chart-openai, var(--foreground))');
  assert.equal(new Set(modelColors).size,6,'Related variants remain visually distinct');
  const rows=[...models].reverse(),s=scene(buildScatterDefinition(rows));

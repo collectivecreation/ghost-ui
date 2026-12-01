@@ -24,7 +24,7 @@ const categories = [
 ];
 const entries = COMPONENT_SECTIONS.flatMap((section) => section.entries);
 const featured = new Set([
-  "calendar", "chart", "diagram", "data-grid", "emoji-icon-picker", "slider", "switch",
+  "calendar", "chart", "diagram", "data-grid", "emoji-icon-picker", "kanban", "slider", "switch",
   "signature", "postcard", "ranking-field", "choice-matrix", "fill-in-the-blank", "voice-indicator",
 ]);
 const orderedEntries = [...entries].sort((a, b) =>
