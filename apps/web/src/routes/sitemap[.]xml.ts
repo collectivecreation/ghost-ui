@@ -35,7 +35,7 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async ({ request }: { request: Request }) => {
         const origin = siteOrigin(new URL(request.url).origin);
         return new Response(buildSitemap(origin), {
-          headers: { "Content-Type": "application/xml; charset=utf-8" },
+          headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=300" },
         });
       },
     },

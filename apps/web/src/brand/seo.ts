@@ -1,7 +1,8 @@
 import {createIsomorphicFn} from '@tanstack/react-start';
 import {getRequest} from '@tanstack/react-start/server';
-import {ogAssetPath} from './model';
+import {brandPages, ogAssetPath} from './model';
 import revision from './revision.json';
+import { catalogOverview } from '../lib/catalog-overviews';
 import {catalogOverviews, componentSlugFromPath, guideSlugFromPath, markdownHrefForPath} from '../lib/catalog-paths';
 import {SITE_ORIGIN, siteOrigin} from '../site';
 
@@ -12,24 +13,59 @@ export function pageMetadata(path: string, title: string, description: string) {
   const origin = import.meta.env.PROD ? SITE_ORIGIN : siteOrigin(getOrigin());
   const component = componentSlugFromPath(path);
   const guide = guideSlugFromPath(path);
+  const catalog = catalogOverviews.find(page => page.path === path);
+  const overview = Boolean(catalog || path === "/libraries/overview" || path === "/articles/overview");
+  const article = Boolean(component || (guide && !overview));
   const assetPath = component ? `/components/${component}` : guide ? `/docs/${guide}`
-    : catalogOverviews.some(page => page.path === path) ? "/"
+    : catalog ? "/"
     : path === "/brand/overview" ? "/brand" : path;
   const image = new URL(`${ogAssetPath(assetPath)}?v=${revision.revision}`,origin).href;
   const url = new URL(path,origin).href;
   const markdown = markdownHrefForPath(path);
+  const absolute = (href: string) => new URL(href, origin).href;
   const website = {'@type':'WebSite','@id':`${origin}/#website`,url:`${origin}/`,name:'Ghost UI',inLanguage:'en'};
-  const graph = path === '/' ? [website] : [website, {
-    '@type':(component || guide) ? 'TechArticle' : 'WebPage', '@id':`${url}#page`, url,
-    name:title, headline:title, description, inLanguage:'en',
-    isPartOf:{'@id':website['@id']}, mainEntityOfPage:url,
-    ...(markdown ? {encoding:{'@type':'MediaObject',encodingFormat:'text/markdown',contentUrl:new URL(markdown,origin).href}} : {}),
-  }];
+  const hub = catalogOverviews.find(page => component && path.startsWith(`/${page.section}/`))
+    ?? (path.startsWith('/brand/') ? brandPages.find(page => page.path === '/brand/overview') : undefined)
+    ?? (path.startsWith('/libraries/') ? {path:'/libraries/overview',label:'Libraries'} : undefined)
+    ?? (path.startsWith('/articles/') ? {path:'/articles/overview',label:'Articles'} : undefined);
+  const breadcrumbs = path === '/' ? [] : [
+    {path:'/',label:'Ghost UI'},
+    ...(hub && hub.path !== path ? [hub] : []),
+    {path,label:title.split(' · Ghost UI')[0]},
+  ];
+  const graph = [
+    website,
+    {
+      '@type': overview ? 'CollectionPage' : path === '/brand/overview' ? 'AboutPage' : 'WebPage',
+      '@id': `${url}#page`, url, name:title, description, inLanguage:'en',
+      isPartOf:{'@id':website['@id']}, primaryImageOfPage:{'@type':'ImageObject',url:image,width:1200,height:630},
+      ...(breadcrumbs.length ? {breadcrumb:{'@id':`${url}#breadcrumbs`}} : {}),
+      ...(article ? {mainEntity:{'@id':`${url}#article`}} : {}),
+      ...(catalog ? {mainEntity:{
+        '@type':'ItemList',
+        itemListElement:catalogOverview(catalog.section).entries.map((entry, index) => ({
+          '@type':'ListItem', position:index + 1, name:entry.label, url:absolute(entry.href),
+        })),
+      }} : {}),
+      ...(!article && markdown ? {encoding:{'@type':'MediaObject',encodingFormat:'text/markdown',contentUrl:absolute(markdown)}} : {}),
+    },
+    ...(article ? [{
+      '@type':'TechArticle', '@id':`${url}#article`, headline:title, description, inLanguage:'en', image,
+      mainEntityOfPage:{'@id':`${url}#page`},
+      ...(markdown ? {encoding:{'@type':'MediaObject',encodingFormat:'text/markdown',contentUrl:absolute(markdown)}} : {}),
+    }] : []),
+    ...(breadcrumbs.length ? [{
+      '@type':'BreadcrumbList', '@id':`${url}#breadcrumbs`,
+      itemListElement:breadcrumbs.map((crumb, index) => ({
+        '@type':'ListItem', position:index + 1, name:crumb.label, item:absolute(crumb.path),
+      })),
+    }] : []),
+  ];
   return {
     meta: [
       {title}, {name:'description',content:description},
       {name:'robots',content:'index, follow, max-image-preview:large'},
-      {property:'og:type',content:'website'}, {property:'og:site_name',content:'Ghost UI'},
+      {property:'og:type',content:article ? 'article' : 'website'}, {property:'og:site_name',content:'Ghost UI'},
       {property:'og:title',content:title}, {property:'og:description',content:description},
       {property:'og:url',content:url}, {property:'og:image',content:image},
       {property:'og:image:type',content:'image/png'}, {property:'og:image:width',content:'1200'},
