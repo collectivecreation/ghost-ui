@@ -579,7 +579,7 @@ export function ComponentWorkspace({
     }}/>
   ) : <>
     <PageCopy actions={actions} compact={compact} shortLabel={mobile} size={compact ? "sm" : undefined}/>
-    {selected && compact && <TooltipHint content={docLayoutLabel}><IconButton variant="ghost" size="icon-sm" aria-label={docLayoutLabel} icon={docLayoutIcon} onClick={changeDocLayout}/></TooltipHint>}
+    {selected && compact && layout !== "split" && <TooltipHint content={docLayoutLabel}><IconButton variant="ghost" size="icon-sm" aria-label={docLayoutLabel} icon={docLayoutIcon} onClick={changeDocLayout}/></TooltipHint>}
     {selected && !compact && !mobile && <Button variant="ghost" aria-label={docLayoutLabel} leadingIcon={docLayoutIcon} onClick={changeDocLayout}>{docLayoutLabel}</Button>}
   </>;
   const paneValues = [
