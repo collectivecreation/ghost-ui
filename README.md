@@ -1,6 +1,6 @@
 # Ghost UI
 
-![Ghost UI components: calendar, chart, choice matrix, data grid, diagram and an open emoji picker](assets/readme/ghost-ui-hero.png)
+![Ghost UI components: calendar, chart, chat, data grid, diagram and kanban](assets/readme/ghost-ui-hero.png)
 
 Ghost UI is a React library for building conversations, agent interactions, and the product UI around them. AI elements and general UI components share the same theme tokens. Install the components you need as editable source with shadcn. [ghost-ui.com](https://ghost-ui.com/)
 
