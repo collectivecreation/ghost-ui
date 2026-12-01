@@ -32,7 +32,7 @@
   transition: transform 240ms cubic-bezier(.22,1,.36,1), opacity 180ms ease;
 }
 .website-workspace :is(.website-header,.website-header-lane,.website-brand-slot,.website-navigation-control,.website-reader-heading) { height: var(--workspace-header-height); }
-.workspace-reader-surface { display: flex; flex-direction: column; height: 100%; padding-top: var(--workspace-header-height); }
+.workspace-reader > .workspace-reader-surface { display: flex; flex-direction: column; height: 100%; padding-top: var(--workspace-header-height); }
 .workspace-reading { flex: 1; min-height: 0; overflow: auto; padding: calc(var(--website-intro-inset) + var(--website-header-height) - var(--workspace-header-height)) var(--website-page-gutter) var(--website-page-gutter); overscroll-behavior: contain; }
 .workspace-reading.ui-scroll-viewport { border-radius: 0; }
 .workspace-reading:focus { outline: none; }
