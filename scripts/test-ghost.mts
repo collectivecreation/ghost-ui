@@ -16,6 +16,12 @@ try {
     'skeleton-foundations',
     'snippet',
     'snippet-preview',
+    'attachment',
+    'calendar',
+    'chat-flow',
+    'composer-chat-states',
+    'composer-closure',
+    'message-parts',
   ]
   const requested = process.argv.slice(2)
   if (requested.some(name => !suites.includes(name))) throw new Error('Unknown test suite')
