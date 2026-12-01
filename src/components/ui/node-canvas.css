@@ -34,8 +34,8 @@
 
 .ui-node-canvas{overscroll-behavior:contain}
 .ui-graph-controls .ui-button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
-.ui-graph-controls{flex-basis:50px;min-height:50px}
-.ui-graph-controls .ui-button{min-width:44px;min-height:44px}
+.ui-graph-controls{flex-basis:40px;min-height:40px}
+.ui-graph-controls .ui-button{min-width:var(--space-8);min-height:var(--space-8)}
 @media(pointer:coarse){.ui-node-canvas :is(input,textarea,select){font-size:16px}.ui-node-canvas .react-flow__edge-interaction{stroke-width:44}}
 
 .ui-node-canvas .react-flow__edge-interaction{vector-effect:non-scaling-stroke}
