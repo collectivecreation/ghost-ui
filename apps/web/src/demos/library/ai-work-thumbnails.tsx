@@ -27,5 +27,5 @@ export function ActivityThumbnail() {
 }
 
 export function MarkdownThumbnail() {
-  return <div style={{ width: "100%", maxInlineSize: 280 }}><Markdown>{"##### Make workspace connection optional\n\nStart with a sample workspace. Ask teams to connect after their first useful result."}</Markdown></div>;
+  return <div style={{ width: "100%", maxInlineSize: 280 }}><Markdown>{"## Rollout plan\n\nTest the *sample workspace* with [new teams](https://example.com/teams) first.\n\n- Keep setup optional\n- Show results early\n\n> Start with a useful answer."}</Markdown></div>;
 }

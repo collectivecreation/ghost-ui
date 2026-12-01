@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, Check, LockKeyhole, MoreHorizontal, Plus, Search, X } from "lucide-react";
-import { Kanban, KanbanBoard, KanbanColumn, KanbanColumnHeader, KanbanColumnHandle, KanbanColumnDropIndicator, KanbanItems, KanbanItem, KanbanItemHandle, KanbanDropIndicator, applyKanbanMove, applyKanbanColumnMove, useKanban, type KanbanColumnValue, type KanbanMove, type KanbanMovePermission } from "@/components/ui/kanban";
+import { Kanban, KanbanBoard, KanbanColumn, KanbanColumnHeader, KanbanColumnHandle, KanbanColumnDropIndicator, KanbanItems, KanbanItem, KanbanItemHandle, KanbanDropIndicator, applyKanbanMove, applyKanbanColumnMove, useKanban, type KanbanColumnStatus, type KanbanColumnValue, type KanbanMove, type KanbanMovePermission } from "@/components/ui/kanban";
 import { Button, IconButton } from "@/components/ui/button";
 import { InputGroup } from "@/components/ui/input-group";
 import { Banner } from "@/components/ui/banner";
@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import "./kanban-demo.css";
 
 interface Task { id: string; title: string; owner: string; initials?: string; agent?: boolean; detail?: string; note?: string; running?: boolean; priority?: string; group?: string }
-interface Stage { id: string; label: string; itemIds: readonly string[] }
+interface Stage { id: string; label: string; itemIds: readonly string[]; status?: KanbanColumnStatus }
 const tasks: readonly Task[] = [
   { id: "AG-128", title: "Add citations to answers", owner: "Maya", initials: "MC", detail: "Product", priority: "High", group: "Search quality" },
   { id: "AG-131", title: "Handle expired connections", owner: "Noah", initials: "NW", detail: "Engineering", priority: "Normal", group: "Source connections" },
@@ -23,10 +23,10 @@ const tasks: readonly Task[] = [
   { id: "AG-118", title: "Add keyboard shortcuts", owner: "Noah", initials: "NW", detail: "Today", priority: "Normal", group: "Search quality" },
 ];
 const stages: readonly Stage[] = [
-  { id: "ready", label: "Ready", itemIds: ["AG-128", "AG-131", "AG-135"] },
-  { id: "working", label: "In progress", itemIds: ["AG-124", "AG-126"] },
-  { id: "review", label: "In review", itemIds: ["AG-121", "AG-123"] },
-  { id: "done", label: "Done", itemIds: ["AG-118"] },
+  { id: "ready", label: "Ready", itemIds: ["AG-128", "AG-131", "AG-135"], status: "not-started" },
+  { id: "working", label: "In progress", itemIds: ["AG-124", "AG-126"], status: "ongoing" },
+  { id: "review", label: "In review", itemIds: ["AG-121", "AG-123"], status: "pending" },
+  { id: "done", label: "Done", itemIds: ["AG-118"], status: "success" },
 ];
 
 function ItemActions({ task, columnId, labels, manualOrder, renderBlockedIcon }: { task: Task; columnId: string; labels: ReadonlyMap<string, string>; manualOrder: boolean; renderBlockedIcon?: () => ReactNode }) {
@@ -126,6 +126,7 @@ function BoardExample({ variant = "subtle", compact = false, readOnly = false, w
   useEffect(() => () => { generation.current++; if (timer.current) clearTimeout(timer.current); }, []);
   const byId = new Map(data.map(task => [task.id, task]));
   const labels = new Map(initialStages.map(column => [column.id, column.label]));
+  const statuses = new Map(initialStages.map(column => [column.id, column.status]));
   const manualOrder = sort === "manual" && !query.trim();
   const total = value.reduce((sum, column) => sum + column.itemIds.length, 0);
   const visible = (column: KanbanColumnValue) => column.itemIds.filter(id => byId.get(id)?.title.toLowerCase().includes(query.toLowerCase().trim())).sort((a, b) => sort === "priority" ? (byId.get(a)?.priority === "High" ? 0 : 1) - (byId.get(b)?.priority === "High" ? 0 : 1) : 0);
@@ -203,7 +204,7 @@ function BoardExample({ variant = "subtle", compact = false, readOnly = false, w
           const count = column.itemIds.length, ids = visible(column), capped = !!workLimit && column.id === "working";
           const columnUnavailable = canRetryColumn && column.id === "working" && columnState !== "ready", columnLoading = loading || columnUnavailable && columnState === "loading";
           return <Fragment key={column.id}>{reorderColumns && <KanbanColumnDropIndicator beforeColumnId={column.id} label={`Move stage before ${labels.get(column.id)}`} />}<KanbanColumn value={column.id} aria-busy={columnLoading || undefined}>
-            <KanbanColumnHeader label={labels.get(column.id)}><span className="kanban-demo__count" data-cap={capped && count >= workLimit! || undefined}>{columnLoading ? "–" : capped ? `${count} / ${workLimit}` : query ? `${ids.length} / ${count}` : count}</span>{capped && count >= workLimit! && <span className="kanban-demo__limit">{count > workLimit! ? "Over limit" : "At limit"}</span>}{reorderColumns && <KanbanColumnHandle aria-label={`Move ${labels.get(column.id)} stage`} />}{!readOnly && !unavailable && !columnUnavailable && <StageActions id={column.id} label={labels.get(column.id)!} />}</KanbanColumnHeader>
+            <KanbanColumnHeader label={labels.get(column.id)} status={statuses.get(column.id)}><span className="kanban-demo__count" data-cap={capped && count >= workLimit! || undefined}>{columnLoading ? "–" : capped ? `${count} / ${workLimit}` : query ? `${ids.length} / ${count}` : count}</span>{capped && count >= workLimit! && <span className="kanban-demo__limit">{count > workLimit! ? "Over limit" : "At limit"}</span>}{reorderColumns && <KanbanColumnHandle aria-label={`Move ${labels.get(column.id)} stage`} />}{!readOnly && !unavailable && !columnUnavailable && <StageActions id={column.id} label={labels.get(column.id)!} />}</KanbanColumnHeader>
             {columnUnavailable && columnState === "error" && <Banner className="kanban-demo__issue" tone="danger" width="fill" actionPosition="bottom" icon={null} actions={<Button size="sm" variant="ghost" onClick={() => retryLoad("column")}>Retry</Button>}>Could not refresh this stage.</Banner>}
             {columnLoading ? <div className="kanban-demo__skeletons" aria-hidden="true">{[0, 1].map(index => <div className="kanban-demo__skeleton" key={index}><Skeleton animation="none" /><Skeleton animation="none" /><Skeleton animation="none" /></div>)}</div> : <KanbanItems>
               {ids.map(id => { const task = byId.get(id)!; return <Fragment key={id}>{manualOrder && !readOnly && <KanbanDropIndicator beforeId={id} label={`Move before ${task.title} in ${labels.get(column.id)}`} />}<TaskCard task={sort === "priority" ? { ...task, detail: task.priority } : task} manualOrder={manualOrder} actions={!readOnly && !unavailable && !columnUnavailable && <TaskActions task={task} columnId={column.id} labels={labels} manualOrder={manualOrder} renderBlockedIcon={renderBlockedIcon} />} compact={compact} pending={pending === id} details={compact ? undefined : taskDetails(task, pending === id)} unavailable={columnUnavailable} notice={saveMode !== "normal" && (failed?.itemId === id || conflict === id) && <TaskNotice error={failed?.itemId === id ? `Could not move to ${labels.get(failed.toColumnId)}.` : undefined} onRetry={() => failed && requestMove(failed, true)} onDismiss={() => { setFailed(null); setConflict(null); }} />} /></Fragment>; })}
@@ -246,17 +247,17 @@ const runTasks: readonly Task[] = [
   { id: "RUN-48", title: "Read private Drive files", owner: "Research agent", agent: true, note: "Access not granted" },
   { id: "RUN-46", title: "Fix stale source links", owner: "Code agent", agent: true, note: "Ready for human review", detail: "PR #42" },
 ];
-export function AgentRunsExample() { return <BoardExample title="Agent runs" readOnly hideCreation initialTasks={runTasks} initialStages={[{ id: "queued", label: "Queued", itemIds: ["RUN-51"] }, { id: "running", label: "Running", itemIds: ["RUN-49"] }, { id: "approval", label: "Needs approval", itemIds: ["RUN-48"] }, { id: "output", label: "Output ready", itemIds: ["RUN-46"] }]} />; }
+export function AgentRunsExample() { return <BoardExample title="Agent runs" readOnly hideCreation initialTasks={runTasks} initialStages={[{ id: "queued", label: "Queued", itemIds: ["RUN-51"], status: "not-started" }, { id: "running", label: "Running", itemIds: ["RUN-49"], status: "ongoing" }, { id: "approval", label: "Needs approval", itemIds: ["RUN-48"], status: "blocked" }, { id: "output", label: "Output ready", itemIds: ["RUN-46"], status: "success" }]} />; }
 
 export function SwimlanesExample() {
   const groups = ["Search quality", "Source connections"];
   const [value, setValue] = useState<readonly KanbanColumnValue[]>(groups.flatMap((group, index) => stages.map(stage => ({ id: `${index}:${stage.id}`, itemIds: stage.itemIds.filter(id => tasks.find(task => task.id === id)?.group === group) }))));
   const labels = new Map(value.map(column => [column.id, stages.find(stage => stage.id === column.id.split(":")[1])!.label]));
-  return <div data-preview-wide className="kanban-demo"><div className="kanban-demo__name">Product work<span className="kanban-demo__count">8 tasks</span></div><Kanban style={{ "--ui-kanban-column-height": "180px" } as CSSProperties} value={value} onMove={move => setValue(current => applyKanbanMove(current, move))} getMovePermission={move => move.fromColumnId.split(":")[0] === move.toColumnId.split(":")[0] ? { allowed: true } : { allowed: false, reason: "Keep this task in its group." }}><KanbanBoard style={{ display: "block" }}><div className="kanban-demo__lanes">{groups.map((group, index) => <section key={group} className="kanban-demo__lane"><h3>{group}</h3><div className="kanban-demo__lane-stages">{value.filter(column => column.id.startsWith(`${index}:`)).map(column => <KanbanColumn key={column.id} value={column.id}><KanbanColumnHeader label={labels.get(column.id)}><span className="kanban-demo__count">{column.itemIds.length}</span></KanbanColumnHeader><KanbanItems>{column.itemIds.map(id => { const task = tasks.find(item => item.id === id)!; return <Fragment key={id}><KanbanDropIndicator beforeId={id} label={`Move before ${task.title}`} /><TaskCard task={task} details={taskDetails(task)} actions={<TaskActions task={task} columnId={column.id} labels={new Map([...labels].filter(([id]) => id.startsWith(`${index}:`)))} manualOrder />} /></Fragment>; })}<KanbanDropIndicator label={`Move to the end of ${labels.get(column.id)} in ${group}`} /></KanbanItems></KanbanColumn>)}</div></section>)}</div></KanbanBoard></Kanban></div>;
+  return <div data-preview-wide className="kanban-demo"><div className="kanban-demo__name">Product work<span className="kanban-demo__count">8 tasks</span></div><Kanban style={{ "--ui-kanban-column-height": "180px" } as CSSProperties} value={value} onMove={move => setValue(current => applyKanbanMove(current, move))} getMovePermission={move => move.fromColumnId.split(":")[0] === move.toColumnId.split(":")[0] ? { allowed: true } : { allowed: false, reason: "Keep this task in its group." }}><KanbanBoard style={{ display: "block" }}><div className="kanban-demo__lanes">{groups.map((group, index) => <section key={group} className="kanban-demo__lane"><h3>{group}</h3><div className="kanban-demo__lane-stages">{value.filter(column => column.id.startsWith(`${index}:`)).map(column => <KanbanColumn key={column.id} value={column.id}><KanbanColumnHeader label={labels.get(column.id)} status={stages.find(stage => stage.id === column.id.split(":")[1])!.status}><span className="kanban-demo__count">{column.itemIds.length}</span></KanbanColumnHeader><KanbanItems>{column.itemIds.map(id => { const task = tasks.find(item => item.id === id)!; return <Fragment key={id}><KanbanDropIndicator beforeId={id} label={`Move before ${task.title}`} /><TaskCard task={task} details={taskDetails(task)} actions={<TaskActions task={task} columnId={column.id} labels={new Map([...labels].filter(([id]) => id.startsWith(`${index}:`)))} manualOrder />} /></Fragment>; })}<KanbanDropIndicator label={`Move to the end of ${labels.get(column.id)} in ${group}`} /></KanbanItems></KanbanColumn>)}</div></section>)}</div></KanbanBoard></Kanban></div>;
 }
 
-const thumbnailStages: readonly Stage[] = [{ id: "ready", label: "Ready", itemIds: ["cite", "sync"] }, { id: "building", label: "Building", itemIds: ["quality"] }, { id: "review", label: "Review", itemIds: ["answer"] }];
+const thumbnailStages: readonly Stage[] = [{ id: "ready", label: "Ready", itemIds: ["cite", "sync"], status: "not-started" }, { id: "building", label: "Building", itemIds: ["quality"], status: "ongoing" }, { id: "review", label: "Review", itemIds: ["answer"], status: "pending" }];
 const thumbnailTitles: Record<string, string> = { cite: "Add citations", sync: "Fix sync", quality: "Search quality", answer: "Answer states" };
 export function Thumbnail() {
-  return <div className="kanban-demo-thumbnail"><div className="kanban-demo-thumbnail__title">Agent backlog</div><Kanban value={thumbnailStages} readOnly size="sm" style={{ "--ui-kanban-column-height": "190px" } as CSSProperties}><KanbanBoard>{thumbnailStages.map(column => <KanbanColumn key={column.id} value={column.id}><KanbanColumnHeader label={column.label}><span className="kanban-demo__count">{column.itemIds.length}</span></KanbanColumnHeader><KanbanItems>{column.itemIds.map(id => <KanbanItem key={id} value={id} textValue={thumbnailTitles[id]}>{thumbnailTitles[id]}</KanbanItem>)}</KanbanItems></KanbanColumn>)}</KanbanBoard></Kanban></div>;
+  return <div className="kanban-demo-thumbnail"><div className="kanban-demo-thumbnail__title">Agent backlog</div><Kanban value={thumbnailStages} readOnly size="sm" style={{ "--ui-kanban-column-height": "190px" } as CSSProperties}><KanbanBoard>{thumbnailStages.map(column => <KanbanColumn key={column.id} value={column.id}><KanbanColumnHeader label={column.label} status={column.status}><span className="kanban-demo__count">{column.itemIds.length}</span></KanbanColumnHeader><KanbanItems>{column.itemIds.map(id => <KanbanItem key={id} value={id} textValue={thumbnailTitles[id]}>{thumbnailTitles[id]}</KanbanItem>)}</KanbanItems></KanbanColumn>)}</KanbanBoard></Kanban></div>;
 }

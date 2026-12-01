@@ -6,11 +6,12 @@
   min-width: 0;
 }
 
+.ui-snippet-preview-primary { flex-shrink: 0; }
+
 .ui-snippet-preview-stage {
   box-sizing: border-box;
   display: flex;
-  /* Header stays fixed; disclosure growth extends downward. */
-  align-items: flex-start;
+  align-items: safe center;
   justify-content: safe center;
   width: 100%;
   min-height: var(--snippet-preview-min-height, calc(5 * var(--space-12)));
