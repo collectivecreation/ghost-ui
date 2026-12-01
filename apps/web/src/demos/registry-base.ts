@@ -5,6 +5,7 @@ const MessageActionsDemo = lazyDemo(() => import("./library/message-actions"), "
 const MessageActionsThumbnail = lazyDemo(() => import("./library/message-actions"), "Thumbnail");
 const MessageSenderDemo = lazyDemo(() => import("./library/message-sender"), "MessageSenderThumbnailDemo");
 const FillInTheBlankDemo = lazyDemo(() => import("./library/fill-in-the-blank"), "default");
+const FillInTheBlankThumbnail = lazyDemo(() => import("./library/fill-in-the-blank-thumbnail"), "default");
 const RankingFieldDemo = lazyDemo(() => import("./library/ranking-field"), "default");
 const RankingFieldThumbnail = lazyDemo(() => import("./library/ranking-field"), "Thumbnail");
 const SignatureDemo = lazyDemo(() => import("./library/signature"), "default");
@@ -72,6 +73,7 @@ const MenubarDemo = lazyDemo(() => import("./library/menubar"), "default");
 const MeterDemo = lazyDemo(() => import("./library/meter"), "default");
 const MeterThumbnail = lazyDemo(() => import("./library/meter"), "Thumbnail");
 const NavigationMenuDemo = lazyDemo(() => import("./library/navigation-menu"), "default");
+const NavigationMenuThumbnail = lazyDemo(() => import("./library/navigation-menu"), "Thumbnail");
 const NumberFieldDemo = lazyDemo(() => import("./library/number-field"), "default");
 const OtpFieldDemo = lazyDemo(() => import("./library/otp-field"), "default");
 const OtpFieldThumbnail = lazyDemo(() => import("./library/otp-field"), "Thumbnail");
@@ -104,7 +106,7 @@ const TooltipThumbnail = lazyDemo(() => import("./library/tooltip"), "Thumbnail"
 export const demosBase: DemoMap = {
   "message-sender": { title: "Message sender", Component: MessageSenderDemo },
   "message-actions": { title: "Message Actions", Component: MessageActionsDemo, Thumbnail: MessageActionsThumbnail },
-  "fill-in-the-blank": { title: "FillInTheBlank", Component: FillInTheBlankDemo },
+  "fill-in-the-blank": { title: "FillInTheBlank", Component: FillInTheBlankDemo, Thumbnail: FillInTheBlankThumbnail },
   "ranking-field": { title: "RankingField", Component: RankingFieldDemo, Thumbnail: RankingFieldThumbnail },
   "signature": { title: "Signature", Component: SignatureDemo, Thumbnail: SignatureThumbnail },
   "choice-matrix": { title: "ChoiceMatrix", Component: ChoiceMatrixDemo, Thumbnail: ChoiceMatrixThumbnail },
@@ -146,7 +148,7 @@ export const demosBase: DemoMap = {
   "dropdown-menu": { title: "Dropdown Menu", Component: DropdownMenuDemo },
   menubar: { title: "Menubar", Component: MenubarDemo },
   meter: { title: "Meter", Component: MeterDemo, Thumbnail: MeterThumbnail },
-  "navigation-menu": { title: "Navigation Menu", Component: NavigationMenuDemo },
+  "navigation-menu": { title: "Navigation Menu", Component: NavigationMenuDemo, Thumbnail: NavigationMenuThumbnail },
   "number-field": { title: "Number Field", Component: NumberFieldDemo },
   "otp-field": { title: "OTP Field", Component: OtpFieldDemo, Thumbnail: OtpFieldThumbnail },
   popover: { title: "Popover", Component: PopoverDemo, Thumbnail: PopoverThumbnail },

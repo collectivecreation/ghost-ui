@@ -46,6 +46,8 @@
 .thumbnail-chat > .ui-conversation { --conversation-height: 120px; }
 .thumbnail-scroller { inline-size: 100%; max-inline-size: 264px; min-inline-size: 0; block-size: 196px; }
 .thumbnail-message { inline-size: 264px; max-inline-size: 100%; min-inline-size: 0; }
+.thumbnail-fill-in-the-blank { inline-size: 100%; }
+.thumbnail-fill-in-the-blank .ui-fill-in-the-blank { max-inline-size: 340px; margin-inline: auto; }
 @container (max-width: 200px) {
   .thumbnail-card-description,
   .thumbnail-layer-card-summary { display: none; }
