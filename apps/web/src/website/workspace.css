@@ -167,12 +167,20 @@
 .workspace-article .web-apitable--compact p { margin: 8px 0 0; }
 @media (960px <= width < 1160px) {
   .website-workspace[data-layout="split"] .workspace-header-utilities {
-    left: calc(var(--website-sidebar-offset) + var(--workspace-reader-width) + var(--space-3));
+    left: calc(var(--website-sidebar-offset) + var(--workspace-reader-width) + var(--space-6));
   }
+  .website-workspace[data-layout="split"] .website-header-actions { padding-inline: var(--space-3) var(--space-4); }
+  .website-workspace[data-layout="split"] .website-reader-heading { padding-inline-end: calc(var(--website-reader-actions-width, 0px) + var(--space-2)); }
+  .website-workspace[data-layout="split"] .website-reader-actions nav[aria-label="Page navigation"] { display: none !important; }
   .website-workspace[data-layout="split"] .workspace-header-utilities .ui-toggle.ui-button { padding-inline: var(--space-1); }
   .website-workspace[data-layout="split"] .workspace-header-utilities .ui-toggle-content { gap: var(--space-1); }
-  .website-workspace[data-layout="split"] .website-header-actions { padding-inline: var(--space-2) var(--space-3); }
-
+  .website-header[data-scrolled] .website-header-search.ui-button,
+  .website-workspace[data-layout="split"] .website-header-search.ui-button { width: 32px; min-width: 32px; padding-inline: 4px; justify-content: center; }
+  .website-header[data-scrolled] .website-header-search :is(.website-search-label, .website-header-search > :last-child),
+  .website-workspace[data-layout="split"] .website-header-search :is(.website-search-label, .website-header-search > :last-child) { display: none; }
+  .website-header--article:has(.website-reader-actions) { --website-reader-action-edge: calc(var(--website-header-actions-width, 0px) + var(--space-4)); }
+  .website-header--article:has(.website-reader-actions) .website-header-actions { padding-inline-start: 0; }
+  .website-header--article:has(.website-reader-actions) .website-header-actions::before { content: ""; width: 1px; height: 16px; margin-inline: calc(var(--space-2) * -1) var(--space-2); background: var(--border); }
 }
 @media (max-width: 959px) {
   .workspace-document-actions { flex-wrap: nowrap; gap: var(--space-1); }
@@ -216,7 +224,3 @@
 .website-workspace[data-utility] .workspace-reader-surface { visibility: hidden; }
 .workspace-drawer-host { z-index: 2; }
 .workspace-drawer.ui-drawer { background: var(--background-primary); }
-.website-workspace .website-reader-heading .ui-table-of-contents__trigger {
-  font-size: var(--website-component-label-size);
-  color: var(--muted-foreground);
-}
