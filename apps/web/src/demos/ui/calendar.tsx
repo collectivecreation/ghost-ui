@@ -125,10 +125,9 @@ export default function CalendarDemo() {
   return <CalendarExample editable create />;
 }
 
-export function CalendarThumbnailDemo() {
-  return <Calendar events={calendarPreviewEvents.slice(0,2)} date={startDate} timeZone={calendarTimeZone} view="day" style={{height:280}} aria-label="Product team calendar"/>;
+export function CalendarThumbnailDemo({ compact = false }: { compact?: boolean }) {
+  return <Calendar events={calendarPreviewEvents.slice(0, 2)} date={startDate} timeZone={calendarTimeZone} view={compact ? "agenda" : "day"} style={compact ? undefined : { height: 280 }} aria-label="Product team calendar"/>;
 }
-export function Thumbnail() { return <CalendarThumbnailDemo />; }
 export function CalendarAgendaDemo() { return <CalendarExample initialView="agenda" initialEvents={calendarAgendaEvents} editable create />; }
 export function CalendarDayDemo() { return <CalendarExample initialView="day" initialEvents={calendarDailyEvents} editable create />; }
 export function CalendarThreeDayDemo() { return <CalendarExample initialView="three-day" initialEvents={calendarThreeDayEvents} editable create />; }

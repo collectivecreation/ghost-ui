@@ -241,7 +241,7 @@ const PostcardRoot = React.forwardRef<HTMLDivElement, PostcardRootProps>(functio
       onClick={event => {
         onClick?.(event)
         const target = event.target as Element
-        if (event.defaultPrevented || !interactive || faces.length < 2 || !target.closest('.ui-postcard-flip-face') || target.closest('a,button,input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="link"],[role="slider"],[role="switch"],[role="checkbox"]')) return
+        if (event.defaultPrevented || !interactive || faces.length < 2 || !target.closest('.ui-postcard-flip-face') || target.closest('.ui-postcard-message[tabindex="0"],a,button,input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="link"],[role="slider"],[role="switch"],[role="checkbox"]')) return
         event.currentTarget.focus({ preventScroll: true })
         setKeyboard(false)
         select(face === 'front' ? 'back' : 'front')
@@ -251,7 +251,7 @@ const PostcardRoot = React.forwardRef<HTMLDivElement, PostcardRootProps>(functio
       onKeyDown={event => {
         onKeyDown?.(event)
         if (event.defaultPrevented || event.nativeEvent.isComposing || event.repeat || event.altKey || event.ctrlKey || event.metaKey || !interactive || faces.length < 2) return
-        if ((event.target as Element).closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) return
+        if ((event.target as Element).closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),.ui-postcard-message[tabindex="0"]')) return
         const key = event.key.toLowerCase()
         const next = key === 'f' ? 'front' : key === 'b' ? 'back'
           : event.key === 'ArrowLeft' || event.key === 'ArrowRight' || (flipKey && key === flipKey.toLowerCase()) ? face === 'front' ? 'back' : 'front' : null
@@ -310,6 +310,7 @@ export const PostcardBack = React.forwardRef<HTMLDivElement, PostcardBackProps>(
   const useLiveClock = back?.senderLiveTime ?? (back?.senderTimeZone != null && back.senderDate == null && back.senderTime == null)
   const live = useLiveSenderDateTime(back?.senderTimeZone, useLiveClock)
   const [expanded, setExpanded] = useState(false)
+  const messageId = React.useId()
   if (!back && children == null) return null
   back ??= {}
   const { header, message = [], closing, signature, senderLocation, receiverLocation, stampSrc, stampAlt } = back
@@ -321,14 +322,14 @@ export const PostcardBack = React.forwardRef<HTMLDivElement, PostcardBackProps>(
     <Face ref={ref} face="back" className={className} variant={variant} {...props}>
       {children ?? <div className="ui-postcard-back-grid" data-address={hasAddress || undefined}>
         <div className="ui-postcard-letter" data-expanded={expanded || undefined}>
-          <div className="ui-postcard-message">
+          <div className="ui-postcard-message" id={messageId} tabIndex={expanded ? 0 : undefined}>
             {header && <div className="ui-postcard-header">{header}</div>}
             {message.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             {closing && <p className="ui-postcard-closing">{closing}</p>}
             {signature && <p className="ui-postcard-signature">{signature}</p>}
           </div>
         </div>
-        <button type="button" className="ui-postcard-toggle" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>
+        <button type="button" className="ui-postcard-toggle" aria-expanded={expanded} aria-controls={messageId} onClick={() => setExpanded(value => !value)}>
           {expanded ? 'Show less' : 'Read more'}
         </button>
         {hasAddress && <aside className="ui-postcard-back-side" aria-label="Postcard address">
