@@ -1,83 +1,75 @@
 ---
 title: Installation
-lede: "Install the source you need, keep the styles with it, and own your changes."
+lede: "Add a styled Button to your React app."
 crumb: Installation
-description: "Install Ghost UI with shadcn, npm, pnpm, Bun, or Yarn."
+description: "Install Ghost UI from npm or copy editable component source with shadcn."
 ---
 
 import { RegistryInstall } from "@web/docs/RegistryInstall";
 
-## Prerequisites [#dependencies]
+Use the [npm package](#package) for the quickest setup. Use the [shadcn registry](#copy-source) if you want to edit the component files in your app.
 
-Use a React 19 project with TypeScript and the component path alias your installer configures, normally `@/components/ui`. If the project does not have `components.json`, initialize the registry consumer first:
+## Before you start [#dependencies]
 
-<Snippet label="terminal" value="npx shadcn@latest init" />
-
-Follow the [shadcn setup instructions](https://ui.shadcn.com/docs/cli#init) for your framework and review the generated paths. Keep an existing configuration when you already have one. The registry records the runtime dependencies for each item; do not copy a list of versions from an unrelated example.
-
-Base UI supplies behavior where used; Ghost owns its public composition and styling. Optional charts, AI SDK adapters, emoji/icon providers and audio features have their own dependencies. Install only the layers your task needs.
-
-## Install a component [#copy-source]
-
-From your configured project, add Button and its declared dependencies:
-
-<RegistryInstall item="button" />
-
-Use a component page’s Installation control for its current registry command. Install individual items as needed; `ghost-kit` is the deliberate full-source option. The registry brings composed owners, shared tokens and styles with it.
-
-Import the installed component and use it in your application:
-
-<CodeBlock language="tsx" filename="app.tsx" code={'import { Button } from "@/components/ui/button";\n\nexport function App() {\n  return <Button onClick={() => alert("Connected")}>Try Button</Button>;\n}'} />
-
-Run your application. You should see a styled Button; activating it shows “Connected”. If the import fails, check the configured alias and installed file targets. If it is unstyled, check that the installed CSS imports resolve and that host resets do not override them.
-
-## Shared styles [#tokens]
-
-Copied React components import their structural styles and shared baseline automatically. The registry installs those CSS dependencies and generated theme defaults. Put host token overrides after the defaults; no documentation stylesheet is required.
-
-The generated tokens include the font dependencies. Repository `src/components/ui/tokens.css` imports the authored `design-system/tokens.css`; registry/package builders turn this into portable output. Do not copy that repository-relative import into an application unchanged. See [Styling](/docs/styling) for theme, component and example ownership.
+You need an existing app with React and React DOM 19.2 or newer in the 19.x series. Ghost UI uses plain CSS. The npm setup works without Tailwind or shadcn.
 
 ## Install the npm package [#package]
 
-Use React and React DOM 19.2 or later in the 19.x series. Use the command for your package manager:
+From your app directory, run the command for your package manager.
 
-| Package manager | Command |
-| --- | --- |
-| npm | `npm install @collectivecreation/ghost-ui` |
-| pnpm | `pnpm add @collectivecreation/ghost-ui` |
-| Bun | `bun add @collectivecreation/ghost-ui` |
-| Yarn | `yarn add @collectivecreation/ghost-ui @base-ui/react@1.8.0 @tanstack/react-table@^9.2.8` |
+<Snippet title="Install Ghost UI" sources={[
+  { id: "npm", label: "npm", value: "npm install @collectivecreation/ghost-ui", language: "bash" },
+  { id: "pnpm", label: "pnpm", value: "pnpm add @collectivecreation/ghost-ui", language: "bash" },
+  { id: "bun", label: "Bun", value: "bun add @collectivecreation/ghost-ui", language: "bash" },
+  { id: "yarn", label: "Yarn", value: "yarn add @collectivecreation/ghost-ui @base-ui/react@1.8.0 @tanstack/react-table@^9.2.8", language: "bash" },
+]} value="npm install @collectivecreation/ghost-ui" language="bash" />
 
-Import the component and its styles:
+Load the two stylesheets once in your app entry point or root layout, in this order.
 
-<CodeBlock language="tsx" filename="app.tsx" code={'import "@collectivecreation/ghost-ui/styles.css";\nimport "@collectivecreation/ghost-ui/components.css";\nimport { Button } from "@collectivecreation/ghost-ui/components/button";\n\nexport function Save() {\n  return <Button>Save note</Button>;\n}'} />
+<CodeBlock language="tsx" code={'import "@collectivecreation/ghost-ui/styles.css";\nimport "@collectivecreation/ghost-ui/components.css";'} />
 
-Use `@collectivecreation/ghost-ui/components/<name>` to import one component and its parts. This keeps unrelated optional libraries out of its dependency graph. The broad `@collectivecreation/ghost-ui/components` entry remains available when adopting the full family; its re-exported features may require their optional peers during bundling.
+Import Button in a page or component you render.
 
-`styles.css` supplies shared tokens and foundational styles; `components.css` supplies the component styles. Dedicated exported sheets cover optional families such as charts, Markdown and Postcard. `full.css` is the aggregate option. Check `packages/ghost-ui/package.json` for the available entries instead of importing private build files.
+<CodeBlock language="tsx" filename="App.tsx" code={'import { Button } from "@collectivecreation/ghost-ui/components/button";\n\nexport default function App() {\n  return <Button variant="solid">Save note</Button>;\n}'} />
 
-## Optional repository workflows [#repository]
+Run your app. You should see a filled **Save note** button. If it looks unstyled, check that both CSS imports are loaded by the app.
 
-The following sections require access to a Ghost source checkout. They are useful for maintainers and local package consumers; a normal source-registry installation is already usable after the steps above.
+Use the same per-component import pattern for other components. [Library guides](/libraries/overview) list any extra dependencies and stylesheets for features such as charts and Markdown.
 
-### Local registry [#local-registry]
+## Copy component source with shadcn [#copy-source]
 
-From this repository, prepare the payloads for your local documentation origin:
+If your project already has a `components.json`, skip initialization and add Button. Otherwise, follow the [shadcn setup for your framework](https://ui.shadcn.com/docs/installation) and run the init command from your app directory.
 
-<Snippet label="terminal" value={'npm run web:release:prepare -- --mode local --origin http://localhost:3110\nnpm run web:dev -- --port 3110 --strictPort'} />
+<Snippet title="Initialize shadcn" value="npx shadcn@latest init" language="bash" />
 
-Keep the server running while installing from its component pages. The development server localizes registry dependency URLs to its actual origin. A production host must stage registry payloads for its own HTTPS origin; see [Registry](/docs/registry#release).
+From your app directory, add Button.
 
-### Pack a local copy [#local-package]
+<RegistryInstall item="button" />
 
-From a Ghost UI checkout, run:
+The CLI copies Button, its styles and shared files into your project, then installs its dependencies. Import Button from the UI path in your `components.json`. This example uses the default `@/components/ui` alias.
 
-<Snippet label="terminal" value="npm pack ./packages/ghost-ui" />
+<CodeBlock language="tsx" filename="App.tsx" code={'import { Button } from "@/components/ui/button";\n\nexport default function App() {\n  return <Button variant="solid">Save note</Button>;\n}'} />
 
-In a separate React project, install the archive that the command lists.
+Run your app. You should see a filled **Save note** button. If the import fails, check `aliases.ui` in `components.json` and use the path where the CLI wrote `button.tsx`. If the CLI finds an existing Button, review it before choosing whether to overwrite it.
 
-## Copying and maintaining source [#artifacts]
+### Shared styles [#tokens]
 
-If copying files manually, include transitive local imports, required CSS and dependencies. Prefer generated registry output for portable token and import paths. Keep your local customizations, and promote reusable corrections back as focused diffs rather than overwriting your app with a later bulk copy.
+The copied component imports its CSS and theme defaults. See [Styling](/docs/styling) to override tokens or diagnose missing styles.
 
-To add your own components, follow [Extend the library](/docs/extending). [Skills](/docs/skill/overview) installs the agent instructions for craft and writing; it is separate from component installation.
+### Keep local changes [#artifacts]
+
+Review the diff before replacing a component you’ve edited. When copying files by hand, use the [registry item](/docs/registry#index) to find its required files and dependencies.
+
+## From a Ghost UI checkout [#repository]
+
+### Serve a local registry [#local-registry]
+
+<Snippet label="Terminal" value={'npm run web:release:prepare -- --mode local --origin http://localhost:3110\nnpm run web:dev -- --port 3110 --strictPort'} />
+
+Keep the server running while you install from its component pages. See [Registry](/docs/registry#release) to stage files for another host.
+
+### Pack a local npm archive [#local-package]
+
+<Snippet label="Terminal" value="npm pack ./packages/ghost-ui" />
+
+Run `npm install` with the path to the resulting archive from your React app, then follow the [package import steps](#package).
