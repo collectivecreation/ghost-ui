@@ -1,9 +1,10 @@
 .ui-voice-indicator {
   --voice-indicator-size: 96px;
-  --voice-blue: var(--color-blue-400);
-  --voice-sky: var(--color-sky-300);
-  --voice-deep: var(--color-sky-400);
-  --voice-white: var(--color-white, white);
+  --voice-edge: light-dark(#84e0f4, #4399cb);
+  --voice-shade: light-dark(#77b0dd, #306594);
+  --voice-body: light-dark(#94c8ef, #3d7bb0);
+  --voice-pool: light-dark(#b3e3fa, #5797c0);
+  --voice-reflection: light-dark(#b6eefb, #569edb);
   display: inline-flex;
   flex: 0 0 auto;
   flex-direction: column;
@@ -40,14 +41,12 @@
   display: block;
   width: 100%;
   height: 100%;
-  opacity: .6;
-  filter: blur(calc(var(--voice-indicator-size) * .03));
-  transition: opacity 240ms ease, filter 240ms ease;
+  transition: opacity 180ms ease;
 }
 
 .ui-voice-indicator[data-state="speaking"][data-reduced-motion="false"] .ui-voice-indicator__fallback {
   transform: scale(calc(1 + var(--voice-level) * .03));
-  transition: opacity 240ms ease, filter 240ms ease, transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .ui-voice-indicator__art[data-renderer="webgl"] .ui-voice-indicator__fallback {
@@ -56,18 +55,11 @@
 
 .ui-voice-indicator__canvas {
   opacity: 0;
-  filter: blur(calc(var(--voice-indicator-size) * .02));
-  transition: opacity 240ms ease, filter 240ms ease;
+  transition: opacity 180ms ease;
 }
 
 .ui-voice-indicator__art[data-renderer="webgl"] .ui-voice-indicator__canvas {
   opacity: 1;
-  filter: blur(0);
-}
-
-.ui-voice-indicator__art[data-load-state="unavailable"] .ui-voice-indicator__fallback {
-  opacity: 1;
-  filter: none;
 }
 
 .ui-voice-indicator[data-state="connecting"] .ui-voice-indicator__art { filter: hue-rotate(-4deg) saturate(.95) brightness(1.08); }
@@ -77,7 +69,11 @@
 .ui-voice-indicator[data-state="muted"] .ui-voice-indicator__art { filter: hue-rotate(0deg) saturate(.12) brightness(.98); }
 
 .ui-voice-indicator[data-state="error"] {
-  --voice-white: var(--destructive);
+  --voice-edge: light-dark(#ef9aa7, #9f5368);
+  --voice-shade: light-dark(#c57c89, #75394e);
+  --voice-body: light-dark(#d9919e, #884559);
+  --voice-pool: light-dark(#eea9b4, #a05d71);
+  --voice-reflection: light-dark(#f1a6b3, #a76378);
 }
 
 .ui-voice-indicator__canvas,
@@ -110,7 +106,7 @@
 }
 
 .ui-voice-indicator[data-state="error"] .ui-voice-indicator__state {
-  color: var(--destructive);
+  color: light-dark(#a52045, #ee9db0);
 }
 
 .ui-voice-indicator__description {
@@ -133,6 +129,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ui-voice-indicator__art,
   .ui-voice-indicator[data-state="speaking"][data-reduced-motion="false"] .ui-voice-indicator__fallback,
   .ui-voice-indicator__fallback,
   .ui-voice-indicator__canvas {
@@ -141,6 +138,7 @@
   }
 }
 
+.ui-voice-indicator[data-reduced-motion="true"] .ui-voice-indicator__art,
 .ui-voice-indicator[data-reduced-motion="true"] .ui-voice-indicator__fallback,
 .ui-voice-indicator[data-reduced-motion="true"] .ui-voice-indicator__canvas {
   transition: none;

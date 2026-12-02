@@ -55,6 +55,7 @@ Root and component subpaths share the same owners and contexts. For example, a r
 | `./emoji-icon-picker` | Pure catalog, identity, search and category contracts | — |
 | `./emoji-icon-picker-data` | Optional complete emoji catalog | — |
 | `./emoji-icon-picker-react` | React catalog hooks | React |
+| `./components/voice-indicator` | Voice state with an SVG fallback | `@react-three/fiber@9.8.2` and `three@0.186.1` for live rendering |
 | `./audio` | AudioPlayer and AudioRecorder views, parts and hooks | `wavesurfer.js`; recorder format repair uses the declared `@fix-webm-duration` peers |
 
 React, React DOM, Base UI, and TanStack React Table are required peers. Fonts, clsx and tailwind-merge are package dependencies. Install optional peers for the entry you import. The TanStack AI pins describe the tested type contract; the adapters import no SDK, React, transport or service at runtime.
