@@ -7,8 +7,8 @@ import { Message, MessageBody } from "@/components/ui/message";
 import { Transcript } from "@/components/ui/transcript";
 import "./voice-compositions.css";
 
-export const voiceResponseText = "Keep the first screen focused on one task. Move the optional settings into the next step.";
-const source = "/audio/voice-response.mp3";
+export const voiceResponseText = "“The Metal Forest is in the Great Domed Cavern, the largest in all our dominions,” replied Kaliko.";
+const source = "/audio/the-metal-forest.mp3";
 type TranscriptStatus = "pending" | "ready" | "error";
 
 function RecordedTranscript() {
@@ -52,10 +52,10 @@ export function VoiceDeliveryErrorExample() {
   return <VoiceMessageExample delivery={delivery} onRetryDelivery={() => setDelivery("complete")} />;
 }
 export function TimedAudioTranscriptExample() {
-  return <div className="voice-composition"><AudioPlayer.Root src={source} label="Product review response"><TimedText /><AudioPlayer.ControlBar><AudioPlayer.PlayPause /><AudioPlayer.Seek /><AudioPlayer.Time /><AudioPlayer.Mute /><AudioPlayer.Speed /></AudioPlayer.ControlBar></AudioPlayer.Root></div>;
+  return <div className="voice-composition"><AudioPlayer.Root src={source} label="The Metal Forest"><TimedText /><AudioPlayer.ControlBar><AudioPlayer.PlayPause /><AudioPlayer.Seek /><AudioPlayer.Time /><AudioPlayer.Mute /><AudioPlayer.Speed /></AudioPlayer.ControlBar></AudioPlayer.Root></div>;
 }
 function TimedText() {
   const player = useAudioPlayer();
-  return <Transcript variant="timed" currentTime={player.currentTime} onSeek={player.status === "loading" || player.status === "error" ? undefined : player.seek} segments={[{ id: "review-response", speaker: "Assistant", text: voiceResponseText, start: 0, end: player.duration || undefined, status: "final" }]} />;
+  return <Transcript variant="timed" currentTime={player.currentTime} onSeek={player.status === "loading" || player.status === "error" ? undefined : player.seek} segments={[{ id: "metal-forest", speaker: "Narrator", text: voiceResponseText, start: 0, end: player.duration || undefined, status: "final" }]} />;
 }
 export default VoiceMessageExample;

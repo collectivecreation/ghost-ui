@@ -47,7 +47,7 @@ function PlayerDrivenIndicator() {
     return () => cancelAnimationFrame(frame);
   }, [audio, status, getMediaElement]);
   const state: VoiceIndicatorState = player.status === "playing" ? "speaking" : player.status === "loading" ? "connecting" : player.status === "error" ? "error" : "idle";
-  return <VoiceIndicator state={state} outputLevel={output} size="xl" label="Voice reply" description={player.status === "error" ? "The reply could not be loaded." : undefined} />;
+  return <VoiceIndicator state={state} outputLevel={output} size="xl" label="Narration playback" description={player.status === "error" ? "The recording could not be loaded." : undefined} />;
 }
 
 /** Read a 20ms loudness window at the media clock, including after a seek. */
@@ -64,8 +64,8 @@ export function playbackLevel(channels: readonly Float32Array[], sampleRate: num
   return count ? Math.min(1, Math.sqrt(energy / count) * 3) : 0;
 }
 export default function Demo() {
-  return <section aria-label="Assistant voice reply" style={{ width: "min(100%, 440px)", marginInline: "auto", padding: 16 }}>
-    <AudioPlayer.Root src="/audio/voice-response.mp3" label="Assistant voice reply">
+  return <section aria-label="Sample narration" style={{ width: "min(100%, 440px)", marginInline: "auto", padding: 16 }}>
+    <AudioPlayer.Root src="/audio/the-metal-forest.mp3" label="Sample narration">
       <div style={{ display: "grid", justifyItems: "center", paddingBlockEnd: 16 }}><PlayerDrivenIndicator /></div>
       <AudioPlayer.ControlBar><AudioPlayer.PlayPause /><AudioPlayer.Seek /><AudioPlayer.Time /></AudioPlayer.ControlBar>
     </AudioPlayer.Root>
