@@ -21,7 +21,11 @@ Return that response from your authenticated route. Use the [Vercel React recipe
 
 ## Agent SDK with native items [#agent]
 
-For the Agent SDK path, install `@openrouter/agent@0.11.0`. `getItemsStream()` sends updated items. Replace each item by ID and keep its original position in the list.
+For the Agent SDK path, install the tested package.
+
+<Snippet title="Install the Agent SDK" value="npm install @openrouter/agent@0.11.0" language="bash" />
+
+`getItemsStream()` sends updated items. Replace each item by ID and keep its original position in the list.
 
 <CodeBlock language="tsx" filename="openrouter-items.ts" code={"import type { OpenRouter } from \"@openrouter/agent\";\nimport { normalizeOpenRouterItems } from \"@collectivecreation/ghost-ui/chat-normalizers\";\nfunction itemId(item: unknown): string {\n  if (typeof item !== \"object\" || item === null) throw new TypeError(\"Invalid item.\");\n  if (\"id\" in item && typeof item.id === \"string\" && item.id) return item.id;\n  if (\"callId\" in item && typeof item.callId === \"string\") return `result:${item.callId}`;\n  throw new TypeError(\"A durable item ID is required.\");\n}\nexport async function* openRouterMessages(client: OpenRouter, model: string, input: string, signal: AbortSignal) {\n  const result = client.callModel({ model, input, signal });\n  const items = new Map<string, unknown>();\n  for await (const item of result.getItemsStream()) {\n    items.set(itemId(item), item);\n    yield normalizeOpenRouterItems([...items.values()], { getId: itemId });\n  }\n}\n"} />
 

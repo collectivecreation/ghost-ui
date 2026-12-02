@@ -29,7 +29,9 @@ The optional `emoji-icon-picker-data` export provides `emojiIconPickerData`, `em
 
 ## Connect an icon provider [#provider-example]
 
-Install `lucide-react` in the application and choose explicit definitions. This example shares the catalog/selection contract with Unicode items; the provider only supplies records and a renderer. The wrapper callback keeps the picker’s resolved-item argument separate from the provider’s icon-render props.
+Install Lucide, then import the icons you want to offer.
+
+<Snippet title="Install Lucide" value="npm install lucide-react" language="bash" />
 
 <CodeBlock language="tsx" filename="role-picker.tsx" code={"import { Brain, Bot } from \"lucide-react\";\nimport { createLucideEmojiIconProvider } from \"@collectivecreation/ghost-ui/emoji-icon-picker-lucide\";\nimport { EmojiIconPicker } from \"@collectivecreation/ghost-ui/components/emoji-icon-picker\";\nconst provider = createLucideEmojiIconProvider([\n  { name: \"brain\", label: \"Research\", icon: Brain, tags: [\"think\"] },\n  { name: \"bot\", label: \"Assistant\", icon: Bot, tags: [\"agent\"] },\n]);\nexport function RolePicker() {\n  return <EmojiIconPicker items={provider.items}\n    renderIcon={content => provider.renderIcon(content)}\n    triggerProps={{ \"aria-label\": \"Choose a role icon\" }} />;\n}\n"} />
 

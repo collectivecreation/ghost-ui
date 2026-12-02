@@ -11,7 +11,11 @@ import { CodeBlock } from "@web/docs/CodeBlock";
 
 Use `EmojiIconPicker` to let people choose an emoji, image, or icon.
 
-Install [the npm package and shared component styles](/docs/installation#package). Render `ReactionPicker` and open **Choose a reaction** to try the supplied items.
+Install [the npm package and shared component styles](/docs/installation#package), then add the picker’s grid dependency.
+
+<Snippet title="Install dependencies" value="npm install @tanstack/react-virtual@3.14.13" language="bash" />
+
+Render `ReactionPicker` and open **Choose a reaction** to try the supplied items.
 
 <CodeBlock language="tsx" filename="reaction-picker.tsx" code={"import { useState } from \"react\";\nimport { EmojiIconPicker } from \"@collectivecreation/ghost-ui/components/emoji-icon-picker\";\nimport type { EmojiIconSelection } from \"@collectivecreation/ghost-ui/emoji-icon-picker\";\nconst items = [{ id: \"wave\", label: \"Wave\", content: { type: \"emoji\" as const, text: \"👋\" } }];\nexport function ReactionPicker() {\n  const [value, setValue] = useState<EmojiIconSelection | null>(null);\n  return <EmojiIconPicker items={items} value={value} onValueChange={setValue}\n    triggerProps={{ \"aria-label\": \"Choose a reaction\" }} />;\n}\n"} />
 
