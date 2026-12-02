@@ -20,11 +20,11 @@ for (const route of routes) {
     refs.add(ref);
     const asset = assets.get(ref) ?? readFileSync(join(client, ref));
     assets.set(ref, asset);
-    if (kind === "stylesheet") workspaceStyles ||= asset.includes(".website-workspace");
+    if (kind === "stylesheet") workspaceStyles ||= asset.includes(".workspace-stage");
     if (kind === "modulepreload") workspaceScripts ||= asset.includes('"workspace-stage"');
   }
   assert.ok(refs.size > 0, `${route} is missing initial assets`);
-  const gzipBytes = [...refs].reduce((sum, ref) => sum + gzipSync(assets.get(ref)!).length, 0);
+  const gzipBytes = [...refs].reduce((sum, ref) => sum + gzipSync(assets.get(ref)!, { level: 9 }).length, 0);
   console.log(`${route}: ${refs.size} initial JS/CSS links, ${gzipBytes} gzip bytes`);
   const hasWorkspace = route === "/components/chart" || route === "/ai-elements/chat";
   assert.equal(workspaceStyles, hasWorkspace, `${route} workspace styles before hydration`);
