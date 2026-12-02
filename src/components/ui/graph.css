@@ -36,7 +36,7 @@
 .ui-graph-node__action-dot{display:block;flex:none;box-sizing:border-box;width:8px;height:8px;aspect-ratio:1;border:1px solid var(--muted-foreground);border-radius:50%;background:var(--background)}
 .ui-graph-node__action-zone>.ui-button-group.ui-graph-node__action-group{position:absolute;max-width:none}
 /* Reveal the surface at full opacity so connectors never show through it. */
-.ui-graph-node__action-group{z-index:1;left:50%;background:var(--background);opacity:0;pointer-events:none;transform:translateX(-50%)}
+.ui-graph-node__action-group{--ui-button-icon-size:var(--icon-size-sm);z-index:1;left:50%;background:var(--background);opacity:0;pointer-events:none;transform:translateX(-50%)}
 .ui-graph-node__action-zone--top>.ui-graph-node__action-group{bottom:calc(50% + 4px)}
 .ui-graph-node__action-zone--bottom>.ui-graph-node__action-group{top:calc(50% + 4px)}
 .ui-graph-node__action-zone--right>.ui-graph-node__action-group{top:50%;left:calc(50% + 4px);transform:translateY(-50%)}
@@ -67,7 +67,6 @@
 .ui-graph-edge-popup{width:260px;max-height:70dvh}
 .ui-graph-edge-context{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;min-width:0;margin-block-end:12px;color:var(--muted-foreground);font-size:12px}
 .ui-graph-edge-context__node{display:flex;min-width:0;align-items:center;gap:6px;overflow-wrap:anywhere}
-.ui-graph-edge-context__node .ui-avatar{width:24px;height:24px;flex:none}
 .ui-graph-edge-context__identity{display:grid;min-width:0;gap:2px;line-height:16px}
 .ui-graph-edge-context__identity small{color:var(--muted-foreground);font-size:11px}
 .ui-graph-edge-context__arrow{justify-self:center}
@@ -89,7 +88,6 @@
 .ui-graph-node__disclosure svg{width:var(--icon-size-sm);height:var(--icon-size-sm);stroke-width:var(--icon-stroke)}
 .ui-graph-disclosure-tooltip{display:grid;gap:2px;text-align:start;white-space:nowrap}
 .ui-graph-select-value{display:inline-flex;align-items:center;gap:8px}
-.ui-graph-select-value .ui-avatar,.ui-menu-item .ui-avatar{width:24px;height:24px;flex:none}
 .ui-graph-avatar-field{display:flex;align-items:center;gap:8px}
 .ui-graph-avatar-field .ui-avatar{width:32px;height:32px;flex:none}
 .ui-graph-form{display:grid;gap:12px}
@@ -99,7 +97,6 @@
 .ui-graph-form-actions--equal>*{flex:1}
 .ui-graph-readonly-value{display:flex;align-items:center;gap:8px;min-height:40px;color:var(--muted-foreground)}
 .ui-graph-readonly-value>span{display:inline-flex;align-items:center;gap:6px}
-.ui-graph-readonly-value .ui-avatar{width:24px;height:24px;flex:none}
 .ui-graph-node__footer-content .ui-progress-root{display:grid;grid-template-columns:auto auto;align-items:center;gap:4px 8px}
 .ui-graph-node__footer-content .ui-progress-track{grid-column:1/-1}
 .ui-graph-popup .ui-graph-error{margin:0}
@@ -116,11 +113,7 @@
 .ui-graph-edge-label--quiet:focus-within{opacity:1}
 @media(hover:hover) and (pointer:fine){.ui-graph-edge-label--quiet:hover{opacity:1}}
 .ui-graph-edge-label--quiet[data-hovered=true]{opacity:1}
-.ui-graph-edge-label svg.lucide{width:var(--icon-size-sm);height:var(--icon-size-sm);stroke-width:var(--icon-stroke)}
 @media(pointer:coarse){.ui-graph-edge-label--quiet{opacity:1}}
-
-.ui-graph-edge-label .ui-button.ui-button{position:relative;width:24px;height:16px;min-height:16px;padding:0;overflow:visible}
-.ui-graph-edge-label .ui-button::before{content:"";position:absolute;inset:-14px -10px}
 
 .ui-graph-node .ui-graph-node__port-trigger.ui-button{position:absolute;inset:0;width:100%;height:100%;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .ui-graph-node__port-trigger:not(:disabled):active .ui-graph-node__action-dot{border-color:var(--foreground)}

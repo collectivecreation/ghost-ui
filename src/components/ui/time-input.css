@@ -3,7 +3,6 @@
 .ui-time-input-group { min-width: 0; }
 .ui-time-input-group > .ui-input { min-width: 0; font-variant-numeric: tabular-nums; }
 .ui-time-input-group[data-invalid="true"] { border-color: var(--destructive, var(--color-warning)); }
-.ui-time-input-error { margin: 0; color: var(--destructive); font-size: var(--font-size-caption); line-height: var(--leading-copy); }
 .ui-popover.ui-time-input-popup { box-sizing: border-box; width: max-content; max-width: calc(100vw - var(--space-4)); overflow: visible; }
 .ui-time-input-popup-core { align-items:center; }
 .ui-popover .ui-time-input-popup-core { padding:var(--space-2); }

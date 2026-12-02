@@ -64,8 +64,8 @@
   "activation": "Submit the draft to add a real message, then start and stop the local response to expose its message, content, footer, and control states."
  },
  "apps/web/src/demos/library/diagram.tsx": {
-  "fingerprint": "1b0fe0529b316a822681cbddae06efa8a948fede2ae733046acf2fa67eea22f1",
-  "activation": "Interactive organizations render their PersonCard through the diagram's node renderer after mount. Start empty and add a person to reach the Avatar."
+  "fingerprint": "1e6a4565db08abc593e24a54d8ad56f949708efcbc9d45f590b05ce83801473b",
+  "activation": "The viewport renders PersonCard and its Avatar after mounting. In Start empty, create the first person to render the Avatar."
  },
  "apps/web/src/demos/library/dialog-variants.tsx": {
   "fingerprint": "cfa6a5e36f86ba6eabaf313d944d1909b1b1996ef2be4cb9383bec37aa06b6c3",

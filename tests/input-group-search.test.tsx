@@ -103,7 +103,7 @@ test("Command Search composes the canonical part and retains custom-render styli
   try { assert.ok(normal.host.querySelector(".ui-command-search.ui-text-input-group-search")); }
   finally { await normal.close(); }
   const custom = await mount(<Command.Root items={[]}><Command.Search render={<section data-custom="true" />}><Command.Input aria-label="Custom query" /></Command.Search></Command.Root>);
-  try { assert.equal(custom.host.querySelector("section.ui-command-search")?.getAttribute("data-custom"), "true"); }
+  try { assert.equal(custom.host.querySelector("section.ui-command-search.ui-search-header")?.getAttribute("data-custom"), "true"); }
   finally { await custom.close(); }
 });
 
@@ -117,7 +117,7 @@ test("theme tokens drive one header recipe for all supported search compositions
   const css = postcss.parse(readFileSync("src/components/ui/input-group.css", "utf8"));
   const headers: postcss.Rule[] = []; css.walkRules(rule => { if (rule.nodes.some(node => node.type === "decl" && node.prop === "--ui-input-group-height" && node.value === "var(--search-control-height)")) headers.push(rule); });
   assert.equal(headers.length, 1, "one master header rule");
-  for (const selector of [".ui-text-input-group-search", ".ui-command-search", ".ui-combobox-popup", ".ui-autocomplete-popup"]) assert.ok(headers[0].selector.includes(selector), selector);
+  for (const selector of [".ui-text-input-group-search", ".ui-search-header", ".ui-search-popup", ".ui-search-group"]) assert.ok(headers[0].selector.includes(selector), selector);
   const values = headers[0].nodes.filter(node => node.type === "decl").map(node => node.value).join(" ");
   for (const token of Object.keys(expected)) assert.ok(values.includes(`var(${token})`), token);
   const foundation = postcss.parse(readFileSync("src/components/ui/foundation.css", "utf8"));
@@ -167,10 +167,10 @@ test("Search controls keep their theme height in either stylesheet import order"
     });
   assert.ok(normalControl && searchControl);
   const compositions = [
-    '<div class="ui-text-input-group ui-text-input-group-search"><input class="ui-input ui-text-input-group-control" /></div>',
-    '<section class="ui-command-search"><input class="ui-input ui-text-input-group-control ui-command-input" /></section>',
-    '<div class="ui-combobox-popup"><div class="ui-text-input-group ui-combobox-input-group"><input class="ui-input ui-text-input-group-control" /></div></div>',
-    '<div class="ui-autocomplete-popup"><div class="ui-text-input-group ui-autocomplete-input-group"><input class="ui-input ui-text-input-group-control" /></div></div>',
+    '<div class="ui-text-input-group ui-text-input-group-search ui-search-header"><input class="ui-input ui-text-input-group-control" /></div>',
+    '<section class="ui-command-search ui-search-header"><input class="ui-input ui-text-input-group-control ui-command-input" /></section>',
+    '<div class="ui-combobox-popup ui-search-popup"><div class="ui-text-input-group ui-combobox-input-group ui-search-group"><input class="ui-input ui-text-input-group-control" /></div></div>',
+    '<div class="ui-autocomplete-popup ui-search-popup"><div class="ui-text-input-group ui-autocomplete-input-group ui-search-group"><input class="ui-input ui-text-input-group-control" /></div></div>',
   ];
   for (const markup of compositions) for (const rules of [[normalControl, searchControl], [searchControl, normalControl]]) {
     const page = new JSDOM(`<style>${rules.join("\n")}</style>${markup}`);
@@ -193,9 +193,9 @@ test("Search spacing and popup width keep the shared recipe in either stylesheet
   });
   assert.ok(actionGap && header && popupLayout);
   const contexts = [
-    ['ui-combobox-popup', 'ui-text-input-group-search ui-combobox-input-group', 'data-control-size="base"'],
-    ['ui-combobox-popup', 'ui-combobox-input-group', ''],
-    ['ui-autocomplete-popup', 'ui-autocomplete-input-group', ''],
+    ['ui-combobox-popup ui-search-popup', 'ui-text-input-group-search ui-combobox-input-group ui-search-group ui-search-header', 'data-control-size="base"'],
+    ['ui-combobox-popup ui-search-popup', 'ui-combobox-input-group ui-search-group', ''],
+    ['ui-autocomplete-popup ui-search-popup', 'ui-autocomplete-input-group ui-search-group', ''],
   ];
   for (const [popup, group, attributes] of contexts) for (const rules of [[actionGap, header, popupLayout], [popupLayout, header, actionGap]]) {
     const page = new JSDOM(`<style>${rules.join("\n")}</style><div class="ui-popup ${popup}"><div class="ui-text-input-group ${group}" ${attributes}><input class="ui-input" /><span class="ui-text-input-group-addon"><button>Clear</button></span></div></div>`);

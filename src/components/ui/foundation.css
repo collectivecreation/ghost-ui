@@ -274,6 +274,10 @@
   color: var(--destructive, var(--color-warning));
   margin: 0;
 }
+.ui-error--caption {
+  font-size: var(--font-size-caption);
+  line-height: var(--leading-copy);
+}
 .ui-error[data-ending-style] {
   display: none;
 }
