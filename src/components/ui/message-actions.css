@@ -2,7 +2,8 @@
 .ui-message-action-target { display: block; inline-size: 100%; min-block-size: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; cursor: inherit; }
 .ui-message-actions-commands { display: inline-flex; flex: none; align-items: center; gap: var(--space-1); }
 .ui-message-actions .ui-button-group { flex: none; gap: var(--space-1); }
-.ui-message-actions .ui-button-group svg { width: 12px; height: 12px; }
+.ui-message-actions .ui-button-group, .ui-message-actions--recovery { --ui-button-icon-size: var(--icon-size-sm); }
+.ui-message-actions .ui-button-group .ui-toggle-icon svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .ui-message-actions-metadata { display: flex; flex: 0 1 auto; min-inline-size: 0; max-inline-size: 100%; align-items: center; gap: var(--space-1); }
 .ui-message-actions-evidence { display: flex; min-inline-size: 0; align-items: center; gap: var(--space-1); }
 .ui-message-actions-delivery { display: flex; flex: none; align-items: center; gap: var(--space-1); margin-inline-start: 0; }
@@ -15,7 +16,6 @@
 .ui-message[data-align="start"] .ui-message-actions--recovery { justify-content: flex-start; }
 .ui-message[data-align="end"] .ui-message-footer > .ui-message-actions { width: auto; max-inline-size: 100%; }
 .ui-message[data-align="end"] .ui-message-actions-metadata { flex: 0 1 auto; }
-.ui-message-actions--recovery .ui-button-icon svg { width: 12px; height: 12px; }
 .ui-message-actions .ui-citation-list-trigger.ui-button--xs { --ui-button-radius: var(--radius-control-sm); min-height: calc(var(--space-6) + var(--space-1)); height: calc(var(--space-6) + var(--space-1)); border-radius: var(--radius-control-sm); }
 .ui-message-actions-time { color: var(--muted-foreground); font-size: 10px; line-height: 14px; white-space: nowrap; }
 .ui-message-delivery { vertical-align: middle; color: var(--muted-foreground); }

@@ -202,7 +202,7 @@ function renderable<Tag extends keyof HTMLElementTagNameMap>(classes: string, ta
 }
 
 function Search({ render, ref, className, ...props }: useRender.ComponentProps<"div">) {
-  return useRender({ defaultTagName: "div", render: render ?? <InputGroup.Search />, ref, props: { ...props, className: joinClass("ui-command-search", className) } });
+  return useRender({ defaultTagName: "div", render: render ?? <InputGroup.Search />, ref, props: { ...props, className: joinClass(render ? "ui-command-search ui-search-header" : "ui-command-search", className) } });
 }
 function Panel({ render, ref, className, ...props }: useRender.ComponentProps<"div">) {
   const layout = React.useContext(LayoutContext);

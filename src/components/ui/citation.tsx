@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, FileText, Globe } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, FileText, Globe, X } from "lucide-react";
 
 import { Button, IconButton } from "./button";
 import { Badge, BadgeGroup } from "./badge";
@@ -238,7 +238,7 @@ function CitationDrawerContent({ open, mobile, sourceIds, selectedSourceId, titl
       <Drawer.Popup grip={mobile} className="ui-citation-drawer">
         <Drawer.Header>
           <Drawer.Title className="ui-citation-drawer-title">{title}<Badge kind="counter" className="ui-citation-chip-count">{sourceIds.length}</Badge></Drawer.Title>
-          <Drawer.Close render={<IconButton type="button" variant="ghost" size="icon-sm" aria-label="Close sources" icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>} />} />
+          <Drawer.Close render={<IconButton type="button" variant="ghost" size="icon-sm" aria-label="Close sources" icon={<X size={14} strokeWidth={1.5} aria-hidden="true"/>} />} />
         </Drawer.Header>
         <Drawer.Core className="ui-citation-drawer-core">
           <CitationList variant="preview" sourceIds={sourceIds} selectedSourceId={open ? selectedSourceId : undefined} aria-label={title} showTitle={false} />
@@ -388,7 +388,7 @@ export const CitationList = React.forwardRef<HTMLOListElement, CitationListProps
         </Popover.Trigger>
         <Popover.Portal><Popover.Positioner sideOffset={8}><Popover.Popup className="ui-citation-popup ui-citation-popup--grouped" aria-label={listTitle}>
           <Popover.Arrow />
-          <Popover.Header className="ui-citation-list-header"><Popover.Title className="ui-citation-preview-title">{title ?? (mode === "provided" ? "Sources provided" : "Sources for this response")}</Popover.Title><CitationCountButton context={listContext} /><Popover.Close render={<IconButton type="button" variant="ghost" size="icon-xs" aria-label="Close source preview" icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>} />} /></Popover.Header>
+          <Popover.Header className="ui-citation-list-header"><Popover.Title className="ui-citation-preview-title">{title ?? (mode === "provided" ? "Sources provided" : "Sources for this response")}</Popover.Title><CitationCountButton context={listContext} /><Popover.Close className="ui-citation-close" aria-label="Close source preview" /></Popover.Header>
           <Popover.Core className="ui-citation-list-core"><ol className="ui-citation-popup-list">{scrollRows}</ol></Popover.Core>
         </Popover.Popup></Popover.Positioner></Popover.Portal>
       </Popover.Root></li>
