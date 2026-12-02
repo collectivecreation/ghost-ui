@@ -1,15 +1,19 @@
 ---
 title: Mastra
 crumb: Mastra
-lede: "Use Mastra\u2019s maintained UI-message bridge instead of a parallel Ghost message engine."
-description: "Use Mastra\u2019s maintained UI-message bridge instead of a parallel Ghost message engine."
+lede: "Connect a Mastra agent to the same chat view used by the Vercel AI SDK."
+description: "Connect a Mastra agent to the same chat view used by the Vercel AI SDK."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Return a v7 UI-message response [#start]
+## Stream v7 UI messages from Mastra [#start]
 
-Install `@mastra/ai-sdk@1.11.2` with its compatible `@mastra/core` peer. Keep the Mastra instance, agent and authentication on the server. The example uses `version: "v7"` explicitly to match Ghost's current Vercel recipe.
+Install the tested Mastra packages on your server.
+
+<Snippet title="Install dependencies" value="npm install @mastra/ai-sdk@1.11.2 @mastra/core@1.79.0" language="bash" />
+
+Keep your Mastra instance, agent, and authentication on the server. Set `version: "v7"` to match the client recipe.
 
 <CodeBlock language="tsx" filename="mastra-ui-stream.ts" code={"import { handleChatStream, type ChatStreamHandlerParams } from \"@mastra/ai-sdk\";\nimport type { Mastra } from \"@mastra/core/mastra\";\nimport { createUIMessageStreamResponse, type UIMessage } from \"ai\";\nexport async function streamMastra(mastra: Mastra, agentId: string, params: ChatStreamHandlerParams<UIMessage>) {\n  const stream = await handleChatStream({ mastra, agentId, params, version: \"v7\" });\n  return createUIMessageStreamResponse({ stream });\n}\n"} />
 
@@ -17,7 +21,7 @@ Supply validated request parameters from your server route. Preserve the returne
 
 ## Render in React [#react]
 
-Connect the [Vercel recipe](/docs/ai-runtime-vercel) to your route with `DefaultChatTransport`. Its native hook owns UI messages; `createAiSdkAdapter` projects them into canonical views. Mastra's workflow and network bridges can use the same protocol route when their output fits UI messages; richer workflow state belongs in an application panel.
+Point [the Vercel AI SDK client](/docs/ai-runtime-vercel) at your route with `DefaultChatTransport`. Its hook tracks messages, and `createAiSdkAdapter` passes them to Ghost. Workflows and networks can use this client when their outputs use the same protocol.
 
 ## Extend and diagnose [#troubleshooting]
 

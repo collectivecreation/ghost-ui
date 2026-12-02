@@ -1,8 +1,8 @@
 ---
 title: "Conversation"
-lede: "Render a truthful, readable transcript from caller-owned message records."
+lede: "Show a conversation with participant names, grouped messages, and earlier history."
 crumb: "Conversation"
-description: "Render a truthful, readable transcript from caller-owned message records."
+description: "Show a conversation with participant names, grouped messages, and earlier history."
 ---
 
 import { BasicConversationDemo, ReadOnlyConversationDemo, StreamStopConversationDemo, ReadEarlierConversationDemo, LoadEarlierConversationDemo, NewTurnAnchorConversationDemo, LongRichConversationDemo, OneToOneConversationDemo, GroupConversationDemo, MultiHumanAgentConversationDemo, MultiAgentConversationDemo, MultiPartyConversationDemo } from "@web/demos/library/conversation";
@@ -21,9 +21,11 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/conversation.json";
 
 ## Design guidance [#design-guidance]
 
-Conversation owns the supplied current user and participant roster, safe message defaults, grouping, transcript reading position, streaming, and history. Message still owns one authored item; [Message](/components/message#presentation) documents its styling and explicit overrides. [`MessageActions`](/components/message-actions#conversation-defaults) owns commands and receipt disclosure. The host owns the roster truth, persisted history, transport, and effects.
+Pass the current user and participant list to Conversation. It uses them to group messages and decide when to show names, avatars, and actions. Use [Message](/components/message#presentation) to style a single turn and [Message actions](/components/message-actions#conversation-defaults) for commands and receipts. Your app supplies the roster, saved history, and transport.
 
-A roster is complete only when it has unique nonempty IDs and valid kinds, identifies a human current user, and contains the current item's stable author ID. Do not infer members from loaded messages. Unknown or incomplete rosters do not establish conversation shape or invent absent metadata. An explicitly matching `currentUserId` and stable message author can still identify the current user. A two-human one-to-one roster omits both repeated identities. Explicit Message and part props win over derived presentation.
+A complete roster needs unique, non-empty IDs and valid participant kinds. It must include a human current user and the author of the message being rendered. With an incomplete roster, Conversation uses fallback presentation. A matching `currentUserId` and author ID can still identify your own message.
+
+In a two-person conversation with two humans, Conversation hides repeated identities for both people. Explicit Message or part props override these defaults.
 
 ### Context defaults [#context-defaults]
 

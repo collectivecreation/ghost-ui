@@ -1,8 +1,8 @@
 ---
 title: "Table"
-lede: "Present tabular data with sortable, selectable, and scrollable rows."
+lede: "Show records row by row, with optional sorting and selection."
 crumb: "Table"
-description: "Present tabular data with sortable, selectable, and scrollable rows."
+description: "Show records row by row, with optional sorting and selection."
 ---
 
 import { TablePageSelectionDemo, TableRefreshErrorDemo, TableFilterEmptyDemo } from "@web/demos/ui/table-sources";
@@ -57,7 +57,7 @@ Search, filter, and manage knowledge sources. Status and recovery actions follow
 
 ## Design guidance [#design]
 
-Use Table for read-only records, reports, and lists with ordinary table navigation, even when callers add sorting, selection, or row actions. Use [Data grid](/components/data-grid) when people need spreadsheet-style cell navigation, range selection, editing, or row reordering. For many columns, keep the table in its labelled horizontal scroll region and retain identifying columns where the data supports it; narrow screens do not make a wide table readable by shrinking every column. Use `layout="wrap"` when long non-leading text should reflow, or a separate narrow composition when readers need a small subset of columns. Table provides native table semantics; callers own row data, responsive choices, and interactive controls.
+Use Table for reports and lists people read row by row. Add sorting, selection, or row actions as needed. Use [Data grid](/components/data-grid) when people need to edit cells, select ranges, or reorder rows. If the table has many columns, keep the scroll region labeled and retain a way to identify the record as people scroll.
 
 ### Keyboard and semantics [#accessibility]
 
@@ -73,7 +73,9 @@ Data table.
 
 <RegistryInstall item="table" />
 
-The registry installs Table, its CSS, shared ResizeGrip source/CSS, tokens, and TanStack Table 9.2.8. The source preview also composes Badge, Button, Checkbox, `InputGroup`, `DropdownMenu`, Popover, Select, Pagination, Field, and Input. Copy the local table-grid-filters.tsx and table-source-data.ts helpers shown below alongside table-sources.tsx. The people example uses Avatar, Pagination, and Select. Row action examples also use `DropdownMenu`. Split details composes a contained desktop Drawer and a responsive bottom Drawer, with Card and Checkbox. Filtering examples use Select, `TagGroup` and `TagItem`; rich column actions use `DropdownMenu` and Dialog. Numeric validation uses Tooltip. Install those library components when copying that preview.
+The registry includes Table, its styles, ResizeGrip, shared tokens, and TanStack Table 9.2.8. For npm, follow [Render your first table](/docs/tables#installation).
+
+When copying the sources preview, keep `table-grid-filters.tsx` and `table-source-data.ts` beside `table-sources.tsx`. Install the components imported by the example you copy. For example, the people table uses Avatar, Pagination, and Select.
 
 <Snippet variant="block" title="Install" icon={<Terminal size={16} />} sources={[{"id":"npm","label":"npm","value":"npm install @base-ui/react@1.8.0 @fontsource/ibm-plex-sans@5.3.0 lucide-react@0.561.0 clsx@2.1.1 tailwind-merge@3.0.2 class-variance-authority@0.7.1 @tanstack/react-table@9.2.8","language":"bash"},{"id":"pnpm","label":"pnpm","value":"pnpm add @base-ui/react@1.8.0 @fontsource/ibm-plex-sans@5.3.0 lucide-react@0.561.0 clsx@2.1.1 tailwind-merge@3.0.2 class-variance-authority@0.7.1 @tanstack/react-table@9.2.8","language":"bash"},{"id":"yarn","label":"yarn","value":"yarn add @base-ui/react@1.8.0 @fontsource/ibm-plex-sans@5.3.0 lucide-react@0.561.0 clsx@2.1.1 tailwind-merge@3.0.2 class-variance-authority@0.7.1 @tanstack/react-table@9.2.8","language":"bash"},{"id":"bun","label":"bun","value":"bun add @base-ui/react@1.8.0 @fontsource/ibm-plex-sans@5.3.0 lucide-react@0.561.0 clsx@2.1.1 tailwind-merge@3.0.2 class-variance-authority@0.7.1 @tanstack/react-table@9.2.8","language":"bash"}]} value={"npm install @base-ui/react@1.8.0 @fontsource/ibm-plex-sans@5.3.0 lucide-react@0.561.0 clsx@2.1.1 tailwind-merge@3.0.2 class-variance-authority@0.7.1 @tanstack/react-table@9.2.8"} language="bash" />
 

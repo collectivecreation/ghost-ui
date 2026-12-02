@@ -1,8 +1,8 @@
 ---
 title: "Chat"
-lede: "Present a conversation transcript with an optional composer."
+lede: "Lay out a conversation with a transcript, status, and optional reply box."
 crumb: "Chat"
-description: "Present a conversation transcript with an optional composer."
+description: "Lay out a conversation with a transcript, status, and optional reply box."
 ---
 
 import ChatDemo, { AssistantStreamChatDemo, ClarificationChatDemo, ReadOnlyChatDemo, RichResponseChatDemo, SupportChatDemo } from "@web/demos/library/chat";
@@ -25,11 +25,11 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/chat.json";
 
 ## Design guidance [#design-guidance]
 
-Keep normalized messages and application state outside the Chat frame. The Vercel AI SDK or TanStack AI hook owns messages, transport, and run lifecycle; Ghost UI renders the normalized thread and binds only commands the active runtime supports. TanStack Start is a web application host. It is separate from the TanStack AI runtime used in the second SDK example.
+Put your message history in `ChatContent`. Add `ChatFooter` when people can reply. Keep messages, transport, and run state in your app or SDK hook.
 
 ## Installation [#installation]
 
-Install Chat and message-parts, then choose the adapter that matches your runtime. The adapters are optional pure TypeScript utilities. They do not add an SDK runtime dependency to Ghost UI.
+For editable source, add Chat and Message parts with shadcn. Add only the adapter for the SDK you use. For package imports and styling, follow [AI interfaces setup](/docs/ai#installation).
 
 <RegistryInstall item="chat" />
 
@@ -39,13 +39,13 @@ Install Chat and message-parts, then choose the adapter that matches your runtim
 
 <RegistryInstall item="chat-adapter-tanstack" />
 
-The local previews use both SDK hooks and small local transports that emit their native stream protocols. Install the SDK packages in your application when you copy these examples:
+To copy the Vercel example, install its SDK packages.
 
 <CodeBlock code={'npm install ai@7.0.138 @ai-sdk/react@4.0.141'} language="bash" />
 
-The TanStack AI examples were checked with `@tanstack/ai@1.4.0`, `@tanstack/ai-client@1.1.0` and `@tanstack/ai-react@1.0.2`. Install compatible versions when copying them. The local TanStack connection uses the installed AG-UI event contract. The web preview is hosted by TanStack Start; that host does not provide or replace the AI runtime.
+For the TanStack example, use the [TanStack AI setup](/docs/ai-runtime-tanstack#start). The previews use local transports. Connect your own server to run a real conversation.
 
-The adapters do not bundle a server, provider, API key, upload flow, or SDK runtime into Ghost UI. `Composer` file attachments need caller-owned conversion to the provider's media format. Upload files first when the provider needs a URL, then pass supported media parts to the SDK hook.
+Convert Composer attachments to the format your SDK expects. Upload files first when the provider needs a URL, then give that URL to the SDK hook. Your app supplies the upload flow and credentials.
 
 
 ## Basic usage [#usage]

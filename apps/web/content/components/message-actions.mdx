@@ -1,8 +1,8 @@
 ---
 title: "Message actions"
-lede: "Offer only the actions and delivery details supported by a message."
+lede: "Add copy, delivery details, and supported commands to a message."
 crumb: "Message actions"
-description: "Offer only the actions and delivery details supported by a message."
+description: "Add copy, delivery details, and supported commands to a message."
 ---
 
 import { FailedMessageRecoveryDemo, MessageActionMenuDemo, MessageActionsPreviewDemo, MessageActionsUserDemo, MessageDeliveryDemo, MessageEditDemo, MessageEditErrorDemo } from "@web/demos/library/message-actions";
@@ -20,7 +20,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/message-actions.json";
 
 ## Design guidance [#design-guidance]
 
-`MessageActions` owns Copy, optional callback commands, and truthful delivery recovery for one authored item. The toolbar and context menu call the same handlers for supported actions. Timestamps, delivery and citations are supplied metadata, separate from commands. [Message](/components/message#footer-actions) owns their placement and visibility.
+Use `MessageActions` for Copy, command callbacks, and delivery recovery. Its toolbar and context menu call the same handlers. Supply timestamps, receipts, and citations as metadata. Place the actions in [Message](/components/message#footer-actions) to use its visibility and layout rules.
 
 Use the same left-to-right reading order for every alignment. Human metadata is timestamp, delivery icon, commands, then saved reactions. Agent metadata is timestamp, commands, then citations. Recovery puts Retry before Delete in DOM and keyboard order. Supplied timestamps precede commands; supplied citations follow them. Use spacing between these items; automatic dividers can become orphaned when a footer wraps. Keep ordinary metadata in the footer. Inline metadata remains available for a deliberate compact composition.
 

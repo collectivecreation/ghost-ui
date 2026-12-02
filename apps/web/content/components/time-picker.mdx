@@ -1,8 +1,8 @@
 ---
 title: "Time picker"
-lede: "Choose an hour and minute in one view."
+lede: "Choose a time with scrollable hour and minute wheels."
 crumb: "Time picker"
-description: "Choose an hour and minute in one view."
+description: "Choose a time with scrollable hour and minute wheels."
 ---
 
 import { TimePickerDemo, TimePickerBoundsDemo, TimePickerPeriodDemo, TimePickerSecondsDemo, TimePickerPeriodSecondsDemo } from "@web/demos/ui/time";
@@ -19,7 +19,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/time-picker.json";
 
 ## Design guidance [#design-guidance]
 
-Time picker is the reusable hour/minute view. [Time input](/components/time-input) adds text entry and a trailing popover through this same owner. Values remain 24-hour `HH:mm` strings, or `HH:mm:ss` with `showSeconds`. An empty value previews the nearest allowed current local time without emitting. The first deliberate adjustment commits a complete time. The view does not attach a date or timezone.
+Use Time picker when the wheels are the main control. Use [Time input](/components/time-input) when people should be able to type a time too. The value is a time of day in `HH:mm` form, or `HH:mm:ss` with `showSeconds`. For an empty value, the picker previews the nearest allowed local time and commits a value on the first adjustment.
 
 <CharacterLegend character="hex" title="Also known as" id="also-known-as">
 

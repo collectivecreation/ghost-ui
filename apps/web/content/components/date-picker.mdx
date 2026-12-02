@@ -24,11 +24,11 @@ import { DayOfMonthPicker } from "@/components/ui/date-picker";
 
 ## Design guidance [#design-guidance]
 
-Use Date picker when the calendar stays visible or when you compose your own overlay. Use [Date input](/components/date-input) for a typed field with a trailing calendar. Date picker owns calendar selection; Date input adds numeric masking and natural-language entry through the same calendar.
+Use Date picker for an always-visible calendar or place it in your own overlay. Use [Date input](/components/date-input) when people should be able to type the date as well.
 
 Values are Gregorian ISO date-only strings. Single selection commits immediately by default. The Year popup keeps years chronological and opens at the displayed year; scroll up for earlier years or search for a distant year. Date bounds also constrain month/year choices and navigation. Range and multiple selection keep a draft until Apply; Cancel and Escape discard it. Each calendar has its own searchable Month and Year controls and Previous/Next buttons. Navigating one calendar leaves the other calendar and selected dates unchanged.
 
-Use `min` and `max` for the earliest and latest allowed dates. Use `minSelectedDates` and `maxSelectedDates` for the number of selected days. Range counts include both endpoints: 21–23 October is three days. Availability and booking policy stay with the caller.
+Use `min` and `max` to bound the dates people can choose. Use `minSelectedDates` and `maxSelectedDates` to limit how many days they can select. Range counts include both ends, so October 21–23 counts as three days. Apply availability and booking rules in your app.
 
 <CharacterLegend character="hex" title="Also known as" id="also-known-as">
 

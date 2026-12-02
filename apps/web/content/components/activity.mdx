@@ -1,8 +1,8 @@
 ---
 title: "Activity trace"
-lede: "Inspect the observable steps behind an agent response."
+lede: "Show what an agent is doing while keeping the answer easy to find."
 crumb: "Activity trace"
-description: "Inspect the observable steps behind an agent response."
+description: "Show what an agent is doing while keeping the answer easy to find."
 ---
 
 import Demo, { ActiveProgressDemo, CancelledDemo, ErrorRecoveryDemo, NestedActivityDemo, ReasoningSummaryDemo, MixedExecutionExplanationDemo } from "@web/demos/library/activity";
@@ -25,9 +25,9 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/activity.json";
 
 ## Design guidance [#design-guidance]
 
-Use Activity for observable work behind an agent response. Start with a row; add disclosure for details and a nested list for child operations. The final answer stays outside the work disclosure.
+Use Activity to show steps such as searching for a source or running a check. Start with one row. Let readers expand details and nest any child steps. Put the final answer outside the steps.
 
-Icons are optional. Thinking can use a shimmering title alone; a search or document glyph identifies the kind of work when useful. Status, event IDs, ordering and side effects stay caller-owned. See [streaming and runtime](#streaming-runtime) before connecting a live application.
+Add an icon when it helps identify a step, such as search or reading a document. A shimmering title can be enough for a thinking state. Your app supplies status, event IDs, and order. See [Streaming and runtime](#streaming-runtime) to connect live updates.
 
 <CharacterLegend character="hex" title="Also known as" id="also-known-as">
 

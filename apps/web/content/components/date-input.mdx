@@ -20,7 +20,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/date-input.json";
 
 ## Design guidance [#design-guidance]
 
-Use Date input for a known date that is faster to type, or a relative date such as tomorrow. Use [Date picker](/components/date-picker) when the calendar is the primary control. Both use the same date selection owner and ISO date-only contract.
+Use Date input when people know the date and can type it, including a relative date such as tomorrow. Use [Date picker](/components/date-picker) when browsing the calendar is the main interaction. Both return an ISO date such as `2026-10-26`.
 
 Numeric typing follows one configured order. It never guesses whether an ambiguous date means month/day or day/month. Invalid text stays visible for correction. Natural-language entry supports a small English vocabulary; use `parseDate` for another language or application terms.
 

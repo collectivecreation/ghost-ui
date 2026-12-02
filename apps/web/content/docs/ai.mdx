@@ -1,17 +1,33 @@
 ---
 title: AI interfaces
 crumb: AI interfaces
-lede: "Render plain conversation data and add an SDK adapter only where your application needs one."
-description: "Render plain conversation data and add an SDK adapter only where your application needs one."
+lede: "Render a conversation from your own data or connect the chat SDK you already use."
+description: "Install Ghost UI and render an assistant message, then connect an SDK if your chat needs one."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-For the first conversation flow, start with [Build an AI chat interface](/docs/building-ai-chat). It explains the UI and application boundary before SDK setup.
+For a complete conversation UI, see [Build an AI chat interface](/docs/building-ai-chat).
 
-## Start at the boundary you own [#layers]
+## Render your first message [#installation]
 
-Ghost provides SDK-independent data contracts and reusable React views. The contracts do not require a runtime; the views require React. Ghost does not run a model, choose a transport, persist a thread, authorize an action or execute tools.
+Install [Ghost UI](/docs/installation#package). `MessageParts` uses Markdown even when a message is plain text, so add its dependencies.
+
+<Snippet title="Install dependencies" value="npm install react-markdown@10.1.0 remark-gfm@4.0.1 react-syntax-highlighter@16.1.1" language="bash" />
+
+Load these styles once in your app entry point or root layout.
+
+<CodeBlock language="tsx" code={'import "@collectivecreation/ghost-ui/styles.css";\nimport "@collectivecreation/ghost-ui/conversation.css";'} />
+
+Render `Answer`. You should see “The project brief is ready.”
+
+<CodeBlock language="tsx" filename="plain-answer.tsx" code={"import type { ChatMessage } from \"@collectivecreation/ghost-ui/chat-model\";\nimport { Message, MessageBody } from \"@collectivecreation/ghost-ui/components/message\";\nimport { MessageParts } from \"@collectivecreation/ghost-ui/components/message-parts\";\nconst messages: ChatMessage[] = [{ id: \"answer-1\", actor: \"assistant\", parts: [\n  { type: \"text\", id: \"text-1\", text: \"The project brief is ready.\" },\n] }];\nexport function Answer() {\n  return <div>{messages.map(message =>\n    <Message key={message.id} actor={message.actor} aria-label={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}</div>;\n}\n"} />
+
+Pass messages from your store or API in display order. Keep message and part IDs stable as streamed content changes. `Message` passes the actor to its nested views so they render the right presentation.
+
+## Choose the imports you need [#layers]
+
+Use the React components with messages from your app or an SDK. Your app chooses the model and transport, stores conversations, and runs tools.
 
 | Entry | Use |
 | --- | --- |
@@ -27,22 +43,14 @@ Ghost provides SDK-independent data contracts and reusable React views. The cont
 | `@collectivecreation/ghost-ui/chat-adapter-langchain` / `chat-adapter-eve` | Optional native React hook bindings. |
 | `@collectivecreation/ghost-ui/chat-adapter-ag-ui` | Subscribe to an existing AG-UI client without another message store. |
 
-## First plain-data view [#installation]
+## Connect a chat runtime [#integration]
 
-Follow [installation](/docs/installation#package) for package installation. Import `@collectivecreation/ghost-ui/styles.css` and `@collectivecreation/ghost-ui/conversation.css` once. `MessageParts` statically composes Markdown, so also install `react-markdown@10.1.0`, `remark-gfm@4.0.1` and `react-syntax-highlighter@16.1.1`, even when the initial message contains plain text. React, React DOM and Base UI are package peers. Direct component subpaths avoid unrelated owners while retaining each owner's transitive dependencies. For a narrower text-only composition, use `Message` and your own text renderer.
+Use [Choose an AI runtime](/docs/ai-runtimes) to find the recipe for your SDK or protocol. Keep the SDK’s store and commands, and pass its messages to Ghost. See [Data and commands](/docs/ai-contracts) for the shared message and tool contracts.
 
-<CodeBlock language="tsx" filename="plain-answer.tsx" code={"import type { ChatMessage } from \"@collectivecreation/ghost-ui/chat-model\";\nimport { Message, MessageBody } from \"@collectivecreation/ghost-ui/components/message\";\nimport { MessageParts } from \"@collectivecreation/ghost-ui/components/message-parts\";\nconst messages: ChatMessage[] = [{ id: \"answer-1\", actor: \"assistant\", parts: [\n  { type: \"text\", id: \"text-1\", text: \"The project brief is ready.\" },\n] }];\nexport function Answer() {\n  return <div>{messages.map(message =>\n    <Message key={message.id} actor={message.actor} aria-label={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}</div>;\n}\n"} />
+Use [Chat](/components/chat) for the layout, [Message](/components/message) for individual turns, and [Composer](/components/composer) for replies. Add [Activity](/components/activity#patterns) for progress and [Citation](/components/citation) for sources.
 
-Use data from your existing store or API and pass the next snapshot to the view. No SDK runtime provider or transcript store is required. `Message` supplies actor context to its nested views so they use the correct user or assistant composition. Keep messages in their supplied order and use stable IDs when a streamed snapshot replaces an earlier one.
+If you already have a chat interface, [migrate one view](/docs/ai-migration) while keeping your current message store and transport.
 
-## Add only the integration you need [#integration]
+## When to use these views [#choice]
 
-Start with [Choose an AI runtime](/docs/ai-runtimes), organized by framework and need. Read [runtime architecture](/docs/ai-runtime), [adapters](/docs/ai-adapters), [threads](/docs/ai-threads) and [stability](/docs/ai-stability) for the shared integration model. Native hooks, subscribed clients, server protocol bridges and pure projections all feed the same `MessageParts` view. [AI contracts](/docs/ai-contracts) is the reference for data, state and extension points.
-
-For interface composition and styling, see [Chat](/components/chat), [Conversation](/components/conversation), [Message](/components/message), [Composer](/components/composer), [Tool](/components/tool), [Activity](/components/activity) and [Citation](/components/citation). Activity is Ghost's canonical owner for trace-like work disclosure; no separate Trace engine is required.
-
-Start with [Activity's pattern map](/components/activity#patterns) for forecasts, queues, public work history, subagents, tools and results. These reuse a few owners with different caller contracts; `kind` does not dispatch a hidden runtime. Existing library users can follow [Migrating to Ghost AI views](/docs/ai-migration) without replacing their native message store or transport. Keep the [compatibility directory](/docs/ai-stability) separate from source/prop migration.
-
-## Choosing Ghost [#choice]
-
-Choose direct Ghost views when conversation content belongs inside an existing product and its store. A managed thread/runtime library can be a better fit when you want it to coordinate thread state. [Assistant UI](https://www.assistant-ui.com/docs/architecture) also supports external stores and standalone elements; [shadcn](https://ui.shadcn.com/docs/ai-elements) supplies helpers for both SDKs. SDK independence alone is not a unique advantage or evidence of faster rendering, a smaller bundle or broader accessibility.
+Use these views when your app already owns the conversation or you want to compose parts of the interface yourself. For an SDK integration, check the [tested versions](/docs/ai-stability#versions) before upgrading.

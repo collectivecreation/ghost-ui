@@ -29,11 +29,11 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/composer.json";
 
 ## Design guidance [#design-guidance]
 
-Use Composer for a message with its own send, stop or retry action. Use Textarea for text submitted with other form fields. Keep attachments beside the draft and supporting summaries or approvals in the secondary region.
+Use Composer when people can send a message, stop a reply, or retry. For a text field submitted with other form fields, use Textarea. Keep attachments beside the draft. Place supporting summaries or approvals in the secondary region.
 
 Keep one action row. Put add, attach and tool actions in `ComposerToolbar.Start`; put voice before send in `ComposerToolbar.End`. Use `ComposerAction` for quiet icon actions and `ComposerSubmit` for the solid send action; both keep the canonical 32px control size. Omit voice when the product has no speech input.
 
-Draft validation and a failed send belong in the status row below the card. Failed messages with retry belong in Message. Persistent conditions such as a rate limit, quota or outage belong in a `Banner` inside the secondary region. Transcript events such as join, leave or handoff stay in Marker.
+Show draft errors and failed sends in the status row under the card. Use Message for a sent message that needs retry. Put ongoing limits or outages in a `Banner` in the secondary region. Use Marker for conversation events such as a handoff.
 
 Keep a Field.Label visible as the persistent name. Use a placeholder for a short typing prompt, or put an info icon beside the label with a [Tooltip](/components/tooltip) for an optional explanation. Keep required instructions available as persistent content. Use `description` for a persistent helper such as an accuracy disclaimer. Errors use the status row and the existing invalid panel border treatment.
 

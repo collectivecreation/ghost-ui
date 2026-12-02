@@ -1,15 +1,19 @@
 ---
 title: OpenAI Agents SDK
 crumb: OpenAI Agents SDK
-lede: "Use the official UI-message stream bridge, then the existing Vercel view integration."
-description: "Use the official UI-message stream bridge, then the existing Vercel view integration."
+lede: "Stream an OpenAI Agents SDK response into the Vercel AI SDK view."
+description: "Stream an OpenAI Agents SDK response into the Vercel AI SDK view."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Bridge on the server [#start]
+## Stream UI messages from the server [#start]
 
-Install `@openai/agents@0.21.0` and `@openai/agents-extensions@0.21.0` on your server. The official `ai-sdk-ui` extension emits UI-message streams; it is different from choosing an AI SDK model adapter or returning plain text.
+Install the SDK and its UI-message extension on your server.
+
+<Snippet title="Install dependencies" value="npm install @openai/agents@0.21.0 @openai/agents-extensions@0.21.0" language="bash" />
+
+Use the `ai-sdk-ui` extension to emit a UI-message stream from your agent.
 
 <CodeBlock language="tsx" filename="openai-ui-stream.ts" code={"import { run, type Agent } from \"@openai/agents\";\nimport { createAiSdkUiMessageStreamResponse } from \"@openai/agents-extensions/ai-sdk-ui\";\nexport async function streamAgent(agent: Agent, input: string, signal: AbortSignal) {\n  const result = await run(agent, input, { stream: true, signal });\n  return createAiSdkUiMessageStreamResponse(result);\n}\n"} />
 
@@ -17,7 +21,7 @@ Call this from your authenticated server route with an application-configured ag
 
 ## Connect Ghost [#react]
 
-Use the [Vercel AI SDK recipe](/docs/ai-runtime-vercel) with `DefaultChatTransport({ api: "/api/chat" })` pointing at that route. It feeds `createAiSdkAdapter` and the same `MessageParts` used by plain data and other runtimes. No separate OpenAI-specific message renderer or Ghost engine is needed.
+Point the [Vercel AI SDK client](/docs/ai-runtime-vercel) at your route with `DefaultChatTransport({ api: "/api/chat" })`. The adapter renders the response through `MessageParts`.
 
 ## Native capabilities and troubleshooting [#native]
 

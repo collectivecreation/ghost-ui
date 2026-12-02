@@ -1,8 +1,8 @@
 ---
 title: "Data grid"
-lede: "Edit, select, and review structured data in a keyboard-navigable grid."
+lede: "Edit cells, select ranges, and move between values with the keyboard."
 crumb: "Data grid"
-description: "Edit, select, and review structured data in a keyboard-navigable grid."
+description: "Edit cells, select ranges, and move between values with the keyboard."
 ---
 
 import { MinimalDataGrid } from "@web/demos/ui/data-examples";
@@ -31,11 +31,15 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/data-grid.json";
 
 ## Design guidance [#design-guidance]
 
-Use a grid when people need to move between related cells, edit values, select a range, or change row order. Use a native Table for read-only lists and data that does not need spreadsheet interaction. Both Table and Data grid use TanStack Table 9.2.8. Pass a caller-created instance for its row models, sorting, filtering, visibility, order, pinning, and sizing. Keep saved data, transport, aggregates, and sheet controls in the caller. Ghost adds DOM navigation, ranges, validated edit transactions, and presentation.
+Use Data grid when people need to move between cells, edit values, select a range, or change row order. Use [Table](/components/table) for records read row by row. Both use TanStack Table 9.2.8. Pass an existing instance when you need to configure its sorting, filtering, visibility, ordering, pinning, or sizing. For a small grid, pass `rows` and `columns`.
 
 ### Keyboard and pointer behavior [#keyboard-pointer]
 
-The grid uses ARIA grid roles and one roving cell tab stop. Arrow keys move between cells; Home and End move across a row; Control/Command plus Home or End moves to a grid boundary. Shift plus arrows extends a rectangular selection. Double-click an editable cell, or press Enter or F2, to start editing. A single tap or click selects a cell. Double-tap an editable cell to edit it. Hold a cell to open its actions; drag either rounded square selection grip to extend the range. Swiping the cell surface scrolls the grid. Enter commits a valid value and Escape cancels. Invalid input stays open with its message and focus.
+The grid has one tab stop for its cells. Use the arrow keys to move, Home or End to reach the start or end of a row, and Control or Command with Home or End to reach the edge of the grid. Hold Shift with an arrow key to extend a range.
+
+To edit, double-click or double-tap an editable cell, or press Enter or F2. Enter passes a valid edit to the callback. Escape cancels. An invalid value keeps the editor open with its message and focus.
+
+A tap selects a cell. Touch and hold for cell actions, drag either selection handle to extend a range, or swipe over the cells to scroll.
 
 Sortable headers expose buttons when the column is `sortable` and `onSort` is supplied. Rows support native drag and drop plus move buttons. Rich column headers combine sort, move, rename and hide in one menu; a separate grip keeps dragging distinct from sorting and resizing. Resize starts at the header boundary. Its actual shared Resizable Grip appears at that boundary and extends down the visible Grid while resizing. Pointer capture and keyboard arrows retain Enter commit and Escape restore. Keep toolbar controls and saved-value updates in the caller.
 

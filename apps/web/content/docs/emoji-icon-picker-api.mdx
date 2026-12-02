@@ -1,8 +1,8 @@
 ---
 title: Emoji icon API
-lede: "Find each public package entry and the current core, React, provider, and accent contracts."
+lede: "Look up picker imports, return values, and defaults."
 crumb: Emoji icon API
-description: "API reference for Emoji Icon Picker library exports."
+description: "Look up picker imports, return values, and defaults."
 ---
 
 ## Export map [#exports]
@@ -18,7 +18,7 @@ description: "API reference for Emoji Icon Picker library exports."
 | `@collectivecreation/ghost-ui/emoji-icon-picker-accent` | Accent source/options types, `accentFromPixels`, `detectEmojiIconAccent`. |
 | `@collectivecreation/ghost-ui/components/emoji-icon-picker` | Styled `EmojiIconPicker` owner/parts and its context hook; see [component API](/components/emoji-icon-picker#api). |
 
-The styled `EmojiIconPicker.Simple` composition accepts `size="base" | "lg" | "touch"` for 32px, 40px, or 44px reaction targets, with 16px, 20px, or 22px glyphs. The same option sizes the complete picker grid; it does not change the separate applied-reaction summary.
+Set `size` to `"base"`, `"lg"`, or `"touch"` for a 32px, 40px, or 44px reaction target and a 16px, 20px, or 22px glyph. The same option sizes the full picker grid.
 
 ## Core functions [#core]
 
@@ -37,7 +37,7 @@ The styled `EmojiIconPicker.Simple` composition accepts `size="base" | "lg" | "t
 
 `useEmojiIconPicker<M>(options: EmojiIconPickerOptions<M>)` returns catalog, controlled/current values, visible and selected items, state setters, and Combobox props. `value`, `query`, `category`, `tone`, and `open` are independently controllable with matching `on…Change` callbacks; `defaultValue`, `defaultQuery`, `defaultCategory`, `defaultTone`, and `defaultOpen` initialize uncontrolled values. Defaults: empty items/categories, null value/category, empty query, tone `0`, closed, `inline=false`, `closeOnSelect=true`, `disabled=false`, `virtualized=false`, `status="ready"`. `columns` is optional. `filter` and `score` constrain/rank items. Selection callbacks receive `(value: EmojiIconSelection | null, item: ResolvedEmojiIcon | null)`.
 
-`useEmojiIconCatalog(resolver, key?)` accepts `(signal: AbortSignal) => EmojiIconCatalog | Promise<EmojiIconCatalog>` and returns `{ status, catalog?, error?, reload }`. It cancels stale/unmounted work; errors are exposed without automatic retry. `useEmojiIconPickerContext()` is exported from `@collectivecreation/ghost-ui/components/emoji-icon-picker`; it returns the state for a styled Root and throws outside that context.
+`useEmojiIconCatalog(resolver, key?)` takes a resolver that receives an `AbortSignal` and returns a catalog or a promise. The hook returns `{ status, catalog?, error?, reload }`, cancels stale requests, and lets you call `reload` to retry. Inside the styled picker, import `useEmojiIconPickerContext` from the same component path as `Root`. It throws outside that root.
 
 ## Adapters, providers, and accent [#optional]
 

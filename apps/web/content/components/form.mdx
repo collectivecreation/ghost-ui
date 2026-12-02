@@ -1,8 +1,8 @@
 ---
 title: "Form"
-lede: "Submit related controls and present validation feedback."
+lede: "Submit a form and show validation errors."
 crumb: "Form"
-description: "Submit related controls and present validation feedback."
+description: "Submit a form and show validation errors."
 ---
 
 import Demo, { ExternalErrorsDemo, RequestFailureDemo, WorkspaceSettingsDemo } from "@web/demos/library/form";
@@ -25,7 +25,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/form.json";
 
 ## Design guidance [#design-guidance]
 
-Use Form as the native submission and validation boundary. Compose [Field](/components/field) for an individual label/error and [Fieldset](/components/fieldset) for related controls. Keep persistence and server errors in the application, and avoid nesting forms.
+Use Form to submit a group of controls. Use [Field](/components/field) for a label and error, and [Fieldset](/components/fieldset) to group related fields. Save values and handle server errors in your app. Use one form per submission.
 
 Fieldset grouping labels use 16px/24px regular text. Individual field labels keep the shared caption role. Use `ui-form-title` for a 20px/28px regular task heading. Separate groups by 32px, with 24px between the title, groups and actions.
 
@@ -33,7 +33,7 @@ These examples use deterministic local requests and in-memory state. Creating or
 
 ## Installation [#installation]
 
-Install the `form` source item. See [installation](/docs/installation) for shared styles and dependencies.
+Add Form with shadcn or follow [package installation](/docs/installation#package) for npm imports and shared styles. For TanStack Form, see the [Forms library guide](/docs/forms#installation).
 
 <RegistryInstall item="form" />
 

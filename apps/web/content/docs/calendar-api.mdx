@@ -1,13 +1,13 @@
 ---
 title: Calendar API
-lede: "Use the package's date, interval, validation, lane, and event-change exports by their current signatures."
+lede: "Look up Calendar core inputs, return values, and validation errors."
 crumb: Calendar API
-description: "Reference for the public Calendar core data types and functions."
+description: "Look up Calendar core inputs, return values, and validation errors."
 ---
 
 ## Import [#import]
 
-Import core functions and types from `@collectivecreation/ghost-ui/calendar-core`. This entry has no React or CSS dependency. `CalendarDataOptions` describes the core input. Import the React `Calendar` component and its `CalendarProps` type from `@collectivecreation/ghost-ui/components/calendar`; see the [component API](/components/calendar#api).
+Import date and event functions from `@collectivecreation/ghost-ui/calendar-core`. `CalendarDataOptions` defines the inputs to `validateCalendarData`. For rendering, import `Calendar` and `CalendarProps` from `@collectivecreation/ghost-ui/components/calendar` and see the [React component API](/components/calendar#api).
 
 ## Date and interval functions [#dates]
 
@@ -54,6 +54,10 @@ The public types are `CalendarOverlapGroup`, `CalendarView`, `CalendarResource`,
 
 ## Time scale
 
-`CalendarTimeScale` is `{ unit: "minute" | "hour" | "day" | "month" | "year"; step?: number; count?: number }`. Calendar’s Timeline view defaults to `{ unit: "hour", step: 1, count: 24 }` and opens near the first event. The standalone axis helper defaults to `{ unit: "year", step: 1, count: 5 }`. Other units default to 12 month, 7 day, 8 hour or 12 minute columns. Step and count are integers from 1 to 120. Year/month/day axes anchor to the selected local unit boundary; clock axes anchor to the selected local midnight and advance by elapsed time. An unsupported range produces Calendar’s configuration error instead of silently rolling dates.
+`CalendarTimeScale` accepts a `unit` of `minute`, `hour`, `day`, `month`, or `year`, plus optional `step` and `count`. Both numbers must be integers from 1 to 120.
+
+The Timeline view defaults to `{ unit: "hour", step: 1, count: 24 }` and opens near the first event. The standalone axis helper defaults to `{ unit: "year", step: 1, count: 5 }`. Its other unit defaults are 12 months, 7 days, 8 hours, or 12 minutes.
+
+Year, month, and day axes start at the selected local unit boundary. Hour and minute axes start at local midnight and advance by elapsed time. Calendar reports a configuration error for an unsupported range.
 
 `CalendarTimeAxis` contains `startMs`, `endMs` and ordered `{startMs,endMs,label}` ticks. The helpers have no React or stylesheet dependency. All-day event ends stay exclusive. Timeline uses the existing event callbacks and optional resources; Vertical scrolling and inspection do not mutate data.

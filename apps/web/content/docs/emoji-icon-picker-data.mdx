@@ -1,8 +1,8 @@
 ---
 title: Emoji icon data
-lede: "Model stable items, exact variants, and provider-specific content without coupling selection to rendering."
+lede: "Build an emoji and icon catalog with IDs that survive changes to the labels and artwork."
 crumb: Emoji icon data
-description: "Define the data and identity contract used by Emoji Icon Picker core."
+description: "Build an emoji and icon catalog with IDs that survive changes to the labels and artwork."
 ---
 
 ## Item identity and content [#contract]
@@ -29,7 +29,9 @@ The optional `emoji-icon-picker-data` export provides `emojiIconPickerData`, `em
 
 ## Connect an icon provider [#provider-example]
 
-Install `lucide-react` in the application and choose explicit definitions. This example shares the catalog/selection contract with Unicode items; the provider only supplies records and a renderer. The wrapper callback keeps the picker’s resolved-item argument separate from the provider’s icon-render props.
+Install Lucide, then import the icons you want to offer.
+
+<Snippet title="Install Lucide" value="npm install lucide-react" language="bash" />
 
 <CodeBlock language="tsx" filename="role-picker.tsx" code={"import { Brain, Bot } from \"lucide-react\";\nimport { createLucideEmojiIconProvider } from \"@collectivecreation/ghost-ui/emoji-icon-picker-lucide\";\nimport { EmojiIconPicker } from \"@collectivecreation/ghost-ui/components/emoji-icon-picker\";\nconst provider = createLucideEmojiIconProvider([\n  { name: \"brain\", label: \"Research\", icon: Brain, tags: [\"think\"] },\n  { name: \"bot\", label: \"Assistant\", icon: Bot, tags: [\"agent\"] },\n]);\nexport function RolePicker() {\n  return <EmojiIconPicker items={provider.items}\n    renderIcon={content => provider.renderIcon(content)}\n    triggerProps={{ \"aria-label\": \"Choose a role icon\" }} />;\n}\n"} />
 
@@ -39,9 +41,9 @@ Install `lucide-react` in the application and choose explicit definitions. This 
 
 See [Emoji icon state](/docs/emoji-icon-picker-state) for selection and usage updates, and [API reference](/docs/emoji-icon-picker-api) for exported shapes and functions.
 
-## Localization and data size [#localization]
+## Localize and load the catalog [#localization]
 
-The bundled dataset is Emojibase17.0.0 English Unicode data. It supplies labels/search terms, not a translation service or an image font. For another locale, load the matching source data in your application and pass it through `fromEmojibase`, including shortcodes and category labels where needed. Keep stable IDs across locale changes; translate labels and keywords rather than saved selections. Search normalization is not translation or linguistic stemming.
+The optional Emojibase 17.0.0 dataset supplies English labels and search terms. For another locale, load that locale’s data and pass it to `fromEmojibase` with its shortcodes and category labels. Keep the same IDs so saved selections still resolve after a language change.
 
 No network loader runs on import of the data-free core. Import the optional data entry deliberately, or dynamically import your locale data when opening the picker. Structural adapters accept supplied records; they do not install vendor packages or guarantee that differently versioned datasets contain the same variants. Persist source identity/version when your application must later resolve an exact choice.
 

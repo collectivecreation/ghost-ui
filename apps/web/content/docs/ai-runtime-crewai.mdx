@@ -1,19 +1,19 @@
 ---
 title: CrewAI
 crumb: CrewAI
-lede: "Connect a CrewAI AG-UI endpoint to Ghost while keeping crew execution and human input on the server."
-description: "Connect a CrewAI AG-UI endpoint to Ghost while keeping crew execution and human input on the server."
+lede: "Show messages from a CrewAI Crew or Flow and handle pauses for human input."
+description: "Show messages from a CrewAI Crew or Flow and handle pauses for human input."
 ---
 
-## Select the server interface [#start]
+## Expose a Crew or Flow over AG-UI [#start]
 
-CrewAI’s `ag-ui-crewai` integration exposes Crews and Flows through AG-UI. Follow its maintained FastAPI endpoint setup, including `add_crewai_flow_fastapi_endpoint` for a Flow. A Flow’s state and human-input pauses are richer than a text-only transcript; retain them in the native client/application view. Follow the [CrewAI integration](https://docs.crewai.com/en/guides/frontend/overview) for server installation and its current Python dependencies. These are maintained server integrations, not new Ghost runtime packages. The verified Ghost boundary is the **AG-UI** frontend path; the examples do not claim a live Python deployment was tested.
+Follow the [CrewAI frontend guide](https://docs.crewai.com/en/guides/frontend/overview) to expose a Crew or Flow with `ag-ui-crewai`. For FastAPI, use `add_crewai_flow_fastapi_endpoint` to expose a Flow. Keep Flow state and its human-input pauses in the server integration.
 
 ## First React integration [#react]
 
-Complete the [AG-UI React recipe](/docs/ai-runtime-ag-ui), passing your endpoint URL and a real application/native thread ID. Install `@ag-ui/client@1.0.5` plus [view dependencies](/docs/ai#installation). That client owns event reduction; Ghost projects its messages and sends through its native run command.
+Follow [Connect an AG-UI endpoint](/docs/ai-runtime-ag-ui) with your endpoint URL and native thread ID. Ghost renders messages from the native client. Keep the client available when your view needs to read Flow state or submit human input.
 
-The working client, send/stop controls and errors are canonical in that recipe. Keep the native client available for shared state, interrupts and richer resume payloads. Validate state before using it in application UI; tool execution, persistence and authorization remain server/caller-owned.
+Validate shared state before using it in the view. The checked example covers the AG-UI client. Keep execution, persistence, and authorization on your server.
 
 ## Customize for the job [#extensions]
 

@@ -1,15 +1,19 @@
 ---
 title: AG-UI
 crumb: AG-UI
-lede: "Reuse the native AG-UI client for messages, shared state and event reduction."
-description: "Reuse the native AG-UI client for messages, shared state and event reduction."
+lede: "Show messages and shared agent state from an AG-UI endpoint."
+description: "Show messages and shared agent state from an AG-UI endpoint."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Connect an endpoint [#start]
+## Connect an AG-UI endpoint [#start]
 
-Install `@ag-ui/client@1.0.5` plus [Ghost's React view dependencies](/docs/ai#installation). Your server must expose AG-UI, not arbitrary SSE. Create one client and runtime per conversation owner; the application supplies endpoint authentication and thread identity.
+[Install Ghost UI and its view dependencies](/docs/ai#installation), then add the AG-UI client.
+
+<Snippet title="Install dependencies" value="npm install @ag-ui/client@1.0.5" language="bash" />
+
+Point one client and runtime per conversation at an endpoint that speaks AG-UI. Supply the endpoint credentials and thread ID in your app.
 
 <CodeBlock language="tsx" filename="ag-ui-native-conversation.tsx" code={"import { useState } from \"react\";\nimport { HttpAgent } from \"@ag-ui/client\";\nimport { createAgUiRuntime } from \"@collectivecreation/ghost-ui/chat-adapter-ag-ui\";\nimport { useChatRuntimeStore } from \"@collectivecreation/ghost-ui/chat-runtime-react\";\nimport { Button } from \"@collectivecreation/ghost-ui/components/button\";\nimport { Message, MessageBody } from \"@collectivecreation/ghost-ui/components/message\";\nimport { MessageParts } from \"@collectivecreation/ghost-ui/components/message-parts\";\nexport function AgUiConversation({ url, threadId }: { url: string; threadId: string }) {\n  const [owner] = useState(() => {\n    const client = new HttpAgent({ url, threadId });\n    return { client, store: createAgUiRuntime(client, { identity: { threadId, revision: 0 } }) };\n  });\n  const runtime = useChatRuntimeStore(owner.store);\n  const [error, setError] = useState<unknown>();\n  return <>\n    {runtime.messages.map(message => <Message key={message.id} actor={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}\n    <Button disabled={runtime.capabilities.send.support !== \"supported\" || !runtime.capabilities.send.available}\n      onClick={() => { setError(undefined); void Promise.resolve().then(() => runtime.controller.send({ text: \"Review the brief\", attachments: [] })).catch(setError); }}>Review</Button>\n    {runtime.capabilities.stop.support === \"supported\" && runtime.capabilities.stop.available &&\n      <Button onClick={() => { void Promise.resolve().then(() => runtime.controller.stop?.()).catch(setError); }}>Stop</Button>}\n    {(error || runtime.controller.error) ? <p role=\"alert\">The request could not complete.</p> : null}\n  </>;\n}\n"} />
 
@@ -17,7 +21,7 @@ Mount with `key={threadId + ":" + revision}` when replacing its owner. `useState
 
 ## Shared state and advanced runs [#state]
 
-The native client reconstructs messages and `client.state`; Ghost does not parse a second event stream or mirror that store. The bridge shares one native subscription across its subscribers and releases it when the last subscriber leaves. A native state notification also publishes a Ghost update, so read and validate `owner.client.state` alongside the runtime in an application panel.
+The client assembles messages and updates `client.state`. Ghost shares a native subscription across its views and releases it when the last subscriber leaves. To show a plan or another state panel, read and validate `owner.client.state` alongside the messages.
 
 `createAgUiRuntime(client, { identity, run: native => native.runAgent({ forwardedProps, context, tools }) })` can customize a run using the actual client type. Schema validation, tool execution and access policy stay with the application. Use native `pendingInterrupts` and `runAgent({ resume })` for protocol-specific resumption; an interrupt is not automatically a boolean approval.
 

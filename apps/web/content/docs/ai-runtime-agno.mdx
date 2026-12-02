@@ -1,19 +1,19 @@
 ---
 title: Agno
 crumb: Agno
-lede: "Connect an Agno AgentOS AG-UI endpoint to Ghost’s conversation views."
-description: "Connect an Agno AgentOS AG-UI endpoint to Ghost’s conversation views."
+lede: "Render messages from an Agno AgentOS endpoint."
+description: "Render messages from an Agno AgentOS endpoint."
 ---
 
-## Select the server interface [#start]
+## Expose an AG-UI endpoint [#start]
 
-Agno AgentOS provides an `AGUI` interface around an agent or team. Its current documented route is `POST /agui` (optionally prefixed). Use the maintained AgentOS interface rather than older `AGUIApp` examples. Configure the model, session storage, agent/team identity and authentication server-side. Follow the [Agno integration](https://docs.agno.com/agent-os/interfaces/ag-ui/introduction) for server installation and its current Python dependencies. These are maintained server integrations, not new Ghost runtime packages. The verified Ghost boundary is the **AG-UI** frontend path; the examples do not claim a live Python deployment was tested.
+Expose your agent or team through the AgentOS `AGUI` interface. The [Agno setup guide](https://docs.agno.com/agent-os/interfaces/ag-ui/introduction) describes `POST /agui` and optional route prefixes. Configure the model, session storage, identity, and authentication on the server. The checked example covers the AG-UI client.
 
 ## First React integration [#react]
 
-Complete the [AG-UI React recipe](/docs/ai-runtime-ag-ui), passing your endpoint URL and a real application/native thread ID. Install `@ag-ui/client@1.0.5` plus [view dependencies](/docs/ai#installation). That client owns event reduction; Ghost projects its messages and sends through its native run command.
+Follow [Connect an AG-UI endpoint](/docs/ai-runtime-ag-ui) with your endpoint URL and native thread ID. The client reads the events and sends messages through its run command.
 
-The working client, send/stop controls and errors are canonical in that recipe. Keep the native client available for shared state, interrupts and richer resume payloads. Validate state before using it in application UI; tool execution, persistence and authorization remain server/caller-owned.
+Keep the client available to read shared state, handle interrupts, and resume runs. Validate the state you use in your view.
 
 ## Customize for the job [#extensions]
 

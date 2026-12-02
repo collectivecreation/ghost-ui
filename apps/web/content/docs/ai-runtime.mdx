@@ -1,23 +1,23 @@
 ---
 title: Runtime architecture
 crumb: Runtime architecture
-lede: "Connect a hook or application store through shared state, commands and explicit capabilities."
-description: "Use Ghost AI with native SDK hooks or external stores while keeping state and side effects with their existing owners."
+lede: "Connect a chat SDK or a store you already use."
+description: "Connect a chat SDK or a store you already use."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Choose an integration [#choice]
+## Choose a hook or store [#choice]
 
-Keep direct `ChatMessage[]` and callback props when your view already has the data it needs. Use `useChatAdapter` for an SDK hook; use `createChatRuntimeStore` for a store with subscriptions. Both return the same messages, controller, identity and capability contract. The [native runtime recipes](/docs/ai-runtimes) use installed hooks and clients without mirroring their state into Ghost.
+Pass `ChatMessage[]` and callbacks directly when you already have them. Use `useChatAdapter` for an SDK hook or `createChatRuntimeStore` for a subscribable store. Both provide messages, thread identity, a controller, and a list of supported actions.
 
-Import the pure bridge/types from `@collectivecreation/ghost-ui/chat-runtime` and optional React hooks/context from `@collectivecreation/ghost-ui/chat-runtime-react`. No SDK is a dependency of either entry. React bindings remain React. Follow [AI installation](/docs/ai#installation) for view dependencies and styles.
+Import store utilities and types from `@collectivecreation/ghost-ui/chat-runtime`. For React hooks and context, use `@collectivecreation/ghost-ui/chat-runtime-react`. See [view installation](/docs/ai#installation) for React component styles and dependencies.
 
 For backend-specific choices, see [Choose an AI runtime](/docs/ai-runtimes). [Adapters](/docs/ai-adapters) covers pure projections and native bindings; [threads](/docs/ai-threads) covers identity and lifecycle.
 
-## First external store [#external-store]
+## Connect an external store [#external-store]
 
-The following application owns a local note list; no model or server is implied. Store instances are created per mounted notebook rather than shared across requests. Ghost subscribes and guards commands; it does not own the list.
+This example stores notes in memory. Each mounted notebook has its own store. Ghost subscribes to that store and checks that a command applies to the current notebook.
 
 <CodeBlock language="tsx" filename="runtime-notebook.tsx" code={"import { useState } from \"react\";\nimport { createChatRuntimeStore, type ChatRuntimeInput } from \"@collectivecreation/ghost-ui/chat-runtime\";\nimport { ChatRuntimeProvider, useChatRuntime } from \"@collectivecreation/ghost-ui/chat-runtime-react\";\nimport { Message, MessageBody } from \"@collectivecreation/ghost-ui/components/message\";\nimport { MessageParts } from \"@collectivecreation/ghost-ui/components/message-parts\";\nimport { Button } from \"@collectivecreation/ghost-ui/components/button\";\n\nfunction createNotebookStore() {\n  const listeners = new Set<() => void>();\n  let state: ChatRuntimeInput = {\n    identity: { threadId: \"notebook\", revision: 0 }, messages: [],\n    capabilities: { send: { support: \"supported\", available: true } },\n    controller: { status: \"ready\", send({ text }) {\n      state = { ...state, messages: [...state.messages, {\n        id: crypto.randomUUID(), actor: \"user\", parts: [{ type: \"text\", text }],\n      }] };\n      for (const listener of listeners) listener();\n    } },\n  };\n  const initial = state;\n  return createChatRuntimeStore({\n    getSnapshot: () => state, getServerSnapshot: () => initial,\n    subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },\n  });\n}\nfunction NotebookContent() {\n  const { messages, controller } = useChatRuntime();\n  return <>\n    {messages.map(message => <Message key={message.id} actor={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}\n    <Button onClick={() => void controller.send({ text: \"Review the brief\", attachments: [] })}>Add note</Button>\n  </>;\n}\nexport function Notebook() {\n  const [store] = useState(createNotebookStore);\n  return <ChatRuntimeProvider store={store}><NotebookContent /></ChatRuntimeProvider>;\n}\n"} />
 
@@ -25,7 +25,7 @@ The following application owns a local note list; no model or server is implied.
 
 `ChatRuntimeProvider` accepts either `store` or an already-produced `value` snapshot. `useChatRuntime()` reads that composition context. `useChatRuntimeStore(store)` works without a provider. Existing views continue to take explicit props.
 
-## Identity and commands [#identity]
+## Run commands in the right conversation [#identity]
 
 `identity` requires a stable `threadId` and nonnegative safe-integer `revision`; include `runId` when available. Advance the revision when replacing the context, including A→B→A. Do not invent a run ID from message position or a stream ending. Ordinary streamed text updates can retain the same context revision.
 
@@ -33,19 +33,19 @@ Commands read the current source before acting. A stale snapshot cannot send int
 
 Tool approval uses `controller.respondToToolApproval({ messageId, toolCallId, approvalId, approved })`. It verifies the current pending request, rejects automatic/stale decisions and waits for application acknowledgement before allowing the same decision again. It does not execute the tool. `inputRequests` reuses `InputRequestController`, including its request revision; it adds no parallel clarification engine.
 
-## Capabilities and application policy [#capabilities]
+## Enable actions the app supports [#capabilities]
 
 Each capability reports `supported` with explicit `available`, `unsupported`, or `unknown`; optional `reason` explains a restriction. Retry also names `target: "latest" | "message"`. Omitted features remain unknown. Supported commands must actually be bound. The SDK adapters report native support and current busy state; `availability` can disable a supported action for application policy. These declarations do not authorize backend operations.
 
 The capability keys are `send`, `stop`, `retry`, `edit`, `attachments`, `toolApproval` and `clarification`. Inspect support before availability. The older adapter `capabilities` flags describe native normalization and remain compatible; use the runtime snapshot for command availability. Cancellation requests, approval decisions and completed execution remain distinct facts.
 
-## Outbound attachment conversion [#attachments]
+## Send attachments [#attachments]
 
 Both SDK bindings default to text send. Supply `attachments: { send(submission, context) }` when your application can convert the same stable attachment IDs into SDK-native files. The runtime rejects pending, failed or cancelled attachments. The converter owns uploads, allowed formats, credentials and transport cancellation. After asynchronous preparation, call `context.assertCurrent()` before dispatch so preparation cannot cross into a replacement conversation. The runtime does not discard files to make a text send succeed.
 
-## Add another adapter [#extend]
+## Connect another SDK [#extend]
 
-Implement `ChatAdapter<TBinding>.getSnapshot(binding, options)`. The input can use your provider's own field names; no `messages`/`status` shape or SDK union is required in core. Return canonical messages, a `ChatController`, the caller's identity and truthful capabilities. Preserve source IDs/order and unknown data; application schemas remain outside the core part union.
+Implement `ChatAdapter<TBinding>.getSnapshot(binding, options)` to read your SDK’s current state. Return messages, a `ChatController`, thread identity, and the capabilities you can support. Keep the original IDs and message order. Preserve unknown data so your app can render it when needed.
 
 <CodeBlock language="tsx" filename="records-adapter.ts" code={"import type { ChatAdapter } from \"@collectivecreation/ghost-ui/chat-runtime\";\n\ntype RecordsBinding = {\n  records: readonly { key: string; body: string }[];\n  append: (text: string) => void | Promise<void>;\n};\nexport const recordsAdapter: ChatAdapter<RecordsBinding> = {\n  getSnapshot(binding, options) {\n    return {\n      identity: options.identity,\n      messages: binding.records.map(record => ({ id: record.key, actor: \"user\", parts: [{ type: \"text\", text: record.body }] })),\n      controller: { status: \"ready\", send: ({ text }) => binding.append(text) },\n      capabilities: { send: { support: \"supported\", available: options.availability?.send !== false } },\n    };\n  },\n};\n"} />
 

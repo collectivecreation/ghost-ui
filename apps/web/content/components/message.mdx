@@ -1,8 +1,8 @@
 ---
 title: "Message"
-lede: "Compose one authored item with caller-owned content, presentation, metadata, and actions."
+lede: "Display one message with its author, content, and optional actions."
 crumb: "Message"
-description: "Compose one authored item with caller-owned content, presentation, metadata, and actions."
+description: "Display one message with its author, content, and optional actions."
 ---
 
 import { AttachmentCountMessageDemo, CriticalMessageDemo, GroupedMessageDemo, ImageMessageDemo, LongMessageDemo, MessageAlignmentDemo, MessageFooterMetadataDemo, MessageFooterPersistenceDemo, MessageFooterPositionDemo, MessageIdentityDemo, MessagePreviewDemo, MixedAttachmentMessageDemo, OutlineMessageDemo, PlainMessageDemo, ReplyMessageDemo, SenderFooterMessageDemo, SolidMessageDemo, SubtleAltMessageDemo, VoiceTranscriptDemo } from "@web/demos/library/message";
@@ -27,9 +27,15 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/message.json";
 
 ## Design guidance [#design-guidance]
 
-Message renders a named article for one authored item. Native `aria-labelledby`, then `aria-label`, then `label` override the actor-based accessible name. Streaming sets `aria-busy`; it does not create a live region or move focus. Message styles the surface, alignment, identity, content, footer placement and persistence, and visible lifecycle state. Human bubbles hug their content. Incoming bubbles reserve a 44px opposite gutter. Own outgoing bubbles reserve 88px on the left: two 32px avatar lanes and their 12px gaps. Avatar and grouped-message offsets stay 44px, including when identity is hidden. Agent and assistant messages can use the full content lane. Keep ordinary metadata in MessageFooter. Human delivery time, valid delivery mark, and optional edit state may use `MessageMeta placement="inline"` as an explicit compact tail inside the final text block; the metadata reserves its rendered width and wraps as a unit when the line is short. Citations, reactions, and commands stay outside the bubble tail. Keep this composition for text; media or rich block layouts should use the footer. Use [Conversation](/components/conversation#context-defaults) for roster and transcript defaults, [`MessageActions`](/components/message-actions#commands) for callbacks and recovery, and the content owners for rich parts. A complete Conversation roster can derive defaults; explicit Message and part props win.
+Message renders a named article. `aria-labelledby`, `aria-label`, and `label` take precedence in that order over the default name. Streaming sets `aria-busy` while keeping focus in place. Provide a separate status region if updates need announcements.
 
-The two footer visibility props are independent. `actionsReveal` controls commands; `metadataAtRest` controls supplied time, receipts, and citations. Saved reactions can remain visible while commands are hidden. Standalone assistant and system messages keep commands and supplied metadata visible. Standalone human messages reveal commands on interaction; own-human metadata also reveals on interaction, while incoming-human metadata persists. Conversation derives context defaults from a complete roster. Context menu and toolbar invoke the same supported callbacks.
+Human bubbles fit their content. Incoming bubbles reserve a 44px gutter on the opposite side. Your outgoing bubbles reserve 88px on the left for two avatar lanes and their gaps. Avatar and grouped-message offsets stay 44px even when identity is hidden. Agent and assistant messages can use the full content width.
+
+Put time, receipts, citations, reactions, and commands in `MessageFooter` by default. In a text bubble, use `MessageMeta placement="inline"` for time, delivery, or edit status at the end of the final line. That metadata wraps together when space runs out. Keep the footer for media and rich content. See [Conversation defaults](/components/conversation#context-defaults) and [Message actions](/components/message-actions#commands).
+
+Use `actionsReveal` to control when commands appear and `metadataAtRest` for time, receipts, and citations. Saved reactions can stay visible while commands are hidden.
+
+Standalone assistant and system messages keep commands and supplied metadata visible. Human messages reveal commands on interaction. Your own message metadata also appears on interaction, while incoming message metadata stays visible. A complete [Conversation roster](/components/conversation#context-defaults) can set different defaults. Explicit Message or part props win. The toolbar and context menu invoke the same supported callbacks.
 
 <span id="accessibility"></span><span id="presentation"></span>
 
@@ -41,7 +47,7 @@ Message bubble, Chat bubble.
 
 ## Installation [#installation]
 
-Install the Message owner and its shared Chat model dependency.
+Add Message with shadcn. The registry includes its shared chat model dependency.
 
 <RegistryInstall item="message" />
 

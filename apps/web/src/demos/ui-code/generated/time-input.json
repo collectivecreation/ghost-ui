@@ -7,56 +7,56 @@
     "filename": "time-input-preview-1.jsx"
   },
   "preview-2": {
-    "sourcePath": "apps/web/content/components/time-input.mdx#L68",
+    "sourcePath": "apps/web/content/components/time-input.mdx#L70",
     "assetsHref": "",
     "code": "import * as React from \"react\";\nimport { TimeInput } from \"@/components/ui/time-input\";\n\nexport default function Example() {\n  const [value, setValue] = React.useState(\"09:00\");\n  return (\n    <TimeInput\n      label=\"Start time\"\n      variant=\"subtle\"\n      value={value}\n      onValueChange={setValue}\n    />\n  );\n}\n",
     "css": "",
     "filename": "time-input-styling-2.jsx"
   },
   "preview-3": {
-    "sourcePath": "apps/web/content/components/time-input.mdx#L76",
+    "sourcePath": "apps/web/content/components/time-input.mdx#L78",
     "assetsHref": "",
     "code": "import { TimeInput } from \"@/components/ui/time-input\";\n\nexport default function Example() {\n  return (\n    <TimeInput\n      label=\"Delivery time\"\n      name=\"delivery-time\"\n      defaultValue=\"09:30\"\n      min=\"09:00\"\n      max=\"17:00\"\n      minuteStep={5}\n    />\n  );\n}\n",
     "css": "",
     "filename": "time-input-bounds-and-minute-steps-3.jsx"
   },
   "preview-4": {
-    "sourcePath": "apps/web/content/components/time-input.mdx#L82",
+    "sourcePath": "apps/web/content/components/time-input.mdx#L84",
     "assetsHref": "",
     "code": "import { TimeInput } from \"@/components/ui/time-input\";\n\nexport default function Example() {\n  return (\n    <TimeInput label=\"Start time\" defaultValue=\"09:00\" fieldPlacement=\"ifta\" />\n  );\n}\n",
     "css": "",
     "filename": "time-input-label-placement-4.jsx"
   },
   "preview-5": {
-    "sourcePath": "apps/web/content/components/time-input.mdx#L88",
+    "sourcePath": "apps/web/content/components/time-input.mdx#L90",
     "assetsHref": "",
     "code": "import { useId } from \"react\";\nimport { TimeInput } from \"@/components/ui/time-input\";\n\nexport default function Example() {\n  const reviewErrorId = useId();\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: 12,\n        width: \"min(100%, 320px)\",\n      }}\n    >\n      <TimeInput label=\"Required time\" required />\n      <div\n        style={{\n          display: \"grid\",\n          gap: 4,\n        }}\n      >\n        <TimeInput\n          label=\"Review time\"\n          value=\"14:00\"\n          invalid\n          inputProps={{\n            \"aria-describedby\": reviewErrorId,\n          }}\n        />\n        <p\n          id={reviewErrorId}\n          role=\"alert\"\n          style={{\n            margin: 0,\n            color: \"var(--destructive)\",\n            fontSize: \"var(--font-size-caption)\",\n          }}\n        >\n          This review time is already reserved.\n        </p>\n      </div>\n      <TimeInput label=\"Saved time\" value=\"14:00\" readOnly />\n      <TimeInput label=\"Unavailable time\" value=\"14:00\" disabled />\n    </div>\n  );\n}\n",
     "css": "",
     "filename": "time-input-required-invalid-read-only-and-disabled-5.jsx"
   },
   "preview-6": {
-    "sourcePath": "apps/web/content/components/time-input.mdx#L94",
+    "sourcePath": "apps/web/content/components/time-input.mdx#L96",
     "assetsHref": "",
     "code": "import { useState } from \"react\";\nimport { TimeInput } from \"@/components/ui/time-input\";\n\nexport default function Example() {\n  const [value, setValue] = useState(\"09:30\");\n  const [open, setOpen] = useState(false);\n  return (\n    <TimeInput\n      label=\"Start time\"\n      name=\"start-time\"\n      value={value}\n      onValueChange={setValue}\n      open={open}\n      onOpenChange={setOpen}\n      minuteStep={5}\n    />\n  );\n}\n",
     "css": "",
     "filename": "time-input-controlled-value-and-open-state-6.jsx"
   },
   "preview-7": {
-    "sourcePath": "apps/web/content/components/time-input.mdx#L102",
+    "sourcePath": "apps/web/content/components/time-input.mdx#L104",
     "assetsHref": "",
     "code": "import { TimeInput } from \"@/components/ui/time-input\";\n\nexport default function Example() {\n  return (\n    <TimeInput\n      label=\"Reminder time\"\n      name=\"reminder-time\"\n      defaultValue=\"14:30\"\n      hourCycle={12}\n    />\n  );\n}\n",
     "css": "",
     "filename": "time-input-am-pm-7.jsx"
   },
   "preview-8": {
-    "sourcePath": "apps/web/content/components/time-input.mdx#L108",
+    "sourcePath": "apps/web/content/components/time-input.mdx#L110",
     "assetsHref": "",
     "code": "import { TimeInput } from \"@/components/ui/time-input\";\n\nexport default function Example() {\n  return (\n    <TimeInput\n      label=\"Run at\"\n      name=\"run-at\"\n      defaultValue=\"09:30:15\"\n      showSeconds\n    />\n  );\n}\n",
     "css": "",
     "filename": "time-input-seconds-8.jsx"
   },
   "preview-9": {
-    "sourcePath": "apps/web/content/components/time-input.mdx#L114",
+    "sourcePath": "apps/web/content/components/time-input.mdx#L116",
     "assetsHref": "",
     "code": "import { TimeInput } from \"@/components/ui/time-input\";\n\nexport default function Example() {\n  return (\n    <TimeInput\n      label=\"Run at\"\n      name=\"run-at\"\n      defaultValue=\"14:30:15\"\n      hourCycle={12}\n      showSeconds\n    />\n  );\n}\n",
     "css": "",

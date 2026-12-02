@@ -1,38 +1,40 @@
 ---
 title: Table state and editing
 crumb: Table state and editing
-lede: "Choose who controls table state, where data operations run, and how edits become saved records."
-description: "Choose who controls table state, where data operations run, and how edits become saved records."
+lede: "Keep sorting, selection, and edits in sync with your app."
+description: "Keep sorting, selection, and edits in sync with your app."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Controlled sorting [#state]
+## Sync sorting with your app [#state]
 
-Control a state slice when it must synchronize with a URL, server query or another view. Pass both its current value and change handler; handle TanStack's updater function as well as direct values. `initialState` seeds internal state once. Do not use it as a second owner for a controlled slice.
+Control sorting when it must stay in sync with a URL, server request, or another view. Pass both the current sort and its change handler. The handler can receive a new value or an updater function. Use `initialState` when the table should manage subsequent changes.
 
 <CodeBlock language="tsx" filename="controlled-table.tsx" code={"import { useState } from \"react\";\nimport { createSortedRowModel, rowSortingFeature, tableFeatures, useTable, type ColumnDef, type SortingState } from \"@tanstack/react-table\";\nimport { Table } from \"@collectivecreation/ghost-ui/components/table\";\nimport { Button } from \"@collectivecreation/ghost-ui/components/button\";\n\ntype Source = { id: string; title: string };\nconst features = tableFeatures({ rowSortingFeature, sortedRowModel: createSortedRowModel() });\nconst rows: Source[] = [{ id: \"b\", title: \"Beta\" }, { id: \"a\", title: \"Alpha\" }];\nconst columns: ColumnDef<typeof features, Source>[] = [{\n  accessorKey: \"title\",\n  header: ({ column }) => <Button variant=\"ghost\" onClick={() => column.toggleSorting()}\n    aria-label={`Sort sources: ${column.getIsSorted() || \"unsorted\"}`}>Source</Button>,\n}];\nexport function SortedSources() {\n  const [sorting, setSorting] = useState<SortingState>([]);\n  const table = useTable({ features, data: rows, columns, getRowId: row => row.id,\n    state: { sorting }, onSortingChange: setSorting });\n  return <Table aria-label=\"Sources\"><Table.Data table={table} /></Table>;\n}\n"} />
 
 Outside Ghost's subscribed renderers, use `table.Subscribe` or TanStack's selector hooks for reactive reads. Adding an engine feature does not add its surrounding controls: compose those in the application.
 
-## Use the same instance in a grid [#grid]
+## Reuse a table instance in Data grid [#grid]
 
 Pass `table` to `DataGrid` to retain the same data, accessor and feature configuration. `columnDef.meta.dataGrid` adds `editable`, `validate`, `renderEditor`, or other grid policies. The grid adapts the instance's current row model and visible/pinned columns; avoid keeping a parallel filtered row list. Instance mode binds supported sorting, sizing, order and visibility methods; supplied callbacks also receive the requests.
 
-For a small editable collection, the convenience API takes stable `{ id, data }` rows. Every edit callback carries a string draft, including edits to numeric columns; parse and validate it before updating your domain model.
+For a small grid, pass `rows` as stable `{ id, data }` records. An edit gives you a string draft even for a numeric column. Parse and validate it before changing the record.
 
 <CodeBlock language="tsx" filename="editable-sources.tsx" code={"import { useState } from \"react\";\nimport { DataGrid, type DataGridRow, type DataGridColumn } from \"@collectivecreation/ghost-ui/components/data-grid\";\ntype Source = { title: string };\nconst columns: DataGridColumn<Source>[] = [{ id: \"title\", label: \"Source\", editable: true,\n  validate: value => value.trim() ? undefined : \"Enter a source name\" }];\nexport function EditableSources() {\n  const [rows, setRows] = useState<DataGridRow<Source>[]>([{ id: \"handbook\", data: { title: \"Handbook.pdf\" } }]);\n  return <DataGrid ariaLabel=\"Sources\" rows={rows} columns={columns}\n    onCellEdit={({ rowId, value }) => setRows(current => current.map(row =>\n      row.id === rowId ? { ...row, data: { title: value } } : row))} />;\n}\n"} />
 
-The grid owns focus, selection and the current edit draft. `renderEditor` receives that draft plus `onChange`, `commit` and `cancel`; use those commands rather than creating a second edit store. `onEditStateChange` exposes a snapshot for surrounding feedback. `onCellEdit` is a synchronous request, not an awaited save transaction. For asynchronous saves, keep pending/error state in the host, preserve the previous record for rollback and reject stale responses by record/revision. Editing UI does not establish write permission.
+The grid handles focus, selection, and the draft while a cell is open. A custom `renderEditor` receives the draft and the `onChange`, `commit`, and `cancel` callbacks. Use `onEditStateChange` to show surrounding feedback.
 
-## Client and server data [#server]
+Treat `onCellEdit` as a request to update your rows. If saving takes time, show pending and error states in your app. Keep the previous value for rollback and ignore a late response if a newer edit superseded it. Check write permission on the server.
 
-Client sorting/filtering/pagination operates on the rows supplied to the instance. For server operations, use the matching `manualSorting`, `manualFiltering` or `manualPagination` option and return already processed data; set server row/page counts as appropriate. Control the relevant slices and include them in your request key. Do not apply a client row model to only the current server page and describe it as sorting the entire dataset.
+## Choose client or server operations [#server]
+
+Client operations apply to the rows already loaded. To sort or filter the entire dataset on a server, pass `manualSorting` or `manualFiltering` and return the processed rows. Use `manualPagination` for server paging and supply the row or page count. Include the controlled state in the request key so changing it fetches the correct page.
 
 Abort or ignore superseded requests. Decide whether off-page selections persist and resolve selected IDs against your backend before an operation. Stable IDs do not imply that an off-page row is loaded. Reordering requests are meaningful only when the application allows an ordering independent of the current sort/filter.
 
-## Boundaries and escape routes [#limits]
+## When to pass your own instance [#limits]
 
-The raw convenience grid reports sort/hide/reorder requests to the caller; it does not silently perform domain operations. It also does not expose every TanStack feature option. Switch to a caller-owned instance when you need filtering, pagination or broader engine configuration. Neither view implements a formula engine, remote cache, transaction manager or automatic server pagination. Grid rendering is not a promise of row virtualization: bound the rendered data through paging or a separately designed virtual composition.
+The raw `rows` and `columns` API reports sort, hide, and reorder requests. Pass your own TanStack instance for filtering, paging, or more feature controls. Use paging or a separate virtualized view to bound the number of rows you render.
 
 See [Data grid API](/components/data-grid#api-reference), [Table API](/components/table#api), and [TanStack controlled state](https://tanstack.com/table/latest/docs/framework/react/guide/table-state).

@@ -1,15 +1,19 @@
 ---
 title: LangGraph SDK
 crumb: LangGraph SDK
-lede: "Project native graph snapshots when the client lives outside a React hook."
-description: "Project native graph snapshots when the client lives outside a React hook."
+lede: "Render messages from a LangGraph client you manage outside React."
+description: "Render messages from a LangGraph client you manage outside React."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Consume authoritative values [#start]
+## Read messages from graph state [#start]
 
-Install `@langchain/langgraph-sdk@1.12.9` and [Ghost view peers](/docs/ai#installation). Prefer [LangChain useStream](/docs/ai-runtime-langchain) for a React-owned client. Use the direct SDK when a server, application service or existing store already owns the run.
+[Install Ghost UI and its view dependencies](/docs/ai#installation), then add the tested SDK.
+
+<Snippet title="Install dependencies" value="npm install @langchain/langgraph-sdk@1.12.9" language="bash" />
+
+Use the direct SDK when a server, store, or service already manages the run. For a React-owned client, use [LangChain useStream](/docs/ai-runtime-langchain).
 
 <CodeBlock language="tsx" filename="langgraph-values.ts" code={"import { Client } from \"@langchain/langgraph-sdk\";\nimport { normalizeLangChainMessages } from \"@collectivecreation/ghost-ui/chat-normalizers\";\nexport async function* runGraph(client: Client, threadId: string, assistantId: string, text: string, signal: AbortSignal) {\n  for await (const event of client.runs.stream(threadId, assistantId, {\n    input: { messages: [{ type: \"human\", id: crypto.randomUUID(), content: text }] },\n    streamMode: \"values\", signal,\n  })) {\n    if (event.event !== \"values\") continue;\n    const state: unknown = event.data;\n    if (typeof state !== \"object\" || state === null || !(\"messages\" in state) || !Array.isArray(state.messages)) {\n      throw new TypeError(\"Expected graph values with messages.\");\n    }\n    yield { native: event.data, messages: normalizeLangChainMessages(state.messages) };\n  }\n}\n"} />
 
@@ -23,4 +27,4 @@ Use native checkpoint, interrupt, task and run APIs for branching and resumption
 
 ## Troubleshooting [#troubleshooting]
 
-Do not pass token fragments to the full-state normalizer or append every `values` snapshot to history. Missing message IDs require a deliberate stable mapping. A stale completion must be rejected by the store owner using [thread identity/revision](/docs/ai-threads). For token-level React updates and native message assembly, prefer the maintained `useStream` hook.
+Pass complete `values` snapshots to the normalizer and replace the current view on each update. Give messages a stable ID when the SDK supplies none. Use [thread and revision](/docs/ai-threads) to discard late results from a replaced run.

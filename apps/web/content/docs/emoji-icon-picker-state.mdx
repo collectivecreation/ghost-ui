@@ -1,8 +1,8 @@
 ---
 title: Emoji icon state
-lede: "Keep picker state local to React while the application owns selection persistence and catalog policy."
+lede: "Manage search, selection, and loading in a picker."
 crumb: Emoji icon state
-description: "Apply Emoji Icon Picker selection, query, catalog loading, and usage operations."
+description: "Manage search, selection, and loading in a picker."
 ---
 
 ## Pure data operations [#operations]
@@ -31,16 +31,19 @@ The following hook controls the selected value while leaving query, category, to
 
 `readItems` is the application's response validator: return validated records or throw. Keep that function stable too. Its exception becomes the hook's error state; a TypeScript assertion on JSON would not perform this validation.
 
-## Selection and persistence [#view-state]
+## Save a selection [#view-state]
 
-The styled view separates hover and keyboard highlight from the selected value. Those are presentation states, not persisted choices. The caller owns application state, storage, history, endpoint access, localization, and any pending/error feedback. A successful callback does not indicate server acceptance. See [data contracts](/docs/emoji-icon-picker-data) for stable IDs and [API reference](/docs/emoji-icon-picker-api) for operation signatures.
+Hover and keyboard focus can highlight an option while the selected value stays the same. Save the selected item and variant IDs in your app. If saving requires a server request, show pending or error feedback until it finishes.
 
-## Loading into a view [#integration]
+## Show loading and retry in the picker [#integration]
 
-For a remote/locale catalog, pass the hook's resolved `catalog` and `status` into `EmojiIconPicker.Root`. Show error/retry feedback from the loader and decide whether retained data can still be selected during a refresh. The hook retains the prior catalog after failure; that is not a successful load of the new locale. Keep the resolver stable and key it by every input that changes membership, such as workspace and locale.
+Pass the resolved `catalog` and `status` to `EmojiIconPicker.Root`. Show a retry when loading fails. The hook keeps the previous catalog, so decide whether people may still select from it. Keep the resolver stable and key it by inputs that change the catalog, such as workspace and locale.
 
 Encode query parameters rather than concatenating arbitrary locale strings. Validate JSON at the network boundary before building the catalog; the catalog validates its required identity/content contract, not your complete server schema. Do not put storage, access policy or automatic downloads inside a render callback.
 
 ## Troubleshooting [#troubleshooting]
 
-A saved selection can resolve to `null` after its source record is removed or disabled; keep a caller-owned fallback label and let the user choose again. A missing icon can be an unsupported provider/style combination rather than an empty query. A hook/context error can mean that a custom part uses a separately bundled context: import the styled context hook from the same component subpath as Root. If localized search finds nothing, verify the source labels/keywords and selected category before changing the engine.
+- **A saved selection is missing.** Show a fallback label and let the user pick again. Removed or disabled items can resolve to `null`.
+- **An icon is missing.** Check that its provider supports the selected style.
+- **A context hook throws.** Import the hook from the same component subpath as `Root`, and call it inside that root.
+- **Localized search returns nothing.** Check the labels, keywords, and selected category.

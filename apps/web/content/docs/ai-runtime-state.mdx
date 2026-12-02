@@ -1,19 +1,21 @@
 ---
 title: Full agent state
 crumb: Full agent state
-lede: "Decode a state protocol once and project only the fields your interface needs."
-description: "Decode a state protocol once and project only the fields your interface needs."
+lede: "Show a live plan, task board, or document alongside the conversation."
+description: "Show a live plan, task board, or document alongside the conversation."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Keep the state schema application-owned [#start]
+## Read state from the server [#start]
 
-Use this path for state beyond a transcript: a plan, task board, selected document or structured agent workspace. If your backend already speaks [AG-UI](/docs/ai-runtime-ag-ui), use its native client's state reducer. For Assistant UI's Assistant Transport protocol, install `assistant-stream@0.3.55` and reuse its maintained decoder and state tracker.
+For [AG-UI](/docs/ai-runtime-ag-ui), read state from the native client. For Assistant UI’s Assistant Transport protocol, add its maintained decoder and state tracker.
+
+<Snippet title="Install dependencies" value="npm install assistant-stream@0.3.55" language="bash" />
 
 <CodeBlock language="tsx" filename="assistant-transport-state.ts" code={"import { AssistantTransportDecoder, AssistantTransportDeltaTracker } from \"assistant-stream\";\nexport async function* readAgentState(response: Response) {\n  if (!response.ok || !response.body) throw new Error(`State stream failed: ${response.status}`);\n  const reader = response.body.pipeThrough(new AssistantTransportDecoder({ strict: true })).getReader();\n  const tracker = new AssistantTransportDeltaTracker();\n  try {\n    while (true) {\n      const { value, done } = await reader.read();\n      if (done) break;\n      if (value.type === \"update-state\") {\n        tracker.append(value.operations);\n        yield tracker.state;\n      }\n    }\n  } finally {\n    await reader.cancel();\n    reader.releaseLock();\n  }\n}\n"} />
 
-The server emits the matching Assistant Transport protocol with its maintained encoder. The caller's `fetch` signal owns cancellation. This function yields native JSON state; validate it against your application schema before publishing. Do not cast arbitrary state into `ChatMessage[]` or expose hidden server fields merely because they decoded successfully.
+Use the matching Assistant Transport encoder on the server. Pass your request’s `AbortSignal` to cancel reading. Validate the decoded JSON and choose which fields your view can show before publishing it.
 
 ## Connect a view without adopting another engine [#projection]
 
@@ -23,4 +25,4 @@ The decoder/tracker own wire parsing and state operations. Your application owns
 
 ## Troubleshooting [#troubleshooting]
 
-Strict decoding rejects a missing final `[DONE]` marker;the maintained decoder logs and drops invalid event payloads,so it does not establish complete wire integrity. Validate state and fail visibly when required fields are absent. A valid state update need not contain a message. If text-only events matter as well, consume them deliberately in the same owner rather than silently dropping application-required events. Do not reset the tracker per chunk. A reconnect needs the server's replay/snapshot contract; starting a fresh tracker against deltas that require an earlier state can corrupt the projection. See [Assistant Transport](https://www.assistant-ui.com/docs/runtimes/custom/assistant-transport) and [threads](/docs/ai-threads).
+Strict decoding rejects a stream without a final `[DONE]` marker. The decoder can still log and skip invalid events. Validate required fields and show a failure when they are missing. A valid state update can contain no message. Keep one tracker for the whole stream and resume from the server’s replay or snapshot contract after reconnecting. See [Assistant Transport](https://www.assistant-ui.com/docs/runtimes/custom/assistant-transport) and [threads](/docs/ai-threads).
