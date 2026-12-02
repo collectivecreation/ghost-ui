@@ -1,8 +1,9 @@
 {
   "name": "@collectivecreation/ghost-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
-  "description": "Ghost UI: minimal, source-distributed React components built on Base UI.",
+  "description": "React components for AI interfaces and product UI, built on Base UI.",
+  "keywords": ["react", "components", "base-ui", "ai", "chat", "design-system"],
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

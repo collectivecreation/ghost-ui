@@ -16,8 +16,16 @@ import { Message, MessageBody } from "@collectivecreation/ghost-ui/components/me
 import "@collectivecreation/ghost-ui/styles.css";
 import "@collectivecreation/ghost-ui/components.css";
 
-<Message actor="assistant"><MessageBody>Your draft is ready.</MessageBody></Message>
+export function MessageExample() {
+  return (
+    <Message actor="assistant">
+      <MessageBody>Your draft is ready.</MessageBody>
+    </Message>
+  );
+}
 ```
+
+Render `<MessageExample />` to see “Your draft is ready.” in an assistant message.
 
 Import `styles.css` first for tokens and the Base UI foundation. Import the structural CSS for the entry you use. Package JavaScript has no CSS imports and supports server rendering.
 
@@ -53,6 +61,6 @@ React, React DOM, Base UI, and TanStack React Table are required peers. Fonts, c
 
 CSS entries include `styles.css`, `components.css`, `conversation.css`, `markdown.css`, `typeset.css`, `postcard.css`, `charts.css`, `snippet-preview.css` and `full.css`. `conversation.css` includes Markdown, Typeset and components CSS once through imports. `full.css` combines the canonical styles with one token prelude.
 
-Visual entries preserve client boundaries. Pure adapter entries remain ordinary ESM utilities. Build locally with `npm run build:ghost-package` from the repository root. Build and pack commands do not publish the package.
+Visual entries preserve client boundaries. Pure adapter entries remain ordinary ESM utilities. To rebuild the local output without packing it, run `npm run build:ghost-package` from the repository root.
 
-AI integrations: start with `apps/web/content/docs/ai-runtimes.mdx` for framework/needs choices; `ai-adapters.mdx`, `ai-threads.mdx` and `ai-stability.mdx` define the extension and version boundaries. Protocol bridges share the same canonical views; native state, transport, persistence, policy and execution stay with their existing owners.
+For AI integrations, start with the [AI runtimes guide](https://ghost-ui.com/libraries/ai-runtimes). Protocol bridges share the same canonical views. Your application owns transport, persistence, permissions, and tool execution.

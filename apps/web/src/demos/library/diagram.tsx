@@ -53,7 +53,6 @@ function Organization({ initial = compactPeople, editable = false, compact = fal
   const [value, setValue] = useState(initial);
   const [reject, setReject] = useState(fail);
   return <div className={`diagram-demo${compact ? " diagram-demo--thumbnail" : viewport?" diagram-demo--viewport":""}`} inert={compact||undefined} aria-hidden={compact||undefined}>
-    {!compact && <div className="diagram-demo-heading">{initial === people ? "Product organization" : initial === compactPeople ? "Product team" : "Product intelligence"}</div>}
     <Diagram value={value} viewport={viewport ? GraphViewport : undefined} connector={connector} editable={editable} aria-label="Product organization" nodeWidth={184}
       onChange={async change => { if (reject) { setReject(false); throw new Error("Could not save this change. Try again."); } setValue(current => applyGraphChange(current, change)); }}
       createNode={({id,label,formData}) => ({id,label,data:{role:String(formData?.get("role")||"Product team"),avatarSeed:String(formData?.get("avatarSeed")||id)}})}
@@ -107,7 +106,7 @@ const goals: GraphValue<Goal> = {
 };
 export function StrategyMap() {
   const [value,setValue]=useState(goals);
-  return <div className="diagram-demo"><div className="diagram-demo-heading">Q4 · Trustworthy answers</div>
+  return <div className="diagram-demo">
     <Diagram value={value} hierarchyRole="alignment" connectionRole="alignment" editable nodeWidth={248} aria-label="Q4 strategy map"
       onChange={change=>setValue(current=>applyGraphChange(current,change,{hierarchyRole:"alignment"}))}
       renderNode={node=><div className="diagram-demo-goal"><small>{node.data?.kind}</small><span className="diagram-demo-name">{node.label}</span><span>{node.data?.owner}</span></div>}
@@ -170,7 +169,7 @@ export function ConditionalWorkflow() {
       { id: "copy", source: "rule", target: "copy", role: "condition", label: "Copy" },
     ],
   };
-  return <div className="diagram-demo diagram-conditional"><div className="diagram-conditional-heading"><span>Request routing</span><Popover.Root open={open} onOpenChange={setOpen}><Popover.Trigger render={<Button variant="outline" size="sm" />}>Configure rule</Popover.Trigger><Popover.Portal><Popover.Positioner><Popover.Popup><Popover.Arrow /><Popover.Header><Popover.Title>Configure branch</Popover.Title><Popover.Close aria-label="Close rule editor" /></Popover.Header><Popover.Core><Field.Root><Field.Label>Request type</Field.Label><Input value={draft} onValueChange={setDraft} /></Field.Root></Popover.Core><Popover.Footer><Button variant="ghost" onClick={() => { setDraft(rule); setOpen(false); }}>Cancel</Button><Button onClick={() => { setRule(draft.trim() || rule); setOpen(false); }}>Save rule</Button></Popover.Footer></Popover.Popup></Popover.Positioner></Popover.Portal></Popover.Root></div>
+  return <div className="diagram-demo diagram-conditional"><div className="diagram-conditional-actions"><Popover.Root open={open} onOpenChange={setOpen}><Popover.Trigger render={<Button variant="outline" size="sm" />}>Configure rule</Popover.Trigger><Popover.Portal><Popover.Positioner><Popover.Popup><Popover.Arrow /><Popover.Header><Popover.Title>Configure branch</Popover.Title><Popover.Close aria-label="Close rule editor" /></Popover.Header><Popover.Core><Field.Root><Field.Label>Request type</Field.Label><Input value={draft} onValueChange={setDraft} /></Field.Root></Popover.Core><Popover.Footer><Button variant="ghost" onClick={() => { setDraft(rule); setOpen(false); }}>Cancel</Button><Button onClick={() => { setRule(draft.trim() || rule); setOpen(false); }}>Save rule</Button></Popover.Footer></Popover.Popup></Popover.Positioner></Popover.Portal></Popover.Root></div>
     <Diagram value={value} hierarchyRole="condition" collapsible={false} aria-label="Request type branches" nodeWidth={184} renderNode={node => <><NodeCard.Header><NodeCard.Title>{node.label}</NodeCard.Title></NodeCard.Header><NodeCard.Content>{node.data?.description}</NodeCard.Content></>} />
   </div>;
 }

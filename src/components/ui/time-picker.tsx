@@ -209,7 +209,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>(func
   ] : [];
   return <div {...props} ref={ref} className={["ui-time-picker", className].filter(Boolean).join(" ")}
     style={{ "--time-picker-columns": columns, ...style } as React.CSSProperties} data-invalid={!valid || undefined} data-disabled={disabled || undefined} data-preview={selected === null || undefined}>
-    {!current ? <p className="ui-time-picker-unavailable" role="alert">Time options are not available.</p> : <div className="ui-time-picker-columns">
+    {!current ? <p className="ui-error ui-error--caption" role="alert">Time options are not available.</p> : <div className="ui-time-picker-columns">
       {wheels.map(wheel => <TimeWheel key={wheel.label} {...wheel} disabled={disabled} readOnly={readOnly} onChoose={choose} />)}
     </div>}
   </div>;

@@ -64,8 +64,8 @@
   "activation": "Submit the draft to add a real message, then start and stop the local response to expose its message, content, footer, and control states."
  },
  "apps/web/src/demos/library/diagram.tsx": {
-  "fingerprint": "1b0fe0529b316a822681cbddae06efa8a948fede2ae733046acf2fa67eea22f1",
-  "activation": "Interactive organizations render their PersonCard through the diagram's node renderer after mount. Start empty and add a person to reach the Avatar."
+  "fingerprint": "1e6a4565db08abc593e24a54d8ad56f949708efcbc9d45f590b05ce83801473b",
+  "activation": "The viewport renders PersonCard and its Avatar after mounting. In Start empty, create the first person to render the Avatar."
  },
  "apps/web/src/demos/library/dialog-variants.tsx": {
   "fingerprint": "cfa6a5e36f86ba6eabaf313d944d1909b1b1996ef2be4cb9383bec37aa06b6c3",
@@ -112,7 +112,7 @@
   "activation": "Current history/participant branches call otherSpeaker and ConversationMessageFrame/ActionConversationMessageFrame. These compose actual avatars, headers, body/parts/footer, timestamps and action/menu owners for caller rows. Source review only; not native gesture or physical-device acceptance."
  },
  "apps/web/src/demos/library/message.tsx": {
-  "fingerprint": "1817d280219ae7951c6fa0d29a6cd2c1240dc9fc2c719f733f20080f11e101e7",
+  "fingerprint": "0fc90f4fde00ae2622256eb0f1b4cf74c7c913b2adc2499a6ae9006f0d770cba",
   "activation": "Enter Edit in ReactionExample to mount MessageEdit. Open the recorded transcript after loading to mount RecordedTranscript and its Transcript owner. Both state paths remain caller-owned."
  },
  "apps/web/src/demos/library/meter.tsx": {
@@ -236,11 +236,11 @@
   "activation": "Open an item to reach the close button, open Add reference to reach Field and Textarea, remove the last thread to reach the empty state, and fail a cover image to reach its Image glyph."
  },
  "apps/web/src/demos/ui/layer-card-examples.tsx": {
-  "fingerprint": "97bd3efc69a83ff544427e69eb409467ca7b4e25bc9c535359dffdc764d4b004",
+  "fingerprint": "f47081b5c11757d652e91558849d192dab87cbb465bdf910771d13e6e72f4249",
   "activation": "Regenerate a voiceover to render Loader. In the placement tabs, choose a side layout to see its badge and external link decoration."
  },
  "apps/web/src/demos/ui/layer-card.tsx": {
-  "fingerprint": "1ae207834f3e5007833dc2b45bb0e0fc89fdff3aa0177b34badc399b50d48448",
+  "fingerprint": "d3399170b4206adf8dcf70df1beee52621c4283e339481655617c248f75e4e97",
   "activation": "Regenerate the audio from the voiceover card. Its caller-owned timer sets the pending UI with Loader until ready or cancelled."
  },
  "apps/web/src/demos/ui/live-voice.tsx": {
@@ -296,7 +296,7 @@
   "activation": "Retry the error row. The timed demo mounts the Skeleton table and then the recovered TableVariantDemo, whose toolbar contains its search and add popover."
  },
  "apps/web/src/demos/ui/voice-message.tsx": {
-  "fingerprint": "e1fa013f6bc8f1232b6800501c4e1e80edd1340f9af30ca0f65cfdaf80114aac",
+  "fingerprint": "707d4195279d47149b4b4c9d21bbc9bb06d3e41c678b1085114ce2eaa8273335",
   "activation": "Open the recorded transcript and let loading succeed, or retry failed transcription. The ready branch mounts RecordedTranscript and its actual Transcript; pending/error branches deliberately omit it."
  },
  "apps/web/src/demos/ui/transcript.tsx": {

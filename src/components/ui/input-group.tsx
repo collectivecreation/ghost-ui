@@ -58,7 +58,7 @@ const Addon = forwardRef<HTMLSpanElement, AddonProps>(function InputGroupAddon({
 
 /** Search header for a popup or inline result panel. Geometry comes from the theme. */
 const Search = forwardRef<HTMLDivElement, Omit<RootProps, "layout" | "controlSize">>(function InputGroupSearch({ className, ...props }, ref) {
-  return <Root {...props} ref={ref} layout="single" controlSize="base" className={["ui-text-input-group-search", className].filter(Boolean).join(" ")} />;
+  return <Root {...props} ref={ref} layout="single" controlSize="base" className={["ui-text-input-group-search", "ui-search-header", className].filter(Boolean).join(" ")} />;
 });
 
 const Control = forwardRef<HTMLElement, ControlProps>(function InputGroupControl({ className, controlSize, variant, ...props }, ref) {

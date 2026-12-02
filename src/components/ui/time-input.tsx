@@ -252,7 +252,7 @@ export const TimeInput = React.forwardRef<HTMLDivElement, TimeInputProps>(functi
   return <Popover.Root mobilePresentation="drawer" open={open} onOpenChange={changeOpen}>
     <div {...rootProps} ref={ref} className={["ui-time-input", className].filter(Boolean).join(" ")} data-open={open ? "true" : undefined} data-invalid={!valid || undefined}>
       {field}
-      {error ? <p id={errorId} className="ui-time-input-error" role="alert">{error}</p> : null}
+      {error ? <p id={errorId} className="ui-error ui-error--caption" role="alert">{error}</p> : null}
       {popup}
       {name ? <input type="hidden" name={name} form={form} value={formReady ? committed! : ""} disabled={!formReady} readOnly /> : null}
     </div>

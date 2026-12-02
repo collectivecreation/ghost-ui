@@ -18,6 +18,3 @@
 .ui-graph-node__actions{display:flex;align-items:center;gap:4px}
 @media(prefers-reduced-motion:reduce){.ui-graph-node.ui-card{transition:none}.ui-graph-node[data-status=running]{animation:none}}
 @media print{.ui-graph-node[data-status=running]{animation:none}}
-
-.ui-graph-node .ui-button svg.lucide{width:var(--icon-size-sm);height:var(--icon-size-sm);stroke-width:var(--icon-stroke)}
-.ui-graph-node__actions svg.lucide{width:var(--icon-size-sm);height:var(--icon-size-sm);stroke-width:var(--icon-stroke)}
