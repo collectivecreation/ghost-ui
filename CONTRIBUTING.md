@@ -1,6 +1,12 @@
 # Contributing to Ghost UI
 
-File bugs with a minimal reproduction, expected and actual results, and browser and package versions. For features, describe the user task and alternatives tried. Use the private route in [SECURITY.md](SECURITY.md) for vulnerabilities.
+## Where to start
+
+- [Report a bug or propose a feature](https://github.com/collectivecreation/ghost-ui/issues/new/choose). For bugs, include a minimal reproduction, expected and actual behavior, and browser and package versions. For features, describe the user task and the alternatives you tried.
+- [Ask a usage question](https://github.com/collectivecreation/ghost-ui/discussions).
+- [Report a vulnerability privately](SECURITY.md) or [report a conduct concern](CODE_OF_CONDUCT.md#report-a-concern).
+
+## Submit a change
 
 1. If you have write access, create a branch from `main` in the organization repository. Otherwise, fork the repository on GitHub and create a branch in your fork. Run `./setup.sh` and `npm run dev`.
 2. Change the canonical component in `src/components/ui/`. Put application state in the example. Update its docs and working demo in `apps/web/`.
