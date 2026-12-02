@@ -1,0 +1,124 @@
+name: Check Ghost UI release
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Full commit SHA to verify
+        type: string
+        required: true
+      check_npm:
+        description: Also pack and test the npm release archive
+        type: boolean
+        default: false
+      check_live_registry:
+        description: Also install Message from ghost-ui.com
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+  issues: read
+
+jobs:
+  release-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Validate candidate
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
+        run: |
+          if [[ ! $CANDIDATE =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Supply a full 40-character lowercase commit SHA."
+            exit 1
+          fi
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.candidate }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Record publication inventory
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          if [[ -z $(git for-each-ref --contains HEAD --format='%(refname)' refs/remotes/origin refs/tags) ]]; then
+            echo "::error::The candidate must be reachable from an organization branch or tag."
+            exit 1
+          fi
+          EVIDENCE="$RUNNER_TEMP/release-evidence"
+          mkdir -p "$EVIDENCE"
+          printf 'EVIDENCE=%s\n' "$EVIDENCE" >>"$GITHUB_ENV"
+          printf 'Candidate %s\n\n' "$CANDIDATE" >"$EVIDENCE/results.md"
+          git for-each-ref --format='%(objectname) %(refname)' refs/remotes/origin refs/tags >"$EVIDENCE/refs.txt"
+          git ls-tree -r --full-tree HEAD >"$EVIDENCE/candidate-files.txt"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq '.[] | [.number, .state, .html_url] | @tsv' >"$EVIDENCE/issues-and-prs.tsv"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '.workflow_runs[] | [.head_sha, .html_url] | @tsv' >"$EVIDENCE/action-runs.tsv"
+
+      - name: Scan candidate and fetched history for credentials
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            --output gitleaks.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz' | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --log-opts='--all' --redact=100 --no-banner "$GITHUB_WORKSPACE"
+          printf -- '- Credential scan passed for the candidate and fetched refs.\n' >>"$EVIDENCE/results.md"
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Verify the candidate from a clean checkout
+        run: |
+          ./setup.sh
+          npm run verify
+          printf -- '- Clean setup and full repository verification passed.\n' >>"$EVIDENCE/results.md"
+
+      - name: Record distributed artifact notices
+        run: |
+          cmp apps/web/public/brand/downloads/LICENSE.txt apps/web/dist/client/brand/downloads/LICENSE.txt
+          cmp apps/web/public/brand/downloads/FONT-LICENSE.txt apps/web/dist/client/brand/downloads/FONT-LICENSE.txt
+          cmp apps/web/public/licenses/lobe-icons.txt apps/web/dist/client/licenses/lobe-icons.txt
+          cmp apps/web/public/audio/README.txt apps/web/dist/client/audio/README.txt
+          cd apps/web/dist/client
+          find r example-source -type f -print0 | sort -z | xargs -0 -r sha256sum >"$EVIDENCE/web-sha256.txt"
+          find . -type f \( -iname '*license*' -o -iname '*notice*' -o -path './audio/README.txt' \) | sort >"$EVIDENCE/web-notice-files.txt"
+          find example-source -type f -name '*.zip' -print0 | sort -z | while IFS= read -r -d '' archive; do
+            printf '%s\n' "$archive"
+            unzip -Z1 "$archive" | awk 'tolower($0) ~ /(^|\/)(licen[cs]e|notice|third.party|audio\/readme)/ {print "  " $0; found=1} END {if (!found) print "  No standalone notice file"}'
+          done >"$EVIDENCE/example-notice-files.txt"
+          for item in r/*.json; do
+            jq -r --arg item "$item" '[$item, (.license // "No license field")] | @tsv' "$item"
+          done >"$EVIDENCE/registry-license-fields.tsv"
+          printf -- '- Built brand, Lobe Icons, and demo audio credits match source. Artifact checksums and notice inventories recorded for review.\n' >>"$EVIDENCE/results.md"
+
+      - name: Install and render in fresh React apps
+        env:
+          CHECK_NPM: ${{ inputs.check_npm }}
+          CHECK_LIVE_REGISTRY: ${{ inputs.check_live_registry }}
+        run: bash scripts/check-release-consumers.sh "$EVIDENCE" "$CHECK_NPM" "$CHECK_LIVE_REGISTRY"
+
+      - name: Summarize release gate
+        if: always()
+        env:
+          CHECK_STATUS: ${{ job.status }}
+        run: |
+          printf '## Automated release checks · %s\n\n' "$CHECK_STATUS" >>"$GITHUB_STEP_SUMMARY"
+          if [[ -n ${EVIDENCE:-} && -f $EVIDENCE/results.md ]]; then cat "$EVIDENCE/results.md" >>"$GITHUB_STEP_SUMMARY"; fi
+          printf '\nOwner review remains required for rights, public scope, and coverage for security, triage, and recovery.\n' >>"$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: release-evidence
+          path: ${{ runner.temp }}/release-evidence
+          if-no-files-found: ignore
