@@ -58,6 +58,17 @@ test('date and time inputs select the existing modal drawer only on narrow scree
   }
 });
 
+test('a closed Date Input mounts its mobile calendar only after activation', async () => {
+  narrow = true;
+  const view = await mount(h(DateInput, { defaultValue: '2026-10-21' }));
+  try {
+    assert.equal(document.querySelector('.ui-date-input-popup'), null);
+    await click(view.host.querySelector('[aria-label="Open calendar"]'));
+    await click(document.querySelector('.ui-date-input-popup [data-date="2026-10-22"]'));
+    assert.equal(view.host.querySelector('.ui-date-input')?.hasAttribute('data-open'), false);
+  } finally { await view.close(); }
+});
+
 test('mobile range selection keeps one draft owner: Cancel discards and Apply commits once', async () => {
   narrow = true; const changes: unknown[] = [];
   const view = await mount(h(DateInput, { mode: 'range', numberOfMonths: 1, defaultValue: { start: '2026-10-15', end: '2026-10-21' }, onValueChange: (value: unknown) => changes.push(value) }));
