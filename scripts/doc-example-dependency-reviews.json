@@ -60,7 +60,7 @@
   "activation": "Open the grouped command list. Items with a defined shortcut render their Kbd hint through the collection callback."
  },
  "apps/web/src/demos/library/composer.tsx": {
-  "fingerprint": "34058183e8c782a7f080b2febe147494e90f5b811466aa9a16e44eca1e393a8d",
+  "fingerprint": "b8e14b65e062a78de061a1b97771deff36db723802368c2cdba709899cd6a284",
   "activation": "Submit the draft to add a real message, then start and stop the local response to expose its message, content, footer, and control states."
  },
  "apps/web/src/demos/library/diagram.tsx": {
@@ -100,7 +100,7 @@
   "activation": "Add task opens CreateTask with its InputGroup, submit arrow and cancel. Task and column action menus still expose move commands. Clearing search or returning to manual order can reveal cards, handles and drop slots. Failed saves use TaskNotice with Banner and retry. Loading and recovery can bring back Skeleton, task details and the board. No-result search now uses a status line and Clear search. The standalone stage navigation menu was removed."
  },
  "apps/web/src/demos/library/markdown.tsx": {
-  "fingerprint": "608de4da729592e2cf8fbcb7758af8e98a2211d42f9d04f61a6f6cf9117aac47",
+  "fingerprint": "17c7820b847f26dcbc9d434d5a27352efc9bb9bd301e892e52146bd70950db67",
   "activation": "Start partial input playback. Appended chunks render Markdown inside the actual Message, which has a corresponding footer when stopped."
  },
  "apps/web/src/demos/library/message-actions.tsx": {
