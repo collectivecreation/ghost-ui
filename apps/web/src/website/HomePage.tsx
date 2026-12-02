@@ -14,7 +14,6 @@ import {
 } from "../inventory";
 import { demos } from "../demos/registry";
 import "./home.css";
-import { useWebsite } from "./WebsiteShell";
 import { usePreviewVisible } from "./use-preview-visible";
 
 import { PreviewSkeleton, PreviewComponentContext } from "./LoadingState";
@@ -24,7 +23,10 @@ const categories = [
   ...COMPONENT_SECTIONS.map(({ id, heading }) => ({ id, label: heading })),
 ];
 const entries = COMPONENT_SECTIONS.flatMap((section) => section.entries);
-export const homepageDescription = `Build with ${entries.length} React components and 1,405 working examples for interfaces that give people space to think.`;
+const componentCount = `Build with ${entries.length} UI components`;
+const exampleCount = "and 1,405 working examples";
+const homepagePurpose = "for interfaces that give people space to think.";
+export const homepageDescription = `${componentCount} ${exampleCount} ${homepagePurpose}`;
 const featured = new Set([
   "calendar", "chart", "diagram", "data-grid", "emoji-icon-picker", "kanban", "slider", "switch",
   "signature", "postcard", "ranking-field", "choice-matrix", "fill-in-the-blank", "voice-indicator",
@@ -36,8 +38,6 @@ function categoryFor(slug: string) {
   return COMPONENT_SECTIONS.find(section => section.entries.some(entry => entry.slug === slug))?.id;
 }
 export function ComponentTile({ entry, forceState }: { entry: ComponentEntry; forceState?: "skeleton" | "displayed" }) {
-  const { mobile } = useWebsite();
-  const staticDateTile = mobile && (entry.slug === "date-input" || entry.slug === "date-picker");
   const stage = useRef<HTMLDivElement>(null);
   const observed = usePreviewVisible(stage);
   const visible = forceState ? forceState === "displayed" : observed;
@@ -71,7 +71,7 @@ export function ComponentTile({ entry, forceState }: { entry: ComponentEntry; fo
         </div>
       </LayerCard.Secondary>
       <LayerCard.Primary density="compact" className="website-tile-stage not-typeset" ref={stage}>
-        <PreviewComponentContext.Provider value={entry.slug}><div className="website-tile-demo" inert={staticDateTile || undefined}>
+        <PreviewComponentContext.Provider value={entry.slug}><div className="website-tile-demo">
           {visible ? (Specimen ? <Specimen /> : <Mascot size={56} variant="filled" />) : <PreviewSkeleton />}
         </div></PreviewComponentContext.Provider>
       </LayerCard.Primary>
@@ -87,7 +87,10 @@ export function WebsiteHome() {
     <div className="website-home">
       <header className="website-home-intro">
         <h1>Calm, considered components</h1>
-        <p>{homepageDescription}</p>
+        <p>
+          {componentCount}<br className="website-home-description-break" />{" "}{exampleCount}
+          <br />{" "}{homepagePurpose}
+        </p>
       </header>
       <Tabs.Root
         value={category}
