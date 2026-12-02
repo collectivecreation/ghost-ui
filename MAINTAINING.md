@@ -14,7 +14,7 @@ Use [GitHub issues](https://github.com/collectivecreation/ghost-ui/issues) for b
 
 Apply the [main ruleset](.github/rulesets/main.json) in **Settings → Rules → Rulesets → New ruleset → Import a ruleset**. It applies to `main`, requires a pull request and the GitHub Actions `verify` check, resolves open review threads before merge, and blocks branch deletion and force pushes. It allows squash merges and has no bypass actors. Required approvals stay at zero while there is one maintainer. The maintainer still reviews the diff before merge.
 
-GitHub Free supports this ruleset when the repository is public. Use GitHub Team if you need it enforced during private staging. Until it is active, use the pull request workflow for every change. Read the [GitHub ruleset guide](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository) for plan requirements.
+The [Protect main ruleset](https://github.com/collectivecreation/ghost-ui/rules/28551076) is active. Use the checked-in JSON if the ruleset needs to be restored.
 
 Keep PR checks read-only. Treat code from a fork as untrusted. Run its build and tests without production secrets. Keep the Cloudflare and npm credentials for release jobs that run on reviewed code. See [GitHub Actions security guidance](https://docs.github.com/en/actions/reference/security/secure-use).
 
@@ -28,8 +28,8 @@ Keep PR checks read-only. Treat code from a fork as untrusted. Run its build and
 ## Publish an npm release
 
 1. Choose the version based on the public API change. Merge the version update and release notes by PR. Describe breaking changes and how users can migrate.
-2. Pack `@ghost-ui/core` from the release commit. Check the package contents. Install the same tarball in clean projects with npm, pnpm, and Bun. Check types, styles, and the affected behavior.
-3. After maintainer approval, publish that archive once to npm. All three package managers can use it. Tag the commit and publish GitHub release notes. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for repeat releases after initial package setup.
+2. Pack [`@collectivecreation/ghost-ui`](packages/ghost-ui/README.md) from the release commit. Check the package contents. Install the same tarball in clean projects with npm, pnpm, Bun, and Yarn. Check types, styles, and the affected behavior.
+3. After maintainer approval, publish that archive once to npm. Tag the commit with the npm version (for example, `v0.1.1`) and publish GitHub release notes. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for repeat releases after initial package setup.
 4. If a published version has a defect, describe the problem in the release notes and publish a fix under a new version.
 
-For the first public release, scan the exact Git history and downloads that will become public. Review the Actions logs and third-party asset notices. Confirm npm scope access and the private security contact. The maintainer approves GitHub visibility, the website deployment, and npm publication separately.
+Use the [release check workflow](.github/workflows/release-check.yml) to verify the release commit and consumer installs. Review third-party notices when distributed assets change. The maintainer approves website deployment and npm publication separately.
