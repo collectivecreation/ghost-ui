@@ -28,7 +28,7 @@
     "web:check": "node scripts/check-web-boundary.mts",
     "predeploy": "test \"${WORKERS_CI_BRANCH:-main}\" = main",
     "deploy": "wrangler deploy --config apps/web/dist/server/wrangler.json --keep-vars --tag \"$(git rev-parse HEAD)\" && node scripts/verify-web-deploy.mts",
-    "web:check:build": "node scripts/check-web-boundary.mts --check-build",
+    "web:check:build": "node scripts/check-web-boundary.mts --check-build && node scripts/check-web-route-assets.mts",
     "web:search-index": "node scripts/build-doc-search.mts",
     "web:release:prepare": "node scripts/prepare-web-release.mts",
     "web:verify": "npm run web:build && npm run web:typecheck && npm run web:check:build && (test ! -d apps/web/public/r -a ! -d apps/web/dist/client/r || npm run web:check:release:production)",
