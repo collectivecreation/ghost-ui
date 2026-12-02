@@ -13,20 +13,20 @@ A catalog is an indexed collection of emoji and icon records. Start with the pur
 
 | Import | Use |
 | --- | --- |
-| `@ghost-ui/core/emoji-icon-picker` | Data-free catalog, search, grouping, selection and usage operations; no React, DOM or CSS dependency. |
-| `@ghost-ui/core/emoji-icon-picker-react` | React hooks for picker state and async catalog resolution. |
-| `@ghost-ui/core/emoji-icon-picker-data` | Optional bundled Unicode dataset and catalog. |
-| `@ghost-ui/core/emoji-icon-picker-adapters` | Structural conversion from Emojibase, Emoji Mart, or Frimousse data. |
-| `@ghost-ui/core/emoji-icon-picker-provider` | React provider factory for caller-owned icon definitions/renderers. |
-| `@ghost-ui/core/emoji-icon-picker-lucide` | Static Lucide provider helper. |
-| `@ghost-ui/core/emoji-icon-picker-accent` | Explicit optional browser canvas accent sampling. |
-| `@ghost-ui/core/components/emoji-icon-picker` | Styled React `EmojiIconPicker` parts. |
+| `@collectivecreation/ghost-ui/emoji-icon-picker` | Data-free catalog, search, grouping, selection and usage operations; no React, DOM or CSS dependency. |
+| `@collectivecreation/ghost-ui/emoji-icon-picker-react` | React hooks for picker state and async catalog resolution. |
+| `@collectivecreation/ghost-ui/emoji-icon-picker-data` | Optional bundled Unicode dataset and catalog. |
+| `@collectivecreation/ghost-ui/emoji-icon-picker-adapters` | Structural conversion from Emojibase, Emoji Mart, or Frimousse data. |
+| `@collectivecreation/ghost-ui/emoji-icon-picker-provider` | React provider factory for caller-owned icon definitions/renderers. |
+| `@collectivecreation/ghost-ui/emoji-icon-picker-lucide` | Static Lucide provider helper. |
+| `@collectivecreation/ghost-ui/emoji-icon-picker-accent` | Explicit optional browser canvas accent sampling. |
+| `@collectivecreation/ghost-ui/components/emoji-icon-picker` | Styled React `EmojiIconPicker` parts. |
 
-These are current repository package exports; follow [installation](/docs/installation) for the source registry or local artifact. The core entry is data-free. Unicode data, adapters, browser accent sampling, React hooks and icon providers use separate entries.
+These are npm package exports; follow [installation](/docs/installation) for the source registry or npm package. The core entry is data-free. Unicode data, adapters, browser accent sampling, React hooks and icon providers use separate entries.
 
 ## Try the core [#basic-usage]
 
-<CodeBlock language="ts" filename="emoji-selection.ts" code={'import { createEmojiIconCatalog, resolveEmojiIcon } from "@ghost-ui/core/emoji-icon-picker";\n\nconst catalog = createEmojiIconCatalog([{\n  id: "brand:spark", label: "Brand spark",\n  content: { type: "image", src: "/emoji/spark.gif", alt: "A gold spark" },\n  category: "custom", keywords: ["celebrate"],\n}]);\nconst selection = { id: "brand:spark" };\nconst item = resolveEmojiIcon(catalog, selection);\nconsole.log(item?.content);'} />
+<CodeBlock language="ts" filename="emoji-selection.ts" code={'import { createEmojiIconCatalog, resolveEmojiIcon } from "@collectivecreation/ghost-ui/emoji-icon-picker";\n\nconst catalog = createEmojiIconCatalog([{\n  id: "brand:spark", label: "Brand spark",\n  content: { type: "image", src: "/emoji/spark.gif", alt: "A gold spark" },\n  category: "custom", keywords: ["celebrate"],\n}]);\nconst selection = { id: "brand:spark" };\nconst item = resolveEmojiIcon(catalog, selection);\nconsole.log(item?.content);'} />
 
 The selection stores a stable item ID and optionally the exact variant ID. The resolved record supplies the current content to render. Read [data contracts](/docs/emoji-icon-picker-data), [state and operations](/docs/emoji-icon-picker-state), and the [API reference](/docs/emoji-icon-picker-api) for the complete contract.
 
@@ -36,7 +36,7 @@ Use `EmojiIconPicker` for emoji, icons and custom data. Store its stable item an
 
 After [package installation](/docs/installation#package), the supplied component needs the shared component styles. This minimal picker uses caller-owned data and no bundled Unicode dataset or icon provider.
 
-<CodeBlock language="tsx" filename="reaction-picker.tsx" code={"import { useState } from \"react\";\nimport { EmojiIconPicker } from \"@ghost-ui/core/components/emoji-icon-picker\";\nimport type { EmojiIconSelection } from \"@ghost-ui/core/emoji-icon-picker\";\nconst items = [{ id: \"wave\", label: \"Wave\", content: { type: \"emoji\" as const, text: \"👋\" } }];\nexport function ReactionPicker() {\n  const [value, setValue] = useState<EmojiIconSelection | null>(null);\n  return <EmojiIconPicker items={items} value={value} onValueChange={setValue}\n    triggerProps={{ \"aria-label\": \"Choose a reaction\" }} />;\n}\n"} />
+<CodeBlock language="tsx" filename="reaction-picker.tsx" code={"import { useState } from \"react\";\nimport { EmojiIconPicker } from \"@collectivecreation/ghost-ui/components/emoji-icon-picker\";\nimport type { EmojiIconSelection } from \"@collectivecreation/ghost-ui/emoji-icon-picker\";\nconst items = [{ id: \"wave\", label: \"Wave\", content: { type: \"emoji\" as const, text: \"👋\" } }];\nexport function ReactionPicker() {\n  const [value, setValue] = useState<EmojiIconSelection | null>(null);\n  return <EmojiIconPicker items={items} value={value} onValueChange={setValue}\n    triggerProps={{ \"aria-label\": \"Choose a reaction\" }} />;\n}\n"} />
 
 Use standalone state hooks for a different interface, and the styled context hook only inside this Root. See [state/loading](/docs/emoji-icon-picker-state), [localized data/providers](/docs/emoji-icon-picker-data) and [API lookup](/docs/emoji-icon-picker-api).
 

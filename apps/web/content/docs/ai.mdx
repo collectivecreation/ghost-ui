@@ -15,23 +15,23 @@ Ghost provides SDK-independent data contracts and reusable React views. The cont
 
 | Entry | Use |
 | --- | --- |
-| `@ghost-ui/core/chat-runtime` | Neutral runtime contracts, guarded commands and external-store bridge. |
-| `@ghost-ui/core/chat-runtime-react` | Optional native-hook, context and store bindings. |
-| `@ghost-ui/core/chat-model` | Type-only `ChatMessage`, `ChatPart`, controllers and related records; no runtime imports. |
-| `@ghost-ui/core/components/message-parts` | Render ordered parts, with custom renderer escape routes. |
-| `@ghost-ui/core/components/message` | Compose a message surface around caller-owned content. |
-| `@ghost-ui/core/conversation` | Broad convenience entry for conversation components, views and types. |
-| `@ghost-ui/core/chat-adapter-tanstack` | Normalize TanStack snapshots and bind caller commands. |
-| `@ghost-ui/core/chat-adapter-ai-sdk` | Normalize Vercel AI SDK snapshots and bind caller commands. |
-| `@ghost-ui/core/chat-normalizers` | Pure native format projections; no React or SDK imports. |
-| `@ghost-ui/core/chat-adapter-langchain` / `chat-adapter-eve` | Optional native React hook bindings. |
-| `@ghost-ui/core/chat-adapter-ag-ui` | Subscribe to an existing AG-UI client without another message store. |
+| `@collectivecreation/ghost-ui/chat-runtime` | Neutral runtime contracts, guarded commands and external-store bridge. |
+| `@collectivecreation/ghost-ui/chat-runtime-react` | Optional native-hook, context and store bindings. |
+| `@collectivecreation/ghost-ui/chat-model` | Type-only `ChatMessage`, `ChatPart`, controllers and related records; no runtime imports. |
+| `@collectivecreation/ghost-ui/components/message-parts` | Render ordered parts, with custom renderer escape routes. |
+| `@collectivecreation/ghost-ui/components/message` | Compose a message surface around caller-owned content. |
+| `@collectivecreation/ghost-ui/conversation` | Broad convenience entry for conversation components, views and types. |
+| `@collectivecreation/ghost-ui/chat-adapter-tanstack` | Normalize TanStack snapshots and bind caller commands. |
+| `@collectivecreation/ghost-ui/chat-adapter-ai-sdk` | Normalize Vercel AI SDK snapshots and bind caller commands. |
+| `@collectivecreation/ghost-ui/chat-normalizers` | Pure native format projections; no React or SDK imports. |
+| `@collectivecreation/ghost-ui/chat-adapter-langchain` / `chat-adapter-eve` | Optional native React hook bindings. |
+| `@collectivecreation/ghost-ui/chat-adapter-ag-ui` | Subscribe to an existing AG-UI client without another message store. |
 
 ## First plain-data view [#installation]
 
-Follow [installation](/docs/installation#package) for the local artifact. Import `@ghost-ui/core/styles.css` and `@ghost-ui/core/conversation.css` once. `MessageParts` statically composes Markdown, so also install `react-markdown@10.1.0`, `remark-gfm@4.0.1` and `react-syntax-highlighter@16.1.1`, even when the initial message contains plain text. React, React DOM and Base UI are package peers. Direct component subpaths avoid unrelated owners while retaining each owner's transitive dependencies. For a narrower text-only composition, use `Message` and your own text renderer.
+Follow [installation](/docs/installation#package) for package installation. Import `@collectivecreation/ghost-ui/styles.css` and `@collectivecreation/ghost-ui/conversation.css` once. `MessageParts` statically composes Markdown, so also install `react-markdown@10.1.0`, `remark-gfm@4.0.1` and `react-syntax-highlighter@16.1.1`, even when the initial message contains plain text. React, React DOM and Base UI are package peers. Direct component subpaths avoid unrelated owners while retaining each owner's transitive dependencies. For a narrower text-only composition, use `Message` and your own text renderer.
 
-<CodeBlock language="tsx" filename="plain-answer.tsx" code={"import type { ChatMessage } from \"@ghost-ui/core/chat-model\";\nimport { Message, MessageBody } from \"@ghost-ui/core/components/message\";\nimport { MessageParts } from \"@ghost-ui/core/components/message-parts\";\nconst messages: ChatMessage[] = [{ id: \"answer-1\", actor: \"assistant\", parts: [\n  { type: \"text\", id: \"text-1\", text: \"The project brief is ready.\" },\n] }];\nexport function Answer() {\n  return <div>{messages.map(message =>\n    <Message key={message.id} actor={message.actor} aria-label={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}</div>;\n}\n"} />
+<CodeBlock language="tsx" filename="plain-answer.tsx" code={"import type { ChatMessage } from \"@collectivecreation/ghost-ui/chat-model\";\nimport { Message, MessageBody } from \"@collectivecreation/ghost-ui/components/message\";\nimport { MessageParts } from \"@collectivecreation/ghost-ui/components/message-parts\";\nconst messages: ChatMessage[] = [{ id: \"answer-1\", actor: \"assistant\", parts: [\n  { type: \"text\", id: \"text-1\", text: \"The project brief is ready.\" },\n] }];\nexport function Answer() {\n  return <div>{messages.map(message =>\n    <Message key={message.id} actor={message.actor} aria-label={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}</div>;\n}\n"} />
 
 Use data from your existing store or API and pass the next snapshot to the view. No SDK runtime provider or transcript store is required. `Message` supplies actor context to its nested views so they use the correct user or assistant composition. Keep messages in their supplied order and use stable IDs when a streamed snapshot replaces an earlier one.
 
