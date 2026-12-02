@@ -2,7 +2,7 @@
   "name": "@collectivecreation/ghost-ui",
   "version": "0.1.1",
   "private": false,
-  "description": "React components for AI interfaces and product UI, built on Base UI.",
+  "description": "100+ React components for calm, welcoming interfaces, including file uploads, signature fields, and editable grids.",
   "keywords": ["react", "components", "base-ui", "ai", "chat", "design-system"],
   "publishConfig": {
     "access": "public",
@@ -14,7 +14,7 @@
     "url": "git+https://github.com/collectivecreation/ghost-ui.git",
     "directory": "packages/ghost-ui"
   },
-  "homepage": "https://ghost-ui.com#readme",
+  "homepage": "https://ghost-ui.com",
   "bugs": {
     "url": "https://github.com/collectivecreation/ghost-ui/issues"
   },

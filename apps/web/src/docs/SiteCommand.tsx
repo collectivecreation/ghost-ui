@@ -15,11 +15,12 @@ import pageSummaries from "./page-summaries.generated.json";
 
 import { catalogOverviews, canonicalCatalogHref, componentPath, guidePath } from "../lib/catalog-paths";
 import { discoveryRank } from "./discovery-rank";
+import { SITE_DESCRIPTION } from "../site";
 
 interface Result { id: string; label: string; url: string; group: string; description?: string; aliases?: readonly string[]; }
 const descriptions: Record<string, string> = pageSummaries;
 const catalog: Result[] = [
-  { id: "home", label: "Homepage", url: "/", group: "Quick access", description: "Explore Ghost UI components." },
+  { id: "home", label: "Homepage", url: "/", group: "Quick access", description: SITE_DESCRIPTION },
   ...catalogOverviews.map(page => ({ id: page.path, label: page.label, url: page.path, group: "Quick access" })),
   ...brandPages.map(page => ({ id: `brand-${page.path}`, label: page.label, url: page.path, group: "Brand" })),
   ...DOCS.map(item => ({ id: `doc-${item.slug}`, label: item.label, url: guidePath(item.slug), group: "Documentation", description: descriptions[`/docs/${item.slug}`] })),

@@ -2,7 +2,7 @@
   "name": "ghost-ui",
   "private": true,
   "version": "0.1.0",
-  "description": "Minimal, source-distributed React components built on Base UI.",
+  "description": "100+ React components for calm, welcoming interfaces, including file uploads, signature fields, and editable grids.",
   "license": "MIT",
   "repository": {
     "type": "git",

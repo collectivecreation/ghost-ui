@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Usage questions
+    url: https://github.com/collectivecreation/ghost-ui/discussions
+    about: Ask about installation, integration, and component usage.
+  - name: Security vulnerabilities
+    url: https://github.com/collectivecreation/ghost-ui/security/advisories/new
+    about: Report a vulnerability privately to the maintainers.
+  - name: Code of conduct concerns
+    url: https://github.com/collectivecreation/ghost-ui/blob/main/CODE_OF_CONDUCT.md#report-a-concern
+    about: Find the private contact for reporting unacceptable behavior.

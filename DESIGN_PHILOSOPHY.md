@@ -1,6 +1,6 @@
 # Design philosophy
 
-Ghost UI helps product teams build usable interfaces that fit their own design system. The shared style starts with quiet typography, restrained color and clear feedback. Semantic tokens make local overrides possible.
+Ghost UI helps teams build calm, welcoming interfaces that give people room to think and make important actions easy to spot. The shared style starts with quiet typography, restrained color and clear feedback. Semantic tokens make local overrides possible.
 
 Use native or Base UI behavior when it meets the job. Compose shared owners when a pattern grows. Keep the public interface small and show meaningful states in a working example, including focus, errors and empty data when applicable.
 

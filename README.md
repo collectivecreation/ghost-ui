@@ -1,8 +1,54 @@
 # Ghost UI
 
-Ghost UI is a React library for building conversations, agent interactions, and the product UI around them. AI elements and general UI components share the same theme tokens. Install the components you need as editable source with shadcn. [ghost-ui.com](https://ghost-ui.com/)
+Ghost UI offers 100+ React components for calm, welcoming interfaces. The design gives people room to think and helps them spot important actions. File uploads, signature fields, and editable grids are ready to reuse. Install from npm or add editable source with shadcn.
+
+[Documentation](https://ghost-ui.com/) · [AI elements](https://ghost-ui.com/ai-elements/overview) · [UI components](https://ghost-ui.com/components/overview) · [Releases](https://github.com/collectivecreation/ghost-ui/releases) · [Contributing](CONTRIBUTING.md)
 
 ![Ghost UI components: calendar, chart, chat, data grid, diagram and kanban](assets/readme/ghost-ui-hero.png)
+
+## Quick start
+
+### Install the npm package
+
+In a project with React and React DOM 19.2 or later in the 19.x series, run:
+
+```sh
+npm install @collectivecreation/ghost-ui
+```
+
+Save this as `MessageExample.tsx` and render `<MessageExample />` to display an assistant message.
+
+```tsx
+import { Message, MessageBody } from "@collectivecreation/ghost-ui/components/message";
+import "@collectivecreation/ghost-ui/styles.css";
+import "@collectivecreation/ghost-ui/components.css";
+
+export function MessageExample() {
+  return (
+    <Message actor="assistant">
+      <MessageBody>Your draft is ready.</MessageBody>
+    </Message>
+  );
+}
+```
+
+[Package reference](packages/ghost-ui/README.md) · [Message examples and API](https://ghost-ui.com/ai-elements/message)
+
+### Add editable source with shadcn
+
+In a React and TypeScript project with shadcn configured, run:
+
+```sh
+npx shadcn@latest add https://ghost-ui.com/r/message.json
+```
+
+The registry adds the component, its styles, and declared dependencies. In the example above, replace the three package imports with the source import below. Use the UI alias from your `components.json` if it differs.
+
+```tsx
+import { Message, MessageBody } from "@/components/ui/message";
+```
+
+[Installation guide](https://ghost-ui.com/docs/installation)
 
 ## Explore the library
 
@@ -14,32 +60,6 @@ Ghost UI is a React library for building conversations, agent interactions, and 
 ### Library guides
 
 See which components, data models, and helpers work together for a domain, from AI interfaces to forms, tables, and scheduling. [Library guides](https://ghost-ui.com/libraries/overview)
-
-## Use Ghost UI in your project
-
-### Install your first component
-
-From a React 19 and TypeScript project with shadcn configured, add Message.
-
-```sh
-npx shadcn@latest add https://ghost-ui.com/r/message.json
-```
-
-The registry adds the component, styles, and declared dependencies. Save this as `MessageExample.tsx` and render `<MessageExample />` on a page. Use the UI alias from your `components.json` if it differs from the default below.
-
-```tsx
-import { Message, MessageBody } from "@/components/ui/message";
-
-export function MessageExample() {
-  return (
-    <Message actor="assistant">
-      <MessageBody>Staging passed the retry check.</MessageBody>
-    </Message>
-  );
-}
-```
-
-You should see “Staging passed the retry check.” in an assistant message. [Message examples and API](https://ghost-ui.com/ai-elements/message) · [Installation and setup](https://ghost-ui.com/docs/installation)
 
 ### Connect and customize
 
@@ -87,16 +107,6 @@ Open [localhost:3110](http://localhost:3110). If that port is busy, use the URL 
 Start with [an open issue](https://github.com/collectivecreation/ghost-ui/issues) or report a reproducible bug. Focused component fixes, accessibility improvements, tests, and corrections to demos and docs are welcome. Propose new components or changes to public APIs in an issue before implementing them. See the [contribution guide](CONTRIBUTING.md) and [project governance](GOVERNANCE.md).
 
 [Architecture](CODE_DOCUMENTATION.md) · [Design principles](DESIGN_PHILOSOPHY.md) · [Report a vulnerability](SECURITY.md)
-
-### Install the npm package
-
-`@collectivecreation/ghost-ui` provides imports from the same component source.
-
-```sh
-npm install @collectivecreation/ghost-ui
-```
-
-See the [installation guide](https://ghost-ui.com/docs/installation#package) for pnpm, Bun, and Yarn commands and the CSS imports.
 
 ## License
 

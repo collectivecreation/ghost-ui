@@ -1,5 +1,6 @@
 import { COMPONENT_BY_SLUG, DOCS } from '../inventory.ts';
 import { brandPages } from '../brand/model.ts';
+import { SITE_DESCRIPTION } from '../site.ts';
 import { catalogOverviews, componentPath, guidePath, markdownHrefForPath } from './catalog-paths.ts';
 
 export const publicPages = [
@@ -16,7 +17,7 @@ export function discoveryText(origin: string) {
   const lines = [
     '# Ghost UI',
     '',
-    '> A React component library with editable source, shared styling, and explicit application state.',
+    `> ${SITE_DESCRIPTION}`,
     '',
     'Start with installation and the guide for your task. Component pages document the real parts, examples and API. The application owns transport, persistence, authorization and tool execution. AI SDK integrations are optional.',
     '',
