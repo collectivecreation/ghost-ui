@@ -1,15 +1,14 @@
 import { defineConfig } from "vite";
-import { devRegistry } from "./dev-registry";
-import { appFontFaces } from "./font-faces";
+import { devRegistry } from "./dev-registry.ts";
+import { appFontFaces } from "./font-faces.ts";
 import { fumadocsMdx } from "fumadocs-mdx/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
-import viteTsConfigPaths from "vite-tsconfig-paths";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 import { resolve } from "node:path";
 import { cloudflare } from "@cloudflare/vite-plugin";
-import { publicPages } from "./src/lib/public-pages";
+import { publicPages } from "./src/lib/public-pages.ts";
 
 // Isolated P1a production shell. Root is this directory so file-based
 // routing, codegen, and build output stay under apps/web. Shared Ghost
@@ -33,6 +32,7 @@ export default defineConfig({
     // renderer packages so those files use the same React instance as the
     // TanStack Start app during SSR and hydration.
     dedupe: ["react", "react-dom"],
+    tsconfigPaths: true,
     alias: {
       "@web": fileURLToPath(new URL("./src", import.meta.url)),
       "@": fileURLToPath(new URL("../../src", import.meta.url)),
@@ -82,9 +82,6 @@ export default defineConfig({
     tailwindcss(),
     fumadocsMdx(),
     cloudflare({ viteEnvironment: { name: "ssr" } }),
-    viteTsConfigPaths({
-      projects: ["./tsconfig.json"],
-    }),
     tanstackStart({
       pages: publicPages.map(({path}) => ({path})),
       prerender: { enabled: true, autoStaticPathsDiscovery: false, crawlLinks: false, concurrency: 1, retryCount: 0, failOnError: true },
