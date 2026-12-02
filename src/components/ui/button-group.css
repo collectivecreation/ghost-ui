@@ -68,7 +68,8 @@
 .ui-button-group:where([data-orientation="vertical"]):not(:has(> [data-slot="button-group"])) > :nth-child(1 of :not([hidden], [data-base-ui-focus-guard], span[aria-owns], [data-slot="button-group-separator"])):nth-last-child(1 of :not([hidden], [data-base-ui-focus-guard], span[aria-owns], [data-slot="button-group-separator"])) {
   border-radius: var(--ui-button-radius, var(--radius-control-base));
 }
-.ui-button-group[data-orientation="vertical"] > .ui-button { align-self: stretch; justify-content: flex-start; }
+.ui-button-group[data-orientation="vertical"] > .ui-button { align-self: stretch; }
+.ui-button-group[data-orientation="vertical"] > .ui-button:not([data-icon-only="true"]) { justify-content: flex-start; }
 .ui-button-group[data-orientation="vertical"] > .ui-button:only-child { border-radius: var(--ui-button-radius, var(--radius-control-base)); }
 
 /* Overlap existing inset strokes; never add a second border or shadow on hover. */

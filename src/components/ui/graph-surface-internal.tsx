@@ -347,8 +347,8 @@ export const NodeView = React.memo(function NodeView({
       {data.mode === "diagram" && data.canMutate && (["top", "right", "bottom", "left"] as const).map((side) => <div key={side} className={`ui-graph-node__action-zone ui-graph-node__action-zone--${side} nodrag nopan`} data-active={hoveredAction === side || undefined} onFocusCapture={() => setHoveredAction(side)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHoveredAction(undefined); }}>
         <IconButton className="ui-graph-node__port-trigger" icon={<span className="ui-graph-node__action-dot" aria-hidden="true" />} size="icon-xs" variant="ghost" style={{ background: "transparent" }} aria-label={`Show actions ${side} of ${node.label}`} disabled={data.pending} onClick={event => event.currentTarget.parentElement?.querySelector<HTMLButtonElement>(".ui-graph-node__action-group button:not(:disabled)")?.focus()} />
         <ButtonGroup orientation={side === "left" || side === "right" ? "vertical" : "horizontal"} className="ui-graph-node__action-group" aria-label={`Actions ${side} of ${node.label}`}>
-          <TooltipHint content={side === "top" ? "Add parent" : side === "bottom" ? "Add child" : "Add sibling"}><IconButton className="ui-graph-node__action-button" icon={<Plus />} size="icon-xs" variant="subtle" aria-label={`Add ${side === "top" ? "parent" : side === "bottom" ? "child" : "sibling"} of ${node.label}`} disabled={data.pending} onClick={(event) => data.onAction(node, side === "top" ? "parent" : side === "bottom" ? "child" : "sibling", undefined, event.currentTarget)} /></TooltipHint>
-          <TooltipHint content="Connect existing node"><IconButton className="ui-graph-node__action-button" icon={<Link2 />} size="icon-xs" variant="subtle" aria-label={`Connect a node to ${node.label}`} disabled={data.pending} onClick={(event) => data.onAction(node, "relationship", undefined, event.currentTarget)} /></TooltipHint>
+          <TooltipHint content={side === "top" ? "Add parent" : side === "bottom" ? "Add child" : "Add sibling"}><IconButton className="ui-graph-node__action-button" icon={<Plus />} size="icon" variant="outline" aria-label={`Add ${side === "top" ? "parent" : side === "bottom" ? "child" : "sibling"} of ${node.label}`} disabled={data.pending} onClick={(event) => data.onAction(node, side === "top" ? "parent" : side === "bottom" ? "child" : "sibling", undefined, event.currentTarget)} /></TooltipHint>
+          <TooltipHint content="Connect existing node"><IconButton className="ui-graph-node__action-button" icon={<Link2 />} size="icon" variant="outline" aria-label={`Connect a node to ${node.label}`} disabled={data.pending} onClick={(event) => data.onAction(node, "relationship", undefined, event.currentTarget)} /></TooltipHint>
         </ButtonGroup>
       </div>)}
     </NodeCard.Root>
@@ -2464,7 +2464,8 @@ function DocumentGraph({
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, [nodes.map((node) => node.id).join("|"), onMeasure]);
-  const gutter = editable ? 40 : 24;
+  // Leave room for the port actions, their gap from the node, and their touch targets.
+  const gutter = editable ? 44 : 24;
   const minX = Math.min(0, ...nodes.map((node) => node.position.x - gutter)),
     minY = Math.min(0, ...nodes.map((node) => node.position.y - gutter));
   const width =
