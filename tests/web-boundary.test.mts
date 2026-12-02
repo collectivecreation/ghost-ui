@@ -312,7 +312,8 @@ describe("checkAppBoundary fixtures", () => {
   it("allows public skill/credit text only at its exact output path with matching canonical bytes", async () => {
     await makeRepo();
     const fontLicense = "fonts/typeset/dm-sans-LICENSE.txt";
-    for (const name of ["skill.md", "writing-skill.md", "examples/item/README.txt", "licenses/lobe-icons.txt", "brand/downloads/LICENSE.txt", "brand/downloads/FONT-LICENSE.txt", "brand/downloads/brand-guide.md", "brand/pages/assets.md", "brand/pages/characters.md", "brand/pages/guidelines.md", fontLicense, "fonts/typeset/inter-LICENSE.txt", "fonts/typeset/plus-jakarta-sans-LICENSE.txt"]) {
+    const audioCredits = "audio/README.txt";
+    for (const name of ["skill.md", "writing-skill.md", "examples/item/README.txt", "licenses/lobe-icons.txt", "brand/downloads/LICENSE.txt", "brand/downloads/FONT-LICENSE.txt", "brand/downloads/brand-guide.md", "brand/pages/assets.md", "brand/pages/characters.md", "brand/pages/guidelines.md", audioCredits, fontLicense, "fonts/typeset/inter-LICENSE.txt", "fonts/typeset/plus-jakarta-sans-LICENSE.txt"]) {
       await write("apps/web/public/" + name, "Authored public content\n");
       await write("apps/web/dist/client/" + name, "Authored public content\n");
     }
@@ -325,12 +326,14 @@ describe("checkAppBoundary fixtures", () => {
     assert.deepEqual((await checkBuildAssetNames(join(app, "dist"), fixtureRoot())).map(v => v.file), ["apps/web/dist/client/private-notes.txt"]);
     await write("apps/web/dist/client/skill.md", "Different bytes");
     await write("apps/web/dist/client/brand/downloads/LICENSE.txt", "Different bytes");
+    await write("apps/web/dist/client/" + audioCredits, "Different bytes");
     await write("apps/web/dist/client/" + fontLicense, "Different bytes");
     await write("apps/web/dist/server/" + fontLicense, "Authored public content\n");
     await write("apps/web/dist/client/brand/downloads/private-notes.md", "Authored public content\n");
     const violations = await checkBuildAssetNames(join(app, "dist"), fixtureRoot());
     assert.ok(violations.some(v => v.file.endsWith("client/skill.md") && v.reason === "private-note"));
     assert.ok(violations.some(v => v.file.endsWith("brand/downloads/LICENSE.txt") && v.reason === "private-note"));
+    assert.ok(violations.some(v => v.file.endsWith("client/" + audioCredits) && v.reason === "private-note"));
     assert.ok(violations.some(v => v.file.endsWith("brand/downloads/private-notes.md") && v.reason === "private-note"));
     assert.ok(violations.some(v => v.file.endsWith("client/" + fontLicense) && v.reason === "private-note"));
     assert.ok(violations.some(v => v.file.endsWith("server/" + fontLicense) && v.reason === "private-note"));
