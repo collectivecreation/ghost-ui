@@ -13,9 +13,9 @@ Use the core when your task needs validated date math, interval splitting, lanes
 
 ## Install and try the core [#installation]
 
-The package exposes `@ghost-ui/core/calendar-core`. Follow the [installation guide](/docs/installation) for the source registry or local package artifact; the repository's package export does not establish a published release. This entry has no React or stylesheet dependency.
+The package exposes `@collectivecreation/ghost-ui/calendar-core`. Follow the [installation guide](/docs/installation) for the source registry or npm package; the repository's package export does not establish a published release. This entry has no React or stylesheet dependency.
 
-<CodeBlock language="ts" filename="calendar-core.ts" code={'import { getCalendarDay, parseCalendarDate } from "@ghost-ui/core/calendar-core";\n\nconst date = "2026-10-26";\nconst day = getCalendarDay(date, "America/Los_Angeles");\nconsole.log(parseCalendarDate(date), day.minutes);'} />
+<CodeBlock language="ts" filename="calendar-core.ts" code={'import { getCalendarDay, parseCalendarDate } from "@collectivecreation/ghost-ui/calendar-core";\n\nconst date = "2026-10-26";\nconst day = getCalendarDay(date, "America/Los_Angeles");\nconsole.log(parseCalendarDate(date), day.minutes);'} />
 
 `YYYY-MM-DD` is a calendar date, not an instant. The day calculation uses the supplied IANA timezone and can return 1,380 or 1,500 minutes across daylight-saving transitions.
 
@@ -23,7 +23,7 @@ The package exposes `@ghost-ui/core/calendar-core`. Follow the [installation gui
 
 The package view is React UI built on the same core contracts. Follow [package installation](/docs/installation#package) for shared styles, then supply the current event collection and navigation date. This example applies edit proposals locally; it does not save them to a server.
 
-<CodeBlock language="tsx" filename="team-calendar.tsx" code={"import { useState } from \"react\";\nimport { Calendar } from \"@ghost-ui/core/components/calendar\";\nimport type { CalendarEvent } from \"@ghost-ui/core/calendar-core\";\nexport function TeamCalendar() {\n  const [date, setDate] = useState(\"2026-10-30\");\n  const [events, setEvents] = useState<CalendarEvent[]>([{\n    id: \"review\", title: \"Design review\",\n    start: \"2026-10-30T09:00:00+07:00\", end: \"2026-10-30T09:30:00+07:00\",\n  }]);\n  return <Calendar date={date} onDateChange={setDate} timeZone=\"Asia/Jakarta\"\n    events={events} editable onEventChange={next => setEvents(current =>\n      current.map(event => event.id === next.id ? next : event))} />;\n}\n"} />
+<CodeBlock language="tsx" filename="team-calendar.tsx" code={"import { useState } from \"react\";\nimport { Calendar } from \"@collectivecreation/ghost-ui/components/calendar\";\nimport type { CalendarEvent } from \"@collectivecreation/ghost-ui/calendar-core\";\nexport function TeamCalendar() {\n  const [date, setDate] = useState(\"2026-10-30\");\n  const [events, setEvents] = useState<CalendarEvent[]>([{\n    id: \"review\", title: \"Design review\",\n    start: \"2026-10-30T09:00:00+07:00\", end: \"2026-10-30T09:30:00+07:00\",\n  }]);\n  return <Calendar date={date} onDateChange={setDate} timeZone=\"Asia/Jakarta\"\n    events={events} editable onEventChange={next => setEvents(current =>\n      current.map(event => event.id === next.id ? next : event))} />;\n}\n"} />
 
 To extend event content, use the view's `renderEvent` callback; keep event identity and interaction with Calendar. Use core interval/layout operations for another presentation, and keep application-only fields in your domain records keyed by event ID. [State and operations](/docs/calendar-state) covers persistence, conflicts and editing. See [Calendar API](/docs/calendar-api) for calculations and [component API](/components/calendar#api) for rendering options.
 

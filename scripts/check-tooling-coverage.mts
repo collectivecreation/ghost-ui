@@ -31,6 +31,8 @@ const retainedJavaScript = new Set([
   'tests/input-signature-native-guard.test.mjs',
   'tests/slider-drag-guard.test.mjs',
   'tests/table-grid-bound-page.test.mjs',
+  // Runs in the isolated release consumer with its own Playwright dependency.
+  'tests/fixtures/release-consumer/smoke.mjs',
   'scripts/agent-turn-report-hook.mjs',
   'scripts/browser-tool-policy-hook.mjs',
   'scripts/build-website-v01.mjs',

@@ -1,21 +1,21 @@
 [
   {
     "slug": "preview",
-    "family": "relationships",
-    "kind": "scatter",
+    "family": "composition",
+    "kind": "stacked-bars",
     "state": "default",
-    "title": "Quality vs cost",
-    "subtitle": "Support agent · 1,200 evaluation prompts per model",
-    "recipe": "dot + efficient frontier"
+    "title": "AI request share",
+    "subtitle": "Weekly request mix by provider · Illustrative data",
+    "recipe": "barY + normalized stack"
   },
   {
     "slug": "thumbnail",
-    "family": "relationships",
-    "kind": "scatter",
+    "family": "composition",
+    "kind": "stacked-bars",
     "state": "default",
-    "title": "Quality vs cost",
-    "subtitle": "Illustrative benchmark data",
-    "recipe": "compact preview"
+    "title": "AI request share",
+    "subtitle": "Illustrative weekly data",
+    "recipe": "compact normalized stack"
   },
   {
     "slug": "line",

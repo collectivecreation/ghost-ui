@@ -22,9 +22,13 @@ const categories = [
   { id: "all", label: "All" },
   ...COMPONENT_SECTIONS.map(({ id, heading }) => ({ id, label: heading })),
 ];
-const entries = COMPONENT_SECTIONS.flatMap((section) => section.entries);
+const entries = Object.values(COMPONENT_BY_SLUG);
+const componentCount = `Build with ${entries.length} UI components`;
+const exampleCount = "and 1,405 working examples";
+const homepagePurpose = "for interfaces that give people space to think.";
+export const homepageDescription = `${componentCount} ${exampleCount} ${homepagePurpose}`;
 const featured = new Set([
-  "calendar", "chart", "diagram", "data-grid", "emoji-icon-picker", "slider", "switch",
+  "calendar", "chart", "diagram", "data-grid", "emoji-icon-picker", "kanban", "slider", "switch",
   "signature", "postcard", "ranking-field", "choice-matrix", "fill-in-the-blank", "voice-indicator",
 ]);
 const orderedEntries = [...entries].sort((a, b) =>
@@ -83,7 +87,10 @@ export function WebsiteHome() {
     <div className="website-home">
       <header className="website-home-intro">
         <h1>Calm, considered components</h1>
-        <p>Interfaces that give the human mind<br className="website-home-description-break"/> space to think.</p>
+        <p>
+          {componentCount}<br className="website-home-description-break" />{" "}{exampleCount}
+          <br />{" "}{homepagePurpose}
+        </p>
       </header>
       <Tabs.Root
         value={category}

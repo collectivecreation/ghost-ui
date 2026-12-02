@@ -745,6 +745,10 @@ test("buildRelease emits a clean artifact with byte-for-byte content and resolve
   const outIndex = JSON.parse(await readFile(join(outDir, "registry.json"), "utf8"));
   assert.equal(outIndex.homepage, "https://example.com");
   assert.equal(outIndex.items.length, 2);
+  assert.deepEqual(outIndex.items[0].files, [
+    { path: "src/components/ui/a.tsx", type: "registry:component", target: "@ui/a.tsx" },
+    { path: "src/components/ui/a.css", type: "registry:file", target: "@ui/a.css" },
+  ]);
   const outB = JSON.parse(await readFile(join(outDir, "ghost-b.json"), "utf8"));
   assert.deepEqual(outB.registryDependencies, ["https://example.com/r/ghost-a.json"]);
   const outA = JSON.parse(await readFile(join(outDir, "ghost-a.json"), "utf8"));

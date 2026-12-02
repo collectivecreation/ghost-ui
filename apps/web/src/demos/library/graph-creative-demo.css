@@ -18,7 +18,9 @@
 .graph-creative-demo__footer>.ui-button{margin-inline-start:auto}
 .graph-creative-demo__footer [role=status]{color:var(--muted-foreground);font-size:12px;line-height:18px}
 .graph-creative-demo__stage .ui-graph-controls{position:relative;justify-self:center;margin:8px 0 12px;border:1px solid var(--border);border-radius:var(--radius-md)}
-.graph-creative-demo__thumbnail{box-sizing:border-box;width:100%;height:100%;min-height:160px;padding:20px;pointer-events:none}
+.graph-creative-demo__thumbnail{box-sizing:border-box;position:relative;width:100%;height:100%;min-height:160px;padding:0}
+.graph-creative-demo__thumbnail-surface{position:absolute;inset:20px;transform-origin:center}
+.graph-creative-demo__thumbnail-controls{position:absolute;left:50%;bottom:10px;translate:-50% 0;flex-basis:auto;min-height:0;padding:2px;gap:2px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--background)}
 .graph-creative-demo__thumbnail-canvas{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center;width:100%;height:100%;min-height:120px}
 .graph-creative-demo__thumbnail-node{position:relative;min-width:0;gap:8px;padding:12px}
 .graph-creative-demo__thumbnail-node .ui-graph-node__title{font-size:12px;line-height:16px;font-weight:400}
@@ -26,7 +28,6 @@
 .graph-creative-demo__thumbnail-node p{margin:0;color:var(--muted-foreground);font-size:12px;line-height:16px}
 .graph-creative-demo__thumbnail-canvas>svg{display:block;width:100%;height:40px;overflow:visible}
 .graph-creative-demo__thumbnail .graph-creative-demo__stage{height:100%;min-height:0}
-.graph-creative-demo__thumbnail .ui-graph-controls{display:none}
 .creative-demo-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .creative-port-demo{box-sizing:border-box;width:760px;max-width:100%;padding:24px;color:var(--foreground);font-weight:400}
 .creative-port-scene{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 128px;align-items:center;min-width:0;min-height:240px}
@@ -40,7 +41,9 @@
 .creative-port-demo--thumbnail{width:320px;padding:16px;pointer-events:none}
 .creative-port-demo--thumbnail .creative-port-scene{gap:64px;min-height:208px}
 .creative-port-demo--static-thumbnail{display:grid;place-items:center;min-height:208px;padding:48px 24px}
-.creative-port-demo__thumbnail-card{position:relative;width:min(100%,320px);min-width:0;gap:8px;padding:12px}
+.creative-port-demo__thumbnail-card{position:relative;justify-content:center;width:min(100%,320px);min-width:0;min-height:104px;gap:8px;padding:12px}
+.creative-port-demo__thumbnail-skeleton{display:grid;place-items:center;min-height:48px}
+.creative-port-demo__thumbnail-skeleton .ui-skeleton{inline-size:56%}
 .creative-port-demo__thumbnail-card .ui-graph-node__title{font-size:12px;line-height:16px;font-weight:400}
 .creative-port-demo__thumbnail-card .ui-graph-node__content{padding:0}
 .creative-port-demo__thumbnail-card p{font-size:12px;line-height:16px}
@@ -73,6 +76,7 @@
 .creative-edge-example--static-thumbnail{box-sizing:border-box;width:100%;min-height:160px;padding:16px}
 .creative-edge-scene--static-thumbnail{grid-template-columns:minmax(0,1fr) minmax(56px,.6fr) minmax(0,1fr);min-height:128px}
 .creative-edge-scene--static-thumbnail>.ui-card{padding:12px;gap:8px;transform:none}
+.creative-edge-scene--static-thumbnail .ui-card__header{text-align:center}
 .creative-edge-scene--static-thumbnail .ui-card__title{font-size:12px;line-height:16px;font-weight:400}
 .creative-edge-scene--static-thumbnail p{font-size:12px;line-height:16px}
 .creative-edge-scene--static-thumbnail .creative-edge-scene__route{height:120px}
@@ -134,7 +138,7 @@
 .creative-port-example--placement{padding-inline:min(112px,28%)}
 
 /* Reserve space inside compact cards for the shared port badge. */
-.graph-creative-demo__thumbnail-node .ui-graph-node__header{padding-inline-end:0}
+.graph-creative-demo__thumbnail-node .ui-graph-node__header{justify-content:center;padding-inline:0}
 .creative-node-demo.creative-node-demo--thumbnail{padding:12px 40px}
 .creative-edge-example--static-thumbnail .ui-node-port svg{width:var(--icon-size-sm);height:var(--icon-size-sm)}
 

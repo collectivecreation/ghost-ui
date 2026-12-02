@@ -3,6 +3,7 @@ import { Button, IconButton } from "@/components/ui/button";
 import { MoreHorizontal } from "lucide-react";
 import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { NodeCard } from "@/components/ui/node-card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { EdgePath } from "@/components/ui/edge-path";
 import { NodePort, NodePortGroup, getNodePortOffsets } from "@/components/ui/node-port";
 import { ButtonGroup } from "@/components/ui/button-group";
@@ -53,7 +54,7 @@ export default function Demo() {
   const [referenceConnected, setReferenceConnected] = useState(false);
   return <div data-preview-wide className="creative-port-demo"><PortScene connected={connected} referenceConnected={referenceConnected} onChange={setConnected} onReferenceChange={setReferenceConnected} /></div>;
 }
-export function Thumbnail() { return <div data-preview-wide className="creative-port-demo creative-port-demo--thumbnail creative-port-demo--static-thumbnail" inert aria-hidden="true"><NodeCard.Root variant="outline" className="creative-port-demo__thumbnail-card"><NodeCard.Header><NodeCard.Title>Image generation</NodeCard.Title></NodeCard.Header><NodeCard.Content><p>Studio image</p></NodeCard.Content><NodePortGroup side="top"><NodePort label="Text input" direction="input" variant="core" dataType="text" connected /></NodePortGroup><NodePortGroup side="bottom"><NodePort label="Image output" direction="output" variant="core" dataType="image" connected /></NodePortGroup></NodeCard.Root></div>; }
+export function Thumbnail() { return <div data-preview-wide className="creative-port-demo creative-port-demo--thumbnail creative-port-demo--static-thumbnail" inert aria-hidden="true"><NodeCard.Root variant="outline" className="creative-port-demo__thumbnail-card"><NodeCard.Content className="creative-port-demo__thumbnail-skeleton"><Skeleton animation="none" /></NodeCard.Content><NodePortGroup side="top"><NodePort label="Text input" direction="input" variant="core" dataType="text" connected /></NodePortGroup><NodePortGroup side="bottom"><NodePort label="Image output" direction="output" variant="core" dataType="image" connected /></NodePortGroup></NodeCard.Root></div>; }
 export function PortStates() {
   const { scene, stacked } = useStackedScene();
   const [state, setState] = useState<"open" | "connected" | "invalid" | "disabled">("open");

@@ -1,5 +1,4 @@
 .diagram-demo{position:relative;width:1040px;max-width:100%;min-width:0;background:var(--background);color:var(--foreground);font-weight:400}
-.diagram-demo-heading{padding:20px 24px 8px;font-size:16px;line-height:24px;font-weight:400}
 .diagram-demo-person{display:flex;flex-direction:column;gap:8px;min-width:0}
 .diagram-demo-person-identity{display:flex;gap:12px;align-items:flex-start;min-width:0}
 .diagram-demo-person-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -27,5 +26,5 @@
 .diagram-alignment-demo>.ui-toggle-group{justify-self:start}
 .diagram-alignment-demo>.ui-graph-surface{margin:0}
 .diagram-conditional{display:grid;gap:16px;padding:20px 24px}
-.diagram-conditional-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--foreground)}
+.diagram-conditional-actions{justify-self:end}
 .diagram-conditional .ui-graph-node{min-width:180px}

@@ -6,7 +6,7 @@
 | `src/lib/` | Shared helpers, chat models and optional runtime adapters |
 | `design-system/` | Source tokens and Typeset styles |
 | `apps/web/` | TanStack Start and MDX documentation, demos and registry HTTP delivery |
-| `packages/ghost-ui/` | Import package entries and build for `@ghost-ui/core` |
+| `packages/ghost-ui/` | Import package entries and build for `@collectivecreation/ghost-ui` |
 | `scripts/`, `bin/`, `tests/` | Artifact builders, CLI and regression checks |
 
 The component owners feed three delivery paths. Vite renders the docs and demo compositions around those owners. The registry builder reads `registry.json`, includes declared source and styles, validates dependency closure and stages JSON under `apps/web/public/r/`. The package builder emits ESM, styles and declarations to `packages/ghost-ui/dist/`.

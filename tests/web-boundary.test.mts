@@ -1,6 +1,6 @@
 import { describe, it, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import os from "node:os";
 
@@ -312,7 +312,8 @@ describe("checkAppBoundary fixtures", () => {
   it("allows public skill/credit text only at its exact output path with matching canonical bytes", async () => {
     await makeRepo();
     const fontLicense = "fonts/typeset/dm-sans-LICENSE.txt";
-    for (const name of ["skill.md", "writing-skill.md", "examples/item/README.txt", "licenses/lobe-icons.txt", "brand/downloads/LICENSE.txt", "brand/downloads/FONT-LICENSE.txt", "brand/downloads/brand-guide.md", "brand/pages/assets.md", "brand/pages/characters.md", "brand/pages/guidelines.md", fontLicense, "fonts/typeset/inter-LICENSE.txt", "fonts/typeset/plus-jakarta-sans-LICENSE.txt"]) {
+    const audioCredits = "audio/README.txt";
+    for (const name of ["skill.md", "writing-skill.md", "examples/item/README.txt", "licenses/lobe-icons.txt", "brand/downloads/LICENSE.txt", "brand/downloads/FONT-LICENSE.txt", "brand/downloads/brand-guide.md", "brand/pages/assets.md", "brand/pages/characters.md", "brand/pages/guidelines.md", audioCredits, fontLicense, "fonts/typeset/inter-LICENSE.txt", "fonts/typeset/plus-jakarta-sans-LICENSE.txt"]) {
       await write("apps/web/public/" + name, "Authored public content\n");
       await write("apps/web/dist/client/" + name, "Authored public content\n");
     }
@@ -325,12 +326,14 @@ describe("checkAppBoundary fixtures", () => {
     assert.deepEqual((await checkBuildAssetNames(join(app, "dist"), fixtureRoot())).map(v => v.file), ["apps/web/dist/client/private-notes.txt"]);
     await write("apps/web/dist/client/skill.md", "Different bytes");
     await write("apps/web/dist/client/brand/downloads/LICENSE.txt", "Different bytes");
+    await write("apps/web/dist/client/" + audioCredits, "Different bytes");
     await write("apps/web/dist/client/" + fontLicense, "Different bytes");
     await write("apps/web/dist/server/" + fontLicense, "Authored public content\n");
     await write("apps/web/dist/client/brand/downloads/private-notes.md", "Authored public content\n");
     const violations = await checkBuildAssetNames(join(app, "dist"), fixtureRoot());
     assert.ok(violations.some(v => v.file.endsWith("client/skill.md") && v.reason === "private-note"));
     assert.ok(violations.some(v => v.file.endsWith("brand/downloads/LICENSE.txt") && v.reason === "private-note"));
+    assert.ok(violations.some(v => v.file.endsWith("client/" + audioCredits) && v.reason === "private-note"));
     assert.ok(violations.some(v => v.file.endsWith("brand/downloads/private-notes.md") && v.reason === "private-note"));
     assert.ok(violations.some(v => v.file.endsWith("client/" + fontLicense) && v.reason === "private-note"));
     assert.ok(violations.some(v => v.file.endsWith("server/" + fontLicense) && v.reason === "private-note"));
@@ -641,4 +644,26 @@ describe("build release gate (G3a deploy-gate)", () => {
     const result = await checkAppBoundary({ repoRoot: fixtureRoot(), checkBuild: true });
     assert.deepEqual(result.violations, []);
   });
+});
+
+it("keeps the thumbnail-states preview gated out of production", async () => {
+  const source = await readFile(
+    new URL("../apps/web/src/routes/design.thumbnail-states.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(source, /beforeLoad:[\s\S]*?import\.meta\.env\.PROD[\s\S]*?throw notFound\(\)/);
+});
+
+it("keeps the thumbnail-states preview out of published discovery surfaces", async () => {
+  const discoveryFiles = [
+    "../apps/web/src/lib/public-pages.ts",
+    "../apps/web/src/routes/sitemap[.]xml.ts",
+    "../apps/web/src/routes/llms[.]txt.ts",
+    "../apps/web/public/robots.txt",
+    "../scripts/build-doc-search.mts",
+  ];
+  for (const file of discoveryFiles) {
+    const source = await readFile(new URL(file, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /thumbnail-states/, file);
+  }
 });

@@ -16,6 +16,7 @@ export type DiceStyle = DiceShowcaseStyle | (string & {});
 export interface DiceOptions {
   seed?: string;
   backgroundColor?: string | string[];
+  skinColor?: string;
   size?: number;
 }
 
@@ -39,6 +40,7 @@ export function diceAvatarUrl(
     if (csv) params.set('backgroundColor', csv);
   }
   if (base.size !== undefined) params.set('size', String(base.size));
+  if (base.skinColor) params.set('skinColor', normalizeColor(base.skinColor));
   return `https://api.dicebear.com/${DICE_API_VERSION}/${style}/svg?${params.toString()}`;
 }
 

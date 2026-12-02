@@ -7,13 +7,13 @@ description: "Understand Calendar calculations, controlled callbacks, event edit
 
 ## Pure calculations and React view [#layers]
 
-`@ghost-ui/core/calendar-core` provides pure data operations and date calculations; `changeCalendarEvent` returns a new event proposal. It does not mutate an event collection or persist anything. The React [Calendar](/components/calendar) receives `events`, `date`, and `timeZone` as inputs. Its callbacks report requested changes; the caller updates those inputs when a change should take effect.
+`@collectivecreation/ghost-ui/calendar-core` provides pure data operations and date calculations; `changeCalendarEvent` returns a new event proposal. It does not mutate an event collection or persist anything. The React [Calendar](/components/calendar) receives `events`, `date`, and `timeZone` as inputs. Its callbacks report requested changes; the caller updates those inputs when a change should take effect.
 
 ## Apply an edit proposal [#edits]
 
 For a direct edit flow, calculate the proposed event, then replace the matching item in caller state. Persist it separately and keep the prior event if persistence fails. A view's `onEventChange(next, { previous, action })` follows the same boundary: `next` is a proposal, not proof of a saved change.
 
-<CodeBlock language="ts" filename="apply-calendar-edit.ts" code={'import { changeCalendarEvent, type CalendarEvent } from "@ghost-ui/core/calendar-core";\n\nconst event: CalendarEvent = { id: "review-1", title: "Design review", start: "2026-10-26T16:00:00Z", end: "2026-10-26T16:30:00Z" };\nconst next = changeCalendarEvent(event, { action: "move", deltaMinutes: 15, timeZone: "America/Los_Angeles" });\nconst events = [event];\nconst updatedEvents = events.map((current) => current.id === next.id ? next : current);'} />
+<CodeBlock language="ts" filename="apply-calendar-edit.ts" code={'import { changeCalendarEvent, type CalendarEvent } from "@collectivecreation/ghost-ui/calendar-core";\n\nconst event: CalendarEvent = { id: "review-1", title: "Design review", start: "2026-10-26T16:00:00Z", end: "2026-10-26T16:30:00Z" };\nconst next = changeCalendarEvent(event, { action: "move", deltaMinutes: 15, timeZone: "America/Los_Angeles" });\nconst events = [event];\nconst updatedEvents = events.map((current) => current.id === next.id ? next : current);'} />
 
 `editable` and `onEventChange` are both required for view drag or keyboard edits; an individual event with `editable: false` cannot be changed. `snapDuration` defaults to 15 minutes and bounds resize duration. `changeCalendarEvent` throws for non-finite deltas, non-positive snapping, disabled edits, point-event resizing, a duration shorter than the snap interval, or a timed resize outside its original local day unless date resizing is enabled. The view ignores invalid gesture proposals rather than sending them to `onEventChange`.
 

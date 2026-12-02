@@ -5,8 +5,7 @@ import "./examples.css";
 
 export const chartTheme = { foreground: "var(--foreground)", muted: "var(--muted-foreground)", grid: "var(--border)" };
 export const colors = [1,2,3,4,5,6].map(n => `var(--ts-chart-${n}, var(--chart-${n}, var(--color-data-${["sky","emerald","indigo","amber","rose","slate"][n-1]}-strong)))`);
-// Product accents checked against current Brandfetch records, 4 November 2026.
-export const labColors = ["var(--chart-openai, var(--foreground))", "var(--chart-claude, #D97757)", "var(--chart-gemini, #3186FF)"] as const;
+export const labColors = ["var(--chart-openai, var(--foreground))", "var(--chart-claude, #D97757)", "var(--chart-gemini, #FBBC05)"] as const;
 export function modelColor(model: string): string {
   const accent = labColors[model.startsWith("Claude") ? 1 : model.startsWith("Gemini") ? 2 : 0];
   return /\b(mini|Haiku|Lite)\b/.test(model) ? `color-mix(in srgb, ${accent} 72%, var(--background-primary))` : accent;

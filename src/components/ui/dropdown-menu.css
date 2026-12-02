@@ -35,13 +35,6 @@
 
 .ui-dropdown-menu-popup .ui-menu-item > svg { width: var(--icon-size); height: var(--icon-size); flex: 0 0 var(--icon-size); stroke-width: var(--icon-stroke); }
 .ui-dropdown-menu-submenu-trigger > svg:last-child { margin-inline-start: auto; width: var(--icon-size-sm); height: var(--icon-size-sm); }
-.ui-dropdown-menu-popup .ui-menu-item[data-highlighted]:not([data-disabled]),
-.ui-dropdown-menu-popup .ui-menu-item[data-checked][data-highlighted]:not([data-disabled]) { background: var(--menu-item-highlight-background); }
-.ui-dropdown-menu-popup .ui-menu-item[data-checked]:not([data-highlighted]):not([data-disabled]),
-.ui-dropdown-menu-popup .ui-menu-item[data-selected]:not([data-highlighted]):not([data-disabled]) {
-  background: var(--menu-item-selected-background);
-  font-weight: var(--font-weight-regular);
-}
 .ui-dropdown-menu-popup .ui-dropdown-menu-submenu-trigger[data-popup-open]:not([data-disabled]) {
   background: var(--background-secondary);
   font-weight: var(--font-weight-regular);

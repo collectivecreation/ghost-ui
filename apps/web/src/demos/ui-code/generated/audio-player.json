@@ -2,112 +2,122 @@
   "preview-1": {
     "sourcePath": "apps/web/content/components/audio-player.mdx#L22",
     "assetsHref": "/example-source/assets/audio-player-preview-1.zip",
-    "code": "import { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  return (\n    <div className={\"audio-example\"}>\n      <div className=\"audio-example__heading\">\n        <span\n          style={{\n            fontSize: \"var(--font-size-lg)\",\n            color: \"var(--foreground)\",\n          }}\n        >\n          Voiceover · take 02\n        </span>\n        <span>Warm, clear narration</span>\n      </div>\n      <AudioPlayer.Root\n        src={\"/audio/voice-timeline.mp3\"}\n        label=\"Voice response\"\n        variant={\"waveform\"}\n      >\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause size=\"icon-xs\" />\n          <AudioPlayer.Seek />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute size=\"icon-xs\" />\n          <AudioPlayer.Speed />\n          <AudioPlayer.Download filename=\"voice-timeline.mp3\" />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n",
+    "code": "import { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  return (\n    <div className={\"audio-example\"}>\n      <div className=\"audio-example__heading\">\n        <span\n          style={{\n            fontSize: \"var(--font-size-lg)\",\n            color: \"var(--foreground)\",\n          }}\n        >\n          I Wandered Lonely as a Cloud\n        </span>\n        <span>William Wordsworth · Read by Jacqueline Pulliam</span>\n      </div>\n      <AudioPlayer.Root\n        src={\"/audio/daffodils-jacqueline-pulliam.mp3\"}\n        label=\"I Wandered Lonely as a Cloud\"\n        variant={\"waveform\"}\n      >\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause size=\"icon-xs\" />\n          <AudioPlayer.Seek />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute size=\"icon-xs\" />\n          <AudioPlayer.Speed />\n          <AudioPlayer.Download />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n",
     "css": "/* apps/web/src/demos/ui/audio-examples.css */\n.audio-example {\n  width: 432px;\n  max-width: 100%;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  color: var(--foreground);\n}\n.audio-example__heading {\n  display: grid;\n  gap: var(--space-1);\n}\n.audio-example__heading strong {\n  font-size: var(--font-size-lg);\n  font-weight: var(--font-weight-regular);\n}\n.audio-example__heading > span {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n}\n",
     "filename": "audio-player-preview-1.jsx",
     "cssFilename": "audio-player-preview-1.css",
     "assets": [
-      "audio/voice-timeline.mp3"
+      "audio/README.txt",
+      "audio/daffodils-jacqueline-pulliam.mp3"
     ]
   },
   "preview-2": {
     "sourcePath": "apps/web/content/components/audio-player.mdx#L57",
     "assetsHref": "/example-source/assets/audio-player-waveform-and-speed-2.zip",
-    "code": "import { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  return (\n    <div className={\"audio-example\"}>\n      <div className=\"audio-example__heading\">\n        <span\n          style={{\n            fontSize: \"var(--font-size-lg)\",\n            color: \"var(--foreground)\",\n          }}\n        >\n          Voiceover · take 02\n        </span>\n        <span>Warm, clear narration</span>\n      </div>\n      <AudioPlayer.Root\n        src={\"/audio/voice-timeline.mp3\"}\n        label=\"Voice response\"\n        variant={\"waveform\"}\n      >\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause size=\"icon-xs\" />\n          <AudioPlayer.Seek />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute size=\"icon-xs\" />\n          <AudioPlayer.Speed />\n          <AudioPlayer.Download filename=\"voice-timeline.mp3\" />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n",
+    "code": "import { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  return (\n    <div className={\"audio-example\"}>\n      <div className=\"audio-example__heading\">\n        <span\n          style={{\n            fontSize: \"var(--font-size-lg)\",\n            color: \"var(--foreground)\",\n          }}\n        >\n          I Wandered Lonely as a Cloud\n        </span>\n        <span>William Wordsworth · Read by Jacqueline Pulliam</span>\n      </div>\n      <AudioPlayer.Root\n        src={\"/audio/daffodils-jacqueline-pulliam.mp3\"}\n        label=\"I Wandered Lonely as a Cloud\"\n        variant={\"waveform\"}\n      >\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause size=\"icon-xs\" />\n          <AudioPlayer.Seek />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute size=\"icon-xs\" />\n          <AudioPlayer.Speed />\n          <AudioPlayer.Download />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n",
     "css": "/* apps/web/src/demos/ui/audio-examples.css */\n.audio-example {\n  width: 432px;\n  max-width: 100%;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  color: var(--foreground);\n}\n.audio-example__heading {\n  display: grid;\n  gap: var(--space-1);\n}\n.audio-example__heading strong {\n  font-size: var(--font-size-lg);\n  font-weight: var(--font-weight-regular);\n}\n.audio-example__heading > span {\n  color: var(--muted-foreground);\n  font-size: var(--font-size-sm);\n}\n",
     "filename": "audio-player-waveform-and-speed-2.jsx",
     "cssFilename": "audio-player-waveform-and-speed-2.css",
     "assets": [
-      "audio/voice-timeline.mp3"
+      "audio/README.txt",
+      "audio/daffodils-jacqueline-pulliam.mp3"
     ]
   },
   "preview-3": {
     "sourcePath": "apps/web/content/components/audio-player.mdx#L61",
     "assetsHref": "/example-source/assets/audio-player-voice-message-3.zip",
-    "code": "import { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  return (\n    <div className=\"audio-example\">\n      <p className=\"audio-example__message\">\n        {\"Alex Morgan \"}\n        <span>· Voice note</span>\n      </p>\n      <AudioPlayer\n        src=\"/audio/launch-announcement.mp3\"\n        label=\"Alex’s launch feedback\"\n      />\n    </div>\n  );\n}\n",
+    "code": "import { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  return (\n    <div className=\"audio-example\">\n      <p className=\"audio-example__message\">\n        {\"Alex Morgan \"}\n        <span>· Shared a reading</span>\n      </p>\n      <AudioPlayer src=\"/audio/the-metal-forest.mp3\" label=\"The Metal Forest\" />\n    </div>\n  );\n}\n",
     "css": "/* apps/web/src/demos/ui/audio-examples.css */\n.audio-example {\n  width: 432px;\n  max-width: 100%;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  color: var(--foreground);\n}\n.audio-example__message {\n  margin: 0;\n  font-size: 14px;\n  line-height: 20px;\n}\n.audio-example__message > span {\n  color: var(--muted-foreground);\n}\n",
     "filename": "audio-player-voice-message-3.jsx",
     "cssFilename": "audio-player-voice-message-3.css",
     "assets": [
-      "audio/launch-announcement.mp3"
+      "audio/README.txt",
+      "audio/the-metal-forest.mp3"
     ]
   },
   "preview-4": {
     "sourcePath": "apps/web/content/components/audio-player.mdx#L67",
     "assetsHref": "/example-source/assets/audio-player-playback-controls-4.zip",
-    "code": "import { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  return (\n    <div className=\"audio-example\">\n      <AudioPlayer.Root\n        src={\"/audio/voice-timeline.mp3\"}\n        label=\"Product walkthrough\"\n      >\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause />\n          <AudioPlayer.Seek />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute />\n          <AudioPlayer.Speed />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n",
+    "code": "import { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  return (\n    <div className=\"audio-example\">\n      <AudioPlayer.Root\n        src={\"/audio/daffodils-jacqueline-pulliam.mp3\"}\n        label=\"I Wandered Lonely as a Cloud\"\n      >\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause />\n          <AudioPlayer.Seek />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute />\n          <AudioPlayer.Speed />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n",
     "css": "/* apps/web/src/demos/ui/audio-examples.css */\n.audio-example {\n  width: 432px;\n  max-width: 100%;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  color: var(--foreground);\n}\n",
     "filename": "audio-player-playback-controls-4.jsx",
     "cssFilename": "audio-player-playback-controls-4.css",
     "assets": [
-      "audio/voice-timeline.mp3"
+      "audio/README.txt",
+      "audio/daffodils-jacqueline-pulliam.mp3"
     ]
   },
   "preview-5": {
     "sourcePath": "apps/web/content/components/audio-player.mdx#L73",
     "assetsHref": "/example-source/assets/audio-player-compact-seek-track-5.zip",
-    "code": "import { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  return (\n    <div className=\"audio-example\">\n      <AudioPlayer.Root\n        src={\"/audio/voice-timeline.mp3\"}\n        label=\"18px voice response\"\n      >\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause size=\"icon-xs\" />\n          <AudioPlayer.Seek size=\"compact\" />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute size=\"icon-xs\" />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n",
+    "code": "import { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  return (\n    <div className=\"audio-example\">\n      <AudioPlayer.Root\n        src={\"/audio/daffodils-jacqueline-pulliam.mp3\"}\n        label=\"I Wandered Lonely as a Cloud\"\n      >\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause size=\"icon-xs\" />\n          <AudioPlayer.Seek size=\"compact\" />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute size=\"icon-xs\" />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n",
     "css": "/* apps/web/src/demos/ui/audio-examples.css */\n.audio-example {\n  width: 432px;\n  max-width: 100%;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  color: var(--foreground);\n}\n",
     "filename": "audio-player-compact-seek-track-5.jsx",
     "cssFilename": "audio-player-compact-seek-track-5.css",
     "assets": [
-      "audio/voice-timeline.mp3"
+      "audio/README.txt",
+      "audio/daffodils-jacqueline-pulliam.mp3"
     ]
   },
   "preview-6": {
     "sourcePath": "apps/web/content/components/audio-player.mdx#L79",
     "assetsHref": "/example-source/assets/audio-player-selected-audio-interval-6.zip",
-    "code": "import * as React from \"react\";\nimport { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  const [selection, setSelection] = React.useState([8, 32]);\n  return (\n    <div className=\"audio-example audio-example--stack\">\n      <AudioPlayer.Root\n        src=\"/audio/voice-timeline.mp3\"\n        label=\"Selected audio\"\n        playbackRange={selection}\n      >\n        <AudioPlayer.Selection\n          value={selection}\n          onValueChange={setSelection}\n          size={\"lg\"}\n        />\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause />\n          <AudioPlayer.Seek />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute />\n          <AudioPlayer.Speed />\n          <AudioPlayer.Download\n            aria-label=\"Download original audio\"\n            filename=\"voice-timeline.mp3\"\n          />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n",
+    "code": "import * as React from \"react\";\nimport { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  const [selection, setSelection] = React.useState([8, 32]);\n  return (\n    <div className=\"audio-example audio-example--stack\">\n      <AudioPlayer.Root\n        src={\"/audio/daffodils-jacqueline-pulliam.mp3\"}\n        label=\"Selected audio\"\n        playbackRange={selection}\n      >\n        <AudioPlayer.Selection\n          value={selection}\n          onValueChange={setSelection}\n          size={\"lg\"}\n        />\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause />\n          <AudioPlayer.Seek />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute />\n          <AudioPlayer.Speed />\n          <AudioPlayer.Download aria-label=\"Download original audio\" />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n",
     "css": "/* apps/web/src/demos/ui/audio-examples.css */\n.audio-example {\n  width: 432px;\n  max-width: 100%;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  color: var(--foreground);\n}\n.audio-example--stack {\n  gap: 16px;\n  align-items: stretch;\n}\n",
     "filename": "audio-player-selected-audio-interval-6.jsx",
     "cssFilename": "audio-player-selected-audio-interval-6.css",
     "assets": [
-      "audio/voice-timeline.mp3"
+      "audio/README.txt",
+      "audio/daffodils-jacqueline-pulliam.mp3"
     ]
   },
   "preview-7": {
     "sourcePath": "apps/web/content/components/audio-player.mdx#L83",
     "assetsHref": "/example-source/assets/audio-player-selected-audio-interval-7.zip",
-    "code": "import * as React from \"react\";\nimport { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  const [selection, setSelection] = React.useState([8, 32]);\n  return (\n    <div className=\"audio-example audio-example--stack\">\n      <AudioPlayer.Root\n        src=\"/audio/voice-timeline.mp3\"\n        label=\"Selected audio\"\n        playbackRange={selection}\n      >\n        <AudioPlayer.Selection\n          value={selection}\n          onValueChange={setSelection}\n          size={\"xl\"}\n        />\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause />\n          <AudioPlayer.Seek />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute />\n          <AudioPlayer.Speed />\n          <AudioPlayer.Download\n            aria-label=\"Download original audio\"\n            filename=\"voice-timeline.mp3\"\n          />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n",
+    "code": "import * as React from \"react\";\nimport { AudioPlayer } from \"@/components/ui/audio-player\";\n\nexport default function Example() {\n  const [selection, setSelection] = React.useState([8, 32]);\n  return (\n    <div className=\"audio-example audio-example--stack\">\n      <AudioPlayer.Root\n        src={\"/audio/daffodils-jacqueline-pulliam.mp3\"}\n        label=\"Selected audio\"\n        playbackRange={selection}\n      >\n        <AudioPlayer.Selection\n          value={selection}\n          onValueChange={setSelection}\n          size={\"xl\"}\n        />\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause />\n          <AudioPlayer.Seek />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute />\n          <AudioPlayer.Speed />\n          <AudioPlayer.Download aria-label=\"Download original audio\" />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n",
     "css": "/* apps/web/src/demos/ui/audio-examples.css */\n.audio-example {\n  width: 432px;\n  max-width: 100%;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  color: var(--foreground);\n}\n.audio-example--stack {\n  gap: 16px;\n  align-items: stretch;\n}\n",
     "filename": "audio-player-selected-audio-interval-7.jsx",
     "cssFilename": "audio-player-selected-audio-interval-7.css",
     "assets": [
-      "audio/voice-timeline.mp3"
+      "audio/README.txt",
+      "audio/daffodils-jacqueline-pulliam.mp3"
     ]
   },
   "preview-8": {
     "sourcePath": "apps/web/content/components/audio-player.mdx#L89",
     "assetsHref": "/example-source/assets/audio-player-source-replacement-and-error-recovery-8.zip",
-    "code": "import * as React from \"react\";\nimport { AudioPlayer } from \"@/components/ui/audio-player\";\nimport { Button } from \"@/components/ui/button\";\n\nexport default function Example() {\n  const [available, setAvailable] = React.useState(false);\n  return (\n    <div className=\"audio-example audio-example--stack\">\n      <AudioPlayer\n        src={available ? \"/audio/voice-timeline.mp3\" : \"/audio/unavailable.mp3\"}\n        label=\"Voice response\"\n      />\n      <Button\n        variant={available ? \"subtle\" : \"solid\"}\n        onClick={() => setAvailable((value) => !value)}\n      >\n        {available ? \"Use unavailable source\" : \"Use voice response\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "code": "import * as React from \"react\";\nimport { AudioPlayer } from \"@/components/ui/audio-player\";\nimport { Button } from \"@/components/ui/button\";\n\nexport default function Example() {\n  const [available, setAvailable] = React.useState(false);\n  return (\n    <div className=\"audio-example audio-example--stack\">\n      <AudioPlayer\n        src={\n          available\n            ? \"/audio/daffodils-jacqueline-pulliam.mp3\"\n            : \"/audio/unavailable.mp3\"\n        }\n        label=\"I Wandered Lonely as a Cloud\"\n      />\n      <Button\n        variant={available ? \"subtle\" : \"solid\"}\n        onClick={() => setAvailable((value) => !value)}\n      >\n        {available ? \"Use unavailable source\" : \"Use poem recording\"}\n      </Button>\n    </div>\n  );\n}\n",
     "css": "/* apps/web/src/demos/ui/audio-examples.css */\n.audio-example {\n  width: 432px;\n  max-width: 100%;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  color: var(--foreground);\n}\n.audio-example--stack {\n  gap: 16px;\n  align-items: stretch;\n}\n",
     "filename": "audio-player-source-replacement-and-error-recovery-8.jsx",
     "cssFilename": "audio-player-source-replacement-and-error-recovery-8.css",
     "assets": [
-      "audio/voice-timeline.mp3"
+      "audio/README.txt",
+      "audio/daffodils-jacqueline-pulliam.mp3"
     ]
   },
   "preview-9": {
     "sourcePath": "apps/web/content/components/audio-player.mdx#L99",
     "assetsHref": "/example-source/assets/audio-player-compare-takes-9.zip",
-    "code": "import * as React from \"react\";\nimport { AudioPlayer } from \"@/components/ui/audio-player\";\nimport { Button } from \"@/components/ui/button\";\n\nexport default function Example() {\n  const [chosen, setChosen] = React.useState(1);\n  return (\n    <div className=\"audio-example audio-example--stack\">\n      {[1, 2].map((take) => (\n        <div key={take} className=\"audio-example--stack\">\n          <div className=\"audio-example__compare\">\n            <span>\n              {\"Take \"}\n              {String(take).padStart(2, \"0\")}\n            </span>\n            <Button\n              variant={chosen === take ? \"subtle\" : \"ghost\"}\n              size=\"xs\"\n              aria-pressed={chosen === take}\n              onClick={() => setChosen(take)}\n            >\n              {chosen === take ? \"Selected\" : \"Use take\"}\n            </Button>\n          </div>\n          <AudioPlayer\n            src={\n              take === 1\n                ? \"/audio/voice-response.mp3\"\n                : \"/audio/voice-timeline.mp3\"\n            }\n            label={`Voiceover take ${take}`}\n            variant=\"waveform\"\n          />\n        </div>\n      ))}\n    </div>\n  );\n}\n",
+    "code": "import * as React from \"react\";\nimport { AudioPlayer } from \"@/components/ui/audio-player\";\nimport { Button } from \"@/components/ui/button\";\n\nexport default function Example() {\n  const [chosen, setChosen] = React.useState(\n    \"/audio/daffodils-jacqueline-pulliam.mp3\",\n  );\n  return (\n    <div className=\"audio-example audio-example--stack\">\n      {[\n        {\n          reader: \"Jacqueline Pulliam\",\n          source: \"/audio/daffodils-jacqueline-pulliam.mp3\",\n        },\n        {\n          reader: \"Martin Clifton\",\n          source: \"/audio/daffodils-martin-clifton.mp3\",\n        },\n      ].map(({ reader, source }) => (\n        <div key={source} className=\"audio-example--stack\">\n          <div className=\"audio-example__compare\">\n            <span>{reader}</span>\n            <Button\n              variant={chosen === source ? \"subtle\" : \"ghost\"}\n              size=\"xs\"\n              aria-pressed={chosen === source}\n              onClick={() => setChosen(source)}\n            >\n              {chosen === source ? \"Selected\" : \"Use reading\"}\n            </Button>\n          </div>\n          <AudioPlayer\n            src={source}\n            label={`Reading by ${reader}`}\n            variant=\"waveform\"\n          />\n        </div>\n      ))}\n    </div>\n  );\n}\n",
     "css": "/* apps/web/src/demos/ui/audio-examples.css */\n.audio-example {\n  width: 432px;\n  max-width: 100%;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  color: var(--foreground);\n}\n.audio-example--stack {\n  gap: 16px;\n  align-items: stretch;\n}\n.audio-example__compare {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n",
     "filename": "audio-player-compare-takes-9.jsx",
     "cssFilename": "audio-player-compare-takes-9.css",
     "assets": [
-      "audio/voice-response.mp3",
-      "audio/voice-timeline.mp3"
+      "audio/README.txt",
+      "audio/daffodils-jacqueline-pulliam.mp3",
+      "audio/daffodils-martin-clifton.mp3"
     ]
   },
   "preview-10": {
     "sourcePath": "apps/web/content/components/audio-player.mdx#L105",
     "assetsHref": "/example-source/assets/audio-player-timed-transcript-10.zip",
-    "code": "import { AudioPlayer, useAudioPlayer } from \"@/components/ui/audio-player\";\nimport { Transcript } from \"@/components/ui/transcript\";\n\nexport default function Example() {\n  return (\n    <div className=\"voice-composition\">\n      <AudioPlayer.Root\n        src={\"/audio/voice-response.mp3\"}\n        label=\"Product review response\"\n      >\n        <TimedText />\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause />\n          <AudioPlayer.Seek />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute />\n          <AudioPlayer.Speed />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n\nfunction TimedText() {\n  const player = useAudioPlayer();\n  return (\n    <Transcript\n      variant=\"timed\"\n      currentTime={player.currentTime}\n      onSeek={\n        player.status === \"loading\" || player.status === \"error\"\n          ? undefined\n          : player.seek\n      }\n      segments={[\n        {\n          id: \"review-response\",\n          speaker: \"Assistant\",\n          text: \"Keep the first screen focused on one task. Move the optional settings into the next step.\",\n          start: 0,\n          end: player.duration || undefined,\n          status: \"final\",\n        },\n      ]}\n    />\n  );\n}\n",
+    "code": "import { AudioPlayer, useAudioPlayer } from \"@/components/ui/audio-player\";\nimport { Transcript } from \"@/components/ui/transcript\";\n\nexport default function Example() {\n  return (\n    <div className=\"voice-composition\">\n      <AudioPlayer.Root\n        src={\"/audio/the-metal-forest.mp3\"}\n        label=\"The Metal Forest\"\n      >\n        <TimedText />\n        <AudioPlayer.ControlBar>\n          <AudioPlayer.PlayPause />\n          <AudioPlayer.Seek />\n          <AudioPlayer.Time />\n          <AudioPlayer.Mute />\n          <AudioPlayer.Speed />\n        </AudioPlayer.ControlBar>\n      </AudioPlayer.Root>\n    </div>\n  );\n}\n\nfunction TimedText() {\n  const player = useAudioPlayer();\n  return (\n    <Transcript\n      variant=\"timed\"\n      currentTime={player.currentTime}\n      onSeek={\n        player.status === \"loading\" || player.status === \"error\"\n          ? undefined\n          : player.seek\n      }\n      segments={[\n        {\n          id: \"metal-forest\",\n          speaker: \"Narrator\",\n          text: \"\\u201CThe Metal Forest is in the Great Domed Cavern, the largest in all our dominions,\\u201D replied Kaliko.\",\n          start: 0,\n          end: player.duration || undefined,\n          status: \"final\",\n        },\n      ]}\n    />\n  );\n}\n",
     "css": "/* apps/web/src/demos/ui/voice-compositions.css */\n.voice-composition {\n  width: min(100%, 520px);\n  min-width: 0;\n  color: var(--foreground);\n  font: var(--font-size-base)/var(--leading-copy) var(--font-sans);\n}\n.voice-composition .ui-message-body {\n  min-width: 0;\n}\n\n/* apps/web/src/demos/ui/audio-examples.css */\n",
     "filename": "audio-player-timed-transcript-10.jsx",
     "cssFilename": "audio-player-timed-transcript-10.css",
     "assets": [
-      "audio/voice-response.mp3"
+      "audio/README.txt",
+      "audio/the-metal-forest.mp3"
     ]
   }
 }

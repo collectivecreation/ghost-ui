@@ -241,10 +241,12 @@ export const KanbanColumn = React.forwardRef<HTMLElement, KanbanColumnProps>(fun
   }} /></ColumnContext.Provider>;
 });
 
-export interface KanbanColumnHeaderProps extends Omit<React.ComponentPropsWithoutRef<"div">, "title"> { label: React.ReactNode }
-export const KanbanColumnHeader = React.forwardRef<HTMLDivElement, KanbanColumnHeaderProps>(function KanbanColumnHeader({ label, children, className, ...props }, ref) {
+export type KanbanColumnStatus = "not-started" | "ongoing" | "pending" | "success" | "blocked";
+const statusLabels: Record<KanbanColumnStatus, string> = { "not-started": "Not started", ongoing: "Ongoing", pending: "Pending", success: "Complete", blocked: "Blocked" };
+export interface KanbanColumnHeaderProps extends Omit<React.ComponentPropsWithoutRef<"div">, "title"> { label: React.ReactNode; status?: KanbanColumnStatus }
+export const KanbanColumnHeader = React.forwardRef<HTMLDivElement, KanbanColumnHeaderProps>(function KanbanColumnHeader({ label, status, children, className, ...props }, ref) {
   const column = useColumn();
-  return <div {...props} ref={ref} className={cn("ui-kanban__header", className)}><h3 id={column.headingId} className="ui-kanban__heading">{label}</h3>{children}</div>;
+  return <div {...props} ref={ref} className={cn("ui-kanban__header", className)}>{status && <span role="img" aria-label={statusLabels[status]} className="ui-kanban__status" data-status={status} />}<h3 id={column.headingId} className="ui-kanban__heading">{label}</h3>{children}</div>;
 });
 
 export const KanbanItems = React.forwardRef<HTMLUListElement, React.ComponentPropsWithoutRef<"ul">>(function KanbanItems({ className, children, style, ...props }, ref) {

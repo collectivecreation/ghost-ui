@@ -1,20 +1,37 @@
-# @ghost-ui/core
+# @collectivecreation/ghost-ui
 
 React components compiled from the canonical `src/components/ui/` owners. The shadcn registry distributes editable source; this package provides imports from the same implementations.
 
-```tsx
-import { Message, MessageBody } from "@ghost-ui/core/components/message";
-import "@ghost-ui/core/styles.css";
-import "@ghost-ui/core/components.css";
+Install the package in a project with React and React DOM 19.2 or later in the 19.x series. Use the command for your package manager.
 
-<Message actor="assistant"><MessageBody>Your draft is ready.</MessageBody></Message>
+| Package manager | Command |
+|---|---|
+| npm | `npm install @collectivecreation/ghost-ui` |
+| pnpm | `pnpm add @collectivecreation/ghost-ui` |
+| Bun | `bun add @collectivecreation/ghost-ui` |
+| Yarn | `yarn add @collectivecreation/ghost-ui @base-ui/react@1.8.0 @tanstack/react-table@^9.2.8` |
+
+```tsx
+import { Message, MessageBody } from "@collectivecreation/ghost-ui/components/message";
+import "@collectivecreation/ghost-ui/styles.css";
+import "@collectivecreation/ghost-ui/components.css";
+
+export function MessageExample() {
+  return (
+    <Message actor="assistant">
+      <MessageBody>Your draft is ready.</MessageBody>
+    </Message>
+  );
+}
 ```
+
+Render `<MessageExample />` to see “Your draft is ready.” in an assistant message.
 
 Import `styles.css` first for tokens and the Base UI foundation. Import the structural CSS for the entry you use. Package JavaScript has no CSS imports and supports server rendering.
 
-Use `@ghost-ui/core/components/<name>` for one canonical component and its parts. These entries avoid unrelated optional dependencies. The broad `components` entry re-exports the complete family and may require those peers while bundling.
+Use `@collectivecreation/ghost-ui/components/<name>` for one canonical component and its parts. These entries avoid unrelated optional dependencies. The broad `components` entry re-exports the complete family and may require those peers while bundling.
 
-Root and component subpaths share the same owners and contexts. For example, a root `Field` can wrap a subpath `Input` without losing inherited appearance. Postcard lives at `@ghost-ui/core/components/postcard` and in the `components` entry.
+Root and component subpaths share the same owners and contexts. For example, a root `Field` can wrap a subpath `Input` without losing inherited appearance. Postcard lives at `@collectivecreation/ghost-ui/components/postcard` and in the `components` entry.
 
 | Entry | Content | Additional optional peers |
 |---|---|---|
@@ -40,10 +57,10 @@ Root and component subpaths share the same owners and contexts. For example, a r
 | `./emoji-icon-picker-react` | React catalog hooks | React |
 | `./audio` | AudioPlayer and AudioRecorder views, parts and hooks | `wavesurfer.js`; recorder format repair uses the declared `@fix-webm-duration` peers |
 
-React, React DOM and Base UI are required peers. Fonts, clsx and tailwind-merge are package dependencies. Install optional peers for the entry you import. The TanStack pins describe the tested type contract; the adapters import no SDK, React, transport or service at runtime.
+React, React DOM, Base UI, and TanStack React Table are required peers. Fonts, clsx and tailwind-merge are package dependencies. Install optional peers for the entry you import. The TanStack AI pins describe the tested type contract; the adapters import no SDK, React, transport or service at runtime.
 
 CSS entries include `styles.css`, `components.css`, `conversation.css`, `markdown.css`, `typeset.css`, `postcard.css`, `charts.css`, `snippet-preview.css` and `full.css`. `conversation.css` includes Markdown, Typeset and components CSS once through imports. `full.css` combines the canonical styles with one token prelude.
 
-Visual entries preserve client boundaries. Pure adapter entries remain ordinary ESM utilities. Build locally with `npm run build:ghost-package` from the repository root. Build and pack commands do not publish the package.
+Visual entries preserve client boundaries. Pure adapter entries remain ordinary ESM utilities. To rebuild the local output without packing it, run `npm run build:ghost-package` from the repository root.
 
-AI integrations: start with `apps/web/content/docs/ai-runtimes.mdx` for framework/needs choices; `ai-adapters.mdx`, `ai-threads.mdx` and `ai-stability.mdx` define the extension and version boundaries. Protocol bridges share the same canonical views; native state, transport, persistence, policy and execution stay with their existing owners.
+For AI integrations, start with the [AI runtimes guide](https://ghost-ui.com/libraries/ai-runtimes). Protocol bridges share the same canonical views. Your application owns transport, persistence, permissions, and tool execution.

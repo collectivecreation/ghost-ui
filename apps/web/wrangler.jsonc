@@ -4,6 +4,7 @@
   "compatibility_date": "2026-09-11",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  "previews": {},
   "dev": { "host": "127.0.0.1" },
   "routes": [
     { "pattern": "ghost-ui.com", "custom_domain": true },

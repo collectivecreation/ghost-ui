@@ -105,10 +105,10 @@ export function GuidePage({
   return (
     <DocNavigation.Provider value={chooseTarget}>
     <div {...rootProps} className={["website-guide", rootProps?.className].filter(Boolean).join(" ")} data-compact={compact}>
-      <WebsiteHeader ref={header} compact={compact} docked={compact || copyDocked} title={title} mobileTitle={title.trim().split(/\s+/, 1)[0]} alignArticle={compact && !mobile}
+      <WebsiteHeader ref={header} compact={mobile || compact} docked={compact || copyDocked} title={title} alignArticle={compact && !mobile}
         navigationActions={!mobile && copyDocked ? <>{hasCopySource && <PageCopy actions={actions} compact size="sm"/>}{pagination}</> : undefined}
         mobileSearchMenu={mobile && copyDocked ? trigger => <PageCopy actions={actions} compact size="sm" searchMenu={{trigger, ellipsis:true}}/> : undefined}>
-        {compact && toc.length > 0 && <PageContents items={toc} current={toc.find(item => item.id === sectionId)?.label} sectionId={sectionId ?? undefined} chooseTarget={chooseTarget}/>}
+        {(mobile || compact) && toc.length > 0 && <PageContents items={toc} current={toc.find(item => item.id === sectionId)?.label} sectionId={sectionId ?? undefined} chooseTarget={chooseTarget}/>}
       </WebsiteHeader>
       <article ref={article} className="website-guide-article web-prose typeset typeset-docs">
         <header ref={intro} className="website-guide-intro" data-copy-docked={copyDocked || undefined}>

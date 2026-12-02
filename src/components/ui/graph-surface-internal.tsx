@@ -347,8 +347,8 @@ export const NodeView = React.memo(function NodeView({
       {data.mode === "diagram" && data.canMutate && (["top", "right", "bottom", "left"] as const).map((side) => <div key={side} className={`ui-graph-node__action-zone ui-graph-node__action-zone--${side} nodrag nopan`} data-active={hoveredAction === side || undefined} onFocusCapture={() => setHoveredAction(side)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHoveredAction(undefined); }}>
         <IconButton className="ui-graph-node__port-trigger" icon={<span className="ui-graph-node__action-dot" aria-hidden="true" />} size="icon-xs" variant="ghost" style={{ background: "transparent" }} aria-label={`Show actions ${side} of ${node.label}`} disabled={data.pending} onClick={event => event.currentTarget.parentElement?.querySelector<HTMLButtonElement>(".ui-graph-node__action-group button:not(:disabled)")?.focus()} />
         <ButtonGroup orientation={side === "left" || side === "right" ? "vertical" : "horizontal"} className="ui-graph-node__action-group" aria-label={`Actions ${side} of ${node.label}`}>
-          <TooltipHint content={side === "top" ? "Add parent" : side === "bottom" ? "Add child" : "Add sibling"}><IconButton className="ui-graph-node__action-button" icon={<Plus />} size="icon-xs" variant="subtle" aria-label={`Add ${side === "top" ? "parent" : side === "bottom" ? "child" : "sibling"} of ${node.label}`} disabled={data.pending} onClick={(event) => data.onAction(node, side === "top" ? "parent" : side === "bottom" ? "child" : "sibling", undefined, event.currentTarget)} /></TooltipHint>
-          <TooltipHint content="Connect existing node"><IconButton className="ui-graph-node__action-button" icon={<Link2 />} size="icon-xs" variant="subtle" aria-label={`Connect a node to ${node.label}`} disabled={data.pending} onClick={(event) => data.onAction(node, "relationship", undefined, event.currentTarget)} /></TooltipHint>
+          <TooltipHint content={side === "top" ? "Add parent" : side === "bottom" ? "Add child" : "Add sibling"}><IconButton className="ui-graph-node__action-button" icon={<Plus />} size="icon" variant="outline" aria-label={`Add ${side === "top" ? "parent" : side === "bottom" ? "child" : "sibling"} of ${node.label}`} disabled={data.pending} onClick={(event) => data.onAction(node, side === "top" ? "parent" : side === "bottom" ? "child" : "sibling", undefined, event.currentTarget)} /></TooltipHint>
+          <TooltipHint content="Connect existing node"><IconButton className="ui-graph-node__action-button" icon={<Link2 />} size="icon" variant="outline" aria-label={`Connect a node to ${node.label}`} disabled={data.pending} onClick={(event) => data.onAction(node, "relationship", undefined, event.currentTarget)} /></TooltipHint>
         </ButtonGroup>
       </div>)}
     </NodeCard.Root>
@@ -634,7 +634,7 @@ function ConnectionForm({
       }}
     >
       {sourceId && !endpoint ? (
-        <Field.Root><Field.Label>Connect from</Field.Label><div className="ui-graph-readonly-value"><Avatar name={sourceNode?.label ?? "Unavailable node"} seed={sourceNode?.id} aria-hidden="true" /><span>{sourceNode?.label ?? "Unavailable node"}</span></div><input type="hidden" name="source" value={source} /></Field.Root>
+        <Field.Root><Field.Label>Connect from</Field.Label><div className="ui-graph-readonly-value"><Avatar name={sourceNode?.label ?? "Unavailable node"} seed={sourceNode?.id} size="sm" aria-hidden="true" /><span>{sourceNode?.label ?? "Unavailable node"}</span></div><input type="hidden" name="source" value={source} /></Field.Root>
       ) : endpoint !== "target" && (
         <>
           <GraphFormSelect
@@ -647,7 +647,7 @@ function ConnectionForm({
             }}
             options={value.nodes
               .filter((node) => endpoint !== "source" || node.id !== target)
-              .map((node) => ({ value: node.id, label: node.label, leading: <Avatar name={node.label} seed={node.id} aria-hidden="true" /> }))}
+              .map((node) => ({ value: node.id, label: node.label, leading: <Avatar name={node.label} seed={node.id} size="sm" aria-hidden="true" /> }))}
             disabled={pending}
           />
           <PortSelect
@@ -660,7 +660,7 @@ function ConnectionForm({
         </>
       )}
       {targetId && !endpoint ? (
-        <Field.Root><Field.Label>Connect to</Field.Label><div className="ui-graph-readonly-value"><Avatar name={targetNode?.label ?? "Unavailable node"} seed={targetNode?.id} aria-hidden="true" /><span>{targetNode?.label ?? "Unavailable node"}</span></div><input type="hidden" name="target" value={target} /><PortSelect node={targetNode} direction="input" name="targetPort" pending={pending} portId={targetPortId} /></Field.Root>
+        <Field.Root><Field.Label>Connect to</Field.Label><div className="ui-graph-readonly-value"><Avatar name={targetNode?.label ?? "Unavailable node"} seed={targetNode?.id} size="sm" aria-hidden="true" /><span>{targetNode?.label ?? "Unavailable node"}</span></div><input type="hidden" name="target" value={target} /><PortSelect node={targetNode} direction="input" name="targetPort" pending={pending} portId={targetPortId} /></Field.Root>
       ) : endpoint !== "source" && (
         <>
           <GraphFormSelect
@@ -670,7 +670,7 @@ function ConnectionForm({
             onValueChange={setTarget}
             options={value.nodes
               .filter((node) => node.id !== source)
-              .map((node) => ({ value: node.id, label: node.label, leading: <Avatar name={node.label} seed={node.id} aria-hidden="true" /> }))}
+              .map((node) => ({ value: node.id, label: node.label, leading: <Avatar name={node.label} seed={node.id} size="sm" aria-hidden="true" /> }))}
             disabled={pending}
           />
           <PortSelect
@@ -750,7 +750,7 @@ export function GraphEdgeLabel({
       {edge.label && <span className="ui-graph-edge-label__text">{edge.label}</span>}
       {data.canMutate && (
         <DropdownMenu.Root open={menuOpen} onOpenChange={setMenuOpen}>
-          <DropdownMenu.Trigger render={<IconButton size="icon-xs" variant="subtle" icon={<Ellipsis />} aria-label={`Actions for connection from ${data.sourceNode?.label ?? "node"} to ${data.targetNode?.label ?? "node"}`} />} />
+          <DropdownMenu.Trigger render={<IconButton className="ui-edge-action-button" size="icon-xs" variant="subtle" icon={<Ellipsis />} aria-label={`Actions for connection from ${data.sourceNode?.label ?? "node"} to ${data.targetNode?.label ?? "node"}`} />} />
           <DropdownMenu.Portal><DropdownMenu.Positioner side="top"><DropdownMenu.Popup>
             <DropdownMenu.Item onClick={() => { setMenuOpen(false); setOpen(true); }}><Pencil aria-hidden="true" />Edit connection</DropdownMenu.Item>
             <DropdownMenu.Item onClick={() => { setMenuOpen(false); data.onReconnect(edge, "source", labelRef.current); }}><ArrowUp aria-hidden="true" />Change start node</DropdownMenu.Item>
@@ -763,7 +763,7 @@ export function GraphEdgeLabel({
       {data.canMutate && (
         <GraphEditor open={open} onOpenChange={setOpen} anchor={labelRef.current} title="Edit relationship" side="top" pending={data.pending} className="ui-graph-edge-popup">
                   <div className="ui-graph-edge-context" aria-label="Connection endpoints">
-                    {[data.sourceNode, data.targetNode].map((node, index) => <React.Fragment key={index}>{index === 1 && <span className="ui-graph-edge-context__arrow" aria-hidden="true">→</span>}<span className="ui-graph-edge-context__node"><Avatar name={node?.label ?? "Unavailable node"} seed={node?.id} aria-hidden="true" /><span className="ui-graph-edge-context__identity"><span>{node?.label ?? "Unavailable node"}</span>{node?.data && typeof node.data === "object" && "role" in node.data && <small>{String(node.data.role ?? "")}</small>}</span></span></React.Fragment>)}
+                    {[data.sourceNode, data.targetNode].map((node, index) => <React.Fragment key={index}>{index === 1 && <span className="ui-graph-edge-context__arrow" aria-hidden="true">→</span>}<span className="ui-graph-edge-context__node"><Avatar name={node?.label ?? "Unavailable node"} seed={node?.id} size="sm" aria-hidden="true" /><span className="ui-graph-edge-context__identity"><span>{node?.label ?? "Unavailable node"}</span>{node?.data && typeof node.data === "object" && "role" in node.data && <small>{String(node.data.role ?? "")}</small>}</span></span></React.Fragment>)}
                   </div>
                   <form
                     key={edge.id}
@@ -1856,18 +1856,18 @@ function SurfaceInner<N, E>(
                         <Field.Root><Field.Label>Role / label</Field.Label><Field.Control name="role" defaultValue={String((draft.node.data as Record<string, unknown>).role ?? "")} disabled={pending} /></Field.Root>
                         <Field.Root><Field.Label>Avatar seed</Field.Label><div className="ui-graph-avatar-field"><Avatar name={draft.node.label} kind={(draft.node.data as Record<string, unknown>).agent ? "agent" : "human"} seed={String((draft.node.data as Record<string, unknown>).avatarSeed ?? draft.node.id)} aria-hidden="true" /><Field.Control name="avatarSeed" defaultValue={String((draft.node.data as Record<string, unknown>).avatarSeed ?? draft.node.id)} disabled={pending} /></div></Field.Root>
                       </>}
-                      <Field.Root><Field.Label>Current parent</Field.Label><div className="ui-graph-readonly-value">{incoming(draft.node.id).length ? incoming(draft.node.id).map((edge) => <span key={edge.id}><Avatar name={nodeById.get(edge.source)?.label ?? "Unavailable parent"} seed={edge.source} aria-hidden="true" />{nodeById.get(edge.source)?.label ?? "Unavailable parent"}</span>) : <span>No parent</span>}</div></Field.Root>
-                      {incoming(draft.node.id).length > 1 && <GraphFormSelect name="parentEdgeId" label="Relationship to change" options={incoming(draft.node.id).map((edge) => ({value:edge.id,label:nodeById.get(edge.source)?.label ?? "Unavailable parent",leading:<Avatar name={nodeById.get(edge.source)?.label ?? "Unavailable parent"} seed={edge.source} aria-hidden="true" />}))} defaultValue={incoming(draft.node.id)[0].id} disabled={pending} />}
-                      <GraphFormSelect name="newParent" label="New parent" options={value.nodes.filter((candidate) => candidate.id !== draft.node!.id && !getGraphDescendants(value, draft.node!.id, hierarchyRole).has(candidate.id) && !incoming(draft.node!.id).some((edge) => edge.source === candidate.id)).map((candidate) => ({value:candidate.id,label:candidate.label,leading:<Avatar name={candidate.label} seed={candidate.id} aria-hidden="true" />}))} disabled={pending} />
+                      <Field.Root><Field.Label>Current parent</Field.Label><div className="ui-graph-readonly-value">{incoming(draft.node.id).length ? incoming(draft.node.id).map((edge) => <span key={edge.id}><Avatar name={nodeById.get(edge.source)?.label ?? "Unavailable parent"} seed={edge.source} size="sm" aria-hidden="true" />{nodeById.get(edge.source)?.label ?? "Unavailable parent"}</span>) : <span>No parent</span>}</div></Field.Root>
+                      {incoming(draft.node.id).length > 1 && <GraphFormSelect name="parentEdgeId" label="Relationship to change" options={incoming(draft.node.id).map((edge) => ({value:edge.id,label:nodeById.get(edge.source)?.label ?? "Unavailable parent",leading:<Avatar name={nodeById.get(edge.source)?.label ?? "Unavailable parent"} seed={edge.source} size="sm" aria-hidden="true" />}))} defaultValue={incoming(draft.node.id)[0].id} disabled={pending} />}
+                      <GraphFormSelect name="newParent" label="New parent" options={value.nodes.filter((candidate) => candidate.id !== draft.node!.id && !getGraphDescendants(value, draft.node!.id, hierarchyRole).has(candidate.id) && !incoming(draft.node!.id).some((edge) => edge.source === candidate.id)).map((candidate) => ({value:candidate.id,label:candidate.label,leading:<Avatar name={candidate.label} seed={candidate.id} size="sm" aria-hidden="true" />}))} disabled={pending} />
                     </>
                   )}
                   {(draft.mode === "move" || draft.mode === "reorder") &&
                     draft.node &&
                     incoming(draft.node.id).length > 0 && (
                       draft.mode === "move" ? <>
-                        <Field.Root><Field.Label>Current parent</Field.Label><div className="ui-graph-readonly-value">{incoming(draft.node.id).map((edge) => <span key={edge.id}><Avatar name={nodeById.get(edge.source)?.label ?? "Unavailable parent"} seed={edge.source} aria-hidden="true" />{nodeById.get(edge.source)?.label ?? "Unavailable parent"}</span>)}</div></Field.Root>
-                        {incoming(draft.node.id).length > 1 ? <GraphFormSelect name="edgeId" label="Relationship to change" options={incoming(draft.node.id).map((edge) => ({ value: edge.id, label: nodeById.get(edge.source)?.label ?? "Unavailable parent", leading: <Avatar name={nodeById.get(edge.source)?.label ?? "Unavailable parent"} seed={edge.source} aria-hidden="true" /> }))} defaultValue={incoming(draft.node.id)[0].id} disabled={pending} /> : <input type="hidden" name="edgeId" value={incoming(draft.node.id)[0].id} />}
-                      </> : incoming(draft.node.id).length > 1 ? <GraphFormSelect name="edgeId" autoFocus label="Order under which parent?" options={incoming(draft.node.id).map((edge) => ({ value: edge.id, label: nodeById.get(edge.source)?.label ?? "Unavailable parent", leading: <Avatar name={nodeById.get(edge.source)?.label ?? "Unavailable parent"} seed={edge.source} aria-hidden="true" /> }))} defaultValue={incoming(draft.node.id)[0].id} disabled={pending} /> : <input type="hidden" name="edgeId" value={incoming(draft.node.id)[0].id} />
+                        <Field.Root><Field.Label>Current parent</Field.Label><div className="ui-graph-readonly-value">{incoming(draft.node.id).map((edge) => <span key={edge.id}><Avatar name={nodeById.get(edge.source)?.label ?? "Unavailable parent"} seed={edge.source} size="sm" aria-hidden="true" />{nodeById.get(edge.source)?.label ?? "Unavailable parent"}</span>)}</div></Field.Root>
+                        {incoming(draft.node.id).length > 1 ? <GraphFormSelect name="edgeId" label="Relationship to change" options={incoming(draft.node.id).map((edge) => ({ value: edge.id, label: nodeById.get(edge.source)?.label ?? "Unavailable parent", leading: <Avatar name={nodeById.get(edge.source)?.label ?? "Unavailable parent"} seed={edge.source} size="sm" aria-hidden="true" /> }))} defaultValue={incoming(draft.node.id)[0].id} disabled={pending} /> : <input type="hidden" name="edgeId" value={incoming(draft.node.id)[0].id} />}
+                      </> : incoming(draft.node.id).length > 1 ? <GraphFormSelect name="edgeId" autoFocus label="Order under which parent?" options={incoming(draft.node.id).map((edge) => ({ value: edge.id, label: nodeById.get(edge.source)?.label ?? "Unavailable parent", leading: <Avatar name={nodeById.get(edge.source)?.label ?? "Unavailable parent"} seed={edge.source} size="sm" aria-hidden="true" /> }))} defaultValue={incoming(draft.node.id)[0].id} disabled={pending} /> : <input type="hidden" name="edgeId" value={incoming(draft.node.id)[0].id} />
                     )}
                   {draft.mode === "move" && (
                     <GraphFormSelect
@@ -1875,7 +1875,7 @@ function SurfaceInner<N, E>(
                       label="New parent"
                       options={value.nodes
                         .filter((node) => node.id !== draft.node?.id && !getGraphDescendants(value, draft.node!.id, hierarchyRole).has(node.id) && !incoming(draft.node!.id).some((edge) => edge.source === node.id))
-                        .map((node) => ({ value: node.id, label: node.label, leading: <Avatar name={node.label} seed={node.id} aria-hidden="true" /> }))}
+                        .map((node) => ({ value: node.id, label: node.label, leading: <Avatar name={node.label} seed={node.id} size="sm" aria-hidden="true" /> }))}
                       defaultValue={draft.parentId}
                       disabled={pending}
                     />
@@ -2340,7 +2340,7 @@ function CreationForm<N, E>({
             label:
               value.nodes.find((node) => node.id === id)?.label ??
               "Unavailable parent",
-            leading: <Avatar name={value.nodes.find((node) => node.id === id)?.label ?? "Unavailable parent"} seed={id} aria-hidden="true" />,
+            leading: <Avatar name={value.nodes.find((node) => node.id === id)?.label ?? "Unavailable parent"} seed={id} size="sm" aria-hidden="true" />,
           }))}
           defaultValue={parents[0]}
           disabled={pending}
@@ -2464,7 +2464,8 @@ function DocumentGraph({
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, [nodes.map((node) => node.id).join("|"), onMeasure]);
-  const gutter = editable ? 40 : 24;
+  // Leave room for the port actions, their gap from the node, and their touch targets.
+  const gutter = editable ? 44 : 24;
   const minX = Math.min(0, ...nodes.map((node) => node.position.x - gutter)),
     minY = Math.min(0, ...nodes.map((node) => node.position.y - gutter));
   const width =

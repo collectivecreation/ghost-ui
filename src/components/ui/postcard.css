@@ -176,10 +176,10 @@
   /* Short back matches the portrait front: quiet labels, no clock line, clamped letter. */
   .ui-postcard-address-label { font-size: 11px; font-weight: 400; }
   .ui-postcard-address-time { display: none; }
-  .ui-postcard-message { display: block; }
+  .ui-postcard-message { display: block; max-block-size: 9lh; }
   .ui-postcard-letter:not([data-expanded]) .ui-postcard-message { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; line-clamp: 9; overflow: hidden; }
   /* Read more keeps the card intact: the same box becomes scrollable. */
-  .ui-postcard-letter[data-expanded] .ui-postcard-message { max-height: 15em; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; }
+  .ui-postcard-letter[data-expanded] .ui-postcard-message { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; }
   /* Toggle text sits directly under the letter inside a 40px hit area. */
   .ui-postcard-letter { gap: 2px; padding-bottom: 0; }
   .ui-postcard-toggle { display: flex; height: 40px; align-items: flex-start; padding-top: 0; margin-top: 13px; }

@@ -12,9 +12,11 @@ import { DocsSearch } from "../docs/DocsSearch";
 import { ToastDemoProvider } from "../demos/library/toast-provider";
 import { SiteCommand } from "../docs/SiteCommand";
 import "../web.css";
+import skipLinkCss from "../website/skip-link.css?raw";
 import sansFont from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
 import {BrandHomeLink} from "../brand/Mascot";
 import { WebsiteShell } from "../website/WebsiteShell";
+import { trackPage } from "../website/analytics";
 import { NotFoundPage } from "../website/NotFoundPage";
 
 const THEME_KEY = "ui-theme";
@@ -47,6 +49,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Hide the unfocused skip link before linked stylesheets load. */}
+        <style>{skipLinkCss}</style>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>
@@ -60,6 +64,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 
 function WebsiteVersionShell({ children }: { children: React.ReactNode }) {
   const path = useRouterState({ select: state => state.matches.at(-1)?.pathname ?? state.location.pathname });
+  const resolved = useRouterState({ select: state => state.status === "idle" && !state.isLoading });
+  useEffect(() => {
+    if (!resolved) return;
+    const frame = requestAnimationFrame(() => trackPage(path.replace(/\/$/, "") || "/", document.title));
+    return () => cancelAnimationFrame(frame);
+  }, [path, resolved]);
   // Internal design tools retain their studio shell; brand pages use the public site shell.
   return path.startsWith("/design") ? <SiteShell>{children}</SiteShell> : <WebsiteShell>{children}</WebsiteShell>;
 }

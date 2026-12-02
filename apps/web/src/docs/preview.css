@@ -1,6 +1,5 @@
 /* Prose opt-out resets to the browser font; examples inherit the Ghost host role. */
 .web-preview.not-typeset { font-family: var(--font-sans); }
-.web-preview .ui-snippet-preview-stage { align-items: safe center; }
 .web-preview-deferred > * { min-width: 0; max-width: 100%; }
 .web-preview-deferred > [data-preview-wide] { width: 100%; }
 

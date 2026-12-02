@@ -42,7 +42,7 @@ function NestedTrigger({ children }: { children: ReactNode }) {
     {children}<NavigationMenu.Icon><ChevronRight aria-hidden="true" /></NavigationMenu.Icon>
   </NavigationMenu.Trigger>;
 }
-function DemoFrame({ children, popupClassName, docs = false, className }: { children: ReactNode; popupClassName?: string; docs?: boolean; className?: string }) {
+function DemoFrame({ children, popupClassName, docs = false, className, contained = true }: { children: ReactNode; popupClassName?: string; docs?: boolean; className?: string; contained?: boolean }) {
   const [value, setValue] = useState<string | null>(null);
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const keepDemoHere = (event: MouseEvent<HTMLDivElement>) => {
@@ -53,7 +53,7 @@ function DemoFrame({ children, popupClassName, docs = false, className }: { chil
   return <div ref={setContainer} className={["web-navigation-menu-demo", className].filter(Boolean).join(" ")} onClick={keepDemoHere} onAuxClick={keepDemoHere}>
     <NavigationMenu.Root aria-label="Workspace navigation" value={value} onValueChange={setValue}>
       <NavigationMenu.List>{children}{docs && <NavigationMenu.Item><Button variant="ghost" nativeButton={false} render={<NavigationMenu.Link href="#" />}>Docs</Button></NavigationMenu.Item>}</NavigationMenu.List>
-      <MenuShell className={popupClassName} container={container} boundary={container?.closest(".workspace-stage")} />
+      <MenuShell className={popupClassName} container={contained ? container : undefined} boundary={contained ? container?.closest(".workspace-stage") : undefined} />
     </NavigationMenu.Root>
   </div>;
 }
@@ -72,9 +72,10 @@ function TemplateGroups({ current, onChoose }: { current?: string; onChoose?: (i
     <div className="ui-menu-label ui-navigation-group-label">{group.label}</div><Destinations current={current} onChoose={onChoose} items={group.items.map(({ icon: _icon, ...item }) => item)} />
   </section>)}</div>;
 }
-export default function Demo() {
-  return <DemoFrame docs><MenuItem value="projects" label="Projects"><Destinations items={projects} /></MenuItem><MenuItem value="templates" label="Templates"><TemplateGroups /></MenuItem></DemoFrame>;
+function NavigationDemo({ contained = true }: { contained?: boolean }) {
+  return <DemoFrame docs contained={contained}><MenuItem value="projects" label="Projects"><Destinations items={projects} /></MenuItem><MenuItem value="templates" label="Templates"><TemplateGroups /></MenuItem></DemoFrame>;
 }
+export default function Demo() { return <NavigationDemo />; }
 
 // Four tiers beneath Projects; placeholder links remain inside this demo.
 const projectTree: TreeViewItem[] = [
@@ -191,3 +192,4 @@ export function LongMenu() {
     { id: "team", label: "Team notes and decisions" },
   ]} /></MenuItem></DemoFrame>;
 }
+export function Thumbnail() { return <div className="navigation-menu-thumbnail"><NavigationDemo contained={false} /></div>; }

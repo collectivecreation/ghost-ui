@@ -33,6 +33,8 @@ import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { TableOfContents as Outline } from "@/components/ui/table-of-contents";
 import { Snippet } from "@/components/ui/snippet";
+import { copySnippetValue } from "@/components/ui/snippet-copy";
+import { trackComponent } from "./analytics";
 import { TooltipHint } from "@/components/ui/tooltip";
 import { githubSourceHref } from "../docs/source";
 import { PreviewSkeleton } from "./LoadingState";
@@ -166,14 +168,7 @@ export function ComponentWorkspace({
     if (mobile && state.layout === "split" && !state.utility) dispatch({type:"layout", layout:"docs"});
   }, [mobile, state.layout, state.utility]);
   const layout = mobile && state.layout === "split" ? "docs" : state.layout;
-  const [documentLoaded, setDocumentLoaded] = useState(false);
-  const readerVisible = layout !== "preview" && !state.utility;
-  const documentReady = readerVisible || documentLoaded;
   const [previewMotion, setPreviewMotion] = useState(false);
-  useEffect(() => {
-    // Keep the document mounted across pane changes once the reader has opened.
-    if (readerVisible) setDocumentLoaded(true);
-  }, [readerVisible]);
   const selected =
     examples.find((example) => example.id === state.exampleId) ?? examples[0];
   const stageExample = selected;
@@ -275,6 +270,11 @@ export function ComponentWorkspace({
     clearTimeout(smoothTimer.current);
   }, []);
   function toggleUtility(utility: "code" | "install") {
+    if (state.utility !== utility) {
+      trackComponent(utility === "install"
+        ? { event: "view_install", component_slug: slug }
+        : { event: "view_code", component_slug: slug, example_id: selected?.id });
+    }
     if (!state.utility) utilityScrollY.current = window.scrollY;
     else if (state.utility === utility)
       window.scrollTo({ top: utilityScrollY.current, behavior: "instant" });
@@ -363,7 +363,6 @@ export function ComponentWorkspace({
 
 
   useLayoutEffect(() => {
-    if (!documentReady) return;
     if (previousLayout.current === layout && previousSidebar.current === sidebarOpen) return;
     previousLayout.current = layout;
     previousSidebar.current = sidebarOpen;
@@ -372,7 +371,7 @@ export function ComponentWorkspace({
       scrollReader(state.sectionId);
       if (state.sectionId === "overview") navigationHeld.current = false;
     }
-  }, [layout, sidebarOpen, documentReady]);
+  }, [layout, sidebarOpen]);
 
   useEffect(() => {
     function fromHistory(event?: Event) {
@@ -423,7 +422,7 @@ export function ComponentWorkspace({
     const frame = requestAnimationFrame(updateDocsHeader);
     updateDocsHeader();
     return () => { cancelAnimationFrame(frame); observer.disconnect(); };
-  }, [documentReady, routerHash, updateDocsHeader]);
+  }, [routerHash, updateDocsHeader]);
 
   const trackedIds = useMemo(() => [...new Set([...items, ...toc].map(item => item.id))], [items, toc]);
   const readingOffset = useCallback(() => documentationReadingOffset(readRef.current), []);
@@ -513,6 +512,16 @@ export function ComponentWorkspace({
   const atExample = examples.some(example => example.id === state.sectionId || (example.exampleLabelHidden && example.headingId === state.sectionId));
   const current = layout === "preview" ? (selected?.label ?? sectionLabel) : sectionLabel;
   const activeExampleId = layout === "preview" || atExample ? selected?.id : undefined;
+  const viewedExamples = useRef(new Set<string>());
+  const visibleExampleId = state.utility ? undefined : layout !== "docs" ? stageExample?.id : activeExampleId;
+  useEffect(() => {
+    if (!visibleExampleId || viewedExamples.current.has(visibleExampleId)) return;
+    const frame = requestAnimationFrame(() => {
+      viewedExamples.current.add(visibleExampleId);
+      trackComponent({ event: "view_example", component_slug: slug, example_id: visibleExampleId });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [slug, visibleExampleId]);
   const idleOutlineItems = useMemo(() => outlineLabels(items, examples), [items, examples]);
   const readingOutlineItems = useMemo(() => {
     const active = outlineLabels(items.filter(item => item.id === activeExampleId), examples, activeExampleId)[0];
@@ -570,7 +579,7 @@ export function ComponentWorkspace({
     }}/>
   ) : <>
     <PageCopy actions={actions} compact={compact} shortLabel={mobile} size={compact ? "sm" : undefined}/>
-    {selected && compact && <TooltipHint content={docLayoutLabel}><IconButton variant="ghost" size="icon-sm" aria-label={docLayoutLabel} icon={docLayoutIcon} onClick={changeDocLayout}/></TooltipHint>}
+    {selected && compact && layout !== "split" && <TooltipHint content={docLayoutLabel}><IconButton variant="ghost" size="icon-sm" aria-label={docLayoutLabel} icon={docLayoutIcon} onClick={changeDocLayout}/></TooltipHint>}
     {selected && !compact && !mobile && <Button variant="ghost" aria-label={docLayoutLabel} leadingIcon={docLayoutIcon} onClick={changeDocLayout}>{docLayoutLabel}</Button>}
   </>;
   const paneValues = [
@@ -611,9 +620,6 @@ export function ComponentWorkspace({
       open={state.utility !== null}
       onOpenChange={(open) => {
         if (!open) closeUtility();
-      }}
-      onOpenChangeComplete={(open) => {
-        if (open) setDocumentLoaded(true);
       }}
       modal={false}
       disablePointerDismissal
@@ -687,7 +693,7 @@ export function ComponentWorkspace({
                   <ApiTableCompactContext.Provider
                     value={layout === "split" || mobile}
                   >
-                    {documentReady && (DocumentationBody ? (
+                    {DocumentationBody ? (
                       <DocumentationBody components={mdxComponents} />
                     ) : examples.length ? (
                       examples.map((example) => (
@@ -700,12 +706,12 @@ export function ComponentWorkspace({
                       ))
                     ) : (
                       fallback
-                    ))}
+                    )}
                   </ApiTableCompactContext.Provider>
                   </NativePreviewContext.Provider>
                 </PreviewReaderContext.Provider>
                 <DocsFooter previous={actions.previous} next={actions.next} />
-                {documentReady && (layout !== "preview" || state.hasEntered) && <ReadingGosh rootRef={readRef} examples={examples} activeId={state.sectionId}/>}
+                {(layout !== "preview" || state.hasEntered) && <ReadingGosh rootRef={readRef} examples={examples} activeId={state.sectionId}/>}
               </article>
               </DocNavigation.Provider>
             </ScrollArea.Viewport>
@@ -791,6 +797,10 @@ export function ComponentWorkspace({
                         assetsHref={selected?.assetsHref}
                         activeSource={activeSource}
                         onSourceChange={setActiveSource}
+                        onCopy={async value => {
+                          await copySnippetValue(value);
+                          trackComponent({ event: "copy_code", component_slug: slug, example_id: selected.id });
+                        }}
                         sourceTabVariant="line"
                         sourceTabSize="sm"
                         maxExpandedLines={10000}

@@ -6,7 +6,7 @@
     "brand": {
       "name": "Ghost UI",
       "shortName": "ghost",
-      "publicPackage": "@ghost-ui/core",
+      "publicPackage": "@collectivecreation/ghost-ui",
       "tokenNamespace": "shadcn"
     },
     "behavior": "Base UI",

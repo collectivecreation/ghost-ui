@@ -26,20 +26,32 @@
 .ui-graph-node__port--output .ui-graph-node__port-actions{left:calc(100% + 8px)}
 .ui-graph-node__port:focus-within .ui-graph-node__port-actions{opacity:1;pointer-events:auto}
 @media(hover:hover) and (pointer:fine){.ui-graph-node__port:hover .ui-graph-node__port-actions{opacity:1;pointer-events:auto}}
-.ui-graph-node__action-zone{position:absolute;z-index:3;display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:28px;height:28px;opacity:0}
+.ui-graph-node__action-zone{position:absolute;z-index:3;display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:44px;height:44px;opacity:0}
 .ui-graph-node:focus-within .ui-graph-node__action-zone,.ui-graph-node__action-zone:focus-within{opacity:1}
 @media(hover:hover) and (pointer:fine){.ui-graph-node:hover .ui-graph-node__action-zone{opacity:1}}
-.ui-graph-node__action-zone--top{left:50%;top:-14px;transform:translateX(-50%)}
-.ui-graph-node__action-zone--bottom{left:50%;bottom:-14px;transform:translateX(-50%)}
-.ui-graph-node__action-zone--right{top:50%;right:-14px;transform:translateY(-50%)}
-.ui-graph-node__action-zone--left{top:50%;left:-14px;transform:translateY(-50%)}
+.ui-graph-node__action-zone--top{left:50%;top:-22px;transform:translateX(-50%)}
+.ui-graph-node__action-zone--bottom{left:50%;bottom:-22px;transform:translateX(-50%)}
+.ui-graph-node__action-zone--right{top:50%;right:-22px;transform:translateY(-50%)}
+.ui-graph-node__action-zone--left{top:50%;left:-22px;transform:translateY(-50%)}
 .ui-graph-node__action-dot{display:block;flex:none;box-sizing:border-box;width:8px;height:8px;aspect-ratio:1;border:1px solid var(--muted-foreground);border-radius:50%;background:var(--background)}
-.ui-graph-node__action-group{position:absolute;z-index:1;left:50%;display:flex;opacity:0;pointer-events:none;transform:translateX(-50%);transition:opacity 100ms cubic-bezier(.23,1,.32,1)}
-.ui-graph-node .ui-graph-node__action-zone>.ui-button-group.ui-graph-node__action-group{position:absolute;max-width:none;overflow:hidden;background:var(--background-secondary);border-radius:var(--radius-control-xs)}
-.ui-graph-node .ui-graph-node__action-zone--top>.ui-button-group.ui-graph-node__action-group{bottom:calc(50% + 4px);border-end-start-radius:0;border-end-end-radius:0}
-.ui-graph-node .ui-graph-node__action-zone--bottom>.ui-button-group.ui-graph-node__action-group{top:calc(50% + 4px);border-start-start-radius:0;border-start-end-radius:0}
-.ui-graph-node .ui-graph-node__action-zone--right>.ui-button-group.ui-graph-node__action-group{top:50%;left:calc(50% + 4px);transform:translateY(-50%);border-start-start-radius:0;border-end-start-radius:0}
-.ui-graph-node .ui-graph-node__action-zone--left>.ui-button-group.ui-graph-node__action-group{top:50%;left:auto;right:calc(50% + 4px);transform:translateY(-50%);border-start-end-radius:0;border-end-end-radius:0}
+.ui-graph-node__action-zone>.ui-button-group.ui-graph-node__action-group{position:absolute;max-width:none}
+/* Reveal the surface at full opacity so connectors never show through it. */
+.ui-graph-node__action-group{--ui-button-icon-size:var(--icon-size-sm);z-index:1;left:50%;background:var(--background);opacity:0;pointer-events:none;transform:translateX(-50%)}
+.ui-graph-node__action-zone--top>.ui-graph-node__action-group{bottom:calc(50% + 4px)}
+.ui-graph-node__action-zone--bottom>.ui-graph-node__action-group{top:calc(50% + 4px)}
+.ui-graph-node__action-zone--right>.ui-graph-node__action-group{top:50%;left:calc(50% + 4px);transform:translateY(-50%)}
+.ui-graph-node__action-zone--left>.ui-graph-node__action-group{top:50%;left:auto;right:calc(50% + 4px);transform:translateY(-50%)}
+.ui-graph-node__action-group>.ui-graph-node__action-button{touch-action:manipulation}
+@media(pointer:coarse){
+  /* Extend each 32px button outward to a 44px hit area. */
+  .ui-graph-node__action-group>.ui-graph-node__action-button{overflow:visible}
+  .ui-graph-node__action-group>.ui-graph-node__action-button::after{content:"";position:absolute;inset:-6px 0}
+  .ui-graph-node__action-group[data-orientation="horizontal"]>.ui-graph-node__action-button:first-of-type::after{inset-inline-start:-12px}
+  .ui-graph-node__action-group[data-orientation="horizontal"]>.ui-graph-node__action-button:last-of-type::after{inset-inline-end:-12px}
+  .ui-graph-node__action-group[data-orientation="vertical"]>.ui-graph-node__action-button::after{inset:0 -6px}
+  .ui-graph-node__action-group[data-orientation="vertical"]>.ui-graph-node__action-button:first-of-type::after{inset-block-start:-12px}
+  .ui-graph-node__action-group[data-orientation="vertical"]>.ui-graph-node__action-button:last-of-type::after{inset-block-end:-12px}
+}
 .ui-graph-node__action-zone:focus-within .ui-graph-node__action-group{opacity:1;pointer-events:auto}
 @media(hover:hover) and (pointer:fine){.ui-graph-node__action-zone:hover .ui-graph-node__action-group{opacity:1;pointer-events:auto}}
 .ui-graph-node__action-zone:focus-within .ui-graph-node__action-dot{opacity:0}
@@ -55,7 +67,6 @@
 .ui-graph-edge-popup{width:260px;max-height:70dvh}
 .ui-graph-edge-context{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;min-width:0;margin-block-end:12px;color:var(--muted-foreground);font-size:12px}
 .ui-graph-edge-context__node{display:flex;min-width:0;align-items:center;gap:6px;overflow-wrap:anywhere}
-.ui-graph-edge-context__node .ui-avatar{width:24px;height:24px;flex:none}
 .ui-graph-edge-context__identity{display:grid;min-width:0;gap:2px;line-height:16px}
 .ui-graph-edge-context__identity small{color:var(--muted-foreground);font-size:11px}
 .ui-graph-edge-context__arrow{justify-self:center}
@@ -77,7 +88,6 @@
 .ui-graph-node__disclosure svg{width:var(--icon-size-sm);height:var(--icon-size-sm);stroke-width:var(--icon-stroke)}
 .ui-graph-disclosure-tooltip{display:grid;gap:2px;text-align:start;white-space:nowrap}
 .ui-graph-select-value{display:inline-flex;align-items:center;gap:8px}
-.ui-graph-select-value .ui-avatar,.ui-menu-item .ui-avatar{width:24px;height:24px;flex:none}
 .ui-graph-avatar-field{display:flex;align-items:center;gap:8px}
 .ui-graph-avatar-field .ui-avatar{width:32px;height:32px;flex:none}
 .ui-graph-form{display:grid;gap:12px}
@@ -87,7 +97,6 @@
 .ui-graph-form-actions--equal>*{flex:1}
 .ui-graph-readonly-value{display:flex;align-items:center;gap:8px;min-height:40px;color:var(--muted-foreground)}
 .ui-graph-readonly-value>span{display:inline-flex;align-items:center;gap:6px}
-.ui-graph-readonly-value .ui-avatar{width:24px;height:24px;flex:none}
 .ui-graph-node__footer-content .ui-progress-root{display:grid;grid-template-columns:auto auto;align-items:center;gap:4px 8px}
 .ui-graph-node__footer-content .ui-progress-track{grid-column:1/-1}
 .ui-graph-popup .ui-graph-error{margin:0}
@@ -98,28 +107,16 @@
 .ui-graph-empty .ui-empty-state{pointer-events:none}
 .ui-graph-empty .ui-empty-state-actions,.ui-graph-empty .ui-button{pointer-events:auto}
 @media(pointer:coarse){.ui-graph-node__menu,.ui-graph-node__action-zone{opacity:1;pointer-events:auto}}
-.ui-graph-node__action-zone:focus-within,.ui-graph-node__action-group:focus-within{transition:none}
 @media(max-width:520px){.ui-graph-toolbar{top:12px;right:8px}.ui-graph-toolbar .ui-input{width:94px}.ui-graph-toolbar label{gap:4px;padding-inline:4px}.ui-graph-feedback{max-width:calc(100% - 24px);bottom:52px}}
-@media(prefers-reduced-motion:reduce){.ui-graph-node__action-zone,.ui-graph-node__action-group{transition:none}}
 
 .ui-graph-edge-label--quiet{opacity:0}
 .ui-graph-edge-label--quiet:focus-within{opacity:1}
 @media(hover:hover) and (pointer:fine){.ui-graph-edge-label--quiet:hover{opacity:1}}
 .ui-graph-edge-label--quiet[data-hovered=true]{opacity:1}
-.ui-graph-edge-label svg.lucide{width:var(--icon-size-sm);height:var(--icon-size-sm);stroke-width:var(--icon-stroke)}
 @media(pointer:coarse){.ui-graph-edge-label--quiet{opacity:1}}
-
-.ui-graph-node__action-zone:is(.ui-graph-node__action-zone--left,.ui-graph-node__action-zone--right) .ui-graph-node__action-group>.ui-button{justify-content:flex-end;padding-inline-start:0;padding-inline-end:4px}
-.ui-graph-edge-label .ui-button.ui-button{position:relative;width:24px;height:16px;min-height:16px;padding:0;overflow:visible}
-.ui-graph-edge-label .ui-button::before{content:"";position:absolute;inset:-14px -10px}
 
 .ui-graph-node .ui-graph-node__port-trigger.ui-button{position:absolute;inset:0;width:100%;height:100%;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .ui-graph-node__port-trigger:not(:disabled):active .ui-graph-node__action-dot{border-color:var(--foreground)}
-.ui-graph-node__action-zone{width:44px;height:44px}
-.ui-graph-node__action-zone--top{top:-22px}
-.ui-graph-node__action-zone--bottom{bottom:-22px}
-.ui-graph-node__action-zone--left{left:-22px}
-.ui-graph-node__action-zone--right{right:-22px}
-.ui-graph-node__action-group>.ui-button,.ui-graph-node__menu>.ui-button{min-width:44px;min-height:44px}
+.ui-graph-node__menu>.ui-button{min-width:44px;min-height:44px}
 .ui-graph-node .ui-graph-node__header{padding-inline-end:44px}
 @media(pointer:coarse){.ui-graph-edge-hit{stroke-width:44}.ui-graph-popup :is(input,textarea,select){font-size:16px}}

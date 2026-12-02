@@ -31,9 +31,9 @@ WaveSurfer owns media playback and rendering. Ghost supplies Button, Slider, Sel
 
 <RegistryInstall item="audio-player" />
 
-Package consumers can install `wavesurfer.js`, `@fix-webm-duration/fix` and `@fix-webm-duration/parser`, then import from `@ghost-ui/core/audio`. Basic component imports keep the audio dependencies optional.
+Package consumers can install `wavesurfer.js`, `@fix-webm-duration/fix` and `@fix-webm-duration/parser`, then import from `@collectivecreation/ghost-ui/audio`. Basic component imports keep the audio dependencies optional.
 
-The bundled [example clip](/audio/product-walkthrough.mp3) is a local speech sample. Replace its URL with your own asset.
+The [preview recording](/audio/daffodils-jacqueline-pulliam.mp3) is William Wordsworth’s *I Wandered Lonely as a Cloud*, read by Jacqueline Pulliam for LibriVox. See the [sample audio credits](/audio/README.txt) for sources and reuse terms. Replace the recording’s URL with your own asset.
 
 
 ## Basic usage [#usage]
@@ -94,7 +94,7 @@ Loading disables playback and seeking and shows an unknown duration as `--:--`. 
 
 ### Compare takes [#compare-takes]
 
-Choose a take without changing another player's transport. Selection remains application state.
+Compare two LibriVox readings of the same poem. Choosing a reading updates application state independently of each player’s playback.
 
 <Preview sourcePath={DOC_EXAMPLES["preview-9"].sourcePath} assetsHref={DOC_EXAMPLES["preview-9"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-9"].code} filename="audio-player-compare-takes-9.jsx" cssCode={DOC_EXAMPLES["preview-9"].css} cssFilename="audio-player-compare-takes-9.css"><CompareTakesExample /></Preview>
 

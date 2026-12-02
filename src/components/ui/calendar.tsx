@@ -235,7 +235,7 @@ function EventButton({ event: inputEvent, timeZone, onSelect, className, style, 
     : {top:0,bottom:0,...(edge==="start"?{left:0}:{right:0}),width:"min(50%,var(--calendar-resize-target,8px))"};
   const handleClass=(edge:"start"|"end")=>joinClasses("ui-calendar__resize-handle",`ui-calendar__resize-handle--${edge}`,style?.top!==undefined&&!dateEdge?"ui-calendar__resize-handle--timed":undefined,dateEdge?"ui-calendar__resize-handle--date":undefined);
   const control=<>
-    <TooltipHint content={`${event.title} · ${eventTime(event, timeZone)}`}><BaseButton
+    <TooltipHint content={<>{event.title}<br />{eventTime(event, timeZone)}</>}><BaseButton
       type="button" disabled={!selectable}
       className={joinClasses("ui-calendar__event", compact ? "ui-calendar__event--compact" : undefined, canEdit&&positioned?className?.split(" ").filter(name=>name!=="ui-calendar__event--positioned").join(" "):className)}
       data-event-id={event.id}
@@ -377,8 +377,11 @@ function TimedColumn({ day, segments, timeZone, onSelect, onShowMore, onSlotSele
         {compactGroups.map(items=><Button key={items[0].event.id} type="button" variant="ghost" size="xs" className="ui-calendar__marker-more" style={{top:`${(items[0].startMinute-windowStart)/displayMinutes*100}%`,insetInlineStart:`calc((100% - var(--calendar-create-gutter,32px) - 2px) / ${items[0].lanes} * ${items[0].lane} + 4px)`}} aria-label={`Show ${items.length} short or point events at ${formatCalendarTime(items[0].startMs,timeZone)}`} onClick={click=>onShowMore?.(day.date,click.currentTarget,items.map(item=>item.event.id))}>{items.length} events<ChevronDown aria-hidden="true"/></Button>)}
         {groups.map(group=><div key={group.id} className="ui-calendar__overlap-group" style={{top:`${(group.startMinute-windowStart)/displayMinutes*100}%`,height:`${(group.endMinute-group.startMinute)/displayMinutes*100}%`,"--calendar-lane":group.lane,"--calendar-lanes":group.lanes} as React.CSSProperties}>
           <span className="ui-calendar__overflow-stack">
-            {Array.from({length:Math.min(2,group.events.length-1)},(_,i)=><span key={i} className="ui-calendar__stack-hint" aria-hidden="true"/>)}
-            <Button type="button" variant="subtle" className="ui-calendar__timed-more" data-short={(group.endMinute-group.startMinute)*64/60<28?"true":undefined} aria-label={`Show all ${group.events.length} overlapping events on ${dateLabel(day.date,timeZone)}`} onClick={click=>onShowMore?.(day.date,click.currentTarget,group.events.map(event=>event.id))}><span className="ui-calendar__overflow-label"><span className="ui-calendar__overflow-rails" aria-hidden="true">{Array.from({length:Math.min(3,group.events.length)},(_,i)=><i key={i}/>)}</span><span>{group.events.length} events</span></span></Button>
+            {group.events.slice(1,3).reverse().map(event=><span key={event.id} className="ui-calendar__stack-hint" data-kind={event.kind} aria-hidden="true"/>)}
+            <Button type="button" variant="subtle" className="ui-calendar__timed-more" data-kind={group.events[0].kind} data-short={(group.endMinute-group.startMinute)*64/60<28?"true":undefined} aria-label={`Show all ${group.events.length} overlapping events on ${dateLabel(day.date,timeZone)}`} onClick={click=>onShowMore?.(day.date,click.currentTarget,group.events.map(event=>event.id))}>
+              <span className="ui-calendar__overflow-rails" aria-hidden="true">{group.events.slice(0,3).map(event=><i key={event.id} data-kind={event.kind}/>)}</span>
+              <span className="ui-calendar__overflow-label">{group.events.length} events</span>
+            </Button>
           </span>
         </div>)}
       </div>
@@ -771,6 +774,7 @@ export function Calendar({ events, date, timeZone, view = "agenda", resources, o
       const width=dateResize&&action!=="move"?Math.max(8,sourceRect.width+(action==="resize-start"?-deltaX:deltaX)):sourceRect.width;
       const height=action==="move"||dateResize?sourceRect.height:Math.max(8,sourceRect.height+(action==="resize-start"?-deltaY:deltaY));
       previewElement.className="ui-calendar__gesture-preview";
+      previewElement.dataset.kind=event.kind??"event";
       previewElement.hidden=false;
       previewElement.style.transform=`translate3d(${x}px,${y}px,0)`;
       previewElement.style.width=`${width}px`;
