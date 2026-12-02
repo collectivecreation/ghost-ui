@@ -8,4 +8,4 @@ File bugs with a minimal reproduction, expected and actual results, and browser 
 4. Run `npm run verify`. For an interaction change, check keyboard operation and the affected responsive and theme states. For a registry change, install the item into a separate initialized shadcn project.
 5. Push the branch and open a pull request into `collectivecreation/ghost-ui:main`. Describe the result and the checks you ran. Use a draft pull request while the work is in progress.
 
-Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Follow the [Code of Conduct](CODE_OF_CONDUCT.md). See the [maintainer guide](MAINTAINING.md) for how a PR is reviewed, merged, and released.
