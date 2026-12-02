@@ -1,3 +1,5 @@
 .ui-graph-surface--viewport{display:flex;min-height:260px;height:min(72dvh,52rem);flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--background)}
+/* Keep selected edges above other edges and beneath the node controls. */
+.ui-graph-surface--diagram .react-flow__edges{isolation:isolate}
 .ui-graph-surface .react-flow__edge:has(.react-flow__edge-interaction:focus-visible) .ui-graph-edge-path{stroke:color-mix(in srgb,var(--graph-edge-color),var(--foreground) 40%)}
 .ui-graph-surface .react-flow__edge .react-flow__edge-interaction:focus{outline:none}
