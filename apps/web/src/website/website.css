@@ -14,7 +14,7 @@
   --website-sidebar-width: 260px;
   --website-sidebar-offset: 0px;
   --website-article-width: 720px;
-  --website-outline-width: 184px;
+  --website-outline-width: calc(var(--website-sidebar-width) - var(--space-6));
   --website-outline-display: none;
   --website-side-lane: 0px;
   --website-reading-inset: max(var(--website-page-gutter), calc((100vw - max(var(--website-sidebar-offset), var(--website-side-lane)) - var(--website-side-lane) - var(--website-article-width)) / 2));
@@ -36,7 +36,8 @@
 }
 /* Single gutter rule: --website-page-gutter only (32px desktop, 12px mobile). No per-page override. */
 .site-v2[data-sidebar-open="true"] { --website-sidebar-offset: var(--website-sidebar-width); }
-.site-v2 :is(.website-guide-outline > .web-toc, .workspace-page-outline) { box-sizing: border-box; padding-inline: 22px; }
+.site-v2 :is(.website-guide-outline > .web-toc, .workspace-page-outline) { box-sizing: border-box; padding-inline: 0; }
+.site-v2 :is(.website-guide-outline, .workspace-page-outline) .ui-tree-view__label { white-space: normal; overflow-wrap: anywhere; }
 :root:has(.site-v2[data-page="home"][data-sidebar-open="false"]) { scroll-padding-top: 80px; }
 .website-frame { margin-left: var(--website-sidebar-offset); min-width: 0; }
 .website-main { min-height: 100dvh; padding-top: var(--website-header-height); }
@@ -84,12 +85,17 @@
 .website-brand-slot { display: flex; align-items: center; flex-shrink: 0; padding-inline-end: 8px; height: 64px; }
 .website-navigation-control { display: flex; align-items: center; flex-shrink: 0; gap: 4px; height: 64px; }
 .site-v2 :is(.website-navigation-toggle, .website-sidebar-search-handoff, .website-navigation-current) { align-self: center; }
-/* Keep the expanded toggle quiet until it receives interaction. */
-:is(.site-v2 .website-header, .website-sidebar-controls) .website-navigation-toggle.ui-button[data-variant="ghost"][aria-expanded="true"]:not(:hover, :active, :focus-visible) {
+.website-sidebar-controls .website-navigation-toggle.ui-button[data-variant="ghost"][aria-expanded="true"]:not(:hover, :active, :focus-visible) {
   background: transparent;
 }
-.site-v2 .website-sidebar-control .website-navigation-toggle.ui-button.ui-button--ghost[aria-expanded="true"]:not(:hover) {
+/* The close button keeps its focus ring without the expanded toggle fill. */
+.site-v2 .website-sidebar-control .website-navigation-toggle.ui-button.ui-button--ghost[aria-expanded="true"] {
   background: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-v2 .website-sidebar-control .website-navigation-toggle.ui-button.ui-button--ghost[aria-expanded="true"]:hover {
+    background: var(--quiet-hover);
+  }
 }
 .website-component-label { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--foreground); font-size: var(--website-component-label-size); line-height: 24px; }
 .website-reader-heading .ui-table-of-contents__trigger { font-size: var(--website-component-label-size); color: var(--muted-foreground); }
@@ -140,11 +146,6 @@
   }
   .website-header--article .website-reader-heading .website-header-start { flex: 0 1 auto; }
   .website-header--article .website-navigation-lane[data-scrolled] { box-shadow: none; }
-  .website-guide > .website-header > .website-header-actions {
-    min-inline-size: var(--website-side-lane);
-    justify-content: center;
-    padding-inline: var(--space-2);
-  }
 }
 @media (min-width: 1280px) {
   .site-v2[data-sidebar-open="false"] { --website-outline-display: block; --website-side-lane: var(--website-sidebar-width); }
