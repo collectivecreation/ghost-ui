@@ -17,13 +17,15 @@ Want a practical first task? [Use AI to build with Ghost UI](/docs/ai-assisted-d
 
 Use both when extending a library and documenting the new component. Either can be installed alone.
 
+On skills.sh, browse [`component-design`](https://skills.sh/collectivecreation/ghost-ui/component-design) and [`technical-writing`](https://skills.sh/collectivecreation/ghost-ui/technical-writing).
+
 `component-design` replaces `ghost-craft`. For an existing installation, preserve local customizations, remove the old skill from the same agent and scope, and install the updated skill. The guide and download URLs stay the same.
 
 ## Install with the Skills CLI [#install]
 
-Run these commands in the project where you want the agent to use the skills. The [Skills CLI](https://skills.sh/docs) requires a supported Node.js version and lets you choose your coding agent and installation scope.
+Run this command in the project where you want the agent to use both skills. To install one, pass only its `--skill` option.
 
-<Snippet label="terminal" value={'npx skills@latest add https://ghost-ui.com/skill.md\nnpx skills@latest add https://ghost-ui.com/writing-skill.md'} />
+<Snippet label="terminal" value="npx skills@latest add collectivecreation/ghost-ui --skill component-design --skill technical-writing" />
 
 The CLI installs to the current project by default. Add `-a codex` to select Codex, or select another supported agent interactively. Add `-g` only when you want a skill available across projects. The [CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) explains agent selection, direct downloads and scope.
 
@@ -51,4 +53,4 @@ Use the CLI or your agent’s documented location when its convention differs. R
 
 ## Maintain your copy [#updates]
 
-Review changes before replacing a locally customized skill. The CLI’s `check`, `update` and `remove` commands manage supported installation sources; manual copies require manual updates. Installing from a download URL does not mean the skill is listed on the skills.sh directory.
+Review changes before replacing a locally customized skill. The CLI’s `check`, `update` and `remove` commands manage supported installation sources. Manual copies require manual updates.

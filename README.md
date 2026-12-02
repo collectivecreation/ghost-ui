@@ -45,7 +45,13 @@ You should see “Staging passed the retry check.” in an assistant message. [M
 
 Pass your own data and callbacks to the AI views, or add an adapter for an existing runtime. Your application owns transport, persistence, permissions, and tool execution. Use theme tokens to adapt the visuals to your product. [Choose an AI runtime](https://ghost-ui.com/libraries/ai-runtimes) · [Styling guide](https://ghost-ui.com/docs/styling)
 
-Use Ghost’s component design and technical writing skills when extending your component set with a coding agent. [Agent skills](https://ghost-ui.com/docs/skill/overview)
+Use Ghost’s agent skills when extending your component set and documenting the result.
+
+```sh
+npx skills@latest add collectivecreation/ghost-ui --skill component-design --skill technical-writing
+```
+
+[Agent skills guide](https://ghost-ui.com/docs/skill/overview) · [Browse on skills.sh](https://skills.sh/collectivecreation/ghost-ui)
 
 ## Work in this repository
 
