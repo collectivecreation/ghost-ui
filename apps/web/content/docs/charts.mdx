@@ -1,34 +1,44 @@
 ---
 title: Charts
 crumb: Charts
-lede: "Define data and marks with TanStack Charts, then render them through Ghost\u2019s React host."
-description: "Define data and marks with TanStack Charts, then render them through Ghost\u2019s React host."
+lede: "Plot data with TanStack Charts and render it in React with Ghost UI."
+description: "Install the chart packages and render a line chart with labeled axes and tooltips."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## What each layer owns [#layers]
+## How the chart works [#layers]
 
-TanStack Charts compiles data, marks and scales into a chart model and owns renderer lifecycle, hit testing and interaction. Ghost's `Chart` hosts the native React integration and adds shared appearance, focus emphasis, tooltip surface/avoidance and label contrast. It does not translate a second chart schema or own your data pipeline.
+TanStack Charts builds the chart from data, scales, and marks such as lines or bars. Ghost’s `Chart` renders it in React and adds styles for focus, tooltips, and labels.
 
-Use [Chart](/components/chart) for visual examples and component styling. Use this guide to connect data and choose the integration boundary.
+See the [Chart component](/components/chart) for examples of different chart types.
 
-## First chart [#installation]
+## Render your first chart [#installation]
 
-Follow [package installation](/docs/installation#package). Install `@tanstack/charts@1.1.0` and `@tanstack/react-charts@1.1.0`; import `@collectivecreation/ghost-ui/styles.css` and `@collectivecreation/ghost-ui/charts.css` once. The dedicated `@collectivecreation/ghost-ui/charts` entry avoids the broad components barrel. These versions use the current chart grammar, not the older React Charts beta axis API.
+Install [Ghost UI](/docs/installation#package), then add the chart packages.
+
+<Snippet title="Install dependencies" value="npm install @tanstack/charts@1.1.0 @tanstack/react-charts@1.1.0" language="bash" />
+
+Load these styles once in your app entry point or root layout.
+
+<CodeBlock language="tsx" code={'import "@collectivecreation/ghost-ui/styles.css";\nimport "@collectivecreation/ghost-ui/charts.css";'} />
+
+Render `SuccessChart` to see task success rise from 61% to 71%.
 
 <CodeBlock language="tsx" filename="success-chart.tsx" code={"import { defineChart, lineY } from \"@tanstack/charts\";\nimport { scaleLinear } from \"@tanstack/charts/scales/linear\";\nimport { tooltip } from \"@tanstack/charts/tooltip\";\nimport { Chart } from \"@collectivecreation/ghost-ui/charts\";\nconst rows = [{ week: 1, success: 61 }, { week: 2, success: 71 }];\nconst definition = defineChart({\n  marks: [lineY(rows, { x: \"week\", y: \"success\", points: true })],\n  scales: {\n    x: { scale: scaleLinear().domain([1, 2]), axis: { label: \"Week\" } },\n    y: { scale: scaleLinear().domain([0, 100]), axis: { label: \"Task success (%)\" } },\n  },\n}, { tooltip: { use: tooltip } });\nexport function SuccessChart() {\n  return <Chart definition={definition} ariaLabel=\"Weekly task success: 61 then 71 percent\" />;\n}\n"} />
 
-`lineY` creates a mark from rows; `x` and `y` map row fields to visual channels. A scale maps values into drawing coordinates. Keep labels and units explicit, and give the host usable dimensions; the [component API](/components/chart#api) covers sizing.
+`lineY` draws a line from the rows. The `x` and `y` keys tell it which fields to plot. Use scales to set the axis ranges, and label the axes with units.
 
 ## Data and interaction [#concepts]
 
-The caller owns fetching, loading/error/empty feedback, aggregation, missing-value policy and timezone interpretation. Pass new data/definitions when inputs change. Memoize expensive derived definitions when useful; do not mutate data underneath a cached model. Parse serialized dates at your boundary and use the scale appropriate to your actual values.
+Fetch and prepare the data in your app. Decide how to handle missing values, timezones, loading, and errors. Pass a new definition when the data changes so the chart can update.
 
-The `tooltip` plugin is optional and must be registered in the definition when used. Native tooltip focus, collision, pinning and portal behavior stay upstream. Ghost's body wrapper adds presentation without creating a second selection engine. Provide a meaningful `ariaLabel` and an alternative summary or table when readers need exact values.
+Register `tooltip` in the definition to show values on inspection. Give the chart a useful accessible name. Provide a table or text summary when readers need exact values.
 
-Continue with [models and extensions](/docs/chart-models) for custom rendering and export. [TanStack's overview](https://tanstack.com/charts/latest/docs/overview) links grammar guides and reference; its latest docs follow unreleased main, so verify recipes against the installed `1.1.0` declarations.
+See [Chart models and extensions](/docs/chart-models) for custom rendering and export. Use the [TanStack Charts reference](https://tanstack.com/charts/latest/docs/overview) for marks, scales, and plugins. Match its examples to the version you installed.
 
 ## Troubleshooting [#troubleshooting]
 
-An empty chart can mean empty data, an incorrect channel key, a clipped domain or a zero-sized host; inspect those before adding CSS. A missing tooltip can mean its plugin was never registered. A stale chart can mean the caller mutated an existing input instead of supplying the next definition. Use the native React host directly if you need upstream behavior beyond Ghost's host contract.
+- **The chart is blank.** Check for rows, matching field names, an axis range that includes them, and a container with usable dimensions.
+- **The tooltip is missing.** Register the `tooltip` plugin.
+- **The chart still shows old values.** Pass a new definition instead of mutating its data in place.

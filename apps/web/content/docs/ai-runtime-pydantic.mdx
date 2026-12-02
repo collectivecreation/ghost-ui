@@ -1,19 +1,19 @@
 ---
 title: Pydantic AI
 crumb: Pydantic AI
-lede: "Connect Pydantic AI through its AG-UI or Vercel AI SDK interface while keeping Python agent logic on the server."
-description: "Connect Pydantic AI through its AG-UI or Vercel AI SDK interface while keeping Python agent logic on the server."
+lede: "Connect a Pydantic AI server to an AG-UI or Vercel AI SDK client."
+description: "Connect a Pydantic AI server to an AG-UI or Vercel AI SDK client."
 ---
 
-## Select the server interface [#start]
+## Choose the server protocol [#start]
 
-Pydantic AI provides `AGUIAdapter.dispatch_request` and `VercelAIAdapter.dispatch_request` on the Python server. Select the wire version deliberately: Vercel `sdk_version=7` matches the current recipe; approval streaming requires v6 or newer. Configure agent dependencies and durable history in the server owner. Follow the [Pydantic AI integration](https://pydantic.dev/docs/ai/integrations/ui/overview/) for server installation and its current Python dependencies. These are maintained server integrations, not new Ghost runtime packages. The verified Ghost boundary is the **AG-UI or current Vercel UI-message** frontend path; the examples do not claim a live Python deployment was tested.
+Use `AGUIAdapter.dispatch_request` for an AG-UI client or `VercelAIAdapter.dispatch_request` for the Vercel AI SDK. Set `sdk_version=7` for the Vercel recipe. Approval streaming requires v6 or later. Follow the [Pydantic AI UI integration guide](https://pydantic.dev/docs/ai/integrations/ui/overview/) to configure the agent and authentication. The checked examples cover the frontend clients.
 
 ## First React integration [#react]
 
-For AG-UI, complete the [native client recipe](/docs/ai-runtime-ag-ui) with your endpoint URL and real thread ID. For Vercel, use the [Vercel recipe](/docs/ai-runtime-vercel) with `DefaultChatTransport` and the configured protocol version. Choose one client/store owner for a conversation.
+For AG-UI, follow [Connect an AG-UI endpoint](/docs/ai-runtime-ag-ui) with your endpoint URL and thread ID. For Vercel, follow [Connect the AI SDK](/docs/ai-runtime-vercel) and point `DefaultChatTransport` at your configured route. Use one client and store per conversation.
 
-The working client, send/stop controls and errors are canonical in that recipe. Keep the native client available for shared state, interrupts and richer resume payloads. Validate state before using it in application UI; tool execution, persistence and authorization remain server/caller-owned.
+Read shared state, interrupts, and resume data from the native client. Validate shared state before using it in the view.
 
 ## Customize for the job [#extensions]
 

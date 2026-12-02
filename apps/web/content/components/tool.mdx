@@ -1,8 +1,8 @@
 ---
 title: "Tool approval"
-lede: "Review an operation and its approval or result state."
+lede: "Show what a tool did or ask for permission to run it."
 crumb: "Tool approval"
-description: "Review an operation and its approval or result state."
+description: "Show what a tool did or ask for permission to run it."
 ---
 
 import Demo, { ScopedApprovalDemo, ApprovalDemo, ApprovalWithComposerDemo, CancelledDemo, CompletedDemo, CustomResultDemo, FailureDemo, RunningDemo, PendingApprovalDemo, FailedApprovalDemo, ExpiredApprovalDemo, SubmittingApprovalDemo, LongApprovalDemo, MessageApprovalDemo, ApprovalAboveComposerDemo, ActivityApprovalDemo, FailedApprovalComposerDemo } from "@web/demos/library/tool";
@@ -23,11 +23,13 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/tool.json";
 
 ## Design guidance
 
-Use Tool approval when an operation needs permission and Tool when readers need its execution details. Use Activity for a sequence of observable steps. Tool composes Activity row/disclosure parts backed by canonical Collapsible; Tool approval is a separate decision surface. Direct approval children stay visible when execution details are closed. Approval actions follow the review target at every width by default. Set `actionsPlacement="header"` only when inline prompt actions suit the composition; that option moves actions below the target in hosts at or below `22rem`. Deny and Allow disable while submitting or awaiting acknowledgement. Retry stays within the error region. Approved, denied, failed, and expired records remain honest; approval does not claim that execution succeeded. Errors use an alert region, and custom content keeps the caller's semantics.
+Use Tool approval to ask for permission, Tool to show one operation’s details, and Activity for a sequence. Keep a pending decision visible even when execution details are collapsed.
+
+By default, approval actions follow the content they refer to. Use `actionsPlacement="header"` for inline actions. They move below the content in a container at or below `22rem`. Deny and Allow become disabled while a decision is submitted or awaiting acknowledgement. Show Retry with the error and keep approved, denied, failed, and expired outcomes distinct. Errors are announced in an alert region.
 
 `MessageParts` renders a Tool summary by default. Supplying `part.input`/`part.output` does not automatically serialize payloads or render decision buttons. Use its caller-owned tool renderer with `ToolInput`, `ToolOutput`, Snippet and an independently reachable `ToolApproval` for the complete composition. Only expose content the application has validated for this reader.
 
-Use the [guarded runtime command](/docs/ai-runtime#identity) for native approval responses. Direct adapter `bindApproval` callers must provide `getCurrent` and their own context/duplicate protection. A fulfilled submission callback is not acknowledgement, approval is not execution, and a stopped reader is not proof of remote cancellation. Keep pending decisions outside a disclosure that could hide them. Generic confirmation belongs in Dialog/`AlertDialog`; clarification belongs in Questionnaire.
+Use the [runtime approval command](/docs/ai-runtime#identity) to respond to native approval requests. With `bindApproval` directly, provide a live `getCurrent` and guard against duplicate or stale decisions in your app. Show acknowledgement, execution, and remote cancellation from their own events. Use Dialog or `AlertDialog` for general confirmation and Questionnaire for clarification.
 
 Tool output can be present while `state="running"`; render it as a preview. `output-ready` means known final output. Error/cancellation takes precedence over retained content. See [subagent](/components/activity#subagents), [process](/components/activity#terminal) and [test result](/components/activity#test-results) compositions for these different host facts.
 

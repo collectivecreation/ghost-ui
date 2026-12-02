@@ -1,21 +1,25 @@
 ---
 title: Vercel AI SDK
 crumb: Vercel AI SDK
-lede: "Render Vercel AI SDK UI messages in Ghost while keeping its native useChat hook and transport."
-description: "Render Vercel AI SDK UI messages in Ghost while keeping its native useChat hook and transport."
+lede: "Connect the Vercel AI SDK’s `useChat` hook to Ghost UI."
+description: "Connect the Vercel AI SDK’s `useChat` hook to Ghost UI."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Use the native transport [#start]
+## Connect the AI SDK [#start]
 
-Install `ai@7.0.138` and `@ai-sdk/react@4.0.141`. Supply a `ChatTransport<UIMessage>` from your application. `new DefaultChatTransport({ api: "/api/chat" })` connects to a server returning the current UI-message stream; it is not a plaintext or legacy v4 decoder. Follow [AI installation](/docs/ai#installation) for styles and view peers. The same `MessageParts` composition also accepts [plain data](/docs/ai#installation).
+[Install Ghost UI and its view dependencies](/docs/ai#installation), then add the versions used in this example.
+
+<Snippet title="Install dependencies" value="npm install ai@7.0.138 @ai-sdk/react@4.0.141" language="bash" />
+
+Pass a `ChatTransport<UIMessage>` to the component. `new DefaultChatTransport({ api: "/api/chat" })` expects a current UI-message stream. For a plain-text or legacy endpoint, see [Data streams](/docs/ai-runtime-streams).
 
 <CodeBlock language="tsx" filename="ai-sdk-conversation.tsx" code={"import { useChat } from \"@ai-sdk/react\";\nimport type { ChatTransport, UIMessage } from \"ai\";\nimport { createAiSdkAdapter } from \"@collectivecreation/ghost-ui/chat-adapter-ai-sdk\";\nimport { useChatAdapter } from \"@collectivecreation/ghost-ui/chat-runtime-react\";\nimport { Button } from \"@collectivecreation/ghost-ui/components/button\";\nimport { Message, MessageBody } from \"@collectivecreation/ghost-ui/components/message\";\nimport { MessageParts } from \"@collectivecreation/ghost-ui/components/message-parts\";\nconst adapter = createAiSdkAdapter();\nexport function AiSdkConversation({ transport }: { transport: ChatTransport<UIMessage> }) {\n  const chat = useChat({ transport });\n  const runtime = useChatAdapter(adapter, chat, { identity: { threadId: \"brief\", revision: 0 } });\n  const { messages, controller } = runtime;\n  return <section aria-label=\"Conversation\">\n    {messages.map(message => <Message key={message.id} actor={message.actor} aria-label={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}\n    <Button type=\"button\" disabled={runtime.capabilities.send.support !== \"supported\" || !runtime.capabilities.send.available}\n      onClick={() => void controller.send({ text: \"Summarize the brief\", attachments: [] })}>Summarize</Button>\n    {controller.status === \"streaming\" && <Button type=\"button\" onClick={() => void controller.stop?.()}>Stop</Button>}\n    {controller.error && <p role=\"alert\">Could not complete the request.</p>}\n  </section>;\n}\n"} />
 
 ## Commands and extension points [#commands]
 
-The hook owns messages and transport. Ghost binds text send, stop and message-targeted regeneration. Edit/resubmit uses native `sendMessage({ text, messageId })` for an existing user message; it does not require `setMessages`. Preserve the SDK's history behavior and reconcile persistence or a failed resend in your application. The TanStack adapter uses a different native edit path. Native tool schemas, execution, authentication and storage remain outside Ghost.
+Keep messages and transport in `useChat`. The adapter connects send, stop, and regeneration for a specific message. Editing uses `sendMessage({ text, messageId })` on the existing user message. Handle storage and failed resends in your app.
 
 An AI SDK tool output with `preliminary: true` projects as `running`, even when a payload is already present. Only a known final output becomes `output-ready`; error/cancellation wins over retained partial content. Classified summaries preserve native IDs when available; anonymous fallback assumes append order. Reasoning is dropped unless your explicit classifier identifies a provider/application summary.
 

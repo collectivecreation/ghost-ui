@@ -1,15 +1,15 @@
 ---
 title: Stability and compatibility
 crumb: Stability and compatibility
-lede: "Choose a verified integration boundary and make upgrades without silently changing behavior."
-description: "Choose a verified integration boundary and make upgrades without silently changing behavior."
+lede: "Check the SDK versions used by the examples and plan upgrades."
+description: "Check the SDK versions used by the examples and plan upgrades."
 ---
 
-## What support means [#support]
+## What the examples verify [#support]
 
-Ghost supports a shared React view contract plus optional native bindings and format projections. A protocol route can support several server frameworks without a new Ghost package for each. Support does not mean every native feature becomes a `ChatController` method.
+Ghost provides React views, optional SDK adapters, and normalizers for native data. Several server frameworks can use the same protocol and React client. Keep native features such as branches and checkpoints on the SDK when they need more than a shared chat command.
 
-Examples compile against the public packed package and the versions below. Native SDK classes and maintained stream clients are exercised with deterministic local fixtures. These checks do not certify your deployed server, credentials, network policy or every upstream feature. No paid model call is required for the checks.
+The examples compile against the packaged Ghost UI and the versions below. Tests exercise SDK clients and streams with local fixtures. Check your own server, credentials, and network settings separately.
 
 ## Checked versions [#versions]
 
@@ -31,14 +31,17 @@ Examples compile against the public packed package and the versions below. Nativ
 | Legacy / full-state streams | `assistant-stream@0.3.55` | Maintained decoder/accumulator |
 | Pydantic AI / Agno / CrewAI | Maintainer-documented AG-UI or UI-message server interfaces | Checked frontend protocol path; Python deployments remain application-owned |
 
-The `@collectivecreation/ghost-ui` public subpaths in these guides are available in the npm package. Optional SDKs are not core dependencies. Install only the selected path plus its native peers and [view dependencies](/docs/ai#installation). The private verification fixture pins SDKs; it is not a production dependency bundle.
+Install the listed packages for your recipe, plus the [Ghost view dependencies](/docs/ai#installation). The optional SDKs are separate installs.
 
-## Upgrade by contract [#upgrade]
+## Upgrade an SDK [#upgrade]
 
-Keep the previous working lockfile, update one integration and compile the actual native hook/client against its Ghost adapter. Exercise streaming replacement, stable IDs, cancellation, failed sends, unsupported parts and any approval or file workflow you use. Check the SDK's own migration guide for wire and server changes.
+Keep the last working lockfile. Upgrade one integration at a time, and compile it with the adapter. Test streaming updates, cancellation, failed sends, and any approvals or attachments your product uses. Check the SDK’s migration guide for server and protocol changes.
 
-TanStack v1 requires a matching server/client protocol and bound interrupts; see its [migration notes](/docs/ai-runtime-tanstack#migration). The old 0.x approval callback is not accepted by the current adapter. Vercel v7 is the current executable recipe. v6/v5 retain the parts-based UI-message family but are not claimed as checked hook versions here. v4's legacy data stream has a separate [maintained decoder route](/docs/ai-runtime-streams#legacy); do not feed its bytes to the current transport. A2A v0.3 has a separate native compatibility API; the Ghost examples target v1. Eve RC and Managed Agents beta may change outside stable-release expectations.
+- **TanStack v1.** Upgrade the server and client together, then switch to bound interrupts. See [Upgrade from TanStack 0.x](/docs/ai-runtime-tanstack#migration).
+- **Vercel AI SDK.** The hook recipe checks v7. Check upstream compatibility for v5 and v6. Use the [legacy decoder](/docs/ai-runtime-streams#legacy) for v4 streams.
+- **A2A.** The examples target v1. Use the SDK’s separate compatibility API for v0.3.
+- **Eve and Claude Managed Agents.** The examples use a release candidate and a beta API, respectively. Check their release notes before upgrading.
 
-## When to use a lower level [#escape]
+## Use native SDK features [#escape]
 
 Use native SDK APIs for new capabilities before adding a Ghost abstraction. Project known content and retain an explicit unknown/data representation for the rest. Add a Ghost command only when its identity, lifecycle and failure meaning can be stated without losing native behavior. See [adapters](/docs/ai-adapters) and [threads](/docs/ai-threads).

@@ -1,23 +1,23 @@
 ---
 title: Threads and runs
 crumb: Threads and runs
-lede: "Keep conversation identity, native lifecycle and durable history with their actual owners."
-description: "Keep conversation identity, native lifecycle and durable history with their actual owners."
+lede: "Keep messages and commands attached to the right conversation."
+description: "Keep messages and commands attached to the right conversation."
 ---
 
-## Three identities [#identity]
+## Identify the thread, run, and message [#identity]
 
-A **thread/session** names the conversation. A **run/turn/task** names work within it. A **message/part** names content that may be replaced as it streams. Keep these separate; a new token is not a new run, and a reconnect is not a new thread.
+A **thread** or **session** identifies the conversation. A **run**, **turn**, or **task** identifies one piece of work. **Message** and **part** IDs identify what appears in the view. Keep the same IDs when text grows during a stream.
 
-Ghost's runtime identity is `{ threadId, revision, runId? }`. Use the native thread/session/context ID. Increase `revision` when replacing the bound context, including A→B→A, clearing history, or replacing its command owner. Keep it unchanged for ordinary updates within that context. Use a real run ID when available.
+Ghost reads `{ threadId, revision, runId? }`. Use the native thread ID, and include a run ID when the SDK provides one. Increase `revision` when you clear history, replace the command owner, or switch away and back. Keep it steady during ordinary updates.
 
-## Switch without crossing contexts [#switch]
+## Switch conversations safely [#switch]
 
 Create native hooks/stores per authenticated conversation owner. Mount a hook integration with a key derived from the thread and replacement revision when the SDK reads initial configuration once. Create a new `createAgUiRuntime` for each native thread/revision; do not mutate its bound client's thread ID in place.
 
 A command captured in an old Ghost snapshot rejects after context replacement. An asynchronous upload must call its supplied `context.assertCurrent()` before native dispatch. The host must also reject late network results before publishing them: Ghost cannot retract a write made inside an application callback.
 
-## Preserve native workflows [#native]
+## Keep native session IDs [#native]
 
 | Native concept | Integration decision |
 | --- | --- |
@@ -28,8 +28,8 @@ A command captured in an old Ghost snapshot rejects after context replacement. A
 | OpenCode session/permission | Keep session, request and tool-call IDs; permissions and questions have distinct native commands. |
 | Managed Agent session/event log | Replay buffered facts in order; deduplicate IDs before applying a live tail. Preview deltas are not durable facts. |
 
-## Stop, disconnect and recover [#recovery]
+## Stop, reconnect, and restore history [#recovery]
 
 A UI stop request is not proof that remote work stopped. Use the SDK's cancellation API when available and render its eventual outcome. A disconnect may only stop local observation. Preserve failed, cancelled and denied states; do not replace them with a successful final answer.
 
-Persistence, authorization, event cursors, retention, title generation and multi-thread lists remain caller-owned. Rehydrate the native store first, then project it. For SSR use request-local owners and matching `getServerSnapshot` hydration data; no shared user store at module scope. See [external stores](/docs/ai-runtime#external-store) and each runtime guide for native recovery details.
+Restore history into the native store before sending messages to the view. Your app handles access, storage, retention, and thread lists. On the server, create the store per request and supply a matching `getServerSnapshot` for hydration. See [external stores](/docs/ai-runtime#external-store) and the SDK’s recovery guide.

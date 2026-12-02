@@ -1,27 +1,27 @@
 ---
 title: Calendar data
-lede: "Represent calendar dates, timed events, all-day spans, and resource lanes with explicit boundaries."
+lede: "Store timed and all-day events so they land on the right dates."
 crumb: Calendar data
-description: "Define the event and resource shapes accepted by Calendar core and views."
+description: "Store timed and all-day events so they land on the right dates."
 ---
 
-## Dates and instants [#dates]
+## Pick the right date format [#dates]
 
-A calendar date is a `YYYY-MM-DD` string. It has no time or timezone. A timed event's `start` and optional `end` are ISO date-times with an explicit offset (`Z`, `-07:00`, for example); the core converts them to instants. Views use the `timeZone` IANA identifier to place instants on local days. Do not treat an offset-free wall time as an instant.
+Use `YYYY-MM-DD` for dates on a calendar. For a timed event, use ISO timestamps with `Z` or an offset such as `-07:00`. Pass an IANA `timeZone` to choose the local day and clock label where the event appears.
 
 `resolveCalendarLocalDateTime(date, hour, minute, second, millisecond, timeZone)` resolves a wall time only if it maps to exactly one instant. It throws for a spring-forward time that does not exist and a fall-back time that occurs twice. The caller must choose how to handle those cases. `getCalendarDay` also throws when the requested local date does not exist in that zone.
 
-## Event identity and interval [#events]
+## Give each event an ID and a time span [#events]
 
-Each event needs a non-empty stable `id` and `title`; IDs must be unique within the supplied event list. An event may include display text, `href`, `kind`, `status`, participants, organizer, conflict, creator, participation, attendance, proposal, action, and `editable`. The API reference lists the exact shapes.
+Give each event a unique, stable `id` and a non-empty `title`. See the [Calendar API](/docs/calendar-api) for optional fields such as status, participants, and edit permissions.
 
-Timed events use `allDay: false` or omit `allDay`. Their end is exclusive: `[start, end)`. If `end` is absent, the event is a point at `start`; it is not a zero-length duration that can be resized.
+For timed events, omit `allDay` or set it to `false`. The end is exclusive. Omit `end` for a point event, which can be moved but cannot be resized.
 
-All-day events use `allDay: true`. Their date-only end is also exclusive. Omitting `end` means the single start date, through the next local midnight in the requested timezone. A multi-day event from October 26 through October 28 uses `start: "2026-10-26"` and `end: "2026-10-29"`.
+For all-day events, set `allDay: true`. Omit `end` for a one-day event. For an event that runs October 26 through October 28, set `start: "2026-10-26"` and `end: "2026-10-29"`.
 
-## Resources and lanes [#resources]
+## Assign events to resources [#resources]
 
-A resource has a unique non-empty `id` and `label`, with optional `avatar`. An event's `resourceId` must refer to a supplied resource; omit it for an unassigned event. `schedule` views group by resource and also retain an unassigned lane. Lane assignment is a display calculation: it does not reserve capacity or detect business conflicts.
+Give each resource a unique, non-empty `id` and `label`. Set an event’s `resourceId` to that ID, or omit it to put the event in the unassigned lane. Schedule views use lanes to display the supplied events. Check availability and conflicts in your app.
 
 ## Validate before rendering [#validation]
 
@@ -31,9 +31,9 @@ A resource has a unique non-empty `id` and `label`, with optional `avatar`. An e
 
 For React view props and callback payloads, see [Calendar API](/docs/calendar-api). For the distinction between proposals and saved events, see [Calendar state](/docs/calendar-state).
 
-## Serialization and external data [#serialization]
+## Store and load events [#serialization]
 
-Event dates and timestamps are strings, so serialize the event records directly. Keep all-day dates as `YYYY-MM-DD`; converting them through `new Date(...).toISOString()` changes their meaning. Timed instants can be normalized to UTC with `toISOString()` after parsing, but that loses the authored offset. Store an IANA zone separately in your application when you need the original scheduling zone: a numeric offset does not contain DST rules.
+Serialize event dates and timestamps as strings. Keep all-day values in `YYYY-MM-DD` form. If you normalize timed values to UTC, store the IANA zone separately when you need the original scheduling zone. A numeric offset has no daylight-saving rules.
 
 `CalendarInterval`, `CalendarDay` and `CalendarSegment` are calculated views of those records. Recompute them for the requested date/zone rather than treating cached milliseconds, lane positions or a 24-hour assumption as persisted event truth. Do not round-trip a `Date` object through JSON and assume it revives as a `Date`.
 

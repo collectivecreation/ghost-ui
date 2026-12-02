@@ -1,28 +1,28 @@
 ---
 title: Chart models and extensions
 crumb: Chart models and extensions
-lede: "Extend the native chart grammar and renderer without creating another data or interaction owner."
-description: "Extend the native chart grammar and renderer without creating another data or interaction owner."
+lede: "Customize chart rendering, tooltips, and exports."
+description: "Customize chart rendering, tooltips, and exports."
 ---
 
-## Keep the native definition [#data]
+## Define marks and their data [#data]
 
-`ChartProps<TDatum, TX, TY>` uses TanStack's typed definition and channel values. Marks may have different natural data, and a composition may layer several marks. Ghost does not require one global rows array or rename native marks, scales, transforms or plugins. Follow [TanStack's grammar](https://tanstack.com/charts/latest/docs/overview) for those contracts.
+`ChartProps<TDatum, TX, TY>` accepts a typed TanStack definition. Each mark can use its own dataset. Layer marks in the definition when they belong on the same chart.
 
-For data-only calculations or non-React output, use `@tanstack/charts` directly. Ghost's `Chart` is React UI; the upstream model's independence from React does not make the Ghost component framework-independent.
+Use `@tanstack/charts` directly for data calculations or output outside React.
 
-## Choose a render path [#rendering]
+## Choose SVG or a custom renderer [#rendering]
 
-The default SVG host accepts `renderSvg` and `onRender`. Custom renderer mode takes `renderer` and `onRendererRender`; it rejects `renderSvg` or `onRender` at runtime and in the public union type. Choose one renderer per host. Keep lifecycle subscriptions scoped to the host and clean up external resources when it unmounts.
+For SVG, use `renderSvg` and `onRender`. For a custom renderer, use `renderer` and `onRendererRender`. The custom mode rejects the SVG callbacks. Scope subscriptions to the active renderer and release them when it changes.
 
-Use `renderTooltipBody(context)` to customize content; `context.defaultBody` retains the native body. Returning `null`, `undefined` or `false` suppresses it. The application owns any action in that content and its effects. `ChartToolbar` is an optional React composition: its callbacks request actions, they do not fetch data or choose a persistence policy.
+Use `renderTooltipBody(context)` to customize the tooltip. Render `context.defaultBody` to keep the default content, or return `null`, `undefined`, or `false` to hide it. `ChartToolbar` provides optional controls. Wire their actions to your app.
 
-## Extend through the right owner [#customization]
+## Customize data and appearance [#customization]
 
 Configure data transformations, interaction and renderer capabilities through the native definition. Configure Ghost's presentation policies through the host's props; their defaults and styling belong in the [component API](/components/chart#api). A native feature does not need a renamed Ghost option.
 
 See [Chart API](/components/chart#api) for view props and [Chart examples](/components/chart#examples) for concrete definitions. Use native state/interaction options for linked inspection and selection rather than synchronizing a second Ghost hover store. If a renderer supplies presentation-point subscriptions, Ghost follows those positions; do not infer that every custom renderer supports every appearance enhancement.
 
-## Export and application operations [#export]
+## Export an image or data file [#export]
 
-A rendered plot and a downloadable data file have different contracts. Choose the native renderer/export API for SVG/PNG and build CSV from the caller's intended dataset, including units and filters. A toolbar click is a request, not evidence that an export succeeded. Handle unsupported formats, asynchronous failure and cleanup in the application. Ghost does not supply a server chart renderer, remote query engine or universal renderer compatibility layer.
+Export SVG or PNG through the native renderer. For CSV, export the intended dataset with its units and filters. Show export success after the file is ready and surface failures in the app.

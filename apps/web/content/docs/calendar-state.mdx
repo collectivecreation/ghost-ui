@@ -1,17 +1,17 @@
 ---
 title: Calendar state
-lede: "Keep the event collection and persistence in the caller while applying view requests explicitly."
+lede: "Handle navigation, event edits, and timezone changes in your app."
 crumb: Calendar state
-description: "Understand Calendar calculations, controlled callbacks, event edits, and timezone edge cases."
+description: "Handle navigation, event edits, and timezone changes in your app."
 ---
 
-## Pure calculations and React view [#layers]
+## Pass events into the view [#layers]
 
-`@collectivecreation/ghost-ui/calendar-core` provides pure data operations and date calculations; `changeCalendarEvent` returns a new event proposal. It does not mutate an event collection or persist anything. The React [Calendar](/components/calendar) receives `events`, `date`, and `timeZone` as inputs. Its callbacks report requested changes; the caller updates those inputs when a change should take effect.
+Pass `events`, `date`, and `timeZone` to [Calendar](/components/calendar). Update those values in response to navigation and edit callbacks. For changes outside the view, `changeCalendarEvent` returns a proposed event from Calendar core.
 
-## Apply an edit proposal [#edits]
+## Apply and save an edit [#edits]
 
-For a direct edit flow, calculate the proposed event, then replace the matching item in caller state. Persist it separately and keep the prior event if persistence fails. A view's `onEventChange(next, { previous, action })` follows the same boundary: `next` is a proposal, not proof of a saved change.
+Use `onEventChange(next, { previous, action })` for view edits. Replace the item with `next` in your app state and save it. Keep `previous` so you can restore it if the save fails.
 
 <CodeBlock language="ts" filename="apply-calendar-edit.ts" code={'import { changeCalendarEvent, type CalendarEvent } from "@collectivecreation/ghost-ui/calendar-core";\n\nconst event: CalendarEvent = { id: "review-1", title: "Design review", start: "2026-10-26T16:00:00Z", end: "2026-10-26T16:30:00Z" };\nconst next = changeCalendarEvent(event, { action: "move", deltaMinutes: 15, timeZone: "America/Los_Angeles" });\nconst events = [event];\nconst updatedEvents = events.map((current) => current.id === next.id ? next : current);'} />
 
@@ -19,7 +19,7 @@ For a direct edit flow, calculate the proposed event, then replace the matching 
 
 During a pointer edit, the original stays visible and a candidate shows the proposed position and duration. Escape, pointer cancellation, leaving the Calendar, or changing its inputs cancels the proposal. A valid release emits one change. Touch scrolling on the event body does not move it; use the event’s Edit action and a caller-owned date/time form. Points and very short events use this explicit editor rather than overlapping resize handles.
 
-## Callbacks and caller ownership [#callbacks]
+## Respond to selection and navigation [#callbacks]
 
 Selection callbacks identify an event or slot. `onDateChange`, `onViewChange`, and `onTimeZoneChange` report navigation requests; update the corresponding controlled prop in response. `onEventResponse`, `onEventAction`, and `onSchedulingResponse` report decisions about event metadata. They do not execute a server action, authorize it, or update a backend. Keep pending, failed, and conflict status in the caller's event data and present truthful feedback.
 
@@ -29,15 +29,15 @@ A selected timed slot includes offset timestamps and has `slotDuration` minutes 
 
 ## Timezone and DST [#timezone]
 
-Changing the view timezone changes how instants map to local dates and clock labels; it does not change the stored instant. A local-day interval can be 23 or 25 hours. When moving a timed event by local days, the core preserves its start wall-clock time and elapsed duration only when that target start is unique. It throws when DST makes the requested start nonexistent or ambiguous. The ending wall-clock label can change across a transition. Choose and validate a product-specific resolution before applying that proposal.
+Changing the timezone changes where events appear while keeping the stored instant. Moving an event by local days preserves its starting clock time and elapsed duration when the new start is unique. The core throws if a daylight-saving change makes that start missing or ambiguous. Resolve the new start in your app before saving. Across a transition, the ending clock time can change.
 
-## View and inspection ownership [#density]
+## Customize event layout and inspection [#density]
 
 Calendar owns layout, overflow disclosure and inspection of the supplied events. Those view decisions do not change event identity, semantic intervals or the caller's collection. The application owns the editing form and persistence feedback. Use `renderEvent` to customize event content or `onEventEdit` to open an application editor; use the [Calendar component documentation](/components/calendar) for density, sizing, inspection and responsive behavior. Core `getCalendarDates` returns 42 dates for Month; the React view renders five or six weeks as needed.
 
-## No recurrence or server scheduler [#limits]
+## Schedule recurring events in your app [#limits]
 
-The current core models individual events and intervals. It does not expand recurrence rules, reserve availability, detect domain conflicts, or schedule events on a server. The application owns those policies and any persistence or retry behavior. See [Calendar API](/docs/calendar-api) for operation signatures and [Calendar component](/components/calendar) for the view behavior.
+Pass individual occurrences to Calendar after your app expands a recurrence rule. Check availability, resolve domain conflicts, and save edits in your app. See the [core API](/docs/calendar-api) for event calculations and the [React component](/components/calendar) for view behavior.
 
 ## Timeline display scale
 

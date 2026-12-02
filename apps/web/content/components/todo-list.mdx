@@ -1,8 +1,8 @@
 ---
 title: "Task list"
-lede: "Show caller-owned task progress beside an AI response."
+lede: "Show planned work and the status of each task."
 crumb: "Task list"
-description: "Show caller-owned task progress beside an AI response."
+description: "Show planned work and the status of each task."
 ---
 
 import { TodoListPreview, TodoListComposerExample, TodoListThumbnail, TodoListTranscriptExample, TodoListNotStartedExample, TodoListInProgressExample, TodoListCompleteExample, TodoListExpandedExample, TodoListLongLabelExample, TodoListCallerStateExample, TodoListErrorExample, TodoListCancelledExample, TodoListAboveComposerExample, TodoListActivityExample, TodoListGroupedExample, TodoListNestedExample } from "@web/demos/library/todo-list";
@@ -19,9 +19,9 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/todo-list.json";
 
 ## Design guidance
 
-`TodoList` is the Ghost plan and queue composition: it renders one [Activity](/components/activity) tree from caller task records. The summary row is the parent activity; each task is a child row; each status group in a queue is a child and its tasks are grandchildren. `AgentTodoList` and the `agent-todo-list` subpath remain compatible aliases of the same implementation.
+`TodoList` uses [Activity](/components/activity) to display task records. The summary is the top row. Tasks sit under the summary, or under a status row when grouped into a queue. `AgentTodoList` and the `agent-todo-list` import are aliases.
 
-A plan, an emerging work history and a dispatch queue have different contracts. Use `TodoList` when the steps are known before work starts (plan) or partitioned by status (queue). Use [Activity](/components/activity#nested) for steps discovered during work (task). Plan approval stays a separate [`ToolApproval`](/components/tool) decision tied to the caller's plan revision.
+Use `TodoList` when steps are known in advance or grouped into a queue. Use [Activity](/components/activity#nested) for steps discovered as work progresses. Ask for plan approval with [Tool approval](/components/tool) and tie the decision to your app’s request ID.
 
 Keep task IDs stable through label/status changes. An empty list renders nothing; distinguish a confirmed empty plan from loading/unknown state in the host. The containing Composer or page owns the surface; `TodoList` owns only the tree and adds no card, border or background.
 

@@ -1,8 +1,8 @@
 ---
 title: "Emoji icon picker"
-lede: "Search and choose an emoji or icon for a task."
+lede: "Search for a reaction, emoji, or icon."
 crumb: "Emoji icon picker"
-description: "Search and choose an emoji or icon for a task."
+description: "Search for a reaction, emoji, or icon."
 ---
 
 import {
@@ -53,7 +53,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/emoji-icon-picker.json";
 
 ## Design guidance [#design-guidance]
 
-Use the complete picker when users need to find and preview an item. Use `Simple` for a short reaction row with **More** opening the complete picker. Use `Root` + `Panel` + `Grid` when the host already owns search, category navigation, or preview. Add optional regions one at a time; search, tabs, labels, preview, and tone control are separate parts.
+Use the full picker when people need search and preview. Use `Simple` for a short reaction row with a **More** button. Use `Root`, `Panel`, and `Grid` when your app provides its own search, categories, or preview.
 
 Selection uses `{ id, variantId? }`, not the displayed glyph. Keep that stable identity in the caller's document or message model. Pass caller-owned labels, categories, aliases, custom content, and policy through the catalog. A source Unicode `hexcode` is lookup metadata; it is not a CSS color. The preview uses a gradient by default when the item has a valid accent. Accent hover and browser color sampling are explicit options.
 
@@ -67,7 +67,7 @@ Preview defaults to the hovered item, then the selected item; hover never commit
 
 The typing recipe also imports Composer and Message. The picker recipe includes Drawer for its compact mobile presentation. Reaction recipes compose MessageToolbar, Toolbar, [`MessageActions`](/components/message-actions) and Avatar; the page popover recipe imports Popover. Install the owners used by the copied recipe. These task hosts stay outside the picker library.
 
-The styled view uses Ghost UI's existing Combobox, Tabs, Dropdown menu, Select, Button, Input, Popover, Drawer, Skeleton, and Kbd owners. The optional data, adapter, accent, and Lucide entries are separate; install only the entries the application imports. See the [library guide](/docs/emoji-icon-picker) for those imports.
+For npm imports, catalog data, adapters, and icon providers, see [Emoji and icons](/docs/emoji-icon-picker). Add the optional entries your example uses.
 
 
 ## Basic usage [#usage]

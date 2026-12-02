@@ -1,15 +1,19 @@
 ---
 title: LangChain useStream
 crumb: LangChain useStream
-lede: "Use native graph state, messages and interrupts without another transcript store."
-description: "Use native graph state, messages and interrupts without another transcript store."
+lede: "Render a LangChain conversation and keep graph state and interrupts in the native hook."
+description: "Render a LangChain conversation and keep graph state and interrupts in the native hook."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Bind the React hook [#start]
+## Connect the React hook [#start]
 
-Install `@langchain/react@1.2.9` and its native peers; see [checked versions](/docs/ai-stability#versions) and [view setup](/docs/ai#installation). Supply your deployed graph's `apiUrl`, `assistantId` and native thread ID. Keep credentials in your application proxy.
+[Install Ghost UI and its view dependencies](/docs/ai#installation), then add the tested LangChain packages.
+
+<Snippet title="Install dependencies" value="npm install @langchain/react@1.2.9 @langchain/core@1.3.2 @langchain/langgraph-sdk@1.12.9" language="bash" />
+
+Pass your graph’s `apiUrl`, `assistantId`, and native thread ID. Keep credentials in your app’s server proxy. See the [LangChain frontend setup guide](https://docs.langchain.com/oss/javascript/langchain/streaming/frontend) to configure the graph connection.
 
 <CodeBlock language="tsx" filename="langchain-conversation.tsx" code={"import { useState } from \"react\";\nimport { Button } from \"@collectivecreation/ghost-ui/components/button\";\nimport { useStream } from \"@langchain/react\";\nimport { createLangChainAdapter } from \"@collectivecreation/ghost-ui/chat-adapter-langchain\";\nimport { useChatAdapter } from \"@collectivecreation/ghost-ui/chat-runtime-react\";\nimport { Message, MessageBody } from \"@collectivecreation/ghost-ui/components/message\";\nimport { MessageParts } from \"@collectivecreation/ghost-ui/components/message-parts\";\nconst adapter = createLangChainAdapter();\nexport function LangChainConversation({ apiUrl, assistantId, threadId, revision }: {\n  apiUrl: string; assistantId: string; threadId: string; revision: number;\n}) {\n  const stream = useStream({ apiUrl, assistantId, threadId });\n  const runtime = useChatAdapter(adapter, stream, { identity: { threadId, revision } });\n  const [error, setError] = useState<unknown>();\n  return <>\n    {runtime.messages.map(message => <Message key={message.id} actor={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}\n    <Button disabled={runtime.capabilities.send.support !== \"supported\" || !runtime.capabilities.send.available}\n      onClick={() => { setError(undefined); void Promise.resolve().then(() => runtime.controller.send({ text: \"Review the brief\", attachments: [] })).catch(setError); }}>Review brief</Button>\n    {runtime.capabilities.stop.support === \"supported\" && runtime.capabilities.stop.available &&\n      <Button onClick={() => { void Promise.resolve().then(() => runtime.controller.stop?.()).catch(setError); }}>Stop</Button>}\n    {(error || runtime.controller.error) ? <p role=\"alert\">The request could not complete.</p> : null}\n  </>;\n}\n"} />
 
@@ -23,4 +27,4 @@ The adapter reads actual `BaseMessage` instances or serialized messages, includi
 
 ## Troubleshooting [#troubleshooting]
 
-Missing IDs need a stable application `getId` mapping, not positional keys. Keep one hook owner per [thread/revision](/docs/ai-threads), and preserve native checkpoint IDs across persistence. If you own the client outside React, use the [direct LangGraph recipe](/docs/ai-runtime-langgraph). See [LangChain frontend documentation](https://docs.langchain.com/oss/javascript/langchain/streaming/frontend) for native configuration and reconnection.
+If records are missing IDs, use `getId` with a stable application key. Keep one hook per [thread and revision](/docs/ai-threads) and retain native checkpoint IDs when saving history. Use the [LangGraph SDK recipe](/docs/ai-runtime-langgraph) for a client managed outside React.

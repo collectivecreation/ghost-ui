@@ -19,11 +19,11 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/questionnaire.json";
 
 <Preview sourcePath={DOC_EXAMPLES["preview-1"].sourcePath} assetsHref={DOC_EXAMPLES["preview-1"].assetsHref} language="jsx" code={DOC_EXAMPLES["preview-1"].code} filename="questionnaire-preview-1.jsx" cssCode={DOC_EXAMPLES["preview-1"].css} cssFilename="questionnaire-preview-1.css"><QuestionnaireDemo /></Preview>
 
-The footer shows the current question and total question count. Acknowledgement, cancellation, and expiry are caller-owned lifecycle states; retained answers remain readable in the corresponding record.
+The footer shows question progress. Your app supplies acknowledgement, cancellation, and expiry. Previously entered answers remain readable in the record.
 
 ## Design guidance [#design-guidance]
 
-In a chat, place Questionnaire directly in `ChatFooter` in place of Composer. Set `appearance="composer"` to place the question and choices in the secondary region, with navigation and a custom answer in the primary surface. The appearance uses the same form and answer engine; it never nests a Composer form. Keep the editable questionnaire outside Message; put the acknowledged QuestionnaireRecord in one user Message. The caller restores the preserved draft and textarea focus after acknowledgement. See [the advisory and required chat examples](/components/chat#advisory-questionnaire) and [SDK integration](/components/chat#sdk-integration) for workflow policy and tool-result wiring.
+Place Questionnaire in `ChatFooter` when you want answers in place of the reply box. With `appearance="composer"`, the question and choices sit in the secondary region. Navigation and custom answers sit in the primary region. Keep the editable form outside the message body.
 
 ### Accessibility [#accessibility]
 
