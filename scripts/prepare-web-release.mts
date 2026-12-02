@@ -119,6 +119,14 @@ export function validateEmittedArtifact(documents: Map<string, unknown>, { origi
   if (index.homepage !== origin) {
     throw new Error(`Release homepage mismatch: ${JSON.stringify(index.homepage)} (expected ${origin})`);
   }
+  if (Array.isArray(index.items)) {
+    for (const item of index.items) {
+      if (isRecord(item) && Array.isArray(item.files) &&
+          item.files.some(file => isRecord(file) && Object.hasOwn(file, "content"))) {
+        throw new Error(`Registry catalog embeds file content for ${item.name}`);
+      }
+    }
+  }
   for (const [name, doc] of documents) {
     for (const found of collectUrls(doc)) {
       if (found !== origin && !found.startsWith(`${origin}/r/`)) {

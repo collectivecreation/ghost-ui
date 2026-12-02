@@ -5,10 +5,10 @@ import { Message } from '@a2a-js/sdk';
 import { createEvent } from '@google/adk';
 import type { UseEveAgentReturn } from 'eve/react';
 import { activeTurn } from 'eve/events';
-import { normalizeLangChainMessages, normalizeA2aMessages, normalizeAdkEvents } from '@ghost-ui/core/chat-normalizers';
-import { createLangChainAdapter } from '@ghost-ui/core/chat-adapter-langchain';
-import { createEveAdapter } from '@ghost-ui/core/chat-adapter-eve';
-import { createAgUiRuntime } from '@ghost-ui/core/chat-adapter-ag-ui';
+import { normalizeLangChainMessages, normalizeA2aMessages, normalizeAdkEvents } from '@collectivecreation/ghost-ui/chat-normalizers';
+import { createLangChainAdapter } from '@collectivecreation/ghost-ui/chat-adapter-langchain';
+import { createEveAdapter } from '@collectivecreation/ghost-ui/chat-adapter-eve';
+import { createAgUiRuntime } from '@collectivecreation/ghost-ui/chat-adapter-ag-ui';
 const options={identity:{threadId:'thread',revision:0}};
 export function nativeValues(){
  const messages=[new HumanMessage({id:'u',content:'hello'}),new AIMessage({id:'a',content:'answer',tool_calls:[{id:'call',name:'search',args:{}}]}),new ToolMessage({id:'result',tool_call_id:'call',content:'found'})];

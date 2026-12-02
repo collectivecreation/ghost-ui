@@ -124,11 +124,11 @@ try {
   if (config.error) throw Error(ts.flattenDiagnosticMessageText(config.error.messageText, '\n'));
   const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, path.resolve('apps/web'));
   const packageJson: unknown = JSON.parse(fs.readFileSync('packages/ghost-ui/package.json', 'utf8'));
-  if (!isRecord(packageJson) || !isRecord(packageJson.exports)) throw Error('Invalid ghost-ui package exports');
+  if (!isRecord(packageJson) || typeof packageJson.name !== 'string' || !isRecord(packageJson.exports)) throw Error('Invalid ghost-ui package exports');
   const publicPaths = Object.fromEntries(Object.entries(packageJson.exports).filter(([,value]) => isRecord(value) && value.types).map(([entry]) => {
     const name = entry === '.' ? 'index' : entry.slice(2);
     const source = name.startsWith('components/') ? `../../src/components/ui/${name.slice(11)}` : `../../packages/ghost-ui/src/${name}`;
-    return [entry === '.' ? '@ghost-ui/core' : `@ghost-ui/core/${name}`, [source]];
+    return [entry === '.' ? packageJson.name : `${packageJson.name}/${name}`, [source]];
   }));
   const options = {...parsed.options, paths:{...parsed.options.paths, ...publicPaths}, noEmit:true, incremental:false, composite:false, skipLibCheck:true, noUnusedLocals:false, noUnusedParameters:false};
   const dependencyRoot = ensureRuntimeDependencies();

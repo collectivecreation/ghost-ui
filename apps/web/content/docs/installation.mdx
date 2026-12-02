@@ -2,7 +2,7 @@
 title: Installation
 lede: "Install the source you need, keep the styles with it, and own your changes."
 crumb: Installation
-description: "Install Ghost UI from a source registry or use the repository's local package artifact."
+description: "Install Ghost UI with shadcn, npm, pnpm, Bun, or Yarn."
 ---
 
 import { RegistryInstall } from "@web/docs/RegistryInstall";
@@ -31,13 +31,30 @@ Import the installed component and use it in your application:
 
 Run your application. You should see a styled Button; activating it shows “Connected”. If the import fails, check the configured alias and installed file targets. If it is unstyled, check that the installed CSS imports resolve and that host resets do not override them.
 
-Ghost also provides a buildable `@ghost-ui/core` package artifact for local use, described below. The root repository package is private tooling. A local package build does not establish npm publication; the source registry is the direct installation path shown here.
-
 ## Shared styles [#tokens]
 
 Copied React components import their structural styles and shared baseline automatically. The registry installs those CSS dependencies and generated theme defaults. Put host token overrides after the defaults; no documentation stylesheet is required.
 
 The generated tokens include the font dependencies. Repository `src/components/ui/tokens.css` imports the authored `design-system/tokens.css`; registry/package builders turn this into portable output. Do not copy that repository-relative import into an application unchanged. See [Styling](/docs/styling) for theme, component and example ownership.
+
+## Install the npm package [#package]
+
+Use React and React DOM 19.2 or later in the 19.x series. Use the command for your package manager:
+
+| Package manager | Command |
+| --- | --- |
+| npm | `npm install @collectivecreation/ghost-ui` |
+| pnpm | `pnpm add @collectivecreation/ghost-ui` |
+| Bun | `bun add @collectivecreation/ghost-ui` |
+| Yarn | `yarn add @collectivecreation/ghost-ui @base-ui/react@1.8.0 @tanstack/react-table@^9.2.8` |
+
+Import the component and its styles:
+
+<CodeBlock language="tsx" filename="app.tsx" code={'import "@collectivecreation/ghost-ui/styles.css";\nimport "@collectivecreation/ghost-ui/components.css";\nimport { Button } from "@collectivecreation/ghost-ui/components/button";\n\nexport function Save() {\n  return <Button>Save note</Button>;\n}'} />
+
+Use `@collectivecreation/ghost-ui/components/<name>` to import one component and its parts. This keeps unrelated optional libraries out of its dependency graph. The broad `@collectivecreation/ghost-ui/components` entry remains available when adopting the full family; its re-exported features may require their optional peers during bundling.
+
+`styles.css` supplies shared tokens and foundational styles; `components.css` supplies the component styles. Dedicated exported sheets cover optional families such as charts, Markdown and Postcard. `full.css` is the aggregate option. Check `packages/ghost-ui/package.json` for the available entries instead of importing private build files.
 
 ## Optional repository workflows [#repository]
 
@@ -51,19 +68,13 @@ From this repository, prepare the payloads for your local documentation origin:
 
 Keep the server running while installing from its component pages. The development server localizes registry dependency URLs to its actual origin. A production host must stage registry payloads for its own HTTPS origin; see [Registry](/docs/registry#release).
 
-### Local package artifact [#package]
+### Pack a local copy [#local-package]
 
-Build and pack the component package from the repository:
+From a Ghost UI checkout, run:
 
-<Snippet label="terminal" value={'npm run build:ghost-package\nnpm pack ./packages/ghost-ui'} />
+<Snippet label="terminal" value="npm pack ./packages/ghost-ui" />
 
-Install the resulting archive into a separate React project. Use the actual package exports and styles:
-
-<CodeBlock language="tsx" filename="app.tsx" code={'import "@ghost-ui/core/styles.css";\nimport "@ghost-ui/core/components.css";\nimport { Button } from "@ghost-ui/core/components/button";\n\nexport function Save() {\n  return <Button>Save note</Button>;\n}'} />
-
-Use `@ghost-ui/core/components/<name>` to import one component and its parts. This keeps unrelated optional libraries out of its dependency graph. The broad `@ghost-ui/core/components` entry remains available when adopting the full family; its re-exported features may require their optional peers during bundling.
-
-`styles.css` supplies shared tokens and foundational styles; `components.css` supplies the component styles. Dedicated exported sheets cover optional families such as charts, Markdown and Postcard. `full.css` is the aggregate option. Check `packages/ghost-ui/package.json` for the available entries instead of importing private build files.
+In a separate React project, install the archive that the command lists.
 
 ## Copying and maintaining source [#artifacts]
 

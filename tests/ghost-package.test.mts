@@ -141,8 +141,8 @@ test("packed tarball contains the MIT license and only allowed package files", a
 
 test("exports map and types resolve to shipped files", async () => {
   const pkg: PackageManifest = JSON.parse(await readFile(join(PKG_DIR, "package.json"), "utf8"));
-  assert.equal(pkg.name, "@ghost-ui/core", "final public identity");
-  assert.equal(pkg.version, "0.1.0", "final public version");
+  assert.equal(pkg.name, "@collectivecreation/ghost-ui", "final public identity");
+  assert.equal(pkg.version, "0.1.1", "final public version");
   assert.equal(pkg.private, false, "published package must not be private");
   assert.equal(pkg.publishConfig?.access, "public", "scoped package needs public access");
   assert.ok(pkg.exports["."], "core export required");

@@ -39,6 +39,7 @@ tailwind_plugin_version=$(node -p 'require("./package-lock.json").packages["node
 tailwind_version=$(node -p 'require("./package-lock.json").packages["node_modules/tailwindcss"].version')
 
 if [[ $check_npm == true ]]; then
+  package_name=$(node -p 'require("./packages/ghost-ui/package.json").name')
   mkdir "$work/pack"
   npm pack ./packages/ghost-ui --ignore-scripts --pack-destination "$work/pack" --json >"$evidence/npm-pack.json"
   tarball=$(find "$work/pack" -maxdepth 1 -name '*.tgz' -print)
@@ -84,7 +85,7 @@ JS
     if [[ $source == registry ]]; then npx playwright install --with-deps chromium; fi
   else
     npm install --no-audit --no-fund "$tarball"
-    printf 'import "@ghost-ui/core/styles.css";\nimport "@ghost-ui/core/components.css";\nimport { Message, MessageBody } from "@ghost-ui/core/components/message";\n' > src/main.tsx
+    printf 'import "%s/styles.css";\nimport "%s/components.css";\nimport { Message, MessageBody } from "%s/components/message";\n' "$package_name" "$package_name" "$package_name" > src/main.tsx
   fi
   cat >> src/main.tsx <<'TSX'
 import { createRoot } from "react-dom/client";

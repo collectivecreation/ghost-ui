@@ -795,7 +795,10 @@ export async function buildRelease(options:ReleaseOptions = {}) {
     $schema: index.$schema,
     name: index.name,
     homepage: origin,
-    items: outputItems,
+    items: outputItems.map(item => ({
+      ...item,
+      files: item.files.map(({ path, type, target }) => ({ path, type, target })),
+    })),
   };
 
   await mkdir(outDir, { recursive: true });
