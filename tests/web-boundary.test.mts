@@ -1,6 +1,6 @@
 import { describe, it, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import os from "node:os";
 
@@ -641,4 +641,26 @@ describe("build release gate (G3a deploy-gate)", () => {
     const result = await checkAppBoundary({ repoRoot: fixtureRoot(), checkBuild: true });
     assert.deepEqual(result.violations, []);
   });
+});
+
+it("keeps the thumbnail-states preview gated out of production", async () => {
+  const source = await readFile(
+    new URL("../apps/web/src/routes/design.thumbnail-states.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(source, /beforeLoad:[\s\S]*?import\.meta\.env\.PROD[\s\S]*?throw notFound\(\)/);
+});
+
+it("keeps the thumbnail-states preview out of published discovery surfaces", async () => {
+  const discoveryFiles = [
+    "../apps/web/src/lib/public-pages.ts",
+    "../apps/web/src/routes/sitemap[.]xml.ts",
+    "../apps/web/src/routes/llms[.]txt.ts",
+    "../apps/web/public/robots.txt",
+    "../scripts/build-doc-search.mts",
+  ];
+  for (const file of discoveryFiles) {
+    const source = await readFile(new URL(file, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /thumbnail-states/, file);
+  }
 });

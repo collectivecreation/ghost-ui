@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Tabs } from "@/components/ui/tabs";
@@ -7,6 +7,10 @@ import { ComponentTile } from "../website/HomePage";
 import "../website/thumbnail-states.css";
 
 export const Route = createFileRoute("/design/thumbnail-states")({
+  // Internal review page: never serve it from a production build.
+  beforeLoad: () => {
+    if (import.meta.env.PROD) throw notFound();
+  },
   head: () => ({
     meta: [
       { name: "robots", content: "noindex, nofollow" },
