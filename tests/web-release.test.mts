@@ -105,6 +105,19 @@ test("emitted-artifact validation pins a single origin and no production loopbac
   assert.deepEqual(collectUrls({ a: ["https://example.com/r/x.json", "plain"] }), ["https://example.com/r/x.json"]);
 });
 
+test("release rejects source content in the directory catalog", () => {
+  const documents = new Map([
+    ["r/registry.json", {
+      homepage: "https://example.com",
+      items: [{ name: "ghost-a", files: [{ content: "" }] }],
+    }],
+  ]);
+  assert.throws(
+    () => validateEmittedArtifact(documents, { origin: "https://example.com", mode: "production" }),
+    /Registry catalog embeds file content for ghost-a/,
+  );
+});
+
 test("prepare stages only the exact expected JSON into apps/web/public/r", async () => {
   const { repoRoot } = await makeRepo();
   try {

@@ -425,7 +425,7 @@ const PUBLIC_SOURCE_DOCUMENTS = new Set([
 ]);
 
 const PUBLIC_TEXT_ASSETS = new Set([
-  "licenses/lobe-icons.txt", "examples/item/README.txt", "images/README.txt", "skill.md", "writing-skill.md",
+  "licenses/lobe-icons.txt", "audio/README.txt", "examples/item/README.txt", "images/README.txt", "skill.md", "writing-skill.md",
   "brand/downloads/LICENSE.txt", "brand/downloads/FONT-LICENSE.txt", "brand/downloads/brand-guide.md",
   "brand/pages/assets.md", "brand/pages/characters.md", "brand/pages/guidelines.md",
   "fonts/typeset/dm-sans-LICENSE.txt", "fonts/typeset/inter-LICENSE.txt", "fonts/typeset/plus-jakarta-sans-LICENSE.txt",
