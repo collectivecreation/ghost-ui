@@ -12,6 +12,7 @@ import { DocsSearch } from "../docs/DocsSearch";
 import { ToastDemoProvider } from "../demos/library/toast-provider";
 import { SiteCommand } from "../docs/SiteCommand";
 import "../web.css";
+import skipLinkCss from "../website/skip-link.css?raw";
 import sansFont from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
 import {BrandHomeLink} from "../brand/Mascot";
 import { WebsiteShell } from "../website/WebsiteShell";
@@ -48,6 +49,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Hide the unfocused skip link before linked stylesheets load. */}
+        <style>{skipLinkCss}</style>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>

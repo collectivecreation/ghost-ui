@@ -24,6 +24,7 @@ const categories = [
   ...COMPONENT_SECTIONS.map(({ id, heading }) => ({ id, label: heading })),
 ];
 const entries = COMPONENT_SECTIONS.flatMap((section) => section.entries);
+export const homepageDescription = `Build with ${entries.length} React components and 1,405 working examples for interfaces that give people space to think.`;
 const featured = new Set([
   "calendar", "chart", "diagram", "data-grid", "emoji-icon-picker", "kanban", "slider", "switch",
   "signature", "postcard", "ranking-field", "choice-matrix", "fill-in-the-blank", "voice-indicator",
@@ -86,7 +87,7 @@ export function WebsiteHome() {
     <div className="website-home">
       <header className="website-home-intro">
         <h1>Calm, considered components</h1>
-        <p>Interfaces that give the human mind<br className="website-home-description-break"/> space to think.</p>
+        <p>{homepageDescription}</p>
       </header>
       <Tabs.Root
         value={category}

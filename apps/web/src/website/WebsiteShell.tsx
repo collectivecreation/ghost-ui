@@ -268,7 +268,7 @@ export function WebsiteShell({children}: {children: ReactNode}) {
         setPreferences(previous => ({...previous, [mode]:state === "expanded" ? "expanded" : "hidden"}));
       }
     }} data-website-version="0.2" data-page={componentPage ? "component" : guidePage ? "guide" : pathname === "/" ? "home" : "other"} data-sidebar-open={sidebarOpen ? "true" : "false"}>
-      <GhostLink className="web-skip" href="#main" icon={false}>Skip to content</GhostLink>
+      <a className="web-skip" href="#main">Skip to content</a>
       {!componentPage && !guidePage && <WebsiteHeader compact={pathname === "/" && !mobile && !sidebarOpen}/>}
       <Sidebar.Panel ref={sidebarRef} className={`website-sidebar${mobile ? " website-sidebar--mobile" : ""}`} aria-label="Documentation navigation">
           {mobile && <Sidebar.Header className="website-sidebar-controls" data-scrolled={!sidebarSearchVisible || undefined}>

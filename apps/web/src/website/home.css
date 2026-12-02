@@ -21,10 +21,6 @@
   line-height: var(--space-6);
   color: var(--muted-foreground);
 }
-.website-home-description-break { display: none; }
-@media (max-width: 959px) {
-  .website-home-description-break { display: initial; }
-}
 .website-home > .ui-tabs[data-slot="tabs"] {
   margin-bottom: 24px;
 }
