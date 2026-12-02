@@ -45,7 +45,8 @@ export function StreamingDemo({ initialComplete = false }: { initialComplete?: b
     {request ? <Message actor="user"><MessageContent><MessageBody>{request}</MessageBody></MessageContent></Message> : null}
     {phase !== "idle" ? <Message actor="assistant" status={phase === "generating" ? "streaming" : phase === "stopped" ? "stopped" : "complete"}>
       <MessageContent><MessageBody><Markdown streaming={phase === "generating" || phase === "stopped"}>{displayedText}</Markdown></MessageBody>
-        {phase === "generating" || phase === "stopped" ? <MessageFooter><span role="status" style={{ color: "var(--muted-foreground)", fontSize: "var(--font-size-xs)", lineHeight: "20px" }}>{phase === "generating" ? "Generating…" : "Stopped"}</span></MessageFooter> : null}
+        {phase === "generating" && <span className="ui-sr-only" role="status">Assistant response is in progress.</span>}
+        {phase === "stopped" ? <MessageFooter><span role="status" style={{ color: "var(--muted-foreground)", fontSize: "var(--font-size-xs)", lineHeight: "20px" }}>Stopped</span></MessageFooter> : null}
       </MessageContent>
     </Message> : null}
     <ChatComposer defaultValue="What should we change in onboarding?" feedbackPlacement="conversation" status={phase === "generating" ? "streaming" : "ready"} onSubmit={({ text: prompt }) => {

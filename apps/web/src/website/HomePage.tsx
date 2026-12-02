@@ -86,7 +86,7 @@ export function WebsiteHome() {
     <div className="website-home">
       <header className="website-home-intro">
         <h1>Calm, considered components</h1>
-        <p>Interfaces that give the human mind<br className="website-home-description-break"/> space to think.</p>
+        <p>Build with {entries.length} React components and 1,405 working examples for interfaces that give people space to think.</p>
       </header>
       <Tabs.Root
         value={category}
