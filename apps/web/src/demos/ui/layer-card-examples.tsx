@@ -8,8 +8,8 @@ import { LayerCard } from '@/components/ui/layer-card'
 import { Loader } from '@/components/ui/loader'
 import './layer-card-examples.css'
 
-const script = 'Meet your new research workspace. Bring interviews, notes, and support tickets together, and turn them into a clear plan for your next release.'
-const audioSrc = '/audio/launch-announcement.mp3'
+const script = '“The Metal Forest is in the Great Domed Cavern, the largest in all our dominions,” replied Kaliko.'
+const audioSrc = '/audio/the-metal-forest.mp3'
 type Configuration = { variant?: 'basic' | 'compact'; secondaryPlacement?: 'top' | 'bottom'; primarySurface?: 'card' | 'secondary'; thumbnail?: boolean; pending?: boolean }
 
 export function VoiceoverExample({ variant = 'basic', secondaryPlacement = 'bottom', primarySurface = 'card', thumbnail = false, pending = false }: Configuration) {
@@ -28,19 +28,19 @@ export function VoiceoverExample({ variant = 'basic', secondaryPlacement = 'bott
     setGenerating(false)
   }
   return <div className={`layer-example-width${thumbnail ? ' layer-example-thumbnail' : ''}`}>
-    <LayerCard variant={variant} secondaryPlacement={secondaryPlacement} primarySurface={primarySurface} aria-label="Launch announcement voiceover">
+    <LayerCard variant={variant} secondaryPlacement={secondaryPlacement} primarySurface={primarySurface} aria-label="The Metal Forest voiceover">
       <LayerCard.Primary>
         <div className="layer-example-script">
-          <h3>Launch announcement</h3>
-          <p>{thumbnail ? 'Meet your new research workspace. Turn interviews and notes into a clear plan.' : script}</p>
-          <div className="layer-example-actions"><span>English · Warm</span><Button variant="ghost" onClick={regenerate} disabled={generating}>Regenerate</Button></div>
+          <h3>The Metal Forest</h3>
+          <p>{script}</p>
+          <div className="layer-example-actions"><span>Tik-Tok of Oz</span><Button variant="ghost" onClick={regenerate} disabled={generating}>Regenerate</Button></div>
         </div>
       </LayerCard.Primary>
       <LayerCard.Secondary>
         {generating ? <div className="layer-example-pending"><span role="status"><Loader size={14} />Generating audio…</span><Button variant="ghost" onClick={cancel}>Cancel</Button></div> : <div className="layer-example-audio">
-          <span className="layer-example-caption">AI-generated audio</span>
-          <AudioPlayer.Root key={revision} src={audioSrc} label="Launch announcement audio">
-            <div className="layer-example-player-controls"><AudioPlayer.PlayPause /><AudioPlayer.Seek /><AudioPlayer.Time /><AudioPlayer.Download download="launch-announcement.mp3" /></div>
+          <span className="layer-example-caption">Sample narration</span>
+          <AudioPlayer.Root key={revision} src={audioSrc} label="The Metal Forest audio">
+            <div className="layer-example-player-controls"><AudioPlayer.PlayPause /><AudioPlayer.Seek /><AudioPlayer.Time /><AudioPlayer.Download /></div>
           </AudioPlayer.Root>
         </div>}
       </LayerCard.Secondary>
@@ -75,13 +75,13 @@ export function PlacementExample() {
 }
 
 export function SecondarySurfaceExample() { return <div className="layer-example-surface"><VoiceoverExample primarySurface="secondary" /></div> }
-export function PrimaryOnlyExample() { return <div className="layer-example-width"><LayerCard variant="basic" secondaryVisible={false} aria-label="Launch announcement"><LayerCard.Primary><div className="layer-example-script"><h3>Launch announcement</h3><p>{script}</p></div></LayerCard.Primary><LayerCard.Secondary>Hidden companion region</LayerCard.Secondary></LayerCard></div> }
+export function PrimaryOnlyExample() { return <div className="layer-example-width"><LayerCard variant="basic" secondaryVisible={false} aria-label="The Metal Forest"><LayerCard.Primary><div className="layer-example-script"><h3>The Metal Forest</h3><p>{script}</p></div></LayerCard.Primary><LayerCard.Secondary>Hidden companion region</LayerCard.Secondary></LayerCard></div> }
 
 function SidePlacementExample({ placement }: { placement: 'left' | 'right' }) {
-  return <LayerCard variant="compact" secondaryPlacement={placement} aria-label="Launch announcement script">
-    <LayerCard.Primary><div className="layer-example-script"><h3>Launch announcement</h3><p>{script}</p></div></LayerCard.Primary>
+  return <LayerCard variant="compact" secondaryPlacement={placement} aria-label="The Metal Forest script">
+    <LayerCard.Primary><div className="layer-example-script"><h3>The Metal Forest</h3><p>{script}</p></div></LayerCard.Primary>
     <LayerCard.Secondary>
-      <Badge variant="outline">AI voiceover</Badge>
+      <Badge variant="outline">Sample narration</Badge>
       <Button variant="text" trailingIcon={<ArrowUpRight />} asChild><a href={audioSrc} target="_blank" rel="noreferrer">Open</a></Button>
     </LayerCard.Secondary>
   </LayerCard>

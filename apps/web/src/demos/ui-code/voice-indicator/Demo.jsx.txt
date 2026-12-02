@@ -8,11 +8,11 @@ function PlayerDrivenIndicator() {
   const state = player.status === "playing" ? "speaking" : player.status === "loading" ? "connecting" : player.status === "error" ? "error" : "idle";
   const index = player.duration > 0 && player.waveform.length ? Math.min(player.waveform.length - 1, Math.floor(player.currentTime / player.duration * player.waveform.length)) : -1;
   const output = player.status === "playing" && !player.muted ? Math.min(1, Math.max(0, (player.waveform[index] ?? 0) * player.volume)) : 0;
-  return <VoiceIndicator state={state} outputLevel={output} size="xl" label="Voice reply" description={player.status === "error" ? "The reply could not be loaded." : void 0} />;
+  return <VoiceIndicator state={state} outputLevel={output} size="xl" label="Narration playback" description={player.status === "error" ? "The recording could not be loaded." : void 0} />;
 }
 function Demo() {
-  return <section aria-label="Assistant voice reply" style={{ width: "min(100%, 440px)", marginInline: "auto", padding: 16 }}>
-    <AudioPlayer.Root src="/audio/voice-response.mp3" label="Assistant voice reply">
+  return <section aria-label="Sample narration" style={{ width: "min(100%, 440px)", marginInline: "auto", padding: 16 }}>
+    <AudioPlayer.Root src="/audio/the-metal-forest.mp3" label="Sample narration">
       <div style={{ display: "grid", justifyItems: "center", paddingBlockEnd: 16 }}><PlayerDrivenIndicator /></div>
       <AudioPlayer.ControlBar><AudioPlayer.PlayPause /><AudioPlayer.Seek /><AudioPlayer.Time /></AudioPlayer.ControlBar>
     </AudioPlayer.Root>
