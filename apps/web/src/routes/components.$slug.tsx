@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ComponentPage, ComponentPending, componentHead, loadComponent } from "../website/ComponentPage";
+import { ComponentPage } from "../website/ComponentPage";
+import { ComponentPending, componentHead, loadComponent } from "../website/component-route";
 
 export const Route = createFileRoute("/components/$slug")({
   loader: ({params, location}) => loadComponent(params.slug, location, "components"),
