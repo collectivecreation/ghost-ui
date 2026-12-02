@@ -110,12 +110,13 @@ test("generation belongs to assistant and Stop retains its partial response", as
   try {
     const assistant = view.host.querySelector('[data-message-id="response"]')!;
     assert.equal(assistant.getAttribute("data-actor"), "assistant");
-    assert.match(assistant.textContent ?? "", /Generating/);
+    assert.doesNotMatch(assistant.textContent ?? "", /Generating/);
+    assert.match(assistant.querySelector('.ui-sr-only[role="status"]')?.textContent ?? "", /response is in progress/);
     assert.doesNotMatch(view.host.querySelector("form")?.textContent ?? "", /Generating/);
     await act(async () => (view.host.querySelector('button[aria-label="Stop"]') as HTMLButtonElement).click());
     assert.equal(view.host.querySelector('[data-message-id="response"]')?.getAttribute("data-status"), "stopped");
     assert.match(assistant.textContent ?? "", /checking the delivery details/);
-    assert.doesNotMatch(assistant.textContent ?? "", /Generating/);
+    assert.equal(assistant.querySelector('[role="status"]'), null);
     const partial = assistant.textContent;
     await act(async () => { await new Promise((resolve) => setTimeout(resolve, 1700)); });
     assert.equal(assistant.textContent, partial, "Stopped generation ignores later chunks");

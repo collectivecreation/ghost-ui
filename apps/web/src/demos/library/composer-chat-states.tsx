@@ -136,7 +136,7 @@ export function ComposerChatStateDemo({ mode }: { mode: Mode }) {
               <Button type="button" variant="ghost" size="sm" loading={message.status === "queued"} disabled={message.status === "queued"} onClick={() => void retry(message.id)}>Retry</Button>
             </MessageFooter> : null}
             {message.status === "queued" && message.id !== "failed-request" ? <MessageFooter><span role="status">Sending…</span></MessageFooter> : null}
-            {message.status === "streaming" ? <MessageFooter><span role="status">Generating…</span></MessageFooter> : null}
+            {message.status === "streaming" && <span className="ui-sr-only" role="status">Assistant response is in progress.</span>}
           </Message></ConversationItem>)}
           {failure ? <ConversationItem id="failed-request-notice"><Message actor="system" status="error"><MessageBody><span role="status" aria-live="polite">The message could not be sent.</span></MessageBody></Message></ConversationItem> : null}
         </ConversationContent></Conversation>
