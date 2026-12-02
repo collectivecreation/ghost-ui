@@ -49,7 +49,7 @@ test('page and preview loading render the canonical Skeleton with accessible sta
     const avatar = renderToStaticMarkup(createElement(components.PreviewComponentContext.Provider, {value:'avatar'}, createElement(components.PreviewSkeleton)));
     assert.match(avatar, /border-radius:var\(--radius-pill\)/);
     const table = renderToStaticMarkup(createElement(components.PreviewComponentContext.Provider, {value:'table'}, createElement(components.PreviewSkeleton)));
-    assert.match(table, /border-radius:0/);
+    assert.doesNotMatch(table, /border-radius:0/); // no right/bottom grid border
     const commandPending = renderToStaticMarkup(createElement(components.ComponentLoadingSkeleton, {slug:'command'}));
     assert.equal((commandPending.match(/website-thumbnail-skeleton/g) ?? []).length, 1);
     assert.match(commandPending, /data-component="command"/);
