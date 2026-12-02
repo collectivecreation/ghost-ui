@@ -3,7 +3,6 @@
 .ui-date-input[data-mode="range"] .ui-date-input-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ui-date-input-field { min-width: 0; }
 .ui-date-input-group { min-width: 0; }
-.ui-date-input-error { margin: 0; color: var(--destructive); font-size: var(--font-size-caption); line-height: var(--leading-copy); }
 .ui-popover.ui-date-input-popup { box-sizing: border-box; width: min(286px, calc(100vw - var(--space-4))); max-height: min(var(--available-height, 100dvh), calc(100dvh - 32px)); overflow: visible; }
 .ui-date-input-popup > .ui-date-input-popup-core { min-height: 0; overflow-y: auto; }
 .ui-drawer.ui-date-input-popup .ui-date-input-popup-core { padding:var(--space-2); }

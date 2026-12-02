@@ -21,5 +21,7 @@
 
 .ui-node-path-action-host{overflow:visible;pointer-events:none}
 .ui-node-path-action{display:flex;align-items:center;justify-content:center;width:44px;height:44px;pointer-events:none}
-.ui-node-path-action>.ui-button.ui-button{position:relative;align-self:center;width:24px;height:16px;min-height:16px;padding:0;overflow:visible;touch-action:manipulation;-webkit-user-select:none;user-select:none;pointer-events:auto}
-.ui-node-path-action>.ui-button::before{content:"";position:absolute;inset:-14px -10px}
+.ui-node-path-action>.ui-button.ui-button{align-self:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;pointer-events:auto}
+
+.ui-button.ui-edge-action-button,.ui-node-path-action>.ui-button.ui-button{position:relative;width:24px;height:16px;min-height:16px;padding:0;overflow:visible}
+.ui-button.ui-edge-action-button::before,.ui-node-path-action>.ui-button::before{content:"";position:absolute;inset:-14px -10px}

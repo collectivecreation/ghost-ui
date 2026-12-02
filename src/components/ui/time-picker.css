@@ -13,4 +13,3 @@
 .ui-time-picker-list[data-disabled], .ui-time-picker-list[data-readonly] { overflow-y: hidden; }
 .ui-time-picker-list[data-disabled] { opacity: var(--disabled-opacity, .5); }
 .ui-time-picker-list[data-readonly] .ui-time-picker-option { cursor: default; }
-.ui-time-picker-unavailable { margin: 0; color: var(--destructive); font-size: var(--font-size-caption); line-height: var(--leading-copy); }
