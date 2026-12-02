@@ -74,12 +74,9 @@
 }
 
 
-/* One search-header recipe. Existing popup input groups adopt it automatically. */
-:is(.ui-text-input-group.ui-text-input-group-search[data-control-size], .ui-command-search,
-  .ui-combobox-popup > .ui-combobox-input-group,
-  .ui-autocomplete-popup > .ui-autocomplete-input-group,
-  .ui-combobox-popup > .ui-input,
-  .ui-autocomplete-popup > .ui-input):not([data-layout="multiline"]) {
+/* The popup hook applies to direct search controls and leaves inline groups alone. */
+:is(.ui-text-input-group.ui-text-input-group-search[data-control-size], .ui-search-header,
+  .ui-search-popup > :is(.ui-search-group, .ui-input)):not([data-layout="multiline"]) {
   --ui-input-group-height: var(--search-control-height);
   --ui-input-group-inset: var(--ui-search-padding-inline, var(--search-padding-inline));
   box-sizing: border-box;
@@ -101,9 +98,8 @@
   box-shadow: none;
   font-size: var(--font-size-base);
 }
-:is(.ui-text-input-group-search, .ui-command-search,
-  .ui-combobox-popup > .ui-combobox-input-group,
-  .ui-autocomplete-popup > .ui-autocomplete-input-group):not([data-layout="multiline"]) > .ui-input {
+:is(.ui-text-input-group-search, .ui-search-header,
+  .ui-search-popup > .ui-search-group):not([data-layout="multiline"]) > .ui-input {
   flex: 1;
   width: 0;
   min-width: 0;
@@ -118,44 +114,33 @@
   color: var(--foreground);
   font: inherit;
 }
-:is(.ui-text-input-group-search, .ui-command-search,
-  .ui-combobox-popup > .ui-combobox-input-group,
-  .ui-autocomplete-popup > .ui-autocomplete-input-group) > svg {
+:is(.ui-text-input-group-search, .ui-search-header,
+  .ui-search-popup > .ui-search-group) > svg {
   width: var(--icon-size);
   height: var(--icon-size);
   flex: none;
   color: var(--muted-foreground);
   stroke-width: var(--icon-stroke);
 }
-:is(.ui-text-input-group-search, .ui-command-search,
-  .ui-combobox-popup > .ui-combobox-input-group,
-  .ui-autocomplete-popup > .ui-autocomplete-input-group,
-  .ui-combobox-popup > .ui-input,
-  .ui-autocomplete-popup > .ui-input):not([data-layout="multiline"]):focus-within:where(:not([aria-invalid="true"], [data-invalid], :has([aria-invalid="true"], [data-invalid]))) {
+:is(.ui-text-input-group-search, .ui-search-header,
+  .ui-search-popup > :is(.ui-search-group, .ui-input)):not([data-layout="multiline"]):focus-within:where(:not([aria-invalid="true"], [data-invalid], :has([aria-invalid="true"], [data-invalid]))) {
   border-color: var(--input-focus-border-color);
 }
-:is(.ui-text-input-group-search, .ui-command-search,
-  .ui-combobox-popup > .ui-combobox-input-group,
-  .ui-autocomplete-popup > .ui-autocomplete-input-group,
-  .ui-combobox-popup > .ui-input,
-  .ui-autocomplete-popup > .ui-input):not([data-layout="multiline"]):is([aria-invalid="true"], [data-invalid], :has([aria-invalid="true"], [data-invalid])) {
+:is(.ui-text-input-group-search, .ui-search-header,
+  .ui-search-popup > :is(.ui-search-group, .ui-input)):not([data-layout="multiline"]):is([aria-invalid="true"], [data-invalid], :has([aria-invalid="true"], [data-invalid])) {
   border-color: var(--destructive, var(--color-warning));
 }
 /* Only an explicit Search part or a known search primitive bleeds into a popup. */
 .ui-popup > .ui-text-input-group-search,
-.ui-combobox-popup > :is(.ui-input, .ui-combobox-input-group),
-.ui-autocomplete-popup > :is(.ui-input, .ui-autocomplete-input-group) {
+.ui-search-popup > :is(.ui-input, .ui-search-group) {
   --ui-search-padding-inline: calc(var(--ui-popup-padding, var(--popup-padding)) + var(--ui-popup-item-padding-inline, var(--menu-item-padding-inline)));
   margin: calc(-1 * var(--ui-popup-padding, var(--popup-padding))) calc(-1 * var(--ui-popup-padding, var(--popup-padding))) var(--ui-popup-padding, var(--popup-padding));
   --ui-search-width: calc(100% + 2 * var(--ui-popup-padding, var(--popup-padding)));
 }
 
 @media (pointer: coarse) {
-  :is(.ui-text-input-group.ui-text-input-group-search[data-control-size], .ui-command-search,
-    .ui-combobox-popup > .ui-combobox-input-group,
-    .ui-autocomplete-popup > .ui-autocomplete-input-group,
-    .ui-combobox-popup > .ui-input,
-    .ui-autocomplete-popup > .ui-input):not([data-layout="multiline"]) { font-size: max(16px, 1em); }
+  :is(.ui-text-input-group.ui-text-input-group-search[data-control-size], .ui-search-header,
+    .ui-search-popup > :is(.ui-search-group, .ui-input)):not([data-layout="multiline"]) { font-size: max(16px, 1em); }
 }
 
 
