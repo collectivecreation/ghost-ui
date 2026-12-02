@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url';
 import type {Heading} from 'mdast';
 import type {MdxJsxFlowElement, MdxJsxTextElement} from 'mdast-util-mdx-jsx';
 import type {Node as UnistNode, Parent as UnistParent} from 'unist';
+import { catalogOverviews } from '../apps/web/src/lib/catalog-paths.ts';
 
 type Page = {kind: string; slug: string; headings: {label: string; id: string}[]; ids: string[]; errors: string[]; source: string};
 type Inventory = {COMPONENT_BY_SLUG: object; LIBRARIES: {components: string[]}[]};
@@ -183,6 +184,7 @@ export async function inspectDocs(root = process.cwd()) {
       const links = [...page.source.matchAll(/\]\((\/(?:docs|components)\/[^\s)]+)\)|href=["'](\/(?:docs|components)\/[^"']+)["']/g)].map(match => match[1] ?? match[2]).filter((link): link is string => link !== undefined);
     for (const link of links) {
       const [route, anchor] = link.split('#');
+      if (!anchor && catalogOverviews.some(page => page.path === route)) continue;
       const target = byRoute.get(route);
       if (!target) page.errors.push(`missing link: ${link}`);
       else if (anchor && !target.ids.includes(decodeURIComponent(anchor))) page.errors.push(`missing linked anchor: ${link}`);
