@@ -23,7 +23,7 @@
     {
       "name": "Motion and effects",
       "source": "Sources/WiseLifeDesignSystem/WLEffect.swift",
-      "reactSurface": "design-system/skill.md"
+      "reactSurface": "design-system/design-guidelines.md"
     },
     {
       "name": "Iconography",
