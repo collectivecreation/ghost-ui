@@ -22,7 +22,7 @@ const categories = [
   { id: "all", label: "All" },
   ...COMPONENT_SECTIONS.map(({ id, heading }) => ({ id, label: heading })),
 ];
-const entries = COMPONENT_SECTIONS.flatMap((section) => section.entries);
+const entries = Object.values(COMPONENT_BY_SLUG);
 const componentCount = `Build with ${entries.length} UI components`;
 const exampleCount = "and 1,405 working examples";
 const homepagePurpose = "for interfaces that give people space to think.";
