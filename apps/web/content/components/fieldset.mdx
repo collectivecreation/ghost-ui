@@ -25,7 +25,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/fieldset.json";
 
 ## Design guidance [#design-guidance]
 
-Use Fieldset to group related controls under one legend. Use [Field](/components/field) to label and describe an individual control, and [Form](/components/form) for the submission boundary. A visual border alone does not communicate the relationship between several questions.
+Use Fieldset for questions that belong together, such as a shipping address. Name the group with a legend. Use [Field](/components/field) to label an individual control and [Form](/components/form) to submit the group with the rest of the form.
 
 Grouping labels use the shared 16px/24px regular legend role. Individual field labels keep their caption role. Leave the shared label gap from the legend to its members, 16px between individual fields and 32px between separate groups. The shared `ui-form-title` role uses 20px/28px regular, with 24px before the first group and the submit action.
 

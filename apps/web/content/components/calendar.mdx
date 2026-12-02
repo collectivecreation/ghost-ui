@@ -17,7 +17,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/calendar.json";
 
 ## Design guidance [#design-guidance]
 
-Use Calendar to arrange events in time and [Date picker](/components/date-picker) to choose dates. The caller owns stable IDs, timezone, invitations, conflicts and persistence.
+Use Calendar to display and edit events. Use [Date picker](/components/date-picker) to choose a date for a field. Your app supplies event IDs and a timezone, handles invitations and conflicts, and saves edits.
 
 Calendar opens a compact event preview; View details opens the full event details. A bottom Drawer contains inspection on small or constrained viewports. Tap then Edit to change dates and times on touch; scrolling an event body never starts a drag. The date picker retains Today and navigation when the command row cannot fit every control.
 
@@ -35,7 +35,7 @@ Use Calendar to display schedules and work with events. Use [Date picker](/compo
 
 <RegistryInstall item="calendar" />
 
-Follow [installation](/docs/installation) to load the foundation and Button styles. Calendar imports its own stylesheet. The editor example composes `field`, `input`, `input-group`, `switch`, `select`, `tabs`, `date-input`, `date-picker` and `time-input`; those are example dependencies.
+The registry includes Calendar’s styles and dependencies. For npm imports, follow [Render an editable calendar](/docs/calendar#react). The editor preview also uses `field`, `input`, `input-group`, `switch`, `select`, `tabs`, `date-input`, `date-picker`, and `time-input`.
 
 
 

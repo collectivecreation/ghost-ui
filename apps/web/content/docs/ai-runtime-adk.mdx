@@ -1,15 +1,19 @@
 ---
 title: Google ADK
 crumb: Google ADK
-lede: "Project ordered ADK events without moving session execution into the browser."
-description: "Project ordered ADK events without moving session execution into the browser."
+lede: "Render events from a Google ADK session running on your server."
+description: "Render events from a Google ADK session running on your server."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Render native events [#start]
+## Send ADK events to your view [#start]
 
-The checked TypeScript package is `@google/adk@2.4.0`. ADK's `Runner` and session service stay on your server. Deliver its events through an application transport, then render the ordered snapshot with the same Ghost views. See [view installation](/docs/ai#installation).
+Install the tested ADK package on your server.
+
+<Snippet title="Install dependencies" value="npm install @google/adk@2.4.0" language="bash" />
+
+Keep ADK’s `Runner` and session service on the server. Send events in order over your app’s transport, then [install the Ghost views](/docs/ai#installation) to render them.
 
 <CodeBlock language="tsx" filename="adk-transcript.tsx" code={"import type { Event } from \"@google/adk\";\nimport { normalizeAdkEvents } from \"@collectivecreation/ghost-ui/chat-normalizers\";\nimport { Message, MessageBody } from \"@collectivecreation/ghost-ui/components/message\";\nimport { MessageParts } from \"@collectivecreation/ghost-ui/components/message-parts\";\nexport function AdkTranscript({ events }: { events: readonly Event[] }) {\n  const messages = normalizeAdkEvents(events);\n  return <>{messages.map(message => <Message key={message.id} actor={message.actor}><MessageBody>\n    <MessageParts parts={message.parts} />\n  </MessageBody></Message>)}</>;\n}\n"} />
 <CodeBlock language="tsx" filename="adk-run.ts" code={"import type { Runner } from \"@google/adk\";\nexport async function* runAdk(runner: Runner, userId: string, sessionId: string, text: string, signal: AbortSignal) {\n  yield* runner.runAsync({ userId, sessionId, newMessage: { role: \"user\", parts: [{ text }] }, abortSignal: signal });\n}\n"} />
@@ -18,7 +22,7 @@ Configure the runner's agent, session service and model on the server following 
 
 ## Partial content and richer events [#events]
 
-ADK partial text contains new fragments; the authoritative non-partial segment contains the assembled text. Ghost groups previews within native invocation/author/branch scope and replaces them with that segment. It does not append the final text a second time. Pass the ordered log with stable event IDs; preserve ordering in your delivery/store layer.
+ADK sends new text fragments in partial events. The non-partial event contains the assembled text. Ghost replaces the preview for that invocation, author, and branch with the assembled text. Deliver events in order and keep their IDs stable.
 
 Function calls and responses retain native call IDs; an input-ready call is not proof of execution. `adk-actions` and `adk-grounding` data retain transfers, state changes and grounding for an application renderer. Thought text is withheld by default. `mapPart` and explicit reasoning-summary classification are available through [normalizer options](/docs/ai-adapters#normalizers).
 

@@ -40,7 +40,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/message-scroller.json";
 
 ## Design guidance [#design-guidance]
 
-Use Message scroller for a growing conversation whose reader may be reviewing earlier messages. Preserve the reader's position when content arrives and offer a jump to the latest message. Use Scroll area for scrolling content that does not need to follow new messages.
+Use Message scroller to follow a growing conversation. When someone scrolls up, keep their place and let them jump to the latest message. Use Scroll area for content that needs ordinary scrolling.
 
 Add `MessageScrollerNavigation` for a turn index. The caller supplies each prompt, reply excerpt, and optional metadata; the component shares the existing viewport and jump behavior. Keep top/bottom buttons for edge navigation. Carousel indicators navigate slides and do not own transcript state.
 
@@ -52,7 +52,7 @@ On desktop, turn navigation has one link tab stop. Up/Down and Home/End explore 
 
 ## Installation [#installation]
 
-Installation includes Button for edge controls and Preview Card for turn previews. Compose Message, Marker, Avatar, and Chat Composer when the application needs them.
+The registry includes Button for jump controls and Preview Card for turn previews. Add Message, Marker, Avatar, or Chat Composer if your layout uses them.
 
 <RegistryInstall item="message-scroller" />
 

@@ -1,21 +1,23 @@
 ---
 title: Data streams
 crumb: Data streams
-lede: "Distinguish current UI-message SSE, legacy data streams and plain text before decoding."
-description: "Distinguish current UI-message SSE, legacy data streams and plain text before decoding."
+lede: "Match the decoder to your server’s stream format."
+description: "Match the decoder to your server’s stream format."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Current UI-message SSE [#current]
+## Read a current UI-message stream [#current]
 
-Use the [Vercel runtime recipe](/docs/ai-runtime-vercel) with `DefaultChatTransport`. The server returns a UI-message stream response, not just any `text/event-stream` body. The native SDK owns incremental message assembly, IDs, tool parts and cancellation. [OpenAI Agents](/docs/ai-runtime-openai), [Mastra](/docs/ai-runtime-mastra) and [Pydantic AI](/docs/ai-runtime-pydantic) have maintained server bridges.
+Use `DefaultChatTransport` in the [Vercel recipe](/docs/ai-runtime-vercel) for a current UI-message stream. The SDK assembles messages and tool parts as they arrive and handles cancellation. Server bridge examples are available for [OpenAI Agents](/docs/ai-runtime-openai), [Mastra](/docs/ai-runtime-mastra), and [Pydantic AI](/docs/ai-runtime-pydantic).
 
 AI SDK v7 is the checked hook path. Older v6/v5 wire compatibility does not establish that every older hook API matches; use the matching upstream migration guide. Plain text uses [TextStreamChatTransport](/docs/ai-runtime-local).
 
 ## Legacy v4 data stream [#legacy]
 
-For an existing legacy line-based data-stream endpoint, install `assistant-stream@0.3.55`. Reuse its decoder and accumulator instead of passing old bytes to a current transport or writing another parser.
+If your server still uses the v4 line-based protocol, install the maintained decoder and accumulator.
+
+<Snippet title="Install dependencies" value="npm install assistant-stream@0.3.55" language="bash" />
 
 <CodeBlock language="tsx" filename="legacy-stream.ts" code={"import { DataStreamDecoder, AssistantMessageAccumulator, AssistantMessageStream } from \"assistant-stream\";\nimport { normalizeAssistantStreamMessage } from \"@collectivecreation/ghost-ui/chat-normalizers\";\nexport async function* readLegacy(response: Response, assistantMessageId: string) {\n  if (!response.ok || !response.body) throw new Error(`Stream failed: ${response.status}`);\n  const messages = response.body\n    .pipeThrough(new DataStreamDecoder({ strict: true }))\n    .pipeThrough(new AssistantMessageAccumulator({ throttle: false, strict: true }));\n  let terminal = false;\n  for await (const message of new AssistantMessageStream(messages)) {\n    terminal = message.status.type !== \"running\" && !(message.status.type === \"complete\" && message.status.reason === \"unknown\");\n    yield normalizeAssistantStreamMessage(assistantMessageId, message);\n  }\n  if (!terminal) throw new Error(\"Legacy stream ended before a terminal message.\");\n}\n"} />
 
@@ -23,6 +25,6 @@ The application supplies a stable assistant message ID for this response, preser
 
 ## Limits and troubleshooting [#troubleshooting]
 
-The decoder does not provide persistence, replay, authentication or server-side tool execution. The helper rejects a stream with no known terminal outcome;the upstream accumulator can synthesize a complete/unknown status on EOF,which is not evidence of successful generation. Strict mode validates decoded values and sequencing, but the maintained legacy decoder logs and drops malformed serialized lines; it cannot establish complete wire integrity. A later valid finish can still follow a dropped line. Prefer a current protocol for new endpoints and keep transport failures visible. Configure decoder size limits for your application if the defaults do not fit. An endpoint advertised as “data stream” may mean a different generation of the protocol: compare actual bytes and headers first.
+Keep authentication, storage, replay, and tool execution in your app. The helper rejects a stream with no known terminal result. The accumulator can report “complete” with an unknown outcome at EOF, so check the actual finish status. Strict mode validates decoded messages and order. The decoder can still log and skip malformed lines. Check the bytes and headers when a stream fails, and set size limits that fit your app.
 
 For arbitrary agent state carried alongside messages, use [Assistant Transport](/docs/ai-runtime-state). See [assistant-stream source and protocol codecs](https://github.com/assistant-ui/assistant-ui/tree/main/packages/assistant-stream) for exhaustive formats; Ghost adds projection into canonical views, not a competing wire format.

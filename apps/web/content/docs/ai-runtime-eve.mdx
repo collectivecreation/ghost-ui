@@ -1,15 +1,19 @@
 ---
 title: Eve
 crumb: Eve
-lede: "Project Eve\u2019s durable session view while preserving delivery and interaction semantics."
-description: "Project Eve\u2019s durable session view while preserving delivery and interaction semantics."
+lede: "Render an Eve conversation and respond when a turn needs human input."
+description: "Render an Eve conversation and respond when a turn needs human input."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Bind the native session hook [#start]
+## Connect an Eve session [#start]
 
-Install `eve@1.0.0-rc.0` and configure its [server/framework integration](https://github.com/vercel/eve). The recipe targets Eve's current release candidate, not older 0.x event shapes. Follow [view setup](/docs/ai#installation). Mount a new keyed owner when replacing session configuration.
+[Install Ghost UI and its view dependencies](/docs/ai#installation), then add the Eve release candidate used here.
+
+<Snippet title="Install dependencies" value="npm install eve@1.0.0-rc.0" language="bash" />
+
+Configure Eve using its [server and framework setup](https://github.com/vercel/eve). Mount a new keyed hook when replacing the session or connection settings. Eve 0.x uses a different event format.
 
 <CodeBlock language="tsx" filename="eve-conversation.tsx" code={"import { useState } from \"react\";\nimport { Button } from \"@collectivecreation/ghost-ui/components/button\";\nimport { useEveAgent, type UseEveAgentOptions } from \"eve/react\";\nimport { activeTurn } from \"eve/events\";\nimport { createEveAdapter } from \"@collectivecreation/ghost-ui/chat-adapter-eve\";\nimport { useChatAdapter } from \"@collectivecreation/ghost-ui/chat-runtime-react\";\nimport { Message, MessageBody } from \"@collectivecreation/ghost-ui/components/message\";\nimport { MessageParts } from \"@collectivecreation/ghost-ui/components/message-parts\";\nconst adapter = createEveAdapter();\nexport function EveConversation({ options, threadId, revision }: {\n  options: UseEveAgentOptions; threadId: string; revision: number;\n}) {\n  const eve = useEveAgent(options);\n  const runtime = useChatAdapter(adapter, { ...eve, canCancel: !!activeTurn(eve.view) }, {\n    identity: { threadId, revision },\n  });\n  const [error, setError] = useState<unknown>();\n  return <>\n    {runtime.messages.map(message => <Message key={message.id} actor={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}\n    <Button disabled={runtime.capabilities.send.support !== \"supported\" || !runtime.capabilities.send.available}\n      onClick={() => { setError(undefined); void Promise.resolve().then(() => runtime.controller.send({ text: \"Review the brief\", attachments: [] })).catch(setError); }}>Review brief</Button>\n    {runtime.capabilities.stop.support === \"supported\" && runtime.capabilities.stop.available &&\n      <Button onClick={() => { void Promise.resolve().then(() => runtime.controller.stop?.()).catch(setError); }}>Stop</Button>}\n    {(error || runtime.controller.error) ? <p role=\"alert\">The request could not complete.</p> : null}\n  </>;\n}\n"} />
 
@@ -17,7 +21,7 @@ Pass `{ agent: "support" }` for a named same-origin agent, or `{ baseUrl: "/api"
 
 ## Acceptance, completion and human input [#native]
 
-`send()` resolves when delivery is accepted, not when every turn has finished. Eve owns its authoritative event log and projected `messages`; use its native follow/resume APIs for durable progress. An active turn paused for human input can report `idle`, so Ghost takes explicit `canCancel` from `activeTurn(eve.view)` rather than inferring cancellation from a busy label.
+`send()` resolves when Eve accepts delivery. Follow the native event log to tell when work finishes. Use Eve’s follow or resume APIs to recover progress. A turn paused for human input may report `idle`. Ghost reads `canCancel` from `activeTurn(eve.view)` to decide whether Stop is available.
 
 <CodeBlock language="tsx" filename="eve-interaction.ts" code={"import type { UseEveAgentReturn } from \"eve/react\";\nexport function answerInteraction(eve: UseEveAgentReturn, interactionId: string, optionId: string) {\n  return eve.respond([{ interactionId, optionId }]);\n}\n"} />
 

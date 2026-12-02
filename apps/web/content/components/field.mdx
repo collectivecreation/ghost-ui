@@ -1,8 +1,8 @@
 ---
 title: "Field"
-lede: "Associate a control with its label, help, and validation message."
+lede: "Give a control a label, help text, and an error message."
 crumb: "Field"
-description: "Associate a control with its label, help, and validation message."
+description: "Give a control a label, help text, and an error message."
 ---
 
 import Demo, { RequiredExample, OptionalExample, DisabledExample, ValidationExample, LeftExample, IftaExample, PlaceholderExample, TextareaExample, SelectExample, ExternalValidationExample, FullWidthExample, SubtleExample, TitleExample, IftaEmptyExample, IftaAddonExample, IftaInvalidExample, IftaDisabledExample, IftaDisabledSubtleExample, ReadOnlyExample } from "@web/demos/library/field";
@@ -22,7 +22,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/field.json";
 
 ## Design guidance
 
-Use Field when a control needs a coordinated label, help or validation state. Field.Label keeps Base UI's control association and accepts the same visual required and optional markers as Label. Controls own native constraints. Participating controls such as Input receive label, description and error associations from Field. Use [Label](/components/label) when your existing form already owns those relationships.
+Use Field to connect a control to its label, description, and validation message. `Field.Label` supports the same required and optional markers as Label. Participating controls such as Input receive the field’s associations. Set native constraints on the control itself. Use [Label](/components/label) when you only need a label.
 
 Choose a placement for the content. Top works for most forms. Left labels stay beside the control at narrow widths. IFTA labels stay static inside a control 48px high. Placeholder placement hides the visible label but keeps it available to assistive technology.
 

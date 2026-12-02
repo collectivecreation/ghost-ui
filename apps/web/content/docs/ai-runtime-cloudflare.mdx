@@ -1,15 +1,19 @@
 ---
 title: Cloudflare Agents
 crumb: Cloudflare Agents
-lede: "Keep the Agent connection and durable chat lifecycle with Cloudflare\u2019s native hook."
-description: "Keep the Agent connection and durable chat lifecycle with Cloudflare\u2019s native hook."
+lede: "Render a Cloudflare Agent conversation with its existing connection and durable history."
+description: "Render a Cloudflare Agent conversation with its existing connection and durable history."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Bind the existing connection [#start]
+## Connect the Cloudflare chat hook [#start]
 
-Install `agents@0.32.0` and `@cloudflare/ai-chat@0.12.2` plus their native peers. Configure a server-side chat Agent with [Cloudflare's chat guidance](https://developers.cloudflare.com/agents/api-reference/agents-api/). Ghost reads the client hook; it does not create a Durable Object or websocket transport.
+Add the tested Cloudflare packages and their required peers.
+
+<Snippet title="Install dependencies" value="npm install agents@0.32.0 @cloudflare/ai-chat@0.12.2" language="bash" />
+
+Set up the server-side chat Agent using the [Cloudflare Agents guide](https://developers.cloudflare.com/agents/api-reference/agents-api/). Ghost reads the existing client hook. Follow [view setup](/docs/ai#installation) for styles and dependencies.
 
 <CodeBlock language="tsx" filename="cloudflare-conversation.tsx" code={"import { useState } from \"react\";\nimport { Button } from \"@collectivecreation/ghost-ui/components/button\";\nimport { useAgent } from \"agents/react\";\nimport { useAgentChat } from \"@cloudflare/ai-chat/react\";\nimport { createAiSdkAdapter } from \"@collectivecreation/ghost-ui/chat-adapter-ai-sdk\";\nimport { useChatAdapter } from \"@collectivecreation/ghost-ui/chat-runtime-react\";\nimport { Message, MessageBody } from \"@collectivecreation/ghost-ui/components/message\";\nimport { MessageParts } from \"@collectivecreation/ghost-ui/components/message-parts\";\nconst adapter = createAiSdkAdapter();\nexport function CloudflareConversation({ agentClass, name, revision }: { agentClass: string; name: string; revision: number }) {\n  const agent = useAgent({ agent: agentClass, name });\n  const chat = useAgentChat({ agent });\n  const runtime = useChatAdapter(adapter, {\n    ...chat,\n    status: chat.isRecovering ? \"submitted\" : chat.isStreaming ? \"streaming\" : chat.status,\n    error: chat.error ?? chat.connectionError ?? undefined,\n  }, { identity: { threadId: name, revision } });\n  const [error, setError] = useState<unknown>();\n  return <>\n    {runtime.messages.map(message => <Message key={message.id} actor={message.actor}><MessageBody>\n      <MessageParts parts={message.parts} />\n    </MessageBody></Message>)}\n    <Button disabled={runtime.capabilities.send.support !== \"supported\" || !runtime.capabilities.send.available}\n      onClick={() => { setError(undefined); void Promise.resolve().then(() => runtime.controller.send({ text: \"Review the brief\", attachments: [] })).catch(setError); }}>Review brief</Button>\n    {runtime.capabilities.stop.support === \"supported\" && runtime.capabilities.stop.available &&\n      <Button onClick={() => { void Promise.resolve().then(() => runtime.controller.stop?.()).catch(setError); }}>Stop</Button>}\n    {(error || runtime.controller.error) ? <p role=\"alert\">The request could not complete.</p> : null}\n  </>;\n}\n"} />
 
@@ -21,4 +25,4 @@ Cloudflare owns websocket connection/recovery, durable turns and native message 
 
 ## Troubleshooting [#troubleshooting]
 
-A frozen-looking conversation may be recovering rather than streaming. A server continuation can be busy while the client request is idle. Keep the hook's connection error and native lifecycle fields, and replace the owner when changing [thread identity](/docs/ai-threads). Use [Message/Composer docs](/components/chat) for appearance rather than adding Cloudflare-specific visual variants.
+If the view appears frozen, check whether the connection is recovering. A server turn can still be busy while the client is idle. Keep the hook’s connection and lifecycle state available, and replace the hook when the [thread changes](/docs/ai-threads).

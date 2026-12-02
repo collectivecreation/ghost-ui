@@ -43,7 +43,7 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/chart.json";
 
 Use position for comparison, area for magnitude, and a shared scale for repeated views. Start bars at zero. Use a solid value edge with a pastel gradient body for unstacked bars and comparable shapes. Keep stacked, violin, continuous-color and part-to-whole charts in their meaningful native paint. Keep missing observations distinct from zero. Use intervals only when the estimator and population are known. Label retirement ranges as scenarios.
 
-Chart renders a [TanStack Charts definition](https://github.com/TanStack/charts/blob/v1.1.0/docs/concepts/grammar-of-graphics.md). Each mark keeps its own typed rows. The host owns sizing, keyboard focus and theme paint. Your application owns headings, filters, persistent selection and exact-value alternatives. Native definitions compose scales, color legends, focus and tooltip behavior.
+Pass a [TanStack Charts definition](https://github.com/TanStack/charts/blob/v1.1.0/docs/concepts/grammar-of-graphics.md) with the data, marks, and scales. Each mark can have its own typed rows. Chart handles sizing, focus styles, and theme colors. Your app supplies headings, filters, saved selection, and a way to read exact values when needed.
 
 Use a band scale for a categorical dimension occupied by bars. Its outer padding keeps the first and last bar inside the plot; ticks stay centered on each category. Keep numeric bar baselines at zero and include every visible endpoint in the numeric domain. Point scales suit dots and line vertices. See [D3 band scales](https://d3js.org/d3-scale/band).
 
@@ -55,7 +55,9 @@ Use regular font weight throughout; establish hierarchy with size and color. Put
 
 <RegistryInstall item="chart" />
 
-For the package entry, install `@tanstack/charts@1.1.0` and `@tanstack/react-charts@1.1.0`. Import `Chart` from `@collectivecreation/ghost-ui/charts`, then import `@collectivecreation/ghost-ui/styles.css` and `@collectivecreation/ghost-ui/charts.css`. Advanced recipes use explicit TanStack feature subpaths at their call sites. Map and curve examples also import `d3-geo@3.1.1` and `d3-shape@3.2.0`. UTC/log scales and numeric color ramps use `d3-scale@4.0.2`; TypeScript callers can add `@types/d3-scale@4.0.9`.
+For npm, follow [Render your first chart](/docs/charts#installation) for the install command, import, and CSS.
+
+Map and curve examples also use `d3-geo@3.1.1` and `d3-shape@3.2.0`. UTC and log scales and numeric color ramps use `d3-scale@4.0.2` with optional `@types/d3-scale@4.0.9` for TypeScript.
 
 
 ## Basic usage [#usage]

@@ -21,7 +21,9 @@ import DOC_EXAMPLES from "@web/demos/ui-code/generated/time-input.json";
 
 ## Design guidance [#design-guidance]
 
-Time input owns a time of day as a 24-hour `HH:mm` string or `null` (`HH:mm:ss` with `showSeconds`). It does not attach a date or timezone. Type four digits, or enter an hour and minute separated by a colon. Complete valid values commit; partial or invalid text stays editable. The clock opens the styled [Time picker](/components/time-picker), with centered, scrolling time wheels. An empty field stays blank and unsubmitted until edited, while its popup previews the nearest allowed current local time.
+Type four digits, such as `0930`, or enter `09:30`. A complete, valid time is committed. Partial or invalid text stays available to correct. The value is a 24-hour `HH:mm` string or `null`, with `HH:mm:ss` when `showSeconds` is on. It represents a time of day without a date or timezone.
+
+The clock button opens [Time picker](/components/time-picker). An empty field stays blank until the user edits it. The open picker previews the nearest allowed local time.
 
 Use Time input in the Date picker footer for a date-and-time composition. The caller owns whether time edits apply or reset with the date review. Use the native Input `type="time"` when the browser's time interface is preferred.
 

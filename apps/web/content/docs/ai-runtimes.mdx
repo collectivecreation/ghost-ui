@@ -1,15 +1,15 @@
 ---
 title: Choose an AI runtime
 crumb: Choose an AI runtime
-lede: "Choose by your existing framework or by the work the interface needs to do."
-description: "Choose by your existing framework or by the work the interface needs to do."
+lede: "Find the recipe for your chat SDK, client, or stream format."
+description: "Find the recipe for your chat SDK, client, or stream format."
 ---
 
-## Start with your application [#start]
+## Start with the data you already have [#start]
 
-A runtime owns conversation state and commands. A provider serves models. A protocol connects a server to a client. Ghost can sit at any of these integration edges without choosing a new state engine for your product. Its views remain React; its pure contracts and normalizers have no React dependency.
+A runtime keeps messages and provides commands such as send or stop. A model provider generates responses. A protocol describes how messages and events move between server and client.
 
-Already have messages? Start with [plain data](/docs/ai#installation). Otherwise choose the state owner you want to keep. Complete its first integration before adding advanced commands. [Runtime architecture](/docs/ai-runtime), [adapters](/docs/ai-adapters), [threads](/docs/ai-threads) and [stability](/docs/ai-stability) explain the shared concepts.
+Already have messages? Start by [rendering them directly](/docs/ai#installation). Otherwise, find the SDK or protocol your app uses below and follow its first example.
 
 ## By framework or protocol [#framework]
 
@@ -33,7 +33,7 @@ Already have messages? Start with [plain data](/docs/ai#installation). Otherwise
 | [Agno](/docs/ai-runtime-agno) | AgentOS AG-UI interface → native AG-UI client | Agent/team execution, sessions and policy |
 | [CrewAI](/docs/ai-runtime-crewai) | Maintained AG-UI endpoint → native AG-UI client | Crew/Flow state, orchestration and human input |
 
-Protocol bridges deliberately share one client and canonical views. A new package that merely renames that same bridge would add another upgrade surface without adding a capability. Direct native paths remain available when conversion would lose useful state. [Checked versions and limits](/docs/ai-stability#versions) distinguish executable frontend evidence from application server setup.
+The recipes show which client to use and which data it passes to the view. Check [tested versions](/docs/ai-stability#versions) before connecting your server.
 
 ## By need [#needs]
 
@@ -48,12 +48,12 @@ Protocol bridges deliberately share one client and canonical views. A new packag
 | Ask for permission or clarification | [Eve](/docs/ai-runtime-eve#native), [OpenCode](/docs/ai-runtime-opencode#native), [Managed Agents](/docs/ai-runtime-claude#tools) | Decide about one identified native request |
 | Track a remote task and its artifacts | [A2A](/docs/ai-runtime-a2a#tasks) | Review a long-running agent's deliverables |
 
-## What Ghost adds [#ownership]
+## What Ghost handles [#ownership]
 
-Ghost supplies canonical data/view contracts, optional current-context command guards, capability declarations and reusable React composition. Native clients keep their event reducers, stores and lifecycle. Callers keep transport configuration, persistence, application schema/policy and tool execution. You can use just the views, just a normalizer or the optional runtime binding.
+Ghost renders messages and can check whether a command still applies to the open conversation. Your SDK keeps its event handling and state. Your app configures the connection, saves conversations, and runs tools. Import only the parts the recipe uses.
 
 [Assistant UI](https://www.assistant-ui.com/docs/runtimes/pick-a-runtime) offers managed runtimes, external-store integration and standalone elements. Its managed thread features may suit a new chat product; Ghost's integration edge fits an existing product that already owns state. [shadcn](https://ui.shadcn.com/docs/ai-elements) offers copyable parts and SDK helpers. These are useful alternatives; SDK independence alone does not establish performance, bundle or whole-library superiority.
 
-## Continue to the interface [#components]
+## Build the conversation UI [#components]
 
-Use [Message](/components/message), [Composer](/components/composer), [Tool](/components/tool), [Activity](/components/activity), [Citation](/components/citation) and [Questionnaire](/components/questionnaire) for composition and styling. Runtime guides explain data and lifecycle; component pages own appearance. For a new runtime, begin at [adapters](/docs/ai-adapters), preserve native identities and prove the actual SDK path before listing it as supported.
+Once messages appear, add [Composer](/components/composer) for replies, [Activity](/components/activity) for progress, or [Citation](/components/citation) for sources. The component pages show layout and styling.

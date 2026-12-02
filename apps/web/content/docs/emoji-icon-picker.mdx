@@ -1,15 +1,35 @@
 ---
 title: Emoji and icons
 crumb: Emoji and icons
-lede: "Share one identity and content contract across Unicode emoji, images, and icon providers."
-description: "Choose a core, React, provider, data, or styled entry for the Emoji Icon Picker family."
+lede: "Add a reaction picker or search your own emoji and icon catalog."
+description: "Render the Emoji Icon Picker in React and look up selections by stable ID."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Choose an entry [#entries]
+## Render a reaction picker [#react]
 
-A catalog is an indexed collection of emoji and icon records. Start with the pure TypeScript core when you need identity, search, grouping, or selection resolution. Add React state for a picker instance, optional data or provider entries when needed, and the styled component when you need the supplied UI. The component page covers layout and styling: [Emoji Icon Picker](/components/emoji-icon-picker).
+Use `EmojiIconPicker` to let people choose an emoji, image, or icon.
+
+Install [the npm package and shared component styles](/docs/installation#package), then add the picker’s grid dependency.
+
+<Snippet title="Install dependencies" value="npm install @tanstack/react-virtual@3.14.13" language="bash" />
+
+Render `ReactionPicker` and open **Choose a reaction** to try the supplied items.
+
+<CodeBlock language="tsx" filename="reaction-picker.tsx" code={"import { useState } from \"react\";\nimport { EmojiIconPicker } from \"@collectivecreation/ghost-ui/components/emoji-icon-picker\";\nimport type { EmojiIconSelection } from \"@collectivecreation/ghost-ui/emoji-icon-picker\";\nconst items = [{ id: \"wave\", label: \"Wave\", content: { type: \"emoji\" as const, text: \"👋\" } }];\nexport function ReactionPicker() {\n  const [value, setValue] = useState<EmojiIconSelection | null>(null);\n  return <EmojiIconPicker items={items} value={value} onValueChange={setValue}\n    triggerProps={{ \"aria-label\": \"Choose a reaction\" }} />;\n}\n"} />
+
+For your own view, start with the [picker hooks and loading guide](/docs/emoji-icon-picker-state). For localized data and icon sets, see [catalogs and providers](/docs/emoji-icon-picker-data).
+
+## Look up a selection [#basic-usage]
+
+<CodeBlock language="ts" filename="emoji-selection.ts" code={'import { createEmojiIconCatalog, resolveEmojiIcon } from "@collectivecreation/ghost-ui/emoji-icon-picker";\n\nconst catalog = createEmojiIconCatalog([{\n  id: "brand:spark", label: "Brand spark",\n  content: { type: "image", src: "/emoji/spark.gif", alt: "A gold spark" },\n  category: "custom", keywords: ["celebrate"],\n}]);\nconst selection = { id: "brand:spark" };\nconst item = resolveEmojiIcon(catalog, selection);\nconsole.log(item?.content);'} />
+
+The example logs the image record for `brand:spark`. Save the item ID and, when selected, the exact variant ID. Resolve those IDs against the current catalog when you render the selection.
+
+## Choose the imports you need [#entries]
+
+A catalog is an indexed collection of emoji, images, and icons. Use the styled picker for a ready-made React view, or import the core to search and look up selections in your own interface.
 
 | Import | Use |
 | --- | --- |
@@ -22,29 +42,11 @@ A catalog is an indexed collection of emoji and icon records. Start with the pur
 | `@collectivecreation/ghost-ui/emoji-icon-picker-accent` | Explicit optional browser canvas accent sampling. |
 | `@collectivecreation/ghost-ui/components/emoji-icon-picker` | Styled React `EmojiIconPicker` parts. |
 
-These are npm package exports; follow [installation](/docs/installation) for the source registry or npm package. The core entry is data-free. Unicode data, adapters, browser accent sampling, React hooks and icon providers use separate entries.
+## Store selections and resolve them later [#contract]
 
-## Try the core [#basic-usage]
+`EmojiIconContent` uses a `type` of `emoji`, `image`, or `icon`. Catalog creation checks required IDs, labels, and content, and throws on duplicate item or variant IDs.
 
-<CodeBlock language="ts" filename="emoji-selection.ts" code={'import { createEmojiIconCatalog, resolveEmojiIcon } from "@collectivecreation/ghost-ui/emoji-icon-picker";\n\nconst catalog = createEmojiIconCatalog([{\n  id: "brand:spark", label: "Brand spark",\n  content: { type: "image", src: "/emoji/spark.gif", alt: "A gold spark" },\n  category: "custom", keywords: ["celebrate"],\n}]);\nconst selection = { id: "brand:spark" };\nconst item = resolveEmojiIcon(catalog, selection);\nconsole.log(item?.content);'} />
-
-The selection stores a stable item ID and optionally the exact variant ID. The resolved record supplies the current content to render. Read [data contracts](/docs/emoji-icon-picker-data), [state and operations](/docs/emoji-icon-picker-state), and the [API reference](/docs/emoji-icon-picker-api) for the complete contract.
-
-## First React picker [#react]
-
-Use `EmojiIconPicker` for emoji, icons and custom data. Store its stable item and variant IDs in application data.
-
-After [package installation](/docs/installation#package), the supplied component needs the shared component styles. This minimal picker uses caller-owned data and no bundled Unicode dataset or icon provider.
-
-<CodeBlock language="tsx" filename="reaction-picker.tsx" code={"import { useState } from \"react\";\nimport { EmojiIconPicker } from \"@collectivecreation/ghost-ui/components/emoji-icon-picker\";\nimport type { EmojiIconSelection } from \"@collectivecreation/ghost-ui/emoji-icon-picker\";\nconst items = [{ id: \"wave\", label: \"Wave\", content: { type: \"emoji\" as const, text: \"👋\" } }];\nexport function ReactionPicker() {\n  const [value, setValue] = useState<EmojiIconSelection | null>(null);\n  return <EmojiIconPicker items={items} value={value} onValueChange={setValue}\n    triggerProps={{ \"aria-label\": \"Choose a reaction\" }} />;\n}\n"} />
-
-Use standalone state hooks for a different interface, and the styled context hook only inside this Root. See [state/loading](/docs/emoji-icon-picker-state), [localized data/providers](/docs/emoji-icon-picker-data) and [API lookup](/docs/emoji-icon-picker-api).
-
-## Data, state, and rendering [#contract]
-
-`EmojiIconContent` discriminates among `emoji`, `image`, and `icon`. The core validates non-empty item IDs, labels, and content; duplicate item IDs or duplicate variant IDs throw during catalog creation. It snapshots arrays and content but leaves generic `metadata` caller-owned. Search returns records in ranked order; disabled records remain in the catalog but cannot resolve as selections.
-
-The optional Unicode dataset, source adapters, provider factories, and React state helper remain separate exports. The caller owns source selection, localization, allowed membership, persistence, network access, icon imports, and error recovery. See [Emoji icon data](/docs/emoji-icon-picker-data) and [Emoji icon state](/docs/emoji-icon-picker-state).
+Your app decides which items are available, how to localize them, and where to save selections. If a saved item becomes unavailable, show a fallback and let the user pick again. See the [API reference](/docs/emoji-icon-picker-api) for exports and return values.
 
 The styled `EmojiIconPicker.Simple` and complete picker accept `size="base" | "lg" | "touch"`; this sets 32px/16px, 40px/20px, or 44px/22px targets and glyphs. For the styled view’s dependencies, layout and CSS, use the [component page](/components/emoji-icon-picker).
 

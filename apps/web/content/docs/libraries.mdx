@@ -1,27 +1,27 @@
 ---
 title: Libraries
 crumb: Libraries
-lede: "Connect application data and behavior to Ghost’s React components."
-description: "Choose a helper library for scheduling, emoji, tables, charts, forms or AI interfaces."
+lede: "Find a starting point for what you’re building."
+description: "Guides for building forms, tables, charts, schedules, pickers, and AI interfaces with Ghost UI."
 ---
 
-## Choose the job [#choose]
+## Find your guide [#choose]
 
-A library groups related components, utilities and contracts for a domain. It can include adapters and related blocks. Its guide explains installation, data, state and integration, then links to component APIs and examples. Start with the library for your task. See [UI architecture](/docs/ui-architecture) for how these objects relate.
+Each guide shows how to connect your data to Ghost UI. Open a component page when you want to try its interactions or look up a prop.
 
 | Library | Start here |
 | --- | --- |
-| [Calendar and scheduling](/docs/calendar) | Dates, events, intervals, state ownership and scheduling operations. |
-| [Emoji and icons](/docs/emoji-icon-picker) | Data loading, search, selection, providers and React integration. |
-| [Tables and Data grid](/docs/tables) | Typed TanStack columns, feature configuration, controlled state and application operations. |
-| [Charts](/docs/charts) | TanStack data/models, Ghost rendering, interaction ownership and extensions. |
-| [Forms](/docs/forms) | TanStack Form state, Field composition and application-owned validation/submission. |
-| [AI interfaces](/docs/ai) | Plain-data views, runtime architecture and optional native integrations. |
+| [Calendar and scheduling](/docs/calendar) | Show events in a timezone, then handle navigation and edits. |
+| [Emoji and icons](/docs/emoji-icon-picker) | Add a reaction picker or search your own catalog. |
+| [Tables and data grid](/docs/tables) | Display records in a table or let people edit cells in a grid. |
+| [Charts](/docs/charts) | Turn rows into a chart with labeled axes and tooltips. |
+| [Forms](/docs/forms) | Label fields, validate input, and save a form. |
+| [AI interfaces](/docs/ai) | Render a conversation and connect your existing chat SDK. |
 
-## Bring an existing runtime [#ai]
+## Connect an AI runtime [#ai]
 
-[Choose an AI runtime](/docs/ai-runtimes) by framework or need. Keep an existing hook/client/store; add only the adapter or projection your interface needs. The concepts explain [architecture](/docs/ai-runtime), [adapters](/docs/ai-adapters), [threads](/docs/ai-threads) and [stability](/docs/ai-stability).
+Already using a chat SDK or protocol? [Find your runtime guide](/docs/ai-runtimes) and connect that client to the views.
 
-## Install only what you use [#install]
+## Install Ghost UI [#install]
 
-Follow [installation](/docs/installation) for the npm package or source registry. Each library guide names its actual imports, dependencies and ownership boundaries. Exhaustive engine APIs stay in their upstream references; Ghost’s guides explain what it adds and where to use a lower level.
+Follow [Installation](/docs/installation) to install the npm package or copy component source with shadcn. Each guide lists the extra dependencies its example uses.

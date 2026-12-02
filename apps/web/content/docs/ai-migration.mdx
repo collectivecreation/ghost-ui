@@ -1,15 +1,15 @@
 ---
 title: Migrating to Ghost AI views
 crumb: AI view migration
-lede: "Replace one view while keeping your native state, transport and commands."
-description: "Migrate AI interface compositions without adopting another transcript engine."
+lede: "Replace one conversation view while keeping your existing chat stack."
+description: "Replace one conversation view while keeping your existing chat stack."
 ---
 
 import { CodeBlock } from "@web/docs/CodeBlock";
 
-## Choose what is changing [#boundary]
+## Choose a view to replace [#boundary]
 
-Source/prop migration and runtime migration are separate decisions. Keep the current thread store, native hook/client, transport, persistence and execution policy while replacing one visible composition. Ghost provides React views and optional bindings; it does not replace those owners. Check [installed versions and limits](/docs/ai-stability) before changing an SDK.
+Start with one visible part of the interface, such as the transcript or a tool result. Keep your thread store, SDK, permissions, and transport. Check the [tested versions](/docs/ai-stability) if you also plan to upgrade the SDK.
 
 | Current interface | Ghost composition | Preserve |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Source/prop migration and runtime migration are separate decisions. Keep the cur
 | Terminal / Test Results / Stack Trace | [Activity patterns](/components/activity#terminal) plus [Snippet](/components/snippet) | Native process/run outcome, partial output and safe detail |
 | Message / Prompt Input | [Message](/components/message), [Composer](/components/composer) | Draft, attachments, send/stop ownership and focus |
 
-No new Trace/Plan/Terminal aliases or universal pattern renderer are required. Unknown capabilities remain unknown; richer native checkpoints, branches, permissions and artifacts stay available through their original APIs.
+Keep SDK-specific actions such as checkpoint forks and artifact access on the native client until the new view can surface them correctly.
 
 ## From shadcn or AI SDK Elements [#shadcn]
 
@@ -31,7 +31,7 @@ The current [shadcn AI Elements](https://ui.shadcn.com/docs/ai-elements) catalog
 3. If existing callers depend on legacy exports/props, keep an app-local compatibility wrapper while migrating them. That wrapper belongs to your project, rather than becoming another Ghost public alias.
 4. Verify IDs, streaming replacement, failure/stopped/unknown states, disclosure and the affected action before replacing another view. Retain the old composition as a rollback until that check passes.
 
-This is a source migration, not drop-in prop compatibility with every upstream wrapper. Use [the existing AI SDK path](/docs/ai-runtime-vercel) or [TanStack path](/docs/ai-runtime-tanstack) when that is already your native state owner.
+Map your existing props and callbacks to the Ghost view. If you already use Vercel AI SDK or TanStack AI, follow the [Vercel recipe](/docs/ai-runtime-vercel) or [TanStack recipe](/docs/ai-runtime-tanstack).
 
 ## From Assistant UI [#assistant-ui]
 
@@ -39,7 +39,7 @@ This is a source migration, not drop-in prop compatibility with every upstream w
 
 Replace an isolated work-history or result view first. Project the native snapshot into explicit Ghost view props, keeping native IDs and the original callbacks. Leave richer native actions on Assistant UI until their meaning can be preserved by a deliberately mapped Ghost command. Do not start a second transcript store or mount a second chat hook for the same thread.
 
-The following adapter-free view accepts **already projected application events**; it does not claim to convert Assistant UI's message format. Your native hook/store remains outside it.
+Pass application events that your app has already converted to Ghost props. Keep the Assistant UI hook or store at the application boundary.
 
 <CodeBlock language="tsx" filename="work-history-view.tsx" code={"import type { ActivityEvent, ActivityState } from \"@collectivecreation/ghost-ui/chat-model\";\nimport { Activity, ActivityContent, ActivityList, ActivitySummary } from \"@collectivecreation/ghost-ui/components/activity\";\n\nexport function WorkHistory({ events, state, open, onOpenChange }: {\n  events: readonly ActivityEvent[];\n  state: ActivityState;\n  open: boolean;\n  onOpenChange: (open: boolean) => void;\n}) {\n  return <Activity open={open} onOpenChange={onOpenChange}>\n    <ActivitySummary state={state} statusText={null}>Recorded work</ActivitySummary>\n    <ActivityContent><ActivityList events={events} /></ActivityContent>\n  </Activity>;\n}\n"} />
 
@@ -51,7 +51,7 @@ Use [plain Ghost props](/docs/ai#installation) when your application already pro
 
 Vercel AI SDK output can be preliminary while a payload exists. TanStack interrupts, Cloudflare durable recovery and remote task cancellation have their own semantics. A transport stopping does not establish server cancellation; a callback resolving does not establish approval acknowledgement or execution success. Keep the native object alongside the view projection for capabilities outside Ghost's shared contract.
 
-## Check the replacement [#verify]
+## Test the replacement [#verify]
 
 Use the current view as a baseline for one real task. Confirm that the replacement preserves message/part/call/request identity, order, user disclosure, finality, cancellation scope and permission boundaries. Validate unknown custom data before rendering; preserve false/zero/empty results rather than testing payload truthiness. Exercise the selected native version through its public imports before claiming runtime compatibility. Then remove the obsolete app-local view; keep your dependency lockfile and rollback path.
 
