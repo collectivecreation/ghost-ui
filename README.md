@@ -1,6 +1,6 @@
 # Ghost UI
 
-Ghost UI is a React component library for AI chat, agent workflows, and product interfaces. Build with one theme across conversations, forms, charts, data grids, and calendars. Install the npm package or add editable source with shadcn.
+Ghost UI offers 100+ React components for calm, welcoming interfaces. The design gives people room to think and helps them spot important actions. File uploads, signature fields, and editable grids are ready to reuse. Install from npm or add editable source with shadcn.
 
 [Documentation](https://ghost-ui.com/) · [AI elements](https://ghost-ui.com/ai-elements/overview) · [UI components](https://ghost-ui.com/components/overview) · [Releases](https://github.com/collectivecreation/ghost-ui/releases) · [Contributing](CONTRIBUTING.md)
 

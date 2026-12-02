@@ -1,4 +1,5 @@
 export const SITE_ORIGIN = "https://ghost-ui.com";
+export const SITE_DESCRIPTION = "100+ React components for calm, welcoming interfaces, including file uploads, signature fields, and editable grids.";
 export const REPOSITORY_PUBLIC = true;
 
 export function siteOrigin(origin: string): string {

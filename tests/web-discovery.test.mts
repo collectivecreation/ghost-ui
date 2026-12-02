@@ -4,7 +4,17 @@ import { markdownHrefForPath } from "../apps/web/src/lib/catalog-paths.ts";
 import { prefersMarkdown, varyByAccept } from "../apps/web/src/lib/markdown-negotiation.ts";
 import { discoveryText, publicPages } from "../apps/web/src/lib/public-pages.ts";
 import { trackComponent, trackPage } from "../apps/web/src/website/analytics.ts";
-import { SITE_ORIGIN } from "../apps/web/src/site.ts";
+import { SITE_DESCRIPTION, SITE_ORIGIN } from "../apps/web/src/site.ts";
+import repositoryManifest from "../package.json" with { type: "json" };
+import packageManifest from "../packages/ghost-ui/package.json" with { type: "json" };
+
+test("public discovery and package metadata share Ghost UI's description and homepage", () => {
+  assert.ok(discoveryText(SITE_ORIGIN).includes(`> ${SITE_DESCRIPTION}\n`));
+  for (const manifest of [repositoryManifest, packageManifest]) {
+    assert.equal(manifest.description, SITE_DESCRIPTION);
+    assert.equal(manifest.homepage, SITE_ORIGIN);
+  }
+});
 
 test("agent inventory covers every unique canonical public page", () => {
   const agentIndex = discoveryText(SITE_ORIGIN);

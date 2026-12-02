@@ -23,10 +23,9 @@ const categories = [
   ...COMPONENT_SECTIONS.map(({ id, heading }) => ({ id, label: heading })),
 ];
 const entries = Object.values(COMPONENT_BY_SLUG);
-const componentCount = `Build with ${entries.length} UI components`;
+const componentCount = `Build with ${entries.length} React components`;
 const exampleCount = "and 1,405 working examples";
-const homepagePurpose = "for interfaces that give people space to think.";
-export const homepageDescription = `${componentCount} ${exampleCount} ${homepagePurpose}`;
+const homepagePurpose = "for calm, welcoming interfaces.";
 const featured = new Set([
   "calendar", "chart", "diagram", "data-grid", "emoji-icon-picker", "kanban", "slider", "switch",
   "signature", "postcard", "ranking-field", "choice-matrix", "fill-in-the-blank", "voice-indicator",

@@ -1,6 +1,6 @@
 # @collectivecreation/ghost-ui
 
-React components compiled from the canonical `src/components/ui/` owners. The shadcn registry distributes editable source; this package provides imports from the same implementations.
+Ghost UI offers 100+ React components for calm, welcoming interfaces. The npm package provides imports for the same React components available as editable source from the [Ghost UI shadcn registry](https://ghost-ui.com/docs/installation#copy-source).
 
 Install the package in a project with React and React DOM 19.2 or later in the 19.x series. Use the command for your package manager.
 

@@ -168,7 +168,7 @@ const item = {
   name: 'ghost-kit',
   type: 'registry:ui',
   title: 'Ghost UI',
-  description: 'Quiet components built on Base UI. Your source, your defaults.',
+  description: 'Editable React components for calm, welcoming interfaces.',
   dependencies: ['embla-carousel-react@8.6.0', 'react-resizable-panels@4.14.5', '@react-aria/dnd@3.12.1', '@base-ui/react@1.8.0', '@tanstack/react-table@9.2.8', '@fontsource/ibm-plex-sans@5.3.0', '@fontsource/nothing-you-could-do@5.3.0', '@fontsource/playwrite-ca@5.3.0', 'lucide-react@0.561.0', '@tanstack/charts@1.1.0', '@tanstack/react-charts@1.1.0', 'motion@12.0.0', 'clsx@2.1.1', 'tailwind-merge@3.0.2', 'class-variance-authority@0.7.1', 'react-syntax-highlighter@16.1.1'],
   devDependencies: ['@types/react-syntax-highlighter@15.5.13'],
   registryDependencies: ['ghost-tokens', 'ghost-typeset', 'markdown'],
