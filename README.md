@@ -1,8 +1,8 @@
 # Ghost UI
 
-![Ghost UI components: calendar, chart, chat, data grid, diagram and kanban](assets/readme/ghost-ui-hero.png)
-
 Ghost UI is a React library for building conversations, agent interactions, and the product UI around them. AI elements and general UI components share the same theme tokens. Install the components you need as editable source with shadcn. [ghost-ui.com](https://ghost-ui.com/)
+
+![Ghost UI components: calendar, chart, chat, data grid, diagram and kanban](assets/readme/ghost-ui-hero.png)
 
 ## Explore the library
 
@@ -61,20 +61,24 @@ Use Ghost’s component design and technical writing skills when extending your 
 
 ### Develop locally
 
-Use Node.js 26 or later. From the repository root, run:
+Use Node.js 26, the version used in CI, with npm. From a fresh checkout, run the same install and verification steps as CI:
 
 ```sh
 ./setup.sh
+npm run verify
+```
+
+To preview your changes, run:
+
+```sh
 npm run dev
 ```
 
 Open [localhost:3110](http://localhost:3110). If that port is busy, use the URL Vite prints.
 
-Run `npm run verify` to check the docs, build the website and distribution files, and run the tests.
-
 ### Contribute
 
-Bring reusable fixes back from consuming apps as focused changes to the component source. Update the affected demo, docs, tests, and registry metadata. See the [contribution guide](CONTRIBUTING.md) for details.
+Start with [an open issue](https://github.com/collectivecreation/ghost-ui/issues) or report a reproducible bug. Focused component fixes, accessibility improvements, tests, and corrections to demos and docs are welcome. Propose new components or changes to public APIs in an issue before implementing them. See the [contribution guide](CONTRIBUTING.md) and [project governance](GOVERNANCE.md).
 
 [Architecture](CODE_DOCUMENTATION.md) · [Design principles](DESIGN_PHILOSOPHY.md) · [Report a vulnerability](SECURITY.md)
 
