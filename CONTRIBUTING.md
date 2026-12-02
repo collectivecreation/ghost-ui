@@ -9,3 +9,5 @@ File bugs with a minimal reproduction, expected and actual results, and browser 
 5. Push the branch and open a pull request into `collectivecreation/ghost-ui:main`. Describe the result and the checks you ran. Use a draft pull request while the work is in progress.
 
 Follow the [Code of Conduct](CODE_OF_CONDUCT.md). See the [maintainer guide](MAINTAINING.md) for how a PR is reviewed, merged, and released.
+
+For skill packaging changes, run `npx skills@latest add "$PWD" --list` from the repository root on a case-insensitive filesystem. Expect `component-design` and `technical-writing` with no skipped-file warnings. Reserve filenames that match `SKILL.md` regardless of case for installable skills and their downloadable copies.
