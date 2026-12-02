@@ -28,7 +28,7 @@ These names describe the connection route painted by `NodePath`. The legacy `Edg
 
 </CharacterLegend>
 
-Use `NodePath` to paint a supplied SVG route. In the preview, either port opens connection settings, including Connect and Disconnect. Pass an optional `action` to place a caller-owned control at half the SVG path length. Omit it for a quiet creative canvas. It does not own connector geometry, graph identity, line editing, markers, bundles or execution policy. Import `getGraphConnectorPath` from `@ghost-ui/core/components/diagram` for common caller-selected routes, and native SVG markers when direction needs an arrow. React Flow remains optional; a custom edge renderer keeps its own transparent interaction path.
+Use `NodePath` to paint a supplied SVG route. In the preview, either port opens connection settings, including Connect and Disconnect. Pass an optional `action` to place a caller-owned control at half the SVG path length. Omit it for a quiet creative canvas. It does not own connector geometry, graph identity, line editing, markers, bundles or execution policy. Import `getGraphConnectorPath` from `@collectivecreation/ghost-ui/components/diagram` for common caller-selected routes, and native SVG markers when direction needs an arrow. React Flow remains optional; a custom edge renderer keeps its own transparent interaction path.
 
 ## Installation [#installation]
 
@@ -41,7 +41,7 @@ The `node-path` item includes `node-path.tsx` and its imported `edge-path.css` s
 
 ## Basic usage [#usage]
 
-<CodeBlock language="tsx" code={`import { NodePath } from "@ghost-ui/core/components/node-path";
+<CodeBlock language="tsx" code={`import { NodePath } from "@collectivecreation/ghost-ui/components/node-path";
 
 <svg viewBox="0 0 240 80">
   <defs><marker id="prompt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" /></marker></defs>

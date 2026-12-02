@@ -37,7 +37,7 @@ Package users may install the optional React Flow viewport entry when needed. Lo
 
 ```tsx
 import { addEdge, Background, BackgroundVariant, ReactFlowProvider, useEdgesState, useNodesState, type Edge, type Node } from "@xyflow/react";
-import { NodeCanvas, NodeCanvasControls } from "@ghost-ui/core/components/node-canvas";
+import { NodeCanvas, NodeCanvasControls } from "@collectivecreation/ghost-ui/components/node-canvas";
 
 const initialNodes: Node[] = [
   { id: "lead", position: { x: 40, y: 60 }, data: { label: "Product lead" } },
@@ -73,7 +73,7 @@ Start from a text brief and add an image through its input menu. Disconnecting t
 
 <Structure label="Node canvas structure" items={[{id:"stage",label:"ReactFlowProvider (caller)",code:false,children:[{id:"canvas",label:"NodeCanvas",code:true,children:[{id:"children",label:"Native React Flow children",code:false}]},{id:"controls",label:"NodeCanvasControls (sibling)",code:true}]}]} />
 
-`NodeCanvas` forwards native node/edge generics, callbacks, children, attributes, class and style. A forwarded ref reaches the underlying div. `NodeCanvasControls` uses native viewport context and renders the Ghost navigation strip outside the canvas so graph content cannot cover it. Its source stylesheet imports React Flow's base CSS; applications that manage CSS manually also load `@ghost-ui/core/styles.css`, `@ghost-ui/core/components.css`, `@ghost-ui/core/graphs.css` and `@xyflow/react/dist/base.css`.
+`NodeCanvas` forwards native node/edge generics, callbacks, children, attributes, class and style. A forwarded ref reaches the underlying div. `NodeCanvasControls` uses native viewport context and renders the Ghost navigation strip outside the canvas so graph content cannot cover it. Its source stylesheet imports React Flow's base CSS; applications that manage CSS manually also load `@collectivecreation/ghost-ui/styles.css`, `@collectivecreation/ghost-ui/components.css`, `@collectivecreation/ghost-ui/graphs.css` and `@xyflow/react/dist/base.css`.
 
 ## Examples [#examples]
 

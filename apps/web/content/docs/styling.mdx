@@ -43,9 +43,9 @@ Some existing compositions use explicit CSS classes, such as the virtualized Aut
 
 Registry items install source and styles with their dependencies. Import the React component: its source imports load the shared baseline and its structural CSS automatically, including theme defaults. Add host token overrides after the library defaults. Pure data and adapter entries do not load CSS.
 
-Package JavaScript leaves CSS loading explicit. Import `@ghost-ui/core/styles.css` before `@ghost-ui/core/components.css`, or use `@ghost-ui/core/full.css` for the aggregate. This also lets a server import the JavaScript without a CSS module loader. See [Installation](/docs/installation) for working imports.
+Package JavaScript leaves CSS loading explicit. Import `@collectivecreation/ghost-ui/styles.css` before `@collectivecreation/ghost-ui/components.css`, or use `@collectivecreation/ghost-ui/full.css` for the aggregate. This also lets a server import the JavaScript without a CSS module loader. See [Installation](/docs/installation) for working imports.
 
-The package artifact is `@ghost-ui/core`, with component and CSS subpaths defined in its manifest. This is one package with exports, not a separate published package for every component. See [Installation](/docs/installation) for the source and local package paths.
+The package artifact is `@collectivecreation/ghost-ui`, with component and CSS subpaths defined in its manifest. This is one package with exports, not a separate published package for every component. See [Installation](/docs/installation) for the source and local package paths.
 
 ## Customize deliberately [#customization]
 

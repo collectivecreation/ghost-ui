@@ -1,20 +1,29 @@
-# @ghost-ui/core
+# @collectivecreation/ghost-ui
 
 React components compiled from the canonical `src/components/ui/` owners. The shadcn registry distributes editable source; this package provides imports from the same implementations.
 
+Install the package in a React 19 project. Use the command for your package manager.
+
+| Package manager | Command |
+|---|---|
+| npm | `npm install @collectivecreation/ghost-ui` |
+| pnpm | `pnpm add @collectivecreation/ghost-ui` |
+| Bun | `bun add @collectivecreation/ghost-ui` |
+| Yarn | `yarn add @collectivecreation/ghost-ui` |
+
 ```tsx
-import { Message, MessageBody } from "@ghost-ui/core/components/message";
-import "@ghost-ui/core/styles.css";
-import "@ghost-ui/core/components.css";
+import { Message, MessageBody } from "@collectivecreation/ghost-ui/components/message";
+import "@collectivecreation/ghost-ui/styles.css";
+import "@collectivecreation/ghost-ui/components.css";
 
 <Message actor="assistant"><MessageBody>Your draft is ready.</MessageBody></Message>
 ```
 
 Import `styles.css` first for tokens and the Base UI foundation. Import the structural CSS for the entry you use. Package JavaScript has no CSS imports and supports server rendering.
 
-Use `@ghost-ui/core/components/<name>` for one canonical component and its parts. These entries avoid unrelated optional dependencies. The broad `components` entry re-exports the complete family and may require those peers while bundling.
+Use `@collectivecreation/ghost-ui/components/<name>` for one canonical component and its parts. These entries avoid unrelated optional dependencies. The broad `components` entry re-exports the complete family and may require those peers while bundling.
 
-Root and component subpaths share the same owners and contexts. For example, a root `Field` can wrap a subpath `Input` without losing inherited appearance. Postcard lives at `@ghost-ui/core/components/postcard` and in the `components` entry.
+Root and component subpaths share the same owners and contexts. For example, a root `Field` can wrap a subpath `Input` without losing inherited appearance. Postcard lives at `@collectivecreation/ghost-ui/components/postcard` and in the `components` entry.
 
 | Entry | Content | Additional optional peers |
 |---|---|---|

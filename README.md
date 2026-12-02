@@ -57,7 +57,7 @@ Use Ghost’s component design and technical writing skills when extending your 
 | [`design-system/`](design-system/) | Shared theme tokens and design system references |
 | [`apps/web/`](apps/web/) | Website, with [documentation content](apps/web/content/) and [interactive demos](apps/web/src/demos/) |
 | [`registry.json`](registry.json) | Source registry metadata |
-| [`packages/ghost-ui/`](packages/ghost-ui/README.md) | Buildable `@ghost-ui/core` package from the same component source |
+| [`packages/ghost-ui/`](packages/ghost-ui/README.md) | Buildable `@collectivecreation/ghost-ui` package from the same component source |
 
 ### Develop locally
 
@@ -78,9 +78,15 @@ Bring reusable fixes back from consuming apps as focused changes to the componen
 
 [Architecture](CODE_DOCUMENTATION.md) · [Design principles](DESIGN_PHILOSOPHY.md) · [Report a vulnerability](SECURITY.md)
 
-### Try the import package
+### Install the npm package
 
-`@ghost-ui/core` provides imports from the same component source. The first npm release is pending. To try the local package, follow the [build and pack guide](packages/ghost-ui/README.md).
+`@collectivecreation/ghost-ui` provides imports from the same component source.
+
+```sh
+npm install @collectivecreation/ghost-ui
+```
+
+See the [installation guide](https://ghost-ui.com/docs/installation#package) for pnpm, Bun, and Yarn commands and the CSS imports.
 
 ## License
 

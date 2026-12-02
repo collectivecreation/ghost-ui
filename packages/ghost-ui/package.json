@@ -1,5 +1,5 @@
 {
-  "name": "@ghost-ui/core",
+  "name": "@collectivecreation/ghost-ui",
   "version": "0.1.0",
   "private": false,
   "description": "Ghost UI: minimal, source-distributed React components built on Base UI.",
