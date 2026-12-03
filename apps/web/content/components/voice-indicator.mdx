@@ -22,9 +22,9 @@ Play the excerpt from *Tik-Tok of Oz* to see the form follow the audio. The exam
 
 ## Design guidance [#design-guidance]
 
-Use Voice indicator when a voice interaction needs a quiet, visible center: a caller can pair it with a transcript, playback, or session controls. Keep the artwork feeling like one living drop of water. Idle has bright, gently drifting light. Listening is taller and shifts toward shallow turquoise water; Thinking is compact with deeper lake-blue reflections. Speaking follows `outputLevel` with a soft phrase envelope and about 3% size variation. Broad, slowly drifting reflections carry most of the movement; the surface has no repeated stripes. Water shades blend over 280ms. A blue lower rim keeps the drop visible on white surfaces. Muted is desaturated and moves quietly, with no orbiting bubbles. Error has red inner reflections in several shades and an uneven outline. Both still respond to a press or tap unless reduced motion is requested. Keep a readable state label beside the artwork.
+Use Voice indicator as a quiet, visible center beside a transcript, playback, or session controls. Light mode uses a broad reflection and a soft blue pool. Dark mode gives the drop a deeper blue body with a quieter edge. Listening stretches toward the input and speaking follows `outputLevel` with a soft phrase envelope. Error tints the rounded drop a cool red and keeps the Error label visible.
 
-The artwork is decorative. Voice indicator does not start capture, play audio, infer a session state, or announce each level change. Keep microphone permission, speech services, transport, and business status with the caller. Supply input and output levels only when real measurements are available; omit either value when it is not. OS reduced-motion preference always wins. Loading starts with a blurred form that clears after the first rendered frame. If graphics cannot start, a clear still drop and its state text remain visible. A press or tap adds a small visual ripple; it does not trigger an action. Offscreen or hidden artwork releases its graphics scene.
+The artwork is decorative. Keep capture, playback, and session controls with the caller. Supply levels only when measurements are available. A pointer press deforms the drop and release inside sends a small ripple. Reduced motion keeps each pose still and takes priority over live audio and pointer effects. A matching SVG appears during graphics startup, offscreen rendering, and when WebGL is unavailable.
 
 <CharacterLegend character="hex" title="Also known as" id="also-known-as">
 
@@ -38,7 +38,7 @@ Voice orb.
 
 <RegistryInstall item="voice-indicator" />
 
-The Liquid Glass renderer uses React Three Fiber and Three.js; the registry source item includes these dependencies. In a source-distribution host, include the `VoiceIndicator` source and install `@react-three/fiber` and `three`. `VoiceIndicator` has no audio or AI SDK requirement. The Preview composes `AudioPlayer`, so install that component too when using the complete example.
+The source registry installs the component, its styles, and the React Three Fiber and Three.js dependencies. For an npm install, import `VoiceIndicator` from `@collectivecreation/ghost-ui/components/voice-indicator` and load `@collectivecreation/ghost-ui/styles.css` followed by `@collectivecreation/ghost-ui/components.css`. Install the optional `@react-three/fiber` and `three` peers to enable live rendering. The preview also uses `AudioPlayer`.
 
 
 ## Basic usage [#usage]

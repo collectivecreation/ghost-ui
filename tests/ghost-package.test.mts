@@ -62,13 +62,15 @@ test("ghost import package builds green from the canonical source", () => {
 
 test("root, aggregate and subpath imports share compound owners and inherited state", async () => {
   const load = (name: string) => import(pathToFileURL(join(PKG_DIR, "dist", name)).href);
-  const [core, field, input, components, postcard] = await Promise.all([
-    load("index.js"), load("ui/field.js"), load("ui/input.js"), load("components.js"), load("ui/postcard.js"),
+  const [core, field, input, components, postcard, voice] = await Promise.all([
+    load("index.js"), load("ui/field.js"), load("ui/input.js"), load("components.js"), load("ui/postcard.js"), load("ui/voice-indicator.js"),
   ]);
   assert.equal(core.Field.Root, field.Field.Root);
   assert.equal(core.Input, input.Input);
   assert.equal(components.Postcard, postcard.Postcard);
   assert.equal(components.PostcardRoot, postcard.Postcard.Root);
+  assert.equal(core.VoiceIndicator, voice.VoiceIndicator);
+  assert.equal(components.VoiceIndicator, voice.VoiceIndicator);
   const React = require("react");
   const { renderToStaticMarkup } = require("react-dom/server");
   const html = renderToStaticMarkup(React.createElement(core.Field.Root, { variant: "subtle" },
@@ -421,6 +423,14 @@ test("core entry imports without optional peers; optional entries fail cleanly (
     }
     const core = await import(pathToFileURL(join(dir, "dist", "index.js")).href);
     assert.ok(core.Dialog, "core must import with required peers only");
+    const { VoiceIndicator } = await import(pathToFileURL(join(dir, "dist", "ui", "voice-indicator.js")).href);
+    assert.equal(core.VoiceIndicator, VoiceIndicator, "the direct VoiceIndicator export must load without graphics peers");
+    const React = require("react");
+    const { renderToStaticMarkup } = require("react-dom/server");
+    const voice = renderToStaticMarkup(React.createElement(VoiceIndicator, { state: "error", size: "sm" }));
+    assert.match(voice, /data-renderer="static"/);
+    assert.match(voice, /<svg[^>]*aria-hidden="true"/);
+    assert.match(voice, />Error<\/span>/);
     // Lazy highlighting changes linking order; the error must still name a declared optional peer.
     const optionalPeers = new Set(Object.entries(metadata.peerDependenciesMeta).filter(([, meta]) => meta.optional).map(([name]) => name));
     for (const entry of ["components", "conversation"]) {
