@@ -5,7 +5,7 @@ repo=$(pwd -P)
 evidence=${1:?Expected the release evidence directory}
 check_npm=${2:?Expected true or false for npm verification}
 check_live_registry=${3:?Expected true or false for live registry verification}
-work=$(mktemp -d)
+work=$(cd "$(mktemp -d)" && pwd -P)
 registry_pid=
 preview_pid=
 cleanup() {
@@ -29,6 +29,7 @@ node scripts/build-ghost-release.mts --origin "$registry_origin" --out "$work/re
 python3 -m http.server 4174 --bind 127.0.0.1 --directory "$work/registry" >"$work/registry.log" 2>&1 &
 registry_pid=$!
 wait_for_server "$registry_origin/r/message.json"
+wait_for_server "$registry_origin/r/voice-indicator.json"
 
 # Use the candidate's locked React and Vite versions in a separate project.
 react_version=$(node -p 'require("./package-lock.json").packages["node_modules/react"].version')
@@ -37,6 +38,8 @@ vite_version=$(node -p 'require("./package-lock.json").packages["node_modules/vi
 react_plugin_version=$(node -p 'require("./package-lock.json").packages["node_modules/@vitejs/plugin-react"].version')
 tailwind_plugin_version=$(node -p 'require("./package-lock.json").packages["node_modules/@tailwindcss/vite"].version')
 tailwind_version=$(node -p 'require("./package-lock.json").packages["node_modules/tailwindcss"].version')
+fiber_version=$(node -p 'require("./package-lock.json").packages["node_modules/@react-three/fiber"].version')
+three_version=$(node -p 'require("./package-lock.json").packages["node_modules/three"].version')
 
 if [[ $check_npm == true ]]; then
   package_name=$(node -p 'require("./packages/ghost-ui/package.json").name')
@@ -80,28 +83,31 @@ JS
     printf '@import "tailwindcss";\n' > src/styles.css
     origin=$registry_origin
     if [[ $source == live-registry ]]; then origin=https://ghost-ui.com; fi
-    npx --yes shadcn@4.23.1 add "$origin/r/message.json" --yes
-    printf 'import "./styles.css";\nimport { Message, MessageBody } from "@/components/ui/message";\n' > src/main.tsx
+    npx --yes shadcn@4.23.1 add "$origin/r/message.json" "$origin/r/voice-indicator.json" --yes
+    printf 'import "./styles.css";\nimport { Message, MessageBody } from "@/components/ui/message";\nimport { VoiceIndicator } from "@/components/ui/voice-indicator";\n' > src/main.tsx
     if [[ $source == registry ]]; then npx playwright install --with-deps chromium; fi
   else
-    npm install --no-audit --no-fund "$tarball"
-    printf 'import "%s/styles.css";\nimport "%s/components.css";\nimport { Message, MessageBody } from "%s/components/message";\n' "$package_name" "$package_name" "$package_name" > src/main.tsx
+    npm install --no-audit --no-fund "$tarball" "@react-three/fiber@$fiber_version" "three@$three_version"
+    printf 'import "%s/styles.css";\nimport "%s/components.css";\nimport { Message, MessageBody } from "%s/components/message";\nimport { VoiceIndicator } from "%s/components/voice-indicator";\n' "$package_name" "$package_name" "$package_name" "$package_name" > src/main.tsx
   fi
   cat >> src/main.tsx <<'TSX'
 import { createRoot } from "react-dom/client";
 
 createRoot(document.getElementById("root")!).render(
-  <Message actor="assistant">
-    <MessageBody>Staging passed the retry check.</MessageBody>
-  </Message>,
+  <>
+    <Message actor="assistant">
+      <MessageBody>Staging passed the retry check.</MessageBody>
+    </Message>
+    <VoiceIndicator label="Voice preview" state="speaking" size="sm" orientation="horizontal" reducedMotion />
+  </>,
 );
 TSX
   npx vite build
   ./node_modules/.bin/vite preview --host 127.0.0.1 --port 4175 --strictPort >"$work/$source-preview.log" 2>&1 &
   preview_pid=$!
   wait_for_server http://127.0.0.1:4175
-  node smoke.mjs http://127.0.0.1:4175 "$evidence/$source-message.png"
-  printf -- '- %s: Message rendered with its component styles.\n' "$source" >>"$evidence/results.md"
+  node smoke.mjs http://127.0.0.1:4175 "$evidence/$source-message.png" "$evidence/$source-voice"
+  printf -- '- %s: Message styles, VoiceIndicator WebGL, and its SVG fallback rendered.\n' "$source" >>"$evidence/results.md"
   kill "$preview_pid"
   wait "$preview_pid" || true
   preview_pid=
