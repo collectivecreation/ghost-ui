@@ -38,41 +38,35 @@ class GraphicsBoundary extends React.Component<{ children: React.ReactNode; onEr
 /** Static Liquid Glass art is also the SSR and unavailable-graphics fallback. */
 function StillGlass({ id, state }: { id: string; state: VoiceIndicatorState }) {
   const listening = state === "listening", speaking = state === "speaking", thinking = state === "thinking";
-  const error = state === "error";
-  const lightX = listening ? 151 : thinking ? 190 : speaking ? 149 : 139;
-  const lightY = listening ? 108 : thinking ? 142 : speaking ? 153 : 134;
-  const shape = error ? "M160 50C215 45 273 95 268 155C263 177 280 197 258 222C235 256 198 274 155 270C94 272 48 222 50 158C54 128 44 113 67 89C93 60 123 52 160 50Z" : thinking
-    ? "M160 50C223 47 274 96 271 161C277 222 219 273 155 270C91 272 48 220 50 158C48 96 99 50 160 50Z"
-    : "M160 50C221 50 270 99 270 160C270 221 221 270 160 270C99 270 50 221 50 160C50 99 99 50 160 50Z";
+  const lightX = listening ? 144 : thinking ? 179 : 141;
+  const lightY = listening ? 102 : thinking ? 135 : 145;
+  const rest = state === "connecting" ? .82 : state === "muted" ? .88 : thinking ? .94 : 1;
+  const scaleX = (speaking ? 1.02 : 1) * rest;
+  const scaleY = (listening ? 1.07 : speaking ? .996 : 1) * rest;
   return <svg className="ui-voice-indicator__fallback" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
     <defs>
-      <radialGradient id={id + "-body"} cx="44%" cy="34%" r="72%">
-        <stop stopColor="var(--voice-sky)" />
-        <stop offset=".52" stopColor="var(--voice-blue)" />
-        <stop offset="1" stopColor="var(--voice-deep)" />
+      <linearGradient id={id + "-body"} x2="0" y2="1">
+        <stop stopColor="var(--voice-edge)" />
+        <stop offset=".22" stopColor="var(--voice-shade)" />
+        <stop offset=".54" stopColor="var(--voice-body)" />
+        <stop offset=".82" stopColor="var(--voice-pool)" />
+      </linearGradient>
+      <radialGradient id={id + "-rim"} cy="52%" r="52%">
+        <stop offset=".73" stopColor="var(--voice-edge)" stopOpacity="0" />
+        <stop offset=".93" stopColor="var(--voice-edge)" stopOpacity=".38" />
+        <stop offset="1" stopColor="var(--voice-edge)" stopOpacity=".86" />
       </radialGradient>
       <radialGradient id={id + "-light"}>
-        <stop stopColor="var(--voice-white)" stopOpacity=".85" />
-        <stop offset=".18" stopColor="var(--voice-white)" stopOpacity=".65" />
-        <stop offset=".48" stopColor="var(--voice-white)" stopOpacity=".2" />
-        <stop offset=".76" stopColor="var(--voice-sky)" stopOpacity=".12" />
-        <stop offset="1" stopColor="var(--voice-sky)" stopOpacity="0" />
+        <stop stopColor="var(--voice-reflection)" stopOpacity=".66" />
+        <stop offset=".36" stopColor="var(--voice-reflection)" stopOpacity=".32" />
+        <stop offset="1" stopColor="var(--voice-reflection)" stopOpacity="0" />
       </radialGradient>
-      <linearGradient id={id + "-rim"} x2="1" y2="1">
-        <stop stopColor="var(--voice-sky)" />
-        <stop offset=".5" stopColor="var(--voice-white)" stopOpacity=".15" />
-        <stop offset="1" stopColor="var(--voice-sky)" stopOpacity=".7" />
-      </linearGradient>
-      <clipPath id={id + "-clip"}><path d={shape} /></clipPath>
     </defs>
-    <g transform={"translate(160 160) scale(" + (speaking ? 1.08 : thinking ? .94 : state === "connecting" ? .82 : state === "muted" ? .88 : 1) + " " + (listening ? 1.1 : thinking ? .94 : state === "muted" ? .88 : 1) + ") translate(-160 -160)"}>
-      <path d={shape} fill={"url(#" + id + "-body)"} />
-      <g clipPath={"url(#" + id + "-clip)"}>
-        <ellipse cx={lightX} cy={lightY} rx={speaking ? 86 : 76} ry={listening ? 82 : 72} fill={"url(#" + id + "-light)"} />
-        <ellipse cx="205" cy="202" rx="60" ry="54" opacity=".24" fill={"url(#" + id + "-light)"} />
-      </g>
-      <path d={shape} fill="none" stroke={"url(#" + id + "-rim)"} strokeWidth="1" opacity=".45" />
-      {state === "connecting" && <circle cx="160" cy="160" r="126" fill="none" stroke="var(--voice-sky)" strokeWidth="3" strokeDasharray="36 18" opacity=".7" />}
+    <g transform={`translate(160 160) scale(${scaleX} ${scaleY}) translate(-160 -160)`}>
+      <circle cx="160" cy="160" r="116" fill={`url(#${id}-body)`} />
+      <circle cx="160" cy="160" r="116" fill={`url(#${id}-rim)`} />
+      <ellipse cx={lightX} cy={lightY} rx="44" ry="38" fill={`url(#${id}-light)`} />
+      {state === "connecting" && <path d="M84 84 A108 108 0 0 1 160 52" fill="none" stroke="var(--voice-reflection)" strokeWidth="2" opacity=".55" />}
     </g>
   </svg>;
 }
@@ -83,7 +77,8 @@ export const VoiceIndicator = React.forwardRef<HTMLDivElement, VoiceIndicatorPro
 }, forwardedRef) {
   const id = "voice-indicator-" + React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const art = React.useRef<HTMLDivElement>(null);
-  const interaction = React.useRef({ pressed: false, hovered: false, age: 5, origin: { x: 0, y: 0 }, pointer: { x: 0, y: 0 } });
+  const interaction = React.useRef({ pressed: false, pointerId: null as number | null, hovered: false, age: 5, origin: { x: 0, y: 0 }, pointer: { x: 0, y: 0 } });
+  const [dark, setDark] = React.useState(false);
   const [osReduced, setOsReduced] = React.useState(false);
   const [visible, setVisible] = React.useState(false);
   const [graphicsSupported, setGraphicsSupported] = React.useState<boolean | null>(null);
@@ -110,11 +105,34 @@ export const VoiceIndicator = React.forwardRef<HTMLDivElement, VoiceIndicatorPro
   React.useEffect(() => {
     const element = art.current;
     if (!element) return;
+    const preference = window.matchMedia?.("(prefers-color-scheme: dark)");
+    const update = () => {
+      const schemes = getComputedStyle(element).colorScheme.split(" ");
+      setDark(schemes.includes("dark") && (!schemes.includes("light") || preference?.matches === true));
+    };
+    const observer = typeof MutationObserver === "undefined" ? undefined : new MutationObserver(update);
+    for (let node: HTMLElement | null = element.parentElement; node; node = node.parentElement) {
+      observer?.observe(node, { attributes: true, attributeFilter: ["class", "style", "data-theme", "data-ui-theme"] });
+    }
+    update();
+    preference?.addEventListener?.("change", update);
+    return () => {
+      observer?.disconnect();
+      preference?.removeEventListener?.("change", update);
+    };
+  }, []);
+
+  React.useEffect(() => {
+    const element = art.current;
+    if (!element) return;
     let disposed = false, intersecting = typeof IntersectionObserver === "undefined";
     const update = () => {
       if (disposed) return;
       const next = intersecting && !document.hidden;
-      if (!next) { setReady(false); interaction.current.pressed = false; interaction.current.hovered = false; }
+      if (!next) {
+        setReady(false);
+        Object.assign(interaction.current, { pressed: false, pointerId: null, hovered: false, age: 5 });
+      }
       setVisible(next);
     };
     const observer = typeof IntersectionObserver === "undefined" ? undefined : new IntersectionObserver(entries => {
@@ -127,11 +145,18 @@ export const VoiceIndicator = React.forwardRef<HTMLDivElement, VoiceIndicatorPro
 
   const point = (event: React.PointerEvent<HTMLDivElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return;
-    interaction.current.pointer.x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
-    interaction.current.pointer.y = Math.max(-1, Math.min(1, 1 - (event.clientY - bounds.top) / bounds.height * 2));
+    if (!bounds.width || !bounds.height) return false;
+    const x = (event.clientX - bounds.left) / bounds.width * 2 - 1;
+    const y = 1 - (event.clientY - bounds.top) / bounds.height * 2;
+    interaction.current.pointer.x = Math.max(-1, Math.min(1, x));
+    interaction.current.pointer.y = Math.max(-1, Math.min(1, y));
+    return Math.abs(x) <= 1 && Math.abs(y) <= 1;
   };
-  const release = () => { interaction.current.pressed = false; };
+  const release = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (interaction.current.pointerId !== event.pointerId) return;
+    interaction.current.pressed = false;
+    interaction.current.pointerId = null;
+  };
   const live = visible && graphicsSupported === true && !graphicsFailed;
   const loadState = graphicsFailed || graphicsSupported === false ? "unavailable" : live && ready ? "ready" : "loading";
 
@@ -142,18 +167,37 @@ export const VoiceIndicator = React.forwardRef<HTMLDivElement, VoiceIndicatorPro
     style={{ ...style, "--voice-indicator-size": sizeValue + "px" } as React.CSSProperties}>
     <div ref={art} className="ui-voice-indicator__art" aria-hidden="true" data-renderer={live && ready ? "webgl" : "static"} data-load-state={loadState}
       style={{ "--voice-level": state === "speaking" ? output : input } as React.CSSProperties}
-      onPointerDown={event => { if (event.isPrimary && event.button === 0) { point(event); interaction.current.pressed = true; } }}
-      onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}
-      onPointerEnter={event => { interaction.current.hovered = event.pointerType === "mouse"; }}
-      onPointerLeave={() => { release(); interaction.current.hovered = false; }} onPointerMove={point}
-      onClick={event => {
-        interaction.current.origin.x = event.detail === 0 ? 0 : interaction.current.pointer.x * 1.5;
-        interaction.current.origin.y = event.detail === 0 ? 0 : interaction.current.pointer.y * 1.5;
-        interaction.current.age = 0;
+      onPointerDown={event => {
+        if (!live || !ready || effectivelyReduced || !event.isPrimary || event.button !== 0 || interaction.current.pointerId !== null) return;
+        point(event);
+        interaction.current.pressed = true;
+        interaction.current.pointerId = event.pointerId;
+      }}
+      onPointerUp={event => {
+        const current = interaction.current;
+        if (current.pointerId !== event.pointerId) return;
+        release(event);
+        if (effectivelyReduced || !ready || !point(event)) return;
+        current.origin.x = current.pointer.x * 1.5;
+        current.origin.y = current.pointer.y * 1.5;
+        current.age = 0;
+      }}
+      onPointerCancel={release} onLostPointerCapture={release}
+      onPointerEnter={event => {
+        if (event.pointerType !== "mouse") return;
+        interaction.current.hovered = true;
+        point(event);
+      }}
+      onPointerLeave={event => {
+        release(event);
+        if (event.pointerType === "mouse") interaction.current.hovered = false;
+      }}
+      onPointerMove={event => {
+        if (interaction.current.pointerId === event.pointerId || (interaction.current.pointerId === null && event.pointerType === "mouse")) point(event);
       }}>
       <StillGlass id={id + "-art"} state={state} />
       {live && <GraphicsBoundary onError={onGraphicsError}><React.Suspense fallback={null}>
-        <Liquid state={state} input={input} output={output} error={state === "error"} reducedMotion={effectivelyReduced} interaction={interaction} onReady={onReady} />
+        <Liquid state={state} input={input} output={output} dark={dark} reducedMotion={effectivelyReduced} interaction={interaction} onReady={onReady} />
       </React.Suspense></GraphicsBoundary>}
     </div>
     <div className="ui-voice-indicator__copy">
