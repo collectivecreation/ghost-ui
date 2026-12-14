@@ -17,7 +17,8 @@ export function pageMetadata(path: string, title: string, description: string) {
   const catalog = catalogOverviews.find(page => page.path === path);
   const overview = Boolean(catalog || path === "/libraries/overview" || path === "/articles/overview");
   const article = Boolean(component || (guide && !overview));
-  const assetPath = component ? `/components/${component}` : guide ? `/docs/${guide}`
+  const assetPath = component ? `/components/${component}` : guide === "changelog" ? "/"
+    : guide === "skill/ghost-ui" ? "/docs/skill/overview" : guide ? `/docs/${guide}`
     : catalog ? "/"
     : path === "/brand/overview" ? "/brand" : path;
   const { width: imageWidth, height: imageHeight } = socialLayout;

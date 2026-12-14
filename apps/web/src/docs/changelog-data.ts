@@ -1,0 +1,56 @@
+import { componentPath, guidePath } from "../lib/catalog-paths.ts";
+
+type Change = {
+  summary: string;
+  pages: readonly { label: string; href: string }[];
+};
+
+const changes: readonly { date: string; entries: readonly Change[] }[] = [
+  {
+    date: "2026-12-14",
+    entries: [
+      {
+        summary: "Calendar keeps edit handles out of the way on touch. Hold an event to reveal its available handles, or tap and choose Edit to change dates and times.",
+        pages: [
+          { label: "Calendar", href: componentPath("calendar") },
+          { label: "State and operations", href: guidePath("calendar-state") },
+        ],
+      },
+      {
+        summary: "Installation snippets start with an AI Prompt you can copy into a coding assistant. Package manager commands remain available in their own tabs.",
+        pages: [
+          { label: "Installation", href: guidePath("installation") },
+          { label: "Typeset", href: guidePath("typeset") },
+        ],
+      },
+      {
+        summary: "The Ghost UI skill helps coding assistants reuse your project’s installed components, choose documented APIs, and verify changes.",
+        pages: [{ label: "Skills", href: guidePath("skill/overview") }],
+      },
+      {
+        summary: "Mobile guides show the Ghost UI logo and navigation until the page title scrolls past the header. The Star link shows the GitHub repository’s star count.",
+        pages: [],
+      },
+    ],
+  },
+];
+
+export const changelogHeading = { id: "changelog", label: "Changelog", depth: 2 };
+
+export function changelogFor(path?: string) {
+  if (!path) return changes;
+  return changes.map(group => ({
+    ...group,
+    entries: group.entries.filter(entry => entry.pages.some(page => page.href === path)),
+  })).filter(group => group.entries.length > 0);
+}
+
+export function changelogMarkdown(path?: string) {
+  const groups = changelogFor(path);
+  if (!groups.length) return "";
+  const entries = groups.map(({ date, entries }) => [
+    `${path ? "###" : "##"} ${date}`,
+    ...entries.map(entry => `- ${entry.summary}${!path && entry.pages.length ? ` ${entry.pages.map(page => `[${page.label}](${page.href}#changelog)`).join(" · ")}` : ""}`),
+  ].join("\n\n"));
+  return [path ? "## Changelog" : "", ...entries].filter(Boolean).join("\n\n") + "\n";
+}

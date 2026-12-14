@@ -9,6 +9,8 @@ import { PageCopy } from "./PageCopy";
 import {PageContents} from "./PageContents";
 import {WebsiteHeader, useWebsite} from "./WebsiteShell";
 import "./guide.css";
+import {Changelog} from "../docs/Changelog";
+import {changelogFor, changelogHeading} from "../docs/changelog-data";
 import {DocHeading, DocNavigation} from "../docs/DocHeading";
 import {decodeFragment, docScrollBehavior, headingFragment} from "../docs/doc-navigation";
 import {isAboveReadingEdge, readingTarget} from "./workspace-scroll";
@@ -26,12 +28,14 @@ export interface GuidePageProps {
 export function GuidePage({
   title,
   description,
-  toc,
+  toc: pageToc,
   actions,
   customIntro,
   rootProps,
   children,
 }: GuidePageProps) {
+  const changelog = actions.pageUrl && changelogFor(actions.pageUrl).length > 0;
+  const toc = changelog ? [...pageToc, changelogHeading] : pageToc;
   const intro = useRef<HTMLElement>(null);
   const article = useRef<HTMLElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -105,10 +109,10 @@ export function GuidePage({
   return (
     <DocNavigation.Provider value={chooseTarget}>
     <div {...rootProps} className={["website-guide", rootProps?.className].filter(Boolean).join(" ")} data-compact={compact}>
-      <WebsiteHeader ref={header} compact={mobile || compact} docked={compact || copyDocked} title={title} alignArticle={compact && !mobile}
+      <WebsiteHeader ref={header} compact={compact} docked={compact || copyDocked} title={title} alignArticle={compact && !mobile}
         navigationActions={!mobile && copyDocked ? <>{hasCopySource && <PageCopy actions={actions} compact size="sm"/>}{pagination}</> : undefined}
         mobileSearchMenu={mobile && copyDocked ? trigger => <PageCopy actions={actions} compact size="sm" searchMenu={{trigger, ellipsis:true}}/> : undefined}>
-        {(mobile || compact) && toc.length > 0 && <PageContents items={toc} current={toc.find(item => item.id === sectionId)?.label} sectionId={sectionId ?? undefined} chooseTarget={chooseTarget}/>}
+        {compact && toc.length > 0 && <PageContents items={toc} current={toc.find(item => item.id === sectionId)?.label} sectionId={sectionId ?? undefined} chooseTarget={chooseTarget}/>}
       </WebsiteHeader>
       <article ref={article} className="website-guide-article web-prose typeset typeset-docs">
         <header ref={intro} className="website-guide-intro" data-copy-docked={copyDocked || undefined}>
@@ -119,6 +123,7 @@ export function GuidePage({
           </>}
         </header>
         {children}
+        {changelog && <Changelog path={actions.pageUrl}/>}
         <DocsFooter previous={actions.previous} next={actions.next} />
       </article>
       {toc.length > 0 && <aside className="website-guide-outline" aria-label="On this page"><TableOfContents items={toc} activeId={sectionId} compact="tree" onActiveChange={id => { if (!explicitTarget.current) setSectionId(id); }} onNavigate={chooseTarget}/></aside>}

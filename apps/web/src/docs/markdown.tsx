@@ -3,6 +3,8 @@ import { isValidElement, type ReactNode } from "react";
 import type { MDXComponents } from "mdx/types";
 import type { ApiTableRow } from "./ApiTable";
 import { SITE_ORIGIN } from "../site";
+import { changelogMarkdown } from "./changelog-data";
+import { installSources } from "./install-sources";
 import { characters, type Character } from "../brand/model";
 import { canonicalCatalogHref } from "../lib/catalog-paths";
 
@@ -30,9 +32,9 @@ function Preview({ code, cssCode, filename, cssFilename, language = "tsx" }: { c
   asMarkdown();
   return `${filename ?? "Example"}\n${code ? fence(code, language) : ""}${cssCode ? `${cssFilename ?? "Styles"}\n${fence(cssCode, "css")}` : ""}`;
 }
-function RegistryInstall({ item }: { item: string }) {
+function RegistryInstall({ item }: { item?: string }) {
   asMarkdown();
-  return fence(`npx shadcn@latest add ${SITE_ORIGIN}/r/${item}.json`, "sh");
+  return installSources(SITE_ORIGIN, item).map(source => `**${source.label}**\n${fence(source.value, source.language)}`).join("\n");
 }
 function Structure({ items, value }: { items?: { label: ReactNode; children?: any[] }[]; value?: string }) {
   asMarkdown();
@@ -63,7 +65,8 @@ function CharacterLegend({ character, title, children }: { character: Character;
   asMarkdown();
   return [`**${title ?? characters[character].legendLabel}**\n\n`, children];
 }
-export const markdownComponents = { CodeBlock: Code, Snippet, Preview, RegistryInstall, Structure, ApiTable, Table: Pass, CharacterLegend };
+function Changelog() { return changelogMarkdown(); }
+export const markdownComponents = { Changelog, CodeBlock: Code, Snippet, Preview, RegistryInstall, Structure, ApiTable, Table: Pass, CharacterLegend };
 export { fence as markdownFence };
 
 type MarkdownTreePage = MarkdownPage & {

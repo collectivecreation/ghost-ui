@@ -17,7 +17,7 @@ Use `onEventChange(next, { previous, action })` for view edits. Replace the item
 
 `editable` and `onEventChange` are both required for view drag or keyboard edits; an individual event with `editable: false` cannot be changed. `snapDuration` defaults to 15 minutes and bounds resize duration. `changeCalendarEvent` throws for non-finite deltas, non-positive snapping, disabled edits, point-event resizing, a duration shorter than the snap interval, or a timed resize outside its original local day unless date resizing is enabled. The view ignores invalid gesture proposals rather than sending them to `onEventChange`.
 
-During a pointer edit, the original stays visible and a candidate shows the proposed position and duration. Escape, pointer cancellation, leaving the Calendar, or changing its inputs cancels the proposal. A valid release emits one change. Touch scrolling on the event body does not move it; use the event’s Edit action and a caller-owned date/time form. Points and very short events use this explicit editor rather than overlapping resize handles.
+During a pointer edit, the original stays visible and a candidate shows the proposed position and duration. Escape, pointer cancellation, leaving the Calendar, or changing its inputs cancels the proposal. A valid release emits one change. Scroll from the event body, or touch and hold an editable event to reveal its available handles. Tap the event and use its Edit action with a caller-owned date and time form to make the same edits without dragging. Points and very short events use this explicit editor rather than overlapping resize handles.
 
 ## Respond to selection and navigation [#callbacks]
 

@@ -344,9 +344,11 @@ const BASE_DOCS: DocEntry[] = [
   { slug: "emoji-icon-picker-state", label: "Emoji and icons: State and operations" },
   { slug: "emoji-icon-picker-api", label: "Emoji and icons: API reference" },
   { slug: "installation", label: "Installation" },
+  { slug: "changelog", label: "Changelog" },
   { slug: "registry", label: "Registry" },
   { slug: "cli", label: "CLI" },
   { slug: "skill/component-design", label: "Component design" },
+  { slug: "skill/ghost-ui", label: "Ghost UI skill" },
   { slug: "typeset", label: "Typeset" },
   { slug: "emoji-icon-picker", label: "Emoji and icons" },
   { slug: "primitives", label: "Theme tokens" },
@@ -394,14 +396,14 @@ export const DOC_GROUPS: DocGroup[] = [
   {
     id: "getting-started",
     label: "Getting started",
-    entries: ["introduction", "installation"].map(docBySlugOrThrow),
+    entries: ["introduction", "installation", "changelog"].map(docBySlugOrThrow),
   },
   {
     id: "guides",
     label: "Guides",
     entries: ["principles", "styling", "primitives", "typeset", "ui-architecture", "extending", "blocks", "registry", "cli", "acknowledgements"].map(docBySlugOrThrow),
   },
-  { id: "skills", label: "Skills", entries: ["skill/overview", "skill/component-design", "skill/technical-writing"].map(docBySlugOrThrow) },
+  { id: "skills", label: "Skills", entries: ["skill/overview", "skill/ghost-ui", "skill/component-design", "skill/technical-writing"].map(docBySlugOrThrow) },
   { id: "articles", label: "Articles", entries: ["guides", "choosing-react-components", "choosing-overlays", "choosing-data-views", "accessible-forms", "building-ai-chat", "ai-assisted-development"].map(docBySlugOrThrow) },
 ];
 

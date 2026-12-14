@@ -131,8 +131,8 @@ function zoneLabel(date:string,timeZone:string) {
   const offset=new Intl.DateTimeFormat("en-GB",{timeZone,timeZoneName:"shortOffset"}).formatToParts(new Date((day.startMs+day.endMs)/2)).find(part=>part.type==="timeZoneName")?.value;
   return [timeZone.split("/").at(-1)?.replaceAll("_"," "),offset].filter(Boolean).join(" · ");
 }
-type CalendarLayout = {activeId:string|null;maximum:"auto"|number;monthLimit:"auto"|number;coarse:boolean;active:boolean;bounded:boolean;selectedId:string|null};
-const CalendarLayoutContext=React.createContext<CalendarLayout>({activeId:null,maximum:"auto",monthLimit:"auto",coarse:false,active:false,bounded:false,selectedId:null});
+type CalendarLayout = {activeId:string|null;maximum:"auto"|number;monthLimit:"auto"|number;coarse:boolean;active:boolean;bounded:boolean;selectedId:string|null;touchEditId:string|null};
+const CalendarLayoutContext=React.createContext<CalendarLayout>({activeId:null,maximum:"auto",monthLimit:"auto",coarse:false,active:false,bounded:false,selectedId:null,touchEditId:null});
 
 function useCalendarSize(ref:React.RefObject<HTMLElement|null>) {
   const [size,setSize]=React.useState({width:0,height:0});
@@ -276,7 +276,7 @@ function EventButton({ event: inputEvent, timeZone, onSelect, className, style, 
     {canEdit && !compactMarker && (!compact || event.allDay || calendarView === "month") && (resizeEdges?.start??!segment?.continuesBefore) && (event.end||event.allDay) && <button type="button" className={handleClass("start")} style={resizeStyle("start")} aria-label={`Resize ${event.title} start`} onPointerDown={begin("resize-start")} onKeyDown={key => handleKey(key,"resize-start")} />}
     {canEdit && !compactMarker && (!compact || event.allDay || calendarView === "month") && (resizeEdges?.end??!segment?.continuesAfter) && (event.end||event.allDay) && <button type="button" className={handleClass("end")} style={resizeStyle("end")} aria-label={`Resize ${event.title} end`} onPointerDown={begin("resize-end")} onKeyDown={key => handleKey(key,"resize-end")} />}
   </>;
-  return canEdit ? <span className={joinClasses("ui-calendar__event-wrap",positioned?"ui-calendar__event-wrap--positioned":className)} data-calendar-month-span={className?.includes("month-span") ? "true" : undefined} data-calendar-date-span={dateSpanStart?"true":undefined} data-week-start={monthWeekStart??dateSpanStart} style={style}>{control}</span> : control;
+  return canEdit ? <span className={joinClasses("ui-calendar__event-wrap",positioned?"ui-calendar__event-wrap--positioned":className)} data-touch-edit={layout.touchEditId===event.id||layout.activeId===event.id?"true":undefined} data-calendar-month-span={className?.includes("month-span") ? "true" : undefined} data-calendar-date-span={dateSpanStart?"true":undefined} data-week-start={monthWeekStart??dateSpanStart} style={style}>{control}</span> : control;
 }
 
 function CalendarError({ message, className }: { message: string; className?: string }) {
@@ -753,12 +753,57 @@ export function Calendar({ events, date, timeZone, view = "agenda", resources, o
   const teardownGesture=React.useRef<(()=>void)|null>(null);
   React.useEffect(()=>{const gesture=activeGesture.current;if(!gesture)return;const now=latestInputs.current;const signature=[now.events,now.date,now.view,now.timeZone,now.resources,now.editable,now.snapDuration,now.slotDuration,now.onEventChange,JSON.stringify(now.events),JSON.stringify(now.resources)];if(signature.some((value,index)=>value!==gesture.signature[index]))teardownGesture.current?.();},[events,date,view,timeZone,resources,editable,snapDuration,slotDuration,onEventChange]);
   const gestureEnabled=editable&&!!onEventChange;
+  const [touchEditId,setTouchEditId]=React.useState<string|null>(null);
+  const touchHold=React.useRef<AbortController|null>(null);
+  React.useEffect(() => {
+    setTouchEditId(null);
+    return () => touchHold.current?.abort();
+  }, [date, view, timeZone, gestureEnabled]);
+  React.useEffect(() => {
+    if (!touchEditId) return;
+    const dismiss = (input: PointerEvent) => {
+      const card = input.target instanceof Element && input.target.closest('.ui-calendar__event-wrap[data-touch-edit="true"]');
+      if (!card || card.closest(".ui-calendar") !== rootRef.current) setTouchEditId(null);
+    };
+    const escape = (input: KeyboardEvent) => { if (input.key === "Escape") setTouchEditId(null); };
+    document.addEventListener("pointerdown", dismiss, true);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss, true);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [touchEditId]);
   const beginGesture = React.useCallback((event: CalendarEvent, action: ChangeAction, pointer: PointerEvent, element: HTMLElement) => {
     const current = latestInputs.current;
     if (!current.editable || !current.onEventChange || event.editable === false || pointer.isPrimary === false || pointer.button !== 0) return;
     teardownGesture.current?.();
     const root = element.closest<HTMLElement>(".ui-calendar");
-    if (!root || (pointer.pointerType==="touch"&&element.matches(".ui-calendar__event"))) return;
+    if (!root) return;
+    touchHold.current?.abort();
+    if (pointer.pointerType === "touch" && element.matches(".ui-calendar__event")) {
+      const card = element.closest(".ui-calendar__event-wrap");
+      if (!card?.querySelector(".ui-calendar__move-handle, .ui-calendar__resize-handle")) return;
+      const hold = new window.AbortController();
+      touchHold.current = hold;
+      const {signal} = hold;
+      const timer = window.setTimeout(() => {
+        suppressClick.current = true;
+        setTouchEditId(event.id);
+      }, 500);
+      signal.addEventListener("abort", () => window.clearTimeout(timer), {once:true});
+      const finish = (input: PointerEvent) => {
+        if (input.pointerId === pointer.pointerId) hold.abort();
+      };
+      document.addEventListener("pointermove", input => {
+        if (Math.hypot(input.clientX - pointer.clientX, input.clientY - pointer.clientY) > 8) finish(input);
+      }, {signal, capture:true, passive:true});
+      document.addEventListener("pointerup", finish, {signal, capture:true});
+      document.addEventListener("pointercancel", finish, {signal, capture:true});
+      document.addEventListener("keydown", input => { if (input.key === "Escape") hold.abort(); }, {signal});
+      window.addEventListener("blur", () => hold.abort(), {signal});
+      element.addEventListener("contextmenu", input => input.preventDefault(), {signal});
+      return;
+    }
     pointer.preventDefault();
     element.focus({preventScroll:true});
     setGestureActive(true);
@@ -919,7 +964,7 @@ export function Calendar({ events, date, timeZone, view = "agenda", resources, o
   if (densityValidation) return <CalendarError className={className} message={densityValidation}/>;
   if (!settingsValidation.valid) return <CalendarError className={className} message={settingsValidation.errors[0]} />;
   const dates = getCalendarDates(date, view);
-  return <CalendarTickContext.Provider value={axisValidation.tickMinutes}><CalendarLayoutContext.Provider value={{maximum:maxVisibleOverlaps,monthLimit:monthEventLimit,coarse:viewport.coarse,active:gestureActive,activeId:gestureActive?activeGesture.current?.event.id??null:null,bounded,selectedId}}><CalendarEventRenderContext.Provider value={renderEvent}><CalendarViewContext.Provider value={view}><GestureContext.Provider value={gestureContext}><section ref={rootRef} style={style} className={joinClasses("ui-calendar", className)} data-bounded={bounded} data-collapsed={containerWidth>0&&(view==="week"?containerWidth<832:view==="three-day"?containerWidth<552:view==="schedule"?containerWidth<Math.max(1,(resources?.length??1)+(hasUnassignedOnDate?1:0))*168+48:false)} aria-label={ariaLabel} data-view={view} data-time-zone={timeZone} onPointerDownCapture={() => { if (!activeGesture.current) suppressClick.current = false; }} onKeyDownCapture={event => { if (event.key !== "Escape" && !activeGesture.current) suppressClick.current = false; }} onClickCapture={event => { if (suppressClick.current) { suppressClick.current = false; event.preventDefault(); event.stopPropagation(); } }}>
+  return <CalendarTickContext.Provider value={axisValidation.tickMinutes}><CalendarLayoutContext.Provider value={{maximum:maxVisibleOverlaps,monthLimit:monthEventLimit,coarse:viewport.coarse,active:gestureActive,activeId:gestureActive?activeGesture.current?.event.id??null:null,bounded,selectedId,touchEditId}}><CalendarEventRenderContext.Provider value={renderEvent}><CalendarViewContext.Provider value={view}><GestureContext.Provider value={gestureContext}><section ref={rootRef} style={style} className={joinClasses("ui-calendar", className)} data-bounded={bounded} data-collapsed={containerWidth>0&&(view==="week"?containerWidth<832:view==="three-day"?containerWidth<552:view==="schedule"?containerWidth<Math.max(1,(resources?.length??1)+(hasUnassignedOnDate?1:0))*168+48:false)} aria-label={ariaLabel} data-view={view} data-time-zone={timeZone} onPointerDownCapture={() => { if (!activeGesture.current) suppressClick.current = false; }} onKeyDownCapture={event => { if (event.key !== "Escape" && !activeGesture.current) suppressClick.current = false; }} onClickCapture={event => { if (suppressClick.current) { suppressClick.current = false; event.preventDefault(); event.stopPropagation(); } }}>
     {previewContainer&&createPortal(<div ref={gesturePreviewRef} hidden aria-hidden="true"><span className="ui-calendar__event-title"/><span className="ui-calendar__event-meta"/></div>,previewContainer)}
     <CalendarToolbar compactActions={containerWidth>0&&containerWidth<520} timeScale={timeScale} date={date} selectedDate={selectedDay} timeZone={timeZone} view={view} onDateChange={onDateChange} onViewChange={onViewChange?nextView=>{if(nextView!==view&&selectedDay!==date)onDateChange?.(selectedDay);onViewChange(nextView);}:undefined} timeZoneOptions={timeZoneOptions} onTimeZoneChange={onTimeZoneChange} onCreate={onSlotSelect?()=>{
       const resourceId=view==="schedule"&&Array.isArray(resources)?resources.find(resource=>resourceChoiceValue(resource.id)===selectedResource)?.id:undefined;

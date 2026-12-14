@@ -1,4 +1,5 @@
 import { COMPONENT_BY_SLUG, DOC_BY_SLUG } from "../inventory";
+import { changelogMarkdown } from "./changelog-data";
 import { getPublicMarkdown } from "./markdown";
 import { catalogMarkdown } from "../lib/catalog-overviews";
 import { componentPath, guidePath } from "../lib/catalog-paths";
@@ -42,7 +43,9 @@ export function createMarkdownResponse(collections: {
     }
     try {
       const body = await getPublicMarkdown(page);
-      return response(body, kind === "components" ? componentPath(slug) : guidePath(slug));
+      const path = kind === "components" ? componentPath(slug) : guidePath(slug);
+      const history = changelogMarkdown(path);
+      return response(history ? `${body}\n${history}` : body, path);
     } catch {
       return new Response("Markdown is unavailable. Try again.", { status: 503 });
     }

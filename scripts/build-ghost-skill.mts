@@ -24,6 +24,7 @@ if (!parsedRules.length) throw new Error('The craft skill must contain rules.')
 // Each skill has one authored owner; public files and downloads are projections.
 const skills = [
   ['component-design', 'skills/component-design/SKILL.md', ['apps/web/public/skill.md', 'design/ghost-ui/public/skill/SKILL.md']],
+  ['ghost-ui', 'skills/ghost-ui/SKILL.md', ['apps/web/public/ghost-ui-skill.md']],
   ['technical-writing', 'skills/technical-writing/SKILL.md', [ 'apps/web/public/writing-skill.md']],
  ] as const
 const check = process.argv.includes('--check')
@@ -55,4 +56,4 @@ else {
   })
   if (actual !== undefined && actual !== rules) throw new Error(`Stale skill download: ${rulesTarget}`)
 }
-console.log(`${check ? 'Verified' : 'Built'} two portable skills and their downloads.`)
+console.log(`${check ? 'Verified' : 'Built'} portable skills and their downloads.`)

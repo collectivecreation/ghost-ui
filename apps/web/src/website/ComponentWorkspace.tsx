@@ -48,6 +48,8 @@ import {
 import { RegistryInstall } from "../docs/RegistryInstall";
 import { ApiTableCompactContext } from "../docs/ApiTable";
 import { DocsFooter } from "../docs/DocsFooter";
+import { Changelog } from "../docs/Changelog";
+import { changelogFor, changelogHeading } from "../docs/changelog-data";
 import type { PageActionsProps } from "../docs/PageActions";
 import {PageNavigation} from "../docs/PageActions";
 import type { TableOfContentsItem } from "../docs/TableOfContents";
@@ -226,11 +228,12 @@ export function ComponentWorkspace({
       (example) => !included.has(example.id),
     ))
       result.push({ id: example.id, label: example.label, depth: 3 });
+    if (actions.pageUrl && changelogFor(actions.pageUrl).length) result.push(changelogHeading);
     return result.filter(
       (item, index, all) =>
         all.findIndex((other) => other.id === item.id) === index,
     );
-  }, [toc, examples]);
+  }, [toc, examples, actions.pageUrl]);
 
   function exampleForSection(id: string) {
     const direct = examples.find(example => example.id === id) ?? examples.find(example => example.headingId === id);
@@ -710,6 +713,7 @@ export function ComponentWorkspace({
                   </ApiTableCompactContext.Provider>
                   </NativePreviewContext.Provider>
                 </PreviewReaderContext.Provider>
+                {actions.pageUrl && <Changelog path={actions.pageUrl}/>}
                 <DocsFooter previous={actions.previous} next={actions.next} />
                 {(layout !== "preview" || state.hasEntered) && <ReadingGosh rootRef={readRef} examples={examples} activeId={state.sectionId}/>}
               </article>
