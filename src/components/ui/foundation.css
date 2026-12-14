@@ -692,6 +692,7 @@
   transform: translateX(0);
   transition: transform var(--motion-short) var(--ease-spring-settle, var(--ease-standard));
 }
+.ui-switch[data-keyboard] .ui-switch-thumb { transition: none; }
 .ui-switch[data-checked] .ui-switch-thumb {
   transform: translateX(14px);
   background: var(--background);

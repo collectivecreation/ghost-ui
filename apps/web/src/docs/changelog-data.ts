@@ -7,6 +7,18 @@ type Change = {
 
 const changes: readonly { date: string; entries: readonly Change[] }[] = [
   {
+    date: "2026-12-15",
+    entries: [
+      { summary: "Drawer panels and backdrops finish closing together using the same duration.", pages: [{ label: "Drawer", href: componentPath("drawer") }] },
+      { summary: "Kanban cards settle back after a cancelled reorder preview; reduced motion skips the movement.", pages: [{ label: "Kanban", href: componentPath("kanban") }] },
+      { summary: "Horizontal toast dismissal preserves the vertical position of notifications in top stacks.", pages: [{ label: "Toast", href: componentPath("toast") }] },
+      { summary: "Switch thumb movement is immediate for keyboard users while pointer toggles retain their short spring easing.", pages: [{ label: "Switch", href: componentPath("switch") }] },
+      { summary: "Standalone buttons compress as one surface on press, keeping their outline, fill and label together.", pages: [{ label: "Button", href: componentPath("button") }] },
+      { summary: "Swipe across either postcard face to flip it. Vertical scrolling and embedded controls keep their normal behavior.", pages: [{ label: "Postcard", href: componentPath("postcard") }] },
+      { summary: "Installation tabs use consistent lowercase labels, including ai prompt.", pages: [{ label: "Installation", href: guidePath("installation") }] },
+    ],
+  },
+  {
     date: "2026-12-14",
     entries: [
       {

@@ -12,7 +12,7 @@
     ]
   },
   "preview-2": {
-    "sourcePath": "apps/web/content/components/postcard.mdx#L63",
+    "sourcePath": "apps/web/content/components/postcard.mdx#L65",
     "assetsHref": "/example-source/assets/postcard-subtle-default-2.zip",
     "code": "import { Postcard } from \"@/components/ui/postcard\";\n\nexport default function Example() {\n  return (\n    <Postcard.Root variant=\"subtle\" defaultFace=\"back\">\n      <Postcard.Front front={stevePostcardFront} />\n      <Postcard.Back back={stevePostcardBack} />\n      <Postcard.Switcher />\n    </Postcard.Root>\n  );\n}\n\nvar stevePostcardFront = {\n  imageSrc: \"/images/postcard_frontcover.webp\",\n  imageAlt: \"Fog drifting over forested hills\",\n  imageEffect: \"vintage\",\n  quote: \"A Bicycle for the Mind.\",\n  caption: \"santa cruz mountains, 7:00 am.\",\n};\n\nvar stevePostcardBack = {\n  header: <p>I'm Steve.</p>,\n  message: [\n    \"I work nights at a video game company. By day, my friend and I build a computer in a garage.\",\n    \"Computers are messy kits for hobbyists. We want a simple tool for the mind that anyone can use.\",\n    \"We finished our first printed circuit board. Even the hidden parts are laid out perfectly.\",\n    \"We are looking for people who see what this could become. We are building something that matters.\",\n  ],\n  closing: \"Stay hungry. Stay foolish.\",\n  senderLocation: \"Los Altos\",\n  senderDate: \"1 Apr 1976\",\n  senderTime: \"07:00 AM\",\n  senderGmt: \"GMT-8\",\n  receiverLocation: \"Earth\",\n  stampSrc: \"/images/postcard_stamp.webp\",\n  stampAlt: \"A towering tree above the Santa Cruz coast\",\n};\n",
     "css": "",
@@ -24,7 +24,7 @@
     ]
   },
   "preview-3": {
-    "sourcePath": "apps/web/content/components/postcard.mdx#L69",
+    "sourcePath": "apps/web/content/components/postcard.mdx#L71",
     "assetsHref": "/example-source/assets/postcard-ghost-3.zip",
     "code": "import { Postcard } from \"@/components/ui/postcard\";\n\nexport default function Example() {\n  return (\n    <Postcard.Root variant=\"ghost\" defaultFace=\"back\">\n      <Postcard.Front front={stevePostcardFront} />\n      <Postcard.Back back={stevePostcardBack} />\n      <Postcard.Switcher />\n    </Postcard.Root>\n  );\n}\n\nvar stevePostcardFront = {\n  imageSrc: \"/images/postcard_frontcover.webp\",\n  imageAlt: \"Fog drifting over forested hills\",\n  imageEffect: \"vintage\",\n  quote: \"A Bicycle for the Mind.\",\n  caption: \"santa cruz mountains, 7:00 am.\",\n};\n\nvar stevePostcardBack = {\n  header: <p>I'm Steve.</p>,\n  message: [\n    \"I work nights at a video game company. By day, my friend and I build a computer in a garage.\",\n    \"Computers are messy kits for hobbyists. We want a simple tool for the mind that anyone can use.\",\n    \"We finished our first printed circuit board. Even the hidden parts are laid out perfectly.\",\n    \"We are looking for people who see what this could become. We are building something that matters.\",\n  ],\n  closing: \"Stay hungry. Stay foolish.\",\n  senderLocation: \"Los Altos\",\n  senderDate: \"1 Apr 1976\",\n  senderTime: \"07:00 AM\",\n  senderGmt: \"GMT-8\",\n  receiverLocation: \"Earth\",\n  stampSrc: \"/images/postcard_stamp.webp\",\n  stampAlt: \"A towering tree above the Santa Cruz coast\",\n};\n",
     "css": "",
@@ -36,7 +36,7 @@
     ]
   },
   "preview-4": {
-    "sourcePath": "apps/web/content/components/postcard.mdx#L77",
+    "sourcePath": "apps/web/content/components/postcard.mdx#L79",
     "assetsHref": "/example-source/assets/postcard-flip-button-4.zip",
     "code": "import { Postcard } from \"@/components/ui/postcard\";\n\nexport default function Example() {\n  return (\n    <Postcard.Root defaultFace=\"back\">\n      <Postcard.Front front={stevePostcardFront} />\n      <Postcard.Back back={stevePostcardBack} />\n      <Postcard.Switcher mode=\"button\" />\n    </Postcard.Root>\n  );\n}\n\nvar stevePostcardFront = {\n  imageSrc: \"/images/postcard_frontcover.webp\",\n  imageAlt: \"Fog drifting over forested hills\",\n  imageEffect: \"vintage\",\n  quote: \"A Bicycle for the Mind.\",\n  caption: \"santa cruz mountains, 7:00 am.\",\n};\n\nvar stevePostcardBack = {\n  header: <p>I'm Steve.</p>,\n  message: [\n    \"I work nights at a video game company. By day, my friend and I build a computer in a garage.\",\n    \"Computers are messy kits for hobbyists. We want a simple tool for the mind that anyone can use.\",\n    \"We finished our first printed circuit board. Even the hidden parts are laid out perfectly.\",\n    \"We are looking for people who see what this could become. We are building something that matters.\",\n  ],\n  closing: \"Stay hungry. Stay foolish.\",\n  senderLocation: \"Los Altos\",\n  senderDate: \"1 Apr 1976\",\n  senderTime: \"07:00 AM\",\n  senderGmt: \"GMT-8\",\n  receiverLocation: \"Earth\",\n  stampSrc: \"/images/postcard_stamp.webp\",\n  stampAlt: \"A towering tree above the Santa Cruz coast\",\n};\n",
     "css": "",
@@ -48,7 +48,7 @@
     ]
   },
   "preview-5": {
-    "sourcePath": "apps/web/content/components/postcard.mdx#L89",
+    "sourcePath": "apps/web/content/components/postcard.mdx#L91",
     "assetsHref": "/example-source/assets/postcard-automatic-playback-5.zip",
     "code": "import { Postcard } from \"@/components/ui/postcard\";\n\nexport default function Example() {\n  return (\n    <Postcard.Root\n      autoplay\n      autoplayInterval={8000}\n      progress=\"background\"\n      defaultFace=\"back\"\n    >\n      <Postcard.Front front={stevePostcardFront} />\n      <Postcard.Back back={stevePostcardBack} />\n      <Postcard.Switcher />\n    </Postcard.Root>\n  );\n}\n\nvar stevePostcardFront = {\n  imageSrc: \"/images/postcard_frontcover.webp\",\n  imageAlt: \"Fog drifting over forested hills\",\n  imageEffect: \"vintage\",\n  quote: \"A Bicycle for the Mind.\",\n  caption: \"santa cruz mountains, 7:00 am.\",\n};\n\nvar stevePostcardBack = {\n  header: <p>I'm Steve.</p>,\n  message: [\n    \"I work nights at a video game company. By day, my friend and I build a computer in a garage.\",\n    \"Computers are messy kits for hobbyists. We want a simple tool for the mind that anyone can use.\",\n    \"We finished our first printed circuit board. Even the hidden parts are laid out perfectly.\",\n    \"We are looking for people who see what this could become. We are building something that matters.\",\n  ],\n  closing: \"Stay hungry. Stay foolish.\",\n  senderLocation: \"Los Altos\",\n  senderDate: \"1 Apr 1976\",\n  senderTime: \"07:00 AM\",\n  senderGmt: \"GMT-8\",\n  receiverLocation: \"Earth\",\n  stampSrc: \"/images/postcard_stamp.webp\",\n  stampAlt: \"A towering tree above the Santa Cruz coast\",\n};\n",
     "css": "",
@@ -60,7 +60,7 @@
     ]
   },
   "preview-6": {
-    "sourcePath": "apps/web/content/components/postcard.mdx#L95",
+    "sourcePath": "apps/web/content/components/postcard.mdx#L97",
     "assetsHref": "/example-source/assets/postcard-controlled-face-6.zip",
     "code": "import { useState } from \"react\";\nimport { Postcard } from \"@/components/ui/postcard\";\n\nexport default function Example() {\n  const [face, setFace] = useState(\"front\");\n  return (\n    <Postcard.Root activeFace={face} onFaceChange={setFace}>\n      <Postcard.Front front={stevePostcardFront} />\n      <Postcard.Back back={stevePostcardBack} />\n      <Postcard.Switcher />\n    </Postcard.Root>\n  );\n}\n\nvar stevePostcardFront = {\n  imageSrc: \"/images/postcard_frontcover.webp\",\n  imageAlt: \"Fog drifting over forested hills\",\n  imageEffect: \"vintage\",\n  quote: \"A Bicycle for the Mind.\",\n  caption: \"santa cruz mountains, 7:00 am.\",\n};\n\nvar stevePostcardBack = {\n  header: <p>I'm Steve.</p>,\n  message: [\n    \"I work nights at a video game company. By day, my friend and I build a computer in a garage.\",\n    \"Computers are messy kits for hobbyists. We want a simple tool for the mind that anyone can use.\",\n    \"We finished our first printed circuit board. Even the hidden parts are laid out perfectly.\",\n    \"We are looking for people who see what this could become. We are building something that matters.\",\n  ],\n  closing: \"Stay hungry. Stay foolish.\",\n  senderLocation: \"Los Altos\",\n  senderDate: \"1 Apr 1976\",\n  senderTime: \"07:00 AM\",\n  senderGmt: \"GMT-8\",\n  receiverLocation: \"Earth\",\n  stampSrc: \"/images/postcard_stamp.webp\",\n  stampAlt: \"A towering tree above the Santa Cruz coast\",\n};\n",
     "css": "",

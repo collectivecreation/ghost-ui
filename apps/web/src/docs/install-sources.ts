@@ -16,7 +16,7 @@ export function installSources(origin: string, item?: string) {
   ].join("\n\n");
   const command = (id: string, value: string) => ({ id, label: id, value, language: "bash" });
   return [
-    { id: "ai-prompt", label: "AI Prompt", value: prompt, language: "text", copyLabel: "Copy AI prompt", copiedLabel: "AI prompt copied" },
+    { id: "ai-prompt", label: "ai prompt", value: prompt, language: "text", copyLabel: "Copy AI prompt", copiedLabel: "AI prompt copied" },
     command("npm", registry ? `npx shadcn@latest add ${registry}` : `npm install ${npmPackage}`),
     command("pnpm", registry ? `pnpm dlx shadcn@latest add ${registry}` : `pnpm add ${npmPackage}`),
     command("bun", registry ? `bunx --bun shadcn@latest add ${registry}` : `bun add ${npmPackage}`),

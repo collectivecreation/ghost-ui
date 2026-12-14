@@ -206,3 +206,5 @@
 .ui-postcard-root:focus { outline: none; }
 .ui-postcard-root:focus-visible > .ui-postcard[aria-hidden="false"],
 .ui-postcard:focus-visible { outline: none; border-color: var(--postcard-focus); }
+
+.ui-postcard-root[data-swipe] { touch-action: pan-y pinch-zoom; }

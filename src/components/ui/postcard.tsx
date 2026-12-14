@@ -191,11 +191,17 @@ function hasPart(children: React.ReactNode, part: React.ElementType): boolean {
   })
 }
 
+const POSTCARD_CONTROLS = '.ui-postcard-message[tabindex="0"],a,button,input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="link"],[role="slider"],[role="switch"],[role="checkbox"]'
+
 const PostcardRoot = React.forwardRef<HTMLDivElement, PostcardRootProps>(function PostcardRoot({
   children, variant = 'subtle', defaultFace = 'front', activeFace, onFaceChange,
   interactive = true, autoplay = false, autoplayInterval = 8000, progress = 'tabs',
-  flipKey = 'f', className, onClick, onKeyDown, onKeyDownCapture, onPointerDownCapture, onMouseEnter, onMouseLeave, onFocusCapture, tabIndex, ...props
+  flipKey = 'f', className, onClick, onClickCapture, onPointerMove, onPointerUp, onPointerCancel, onLostPointerCapture, onPointerLeave, onDragStart, onKeyDown, onKeyDownCapture, onPointerDownCapture, onMouseEnter, onMouseLeave, onFocusCapture, tabIndex, ...props
 }, ref) {
+  const swipe = React.useRef<{ id: number; x: number; y: number; time: number; claimed: boolean } | null>(null)
+  const suppressClick = React.useRef(false)
+  const [swiping, setSwiping] = useState(false)
+  const clearSwipe = () => { swipe.current = null; setSwiping(false) }
   const [internalFace, setInternalFace] = useState(defaultFace)
   const [hovered, setHovered] = useState(false)
   const [paused, setPaused] = useState<false | 'focus' | 'manual'>(false)
@@ -222,7 +228,7 @@ const PostcardRoot = React.forwardRef<HTMLDivElement, PostcardRootProps>(functio
     return () => document.removeEventListener('visibilitychange', update)
   }, [autoplay])
   const running = autoplay && interactive && faces.length === 2 && !reducedMotion
-  const percent = useProgressTimer({ active: running, paused: Boolean(paused) || hovered || hidden,
+  const percent = useProgressTimer({ active: running, paused: Boolean(paused) || hovered || hidden || swiping,
     duration: Number.isFinite(autoplayInterval) ? Math.max(1000, autoplayInterval) : 8000,
     resetKey: face, onComplete: () => select(face === 'front' ? 'back' : 'front', false) })
   const state: PostcardState = { face, faces, variant,
@@ -233,20 +239,72 @@ const PostcardRoot = React.forwardRef<HTMLDivElement, PostcardRootProps>(functio
     <Tabs.Root ref={ref} {...props} value={face} onValueChange={value => select(value as CardFace)} size="sm"
       tabIndex={tabIndex ?? -1}
       data-keyboard={keyboard || undefined}
-      data-ui-postcard="" data-face={face} data-autoplay={running || undefined} data-paused={Boolean(paused) || hovered || hidden || undefined}
+      data-swipe={interactive && faces.length === 2 || undefined}
+      data-ui-postcard="" data-face={face} data-autoplay={running || undefined} data-paused={Boolean(paused) || hovered || hidden || swiping || undefined}
       className={cn('ui-postcard-root', className)}
       onMouseEnter={event => { onMouseEnter?.(event); if (!event.defaultPrevented) setHovered(true) }}
       onMouseLeave={event => { onMouseLeave?.(event); if (!event.defaultPrevented) setHovered(false) }}
       onFocusCapture={event => { onFocusCapture?.(event); if (autoplay && !event.defaultPrevented) setPaused(previous => previous || 'focus') }}
+      onClickCapture={event => {
+        if (suppressClick.current && event.detail !== 0) {
+          event.preventDefault()
+          event.stopPropagation()
+          suppressClick.current = false
+          return
+        }
+        onClickCapture?.(event)
+      }}
+      onDragStart={event => { onDragStart?.(event); if (swipe.current) event.preventDefault() }}
+      onPointerMove={event => {
+        onPointerMove?.(event)
+        const start = swipe.current
+        if (!start || event.pointerId !== start.id) return
+        if (event.defaultPrevented || !interactive || faces.length < 2) { clearSwipe(); return }
+        const x = Math.abs(event.clientX - start.x)
+        const y = Math.abs(event.clientY - start.y)
+        if (!start.claimed && y > 10 && y >= x) { suppressClick.current = true; clearSwipe(); return }
+        if (!start.claimed && x > 10 && x > y) {
+          start.claimed = true
+          suppressClick.current = true
+          event.currentTarget.setPointerCapture(event.pointerId)
+        }
+      }}
+      onPointerUp={event => {
+        onPointerUp?.(event)
+        const start = swipe.current
+        if (!start || event.pointerId !== start.id) return
+        clearSwipe()
+        const x = Math.abs(event.clientX - start.x)
+        const y = Math.abs(event.clientY - start.y)
+        const elapsed = Math.max(1, event.timeStamp - start.time)
+        if (!event.defaultPrevented && start.claimed && x > y && (x >= 40 || (x >= 12 && x / elapsed >= 0.5))) {
+          event.currentTarget.focus({ preventScroll: true })
+          select(face === 'front' ? 'back' : 'front')
+        }
+      }}
+      onPointerLeave={event => { onPointerLeave?.(event); if (swipe.current?.id === event.pointerId && !swipe.current.claimed) clearSwipe() }}
+      onPointerCancel={event => { onPointerCancel?.(event); if (swipe.current?.id === event.pointerId) clearSwipe() }}
+      onLostPointerCapture={event => { onLostPointerCapture?.(event); if (swipe.current?.id === event.pointerId) clearSwipe() }}
       onClick={event => {
         onClick?.(event)
         const target = event.target as Element
-        if (event.defaultPrevented || !interactive || faces.length < 2 || !target.closest('.ui-postcard-flip-face') || target.closest('.ui-postcard-message[tabindex="0"],a,button,input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="link"],[role="slider"],[role="switch"],[role="checkbox"]')) return
+        if (event.defaultPrevented || !interactive || faces.length < 2 || !target.closest('.ui-postcard-flip-face') || target.closest(POSTCARD_CONTROLS)) return
         event.currentTarget.focus({ preventScroll: true })
         setKeyboard(false)
         select(face === 'front' ? 'back' : 'front')
       }}
-      onPointerDownCapture={event => { onPointerDownCapture?.(event); if (!event.defaultPrevented) setKeyboard(false) }}
+      onPointerDownCapture={event => {
+        onPointerDownCapture?.(event)
+        if (!event.isPrimary) { clearSwipe(); return }
+        clearSwipe()
+        suppressClick.current = false
+        if (event.defaultPrevented) return
+        setKeyboard(false)
+        const target = event.target as Element
+        if (!interactive || faces.length < 2 || event.button !== 0 || !target.closest('.ui-postcard-flip-face') || target.closest(POSTCARD_CONTROLS)) return
+        swipe.current = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, claimed: false }
+        setSwiping(true)
+      }}
       onKeyDownCapture={event => { onKeyDownCapture?.(event); if (!event.defaultPrevented) setKeyboard(true) }}
       onKeyDown={event => {
         onKeyDown?.(event)
@@ -291,7 +349,7 @@ export const PostcardFront = React.forwardRef<HTMLDivElement, PostcardFrontProps
   return (
     <Face ref={ref} face="front" className={className} variant={variant} {...props}>
       <div className="ui-postcard-photo">
-        <img src={imageSrc} alt={imageAlt} style={{ filter: EFFECT_FILTERS[imageEffect] || undefined }} />
+        <img src={imageSrc} alt={imageAlt} draggable={false} style={{ filter: EFFECT_FILTERS[imageEffect] || undefined }} />
         {EFFECT_OVERLAYS[imageEffect] && <div className="ui-postcard-photo-effect" style={EFFECT_OVERLAYS[imageEffect]!} aria-hidden="true" />}
       </div>
       <div className="ui-postcard-front-copy">

@@ -14,28 +14,28 @@
     "filename": "button-appearance-2.jsx"
   },
   "preview-3": {
-    "sourcePath": "apps/web/content/components/button.mdx#L65",
+    "sourcePath": "apps/web/content/components/button.mdx#L67",
     "assetsHref": "",
     "code": "import { Button } from \"@/components/ui/button\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexWrap: \"wrap\",\n        alignItems: \"center\",\n        gap: 8,\n      }}\n    >\n      {[\"xs\", \"sm\", \"base\", \"lg\", \"touch\"].map((size) => (\n        <Button key={size} size={size}>\n          {size}\n        </Button>\n      ))}\n    </div>\n  );\n}\n",
     "css": "",
     "filename": "button-size-3.jsx"
   },
   "preview-4": {
-    "sourcePath": "apps/web/content/components/button.mdx#L71",
+    "sourcePath": "apps/web/content/components/button.mdx#L73",
     "assetsHref": "",
     "code": "import { Check, Plus } from \"lucide-react\";\nimport { Button, IconButton } from \"@/components/ui/button\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        justifyItems: \"center\",\n        gap: 12,\n      }}\n    >\n      <Button leadingIcon={<Plus />}>Leading</Button>\n      <Button trailingIcon={<Check />}>Trailing</Button>\n      <span\n        style={{\n          display: \"inline-flex\",\n          alignItems: \"center\",\n          gap: 8,\n        }}\n      >\n        <IconButton aria-label=\"Add member\" icon={<Plus />} />\n        <span>Icon-only</span>\n      </span>\n      <Button leadingIcon={<Plus />} trailingIcon={<Check />}>\n        Leading and trailing\n      </Button>\n    </div>\n  );\n}\n",
     "css": "",
     "filename": "button-content-and-icons-4.jsx"
   },
   "preview-5": {
-    "sourcePath": "apps/web/content/components/button.mdx#L77",
+    "sourcePath": "apps/web/content/components/button.mdx#L79",
     "assetsHref": "",
     "code": "import { Button } from \"@/components/ui/button\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gridTemplateColumns: \"repeat(2, auto)\",\n        alignItems: \"center\",\n        gap: 12,\n      }}\n    >\n      <Button loading>Saving</Button>\n      <Button disabled>Unavailable</Button>\n      <Button variant=\"destructive\" loading>\n        Deleting\n      </Button>\n      <Button variant=\"destructive\" disabled>\n        Delete\n      </Button>\n    </div>\n  );\n}\n",
     "css": "",
     "filename": "button-loading-and-disabled-5.jsx"
   },
   "preview-6": {
-    "sourcePath": "apps/web/content/components/button.mdx#L83",
+    "sourcePath": "apps/web/content/components/button.mdx#L85",
     "assetsHref": "",
     "code": "import { buttonVariants } from \"@/components/ui/button\";\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        alignItems: \"center\",\n        gap: 8,\n      }}\n    >\n      <a\n        href=\"#variants\"\n        className={buttonVariants({\n          variant: \"subtle\",\n        })}\n      >\n        Open settings\n      </a>\n    </div>\n  );\n}\n",
     "css": "",

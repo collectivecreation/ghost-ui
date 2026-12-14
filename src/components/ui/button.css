@@ -45,7 +45,7 @@
   }
 }
 .ui-button:is(:active, [data-touch-pressed]):where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
-  background: var(--ui-button-pressed-background, var(--ui-button-pressed-fill, var(--secondary)));
+  background: var(--ui-button-pressed-fill, var(--secondary));
 }
 .ui-button:is([data-pressed], [aria-pressed="true"]):where(:not(.ui-button--outline)) {
   background: var(--secondary);
@@ -112,34 +112,18 @@
 .ui-button-icon svg, .ui-icon-button-icon svg, .ui-button > svg:not([class*="size-"]) { display: block; width: var(--ui-button-icon-size, var(--icon-size)); height: var(--ui-button-icon-size, var(--icon-size)); stroke-width: var(--icon-stroke); }
 .ui-button-spinner, .ui-icon-button-spinner { display: block; width: var(--icon-size); height: var(--icon-size); flex: 0 0 var(--icon-size); }
 @media (prefers-reduced-motion: no-preference) {
-  /* Animate only the pressed fill so hit testing and focus geometry stay fixed. */
-  :where(button.ui-button:is([data-slot="button"], [data-slot="icon-button"]):not(
+  /* Keep the fill, outline and label together during pointer feedback. */
+  .ui-button:where(button:is([data-slot="button"], [data-slot="icon-button"]):not(
     .ui-button-group *, .ui-text-input-group *, .ui-button--text, .ui-button--glass, .ui-button-on-media,
     [aria-pressed], [data-pressed], [aria-selected], [aria-current], :disabled, [data-disabled], [aria-disabled="true"]
   )) {
-    position: relative;
-    isolation: isolate;
+    transition: scale 160ms cubic-bezier(0.23, 1, 0.32, 1),
+      background-color var(--motion-standard) var(--motion-ease),
+      border-color var(--motion-standard) var(--motion-ease);
 
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      z-index: -1;
-      pointer-events: none;
-      background: var(--ui-button-pressed-fill, var(--secondary));
-      opacity: 0;
-      transition: scale 140ms var(--ease-standard), opacity 140ms var(--ease-standard);
-    }
-
-    &.ui-button--outline::after { inset: 1px; }
     &:is(:active, [data-touch-pressed]):not(:focus-visible) {
-      --ui-button-pressed-background: var(--ui-button-resting-fill);
-    }
-    &:is(:active, [data-touch-pressed]):not(:focus-visible)::after {
       scale: 0.97;
-      opacity: 1;
-      transition-duration: 80ms, 0ms;
+      transition-duration: 100ms, var(--motion-standard), var(--motion-standard);
     }
   }
 }

@@ -107,20 +107,21 @@
 .ui-toast-viewport[data-view-all] .ui-toast-content { opacity: 1; pointer-events: auto; }
 
 .ui-toast-viewport[data-stack-side="top"] .ui-toast {
+  --toast-expanded-offset: calc(var(--toast-offset-y, 0px) + (var(--toast-index, 0) * var(--toast-gap)) + var(--toast-swipe-movement-y, 0px));
   inset-block-start: 0;
   inset-block-end: auto;
   transform-origin: top center;
   transform: translateX(var(--toast-swipe-movement-x, 0px)) translateY(calc(var(--toast-swipe-movement-y, 0px) + (var(--toast-index, 0) * var(--toast-peek)) + (var(--toast-shrink) * var(--toast-collapsed-height)))) scale(var(--toast-scale));
 }
 .ui-toast-viewport[data-stack-side="top"] .ui-toast[data-expanded] {
-  transform: translateX(var(--toast-swipe-movement-x, 0px)) translateY(calc(var(--toast-offset-y, 0px) + (var(--toast-index, 0) * var(--toast-gap)) + var(--toast-swipe-movement-y, 0px)));
+  transform: translateX(var(--toast-swipe-movement-x, 0px)) translateY(var(--toast-expanded-offset));
 }
 .ui-toast-viewport[data-stack-side="top"] .ui-toast::after { inset-block-start: auto; inset-block-end: 100%; }
 .ui-toast-viewport[data-stack-side="top"] .ui-toast[data-starting-style],
 .ui-toast-viewport[data-stack-side="top"] .ui-toast[data-ending-style] { transform: translateY(-150%); }
 .ui-toast-viewport[data-stack-side="top"] .ui-toast[data-ending-style][data-swipe-direction="down"] { transform: translateY(150%); }
-.ui-toast-viewport[data-stack-side="top"] .ui-toast[data-ending-style][data-swipe-direction="left"] { transform: translateX(-150%); }
-.ui-toast-viewport[data-stack-side="top"] .ui-toast[data-ending-style][data-swipe-direction="right"] { transform: translateX(150%); }
+.ui-toast-viewport[data-stack-side="top"] .ui-toast[data-ending-style][data-swipe-direction="left"] { transform: translateX(calc(var(--toast-swipe-movement-x, 0px) - 150%)) translateY(var(--toast-expanded-offset)); }
+.ui-toast-viewport[data-stack-side="top"] .ui-toast[data-ending-style][data-swipe-direction="right"] { transform: translateX(calc(var(--toast-swipe-movement-x, 0px) + 150%)) translateY(var(--toast-expanded-offset)); }
 .ui-toast-viewport[data-stack-side="top"] .ui-toast-view-all { top: calc(var(--toast-frontmost-height, 56px) + var(--space-3)); bottom: auto; }
 .ui-toast-viewport[data-stack-side="bottom"] .ui-toast-view-all { bottom: calc(var(--toast-frontmost-height, 56px) + var(--space-3)); top: auto; }
 .ui-toast-viewport:not([data-view-all]) .ui-toast-view-all { position: absolute; right: 0; z-index: 1200; pointer-events: auto; }
