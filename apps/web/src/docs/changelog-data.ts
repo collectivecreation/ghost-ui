@@ -7,6 +7,14 @@ type Change = {
 
 const changes: readonly { date: string; entries: readonly Change[] }[] = [
   {
+    date: "2026-12-15",
+    entries: [
+      { summary: "Standalone buttons compress as one surface on press, keeping their outline, fill and label together.", pages: [{ label: "Button", href: componentPath("button") }] },
+      { summary: "Swipe across either postcard face to flip it. Vertical scrolling and embedded controls keep their normal behavior.", pages: [{ label: "Postcard", href: componentPath("postcard") }] },
+      { summary: "Installation tabs use consistent lowercase labels, including ai prompt.", pages: [{ label: "Installation", href: guidePath("installation") }] },
+    ],
+  },
+  {
     date: "2026-12-14",
     entries: [
       {

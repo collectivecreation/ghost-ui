@@ -4,10 +4,11 @@ import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
 
 const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost/", pretendToBeVisual: true });
-for (const key of ["window", "document", "HTMLElement", "Element", "Node", "Event", "MouseEvent", "KeyboardEvent", "MutationObserver", "getComputedStyle", "navigator"]) {
+for (const key of ["window", "document", "HTMLElement", "Element", "Node", "Event", "MouseEvent", "KeyboardEvent", "MutationObserver", "getComputedStyle", "navigator", "requestAnimationFrame", "cancelAnimationFrame"]) {
   Object.defineProperty(globalThis, key, { value: (dom.window as any)[key], configurable: true, writable: true });
 }
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
+Object.defineProperty(dom.window, "matchMedia", { value: (media: string) => ({ media, matches: false, addEventListener() {}, removeEventListener() {} }) });
 after(() => dom.window.close());
 
 import * as React from "react";
@@ -212,4 +213,160 @@ test("p1 kept: staged long motion and chevron rotation stay pinned", () => {
   const tokens = readFileSync("design-system/tokens.css", "utf8");
   assert.match(tokens, /--motion-long:\s*320ms;/, "long 320ms stays spec-pinned");
   assert.match(css, /\.web-group > summary::after[\s\S]{0,200}transition:\s*transform 0\.15s/, "chevron keeps its 150ms rotation");
+});
+
+test("postcard swipes flip once and preserve scrolling, controls and controlled state", async () => {
+  const { createRoot } = require("react-dom/client") as typeof import("react-dom/client");
+  const { Postcard } = await import("../src/components/ui/postcard");
+  const host = document.body.appendChild(document.createElement("div"));
+  const root = createRoot(host);
+  const changes: string[] = [];
+  let preventMove = false;
+  const render = async (props: Partial<React.ComponentProps<typeof Postcard.Root>> = {}) => {
+    await React.act(async () => root.render(<Postcard.Root onFaceChange={face => changes.push(face)}
+      onPointerMove={event => { if (preventMove) event.preventDefault(); }} {...props}>
+      <Postcard.Front><span>Cover</span><button>Action</button></Postcard.Front>
+      <Postcard.Back><span>Letter</span><div className="ui-postcard-message" tabIndex={0}>Scrollable letter</div></Postcard.Back>
+    </Postcard.Root>));
+    const card = host.querySelector<HTMLElement>(".ui-postcard-root")!;
+    card.setPointerCapture = () => {};
+    return card;
+  };
+  const pointer = async (target: Element, type: string, x: number, y = 0, extra = {}, time = 100) => {
+    const event = Object.assign(new dom.window.Event(type, { bubbles: true, cancelable: true }), {
+      pointerId: 1, pointerType: "touch", isPrimary: true, button: 0, clientX: x, clientY: y, ...extra,
+    });
+    Object.defineProperty(event, "timeStamp", { value: time });
+    await React.act(async () => target.dispatchEvent(event));
+  };
+  const swipe = async (target: Element, dx: number, dy = 0) => {
+    await pointer(target, "pointerdown", 100, 100);
+    await pointer(target, "pointermove", 100 + dx, 100 + dy);
+    await pointer(target, "pointerup", 100 + dx, 100 + dy);
+  };
+  try {
+    const card = await render();
+    const front = card.querySelector(".ui-postcard-front")!;
+    const back = card.querySelector(".ui-postcard-back")!;
+    await pointer(front, "pointerdown", 100, 100);
+    assert.equal(card.dataset.paused, "true", "playback pauses while a gesture is active");
+    await pointer(front, "pointermove", 20, 100);
+    await pointer(front, "pointerup", 20, 100);
+    assert.equal(card.dataset.face, "back");
+    assert.equal(card.hasAttribute("data-paused"), false);
+    await React.act(async () => front.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 })));
+    assert.equal(card.dataset.face, "back", "the swipe's compatibility click cannot flip again");
+    await swipe(back, 80);
+    assert.equal(card.dataset.face, "front");
+    await pointer(front, "pointerdown", 100, 100, {}, 100);
+    await pointer(front, "pointermove", 80, 100, {}, 120);
+    await pointer(front, "pointerup", 80, 100, {}, 125);
+    assert.equal(card.dataset.face, "back", "a short fast flick flips");
+    await swipe(back, 80);
+    await pointer(front, "pointerdown", 100, 100, {}, 100);
+    await pointer(front, "pointermove", 80, 100, {}, 400);
+    await pointer(front, "pointerup", 80, 100, {}, 500);
+    assert.equal(card.dataset.face, "front", "a short slow drag does not flip");
+    const baseline = changes.length;
+    await swipe(front, 5);
+    await swipe(front, 15, 80);
+    await swipe(front.querySelector("button")!, -80);
+    await pointer(front, "pointerdown", 100);
+    await pointer(front, "pointermove", 0);
+    await pointer(front, "pointercancel", 0);
+    await pointer(front, "pointerup", 0);
+    await pointer(front, "pointerdown", 100);
+    await pointer(front, "pointermove", 0);
+    await pointer(front, "lostpointercapture", 0);
+    await pointer(front, "pointerup", 0);
+    await pointer(front, "pointerdown", 100);
+    await pointer(front, "pointerout", 100);
+    assert.equal(card.hasAttribute("data-paused"), false, "leaving before capture releases playback");
+    await pointer(front, "pointerdown", 100);
+    await pointer(front, "pointerdown", 100, 0, { pointerId: 2, isPrimary: false });
+    await pointer(front, "pointermove", 0);
+    await pointer(front, "pointerup", 0);
+    preventMove = true;
+    await swipe(front, -80);
+    preventMove = false;
+    assert.equal(changes.length, baseline, "small, vertical, nested, cancelled, multitouch and prevented gestures do not flip");
+    await render({ activeFace: "back" });
+    await swipe(back.querySelector(".ui-postcard-message")!, -80);
+    assert.equal(changes.length, baseline, "expanded letter keeps its gestures");
+    await swipe(back, -80);
+    assert.equal(changes.at(-1), "front");
+    assert.equal(card.dataset.face, "back", "controlled face remains caller-owned");
+    await render();
+    await React.act(async () => card.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })));
+    assert.equal(card.dataset.face, "back", "keyboard flipping still works");
+    await render({ interactive: false });
+    const beforeDisabled = changes.length;
+    await swipe(front, -80);
+    assert.equal(changes.length, beforeDisabled);
+    await React.act(async () => root.render(<Postcard.Root><Postcard.Front>Only face</Postcard.Front></Postcard.Root>));
+    assert.equal(host.querySelector("[data-swipe]"), null, "single face does not claim swipes");
+  } finally {
+    await React.act(async () => root.unmount());
+    host.remove();
+  }
+});
+
+test("installation tabs share lowercase labels", async () => {
+  const { installSources } = await import("../apps/web/src/docs/install-sources");
+  assert.deepEqual(installSources("https://ghost-ui.com").map(source => source.label), ["ai prompt", "npm", "pnpm", "bun", "yarn"]);
+});
+
+test("canonical carousel swipes navigate on both axes without taking cross-axis scrolling", async () => {
+  const { createRoot } = require("react-dom/client") as typeof import("react-dom/client");
+  const { Carousel } = await import("../src/components/ui/carousel");
+  const proto = dom.window.HTMLElement.prototype;
+  const names = ["offsetWidth", "offsetHeight", "offsetLeft", "offsetTop", "offsetParent"] as const;
+  const descriptors = names.map(name => Object.getOwnPropertyDescriptor(proto, name)!);
+  let vertical = false;
+  const index = (element: HTMLElement) => element.classList.contains("ui-carousel__item") ? Array.from(element.parentElement!.children).indexOf(element) : 0;
+  Object.defineProperties(proto, {
+    offsetWidth: { configurable: true, get() { return 400; } },
+    offsetHeight: { configurable: true, get() { return 400; } },
+    offsetLeft: { configurable: true, get(this: HTMLElement) { return vertical ? 0 : index(this) * 400; } },
+    offsetTop: { configurable: true, get(this: HTMLElement) { return vertical ? index(this) * 400 : 0; } },
+    offsetParent: { configurable: true, get() { return document.body; } },
+  });
+  const previousObserver = (globalThis as any).IntersectionObserver;
+  (globalThis as any).IntersectionObserver = class { observe() {} disconnect() {} };
+  const host = document.body.appendChild(document.createElement("div"));
+  const root = createRoot(host);
+  const touch = async (target: Element, type: string, x: number, y: number) => {
+    await React.act(async () => target.dispatchEvent(Object.assign(new dom.window.Event(type, { bubbles: true, cancelable: true }), {
+      touches: [{ clientX: x, clientY: y }], changedTouches: [{ clientX: x, clientY: y }],
+    })));
+  };
+  try {
+    for (const orientation of ["horizontal", "vertical"] as const) {
+      vertical = orientation === "vertical";
+      await React.act(async () => root.render(<Carousel.Root key={orientation} orientation={orientation} opts={{ watchResize: false, watchSlides: false, duration: 0 }}>
+        <Carousel.Content>{[0, 1, 2].map(item => <Carousel.Item key={item} style={{ marginRight: 0, marginBottom: 0 }}>Slide {item}</Carousel.Item>)}</Carousel.Content>
+        <Carousel.Count /><Carousel.Previous /><Carousel.Next />
+      </Carousel.Root>));
+      const viewport = host.querySelector(".ui-carousel__viewport")!;
+      const count = () => host.querySelector(".ui-carousel__count")!.textContent;
+      assert.equal(count(), "1 / 3");
+      await touch(viewport, "touchstart", 300, 300);
+      await touch(viewport, "touchmove", vertical ? 300 : 40, vertical ? 40 : 300);
+      await touch(viewport, "touchend", vertical ? 300 : 40, vertical ? 40 : 300);
+      assert.equal(count(), "2 / 3", orientation + " swipe advances a slide");
+      await touch(viewport, "touchstart", 40, 40);
+      await touch(viewport, "touchmove", vertical ? 40 : 300, vertical ? 300 : 40);
+      await touch(viewport, "touchend", vertical ? 40 : 300, vertical ? 300 : 40);
+      assert.equal(count(), "1 / 3", "reverse swipe returns to the previous slide");
+      await touch(viewport, "touchstart", 300, 300);
+      await touch(viewport, "touchmove", vertical ? 40 : 300, vertical ? 300 : 40);
+      await touch(viewport, "touchend", vertical ? 40 : 300, vertical ? 300 : 40);
+      assert.equal(count(), "1 / 3", "cross-axis movement stays with page scrolling");
+    }
+  } finally {
+    await React.act(async () => root.unmount());
+    host.remove();
+    names.forEach((name, i) => Object.defineProperty(proto, name, descriptors[i]));
+    (globalThis as any).IntersectionObserver = previousObserver;
+  }
 });
