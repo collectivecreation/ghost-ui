@@ -66,9 +66,8 @@
   overflow-wrap: anywhere;
   font-size: var(--font-size-base);
   line-height: var(--space-5);
-  transition: none;
+  transition: transform var(--motion-short) var(--ease-spring-settle, var(--ease-standard));
 }
-.ui-kanban__item[data-sort-preview] { transition: transform var(--motion-short) var(--ease-spring-settle, var(--ease-standard)); }
 @media (hover: hover) and (pointer: fine) { .ui-kanban__item:not([data-disabled]):hover { border-color: var(--muted-foreground); } }
 .ui-kanban__item[data-dragging] { opacity: .4; }
 .ui-kanban__item[data-preview-hidden] { opacity: 0; pointer-events: none; }
@@ -117,4 +116,4 @@
   .ui-kanban__board { scroll-snap-type: x mandatory; }
   .ui-kanban__handle { min-width: 44px; min-height: 44px; }
 }
-@media (prefers-reduced-motion: reduce) { .ui-kanban__item[data-sort-preview] { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ui-kanban__item { transition: none; } }

@@ -370,3 +370,37 @@ test("canonical carousel swipes navigate on both axes without taking cross-axis 
     (globalThis as any).IntersectionObserver = previousObserver;
   }
 });
+
+test("Switch tracks keyboard input independently of focus-visible and preserves caller handlers", async () => {
+  const { createRoot } = require("react-dom/client") as typeof import("react-dom/client");
+  const { Switch } = await import("../src/components/ui/switch");
+  const host = document.body.appendChild(document.createElement("div"));
+  const root = createRoot(host);
+  const ref = React.createRef<HTMLElement>();
+  let keys = 0, pointers = 0;
+  let prevent = false;
+  try {
+    await React.act(async () => root.render(<Switch.Root ref={ref} aria-label="Notifications"
+      onKeyDownCapture={event => { keys++; if (prevent) event.preventDefault(); }}
+      onPointerDownCapture={event => { pointers++; if (prevent) event.preventDefault(); }}><Switch.Thumb /></Switch.Root>));
+    const toggle = host.querySelector<HTMLElement>('[role="switch"]')!;
+    assert.equal(ref.current, toggle);
+    await React.act(async () => toggle.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true })));
+    assert.ok(toggle.hasAttribute("data-keyboard"));
+    assert.equal(keys, 1);
+    await React.act(async () => toggle.dispatchEvent(new dom.window.Event("pointerdown", { bubbles: true, cancelable: true })));
+    assert.equal(toggle.hasAttribute("data-keyboard"), false);
+    assert.equal(pointers, 1);
+    prevent = true;
+    await React.act(async () => toggle.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true })));
+    assert.equal(toggle.hasAttribute("data-keyboard"), false, "caller prevention is respected");
+    prevent = false;
+    await React.act(async () => toggle.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true })));
+    prevent = true;
+    await React.act(async () => toggle.dispatchEvent(new dom.window.Event("pointerdown", { bubbles: true, cancelable: true })));
+    assert.ok(toggle.hasAttribute("data-keyboard"), "prevented pointer handlers preserve modality");
+  } finally {
+    await React.act(async () => root.unmount());
+    host.remove();
+  }
+});

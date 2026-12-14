@@ -47,7 +47,7 @@
   color: var(--card-foreground);
   outline: 0;
   box-shadow: var(--shadow);
-  transition: transform var(--drawer-transition-duration, var(--motion-standard)) var(--drawer-transition-ease, var(--motion-ease));
+  transition: transform var(--motion-standard) var(--drawer-transition-ease, var(--motion-ease));
 }
 .ui-drawer::after {
   content: "";
@@ -241,8 +241,8 @@
   max-height: 100%;
   clip-path: inset(0 0 var(--drawer-visible-offset) 0 round var(--radius-lg));
   transition:
-    transform var(--drawer-transition-duration, var(--motion-standard)) var(--drawer-transition-ease, var(--motion-ease)),
-    clip-path var(--drawer-transition-duration, var(--motion-standard)) var(--drawer-transition-ease, var(--motion-ease));
+    transform var(--motion-standard) var(--drawer-transition-ease, var(--motion-ease)),
+    clip-path var(--motion-standard) var(--drawer-transition-ease, var(--motion-ease));
 }
 .ui-drawer-viewport--top > .ui-drawer--snap {
   --drawer-visible-offset: max(0px, calc(-1 * (var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px))));
@@ -275,7 +275,7 @@
   flex: none;
   height: max(0px, calc(100% - var(--drawer-visible-offset) - var(--drawer-grip-size, 0px)));
   transition:
-    height var(--drawer-transition-duration, var(--motion-standard)) var(--drawer-transition-ease, var(--motion-ease)),
+    height var(--motion-standard) var(--drawer-transition-ease, var(--motion-ease)),
     opacity var(--motion-standard) var(--motion-ease);
 }
 .ui-drawer--snap[data-swiping] .ui-drawer-content { transition: none; }
@@ -315,12 +315,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .ui-drawer[data-open]:not([data-starting-style], [data-ending-style]) {
     --drawer-transition-ease: var(--ease-spring-settle, var(--ease-standard));
-  }
-  .ui-drawer[data-ending-style][data-swipe-dismiss] {
-    --drawer-transition-duration: calc(48ms + 152ms * var(--drawer-swipe-strength, 1));
-  }
-  .ui-drawer-backdrop[data-ending-style]:not([data-swiping]) {
-    transition-duration: calc(48ms + 152ms * var(--drawer-swipe-strength, 1));
   }
 }
 
