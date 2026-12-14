@@ -17,6 +17,14 @@ const changes: readonly { date: string; entries: readonly Change[] }[] = [
         ],
       },
       {
+        summary: "Standalone buttons give a small press response inside their existing hit area. Joined actions keep their segments aligned.",
+        pages: [{ label: "Button", href: componentPath("button") }],
+      },
+      {
+        summary: "The Switch thumb settles quickly with a damped spring while the track and checked state respond immediately. Reduced motion skips thumb travel.",
+        pages: [{ label: "Switch", href: componentPath("switch") }],
+      },
+      {
         summary: "Drawers settle with a damped spring after a swipe. A faster dismissal finishes sooner, and the backdrop follows the drag.",
         pages: [{ label: "Drawer", href: componentPath("drawer") }],
       },

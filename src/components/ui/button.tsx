@@ -2,6 +2,7 @@ import "./foundation.css";
 import "./button.css";
 import * as React from "react"
 import { Button as BaseButton } from "@base-ui/react/button"
+import { mergeProps } from "@base-ui/react/merge-props"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -77,6 +78,29 @@ function ButtonSpinner({ className = "ui-button-spinner" }: { className?: string
   )
 }
 
+const touchPress = {
+  onPointerDown(event: React.PointerEvent<HTMLButtonElement>) {
+    if (event.pointerType !== "touch" || !event.isPrimary || event.defaultPrevented) return
+    const { currentTarget: button, pointerId } = event
+    if (!button.matches("button:not(:disabled, [data-disabled], [aria-disabled='true'])")) return
+
+    // Touch browsers can defer :active while deciding whether to scroll.
+    button.setAttribute("data-touch-pressed", "")
+    const controller = new window.AbortController()
+    const clear = () => {
+      button.removeAttribute("data-touch-pressed")
+      controller.abort()
+    }
+    const finish = (event: PointerEvent) => {
+      if (event.pointerId === pointerId) clear()
+    }
+    const options = { capture: true, signal: controller.signal }
+    button.ownerDocument.addEventListener("pointerup", finish, options)
+    button.ownerDocument.addEventListener("pointercancel", finish, options)
+    button.ownerDocument.defaultView?.addEventListener("blur", clear, options)
+  },
+}
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button({
   className,
   variant = "subtle",
@@ -116,7 +140,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       disabled={isDisabled}
       focusableWhenDisabled={loading}
       aria-busy={loading || undefined}
-      {...props}
+      {...mergeProps(touchPress, props)}
     >
       {buttonContent}
     </BaseButton>
@@ -147,7 +171,7 @@ const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(function
       disabled={isDisabled}
       focusableWhenDisabled={loading}
       aria-busy={loading || undefined}
-      {...props}
+      {...mergeProps(touchPress, props)}
     >
       {loading ? <ButtonSpinner className="ui-icon-button-spinner" /> : <span className="ui-icon-button-icon" aria-hidden="true">{icon}</span>}
     </BaseButton>

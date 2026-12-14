@@ -7,7 +7,8 @@
   gap: 8px;
   padding: 7px 14px;
   border-radius: var(--radius-lg, 12px);
-  background: var(--background);
+  --ui-button-resting-fill: var(--background);
+  background: var(--ui-button-resting-fill);
   font-weight: var(--font-weight-regular);
   white-space: nowrap;
   flex-shrink: 0;
@@ -43,12 +44,10 @@
     border-color: var(--ring);
   }
 }
-.ui-button:active {
-  background: var(--secondary);
-  transform: translateY(1px);
+.ui-button:is(:active, [data-touch-pressed]):where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
+  background: var(--ui-button-pressed-background, var(--ui-button-pressed-fill, var(--secondary)));
 }
-.ui-button[data-pressed],
-.ui-button[aria-pressed="true"] {
+.ui-button:is([data-pressed], [aria-pressed="true"]):where(:not(.ui-button--outline)) {
   background: var(--secondary);
   border-color: var(--ring);
 }
@@ -73,7 +72,7 @@
 .ui-button[data-shape='square'][data-size='lg'], .ui-button[data-shape='circle'][data-size='lg'] { width: var(--space-10); }
 .ui-button[aria-current="page"]:not(.ui-button--circle):not([data-shape="circle"]) { border-radius: var(--ui-button-radius, var(--radius-control-base)); font-weight: var(--font-weight-regular); }
 .ui-button[aria-current="page"]:not(.ui-button--circle):not([data-shape="circle"]):not(.ui-button--outline) { background: var(--secondary-hover); }
-.ui-button--solid { background: var(--primary); color: var(--primary-foreground); }
+.ui-button--solid { --ui-button-resting-fill: var(--primary); --ui-button-pressed-fill: var(--primary-active); color: var(--primary-foreground); }
 /* Subtle surface over content, with enough transparency to reveal what is beneath. */
 .ui-button.ui-button--glass {
   --ui-button-glass-fill: var(--secondary);
@@ -88,50 +87,77 @@
 .ui-button--glass:is(:active, [data-pressed]:not([data-pressed="false"]), [aria-pressed="true"]):not(:disabled):not([data-disabled]) { --ui-button-glass-fill: var(--secondary-active); }
 /* Keep an expanded solid popup trigger readable while its menu is open. */
 .ui-button.ui-button--solid:is([aria-expanded="true"], [data-popup-open]:not([data-popup-open="false"])):not(:disabled):not([data-disabled]) { background: var(--primary); color: var(--primary-foreground); }
-.ui-button--subtle { background: var(--secondary); color: var(--secondary-foreground); }
-.ui-button--subtle:active:not(:disabled):not([data-disabled]) { background: var(--secondary-active); transform: translateY(1px); }
+.ui-button--subtle { --ui-button-resting-fill: var(--secondary); --ui-button-pressed-fill: var(--secondary-active); color: var(--secondary-foreground); }
 .ui-button.ui-button--outline {
   --ui-outline-border: var(--outline-border);
   --ui-outline-background: transparent;
   --ui-outline-foreground: var(--foreground);
-  background: var(--ui-outline-background);
+  --ui-button-resting-fill: var(--ui-outline-background);
+  --ui-button-pressed-fill: var(--outline-active);
   color: var(--ui-outline-foreground);
   box-shadow: inset 0 0 0 1px var(--ui-outline-border);
 }
-.ui-button--ghost { background: transparent; color: var(--foreground); }
-.ui-button--ghost:active:not(:disabled):not([data-disabled]) { background: var(--quiet-active); transform: translateY(1px); }
+.ui-button--ghost { --ui-button-resting-fill: transparent; --ui-button-pressed-fill: var(--quiet-active); color: var(--foreground); }
 /* Text actions keep the surrounding surface and their natural label width. */
 .ui-button.ui-button--text { padding: 0; background: transparent; color: var(--muted-foreground); text-underline-offset: 3px; text-decoration-color: currentColor; }
 @media (hover: hover) {
   .ui-button--text:not(:disabled):not([data-disabled]):hover { color: color-mix(in oklab, var(--foreground) 70%, var(--muted-foreground)); text-decoration-line: underline; }
 }
 .ui-button--text:not(:disabled):not([data-disabled]):is(:active, :focus-visible, [aria-expanded="true"], [data-popup-open]:not([data-popup-open="false"])) { color: var(--foreground); text-decoration-line: underline; text-decoration-thickness: 1px; }
-.ui-button--text:active { transform: none; }
-.ui-button--destructive { background: var(--color-danger-soft); color: var(--color-danger-strong); }
+.ui-button--destructive { --ui-button-resting-fill: var(--color-danger-soft); --ui-button-pressed-fill: var(--color-danger-soft-active); color: var(--color-danger-strong); }
 .ui-button:focus-visible { outline: var(--focus-border-width) solid var(--ring); outline-offset: var(--focus-outline-offset); }
 .ui-button.ui-button--text:focus-visible { outline: none; }
 .ui-button[data-disabled] { cursor: not-allowed; opacity: 0.5; pointer-events: none; }
 .ui-button-icon, .ui-icon-button-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; line-height: 0; }
 .ui-button-icon svg, .ui-icon-button-icon svg, .ui-button > svg:not([class*="size-"]) { display: block; width: var(--ui-button-icon-size, var(--icon-size)); height: var(--ui-button-icon-size, var(--icon-size)); stroke-width: var(--icon-stroke); }
 .ui-button-spinner, .ui-icon-button-spinner { display: block; width: var(--icon-size); height: var(--icon-size); flex: 0 0 var(--icon-size); }
+@media (prefers-reduced-motion: no-preference) {
+  /* Animate only the pressed fill so hit testing and focus geometry stay fixed. */
+  :where(button.ui-button:is([data-slot="button"], [data-slot="icon-button"]):not(
+    .ui-button-group *, .ui-text-input-group *, .ui-button--text, .ui-button--glass, .ui-button-on-media,
+    [aria-pressed], [data-pressed], [aria-selected], [aria-current], :disabled, [data-disabled], [aria-disabled="true"]
+  )) {
+    position: relative;
+    isolation: isolate;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--ui-button-pressed-fill, var(--secondary));
+      opacity: 0;
+      transition: scale 140ms var(--ease-standard), opacity 140ms var(--ease-standard);
+    }
+
+    &.ui-button--outline::after { inset: 1px; }
+    &:is(:active, [data-touch-pressed]):not(:focus-visible) {
+      --ui-button-pressed-background: var(--ui-button-resting-fill);
+    }
+    &:is(:active, [data-touch-pressed]):not(:focus-visible)::after {
+      scale: 0.97;
+      opacity: 1;
+      transition-duration: 80ms, 0ms;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) { .ui-button {
     transition: none;
   } }
 @media (hover: hover) {
   .ui-button.ui-button--solid:is([aria-expanded="true"], [data-popup-open]:not([data-popup-open="false"])):hover:not(:disabled):not([data-disabled]) { background: var(--primary-hover); color: var(--primary-foreground); }
-  .ui-button--solid:not(:disabled):not([data-disabled]):hover { background: var(--primary-hover); }
-  .ui-button--subtle:not(:disabled):not([data-disabled]):hover { background: var(--secondary-hover); }
+  .ui-button--solid:not(:disabled):not([data-disabled]):hover:not(:active, [data-touch-pressed]) { background: var(--primary-hover); }
+  .ui-button--subtle:not(:disabled):not([data-disabled]):hover:not(:active, [data-touch-pressed]) { background: var(--secondary-hover); }
   .ui-button--outline:hover:where(:not(:disabled):not([data-disabled])) { --ui-outline-background: var(--outline-hover); }
-  .ui-button--ghost:not(:disabled):not([data-disabled]):hover { background: var(--quiet-hover); }
-  .ui-button--destructive:not(:disabled):not([data-disabled]):hover { background: var(--color-danger-soft-hover); }
+  .ui-button--ghost:not(:disabled):not([data-disabled]):hover:not(:active, [data-touch-pressed]) { background: var(--quiet-hover); }
+  .ui-button--destructive:not(:disabled):not([data-disabled]):hover:not(:active, [data-touch-pressed]) { background: var(--color-danger-soft-hover); }
   .ui-button:disabled:hover, .ui-button[data-disabled]:hover { filter: none; background: var(--card); }
 }
 
 .ui-button--destructive:is(:disabled, [data-disabled]):hover { background: var(--color-danger-soft); }
-.ui-button--destructive:active:not(:disabled):not([data-disabled]) { background: var(--color-danger-soft-active); transform: translateY(1px); }
-.ui-button--solid:active:not(:disabled):not([data-disabled]) { background: var(--primary-active); transform: translateY(1px); }
-
-.ui-button--outline:active:where(:not(:disabled):not([data-disabled])) { --ui-outline-background: var(--outline-active); transform: translateY(1px); }
 /* Persistent outline selection owns its resting and hovered paint. */
 .ui-button.ui-button--outline:is([data-pressed]:not([data-pressed="false"]), [aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) {
   --ui-outline-border: var(--outline-selected-border);

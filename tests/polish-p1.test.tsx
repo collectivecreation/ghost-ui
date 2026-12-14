@@ -10,11 +10,47 @@ for (const key of ["window", "document", "HTMLElement", "Element", "Node", "Even
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 after(() => dom.window.close());
 
-import type * as React from "react";
+import * as React from "react";
 const { renderToStaticMarkup } = require("react-dom/server") as typeof import("react-dom/server");
 const { CodeBlock } = require("../apps/web/src/docs/CodeBlock") as typeof import("../apps/web/src/docs/CodeBlock");
 const { Snippet } = require("../apps/web/src/docs/Snippet") as typeof import("../apps/web/src/docs/Snippet");
 const { Structure } = require("../apps/web/src/docs/Structure") as typeof import("../apps/web/src/docs/Structure");
+
+test("canonical buttons clear touch press feedback on release or scroll cancellation", async () => {
+  const { createRoot } = require("react-dom/client") as typeof import("react-dom/client");
+  const { Button, IconButton } = await import("../src/components/ui/button");
+  const host = document.body.appendChild(document.createElement("div"));
+  const root = createRoot(host);
+  const pointer = (target: EventTarget, type: string, pointerId = 1) => target.dispatchEvent(
+    Object.assign(new dom.window.Event(type, { bubbles: true, cancelable: true }), {
+      pointerType: "touch", isPrimary: pointerId === 1, pointerId,
+    }),
+  );
+
+  try {
+    let receivedPress = false;
+    await React.act(async () => root.render(<>
+      <Button onPointerDown={() => { receivedPress = true; }}>Press</Button>
+      <IconButton aria-label="Star" icon={<span>★</span>} />
+    </>));
+    const [button, iconButton] = host.querySelectorAll("button");
+    pointer(button, "pointerdown");
+    assert.equal(receivedPress, true, "callers keep their pointer handler");
+    assert.ok(button.hasAttribute("data-touch-pressed"));
+    pointer(document.body, "pointerup", 2);
+    assert.ok(button.hasAttribute("data-touch-pressed"), "another pointer cannot end the press");
+    pointer(document.body, "pointercancel");
+    assert.equal(button.hasAttribute("data-touch-pressed"), false);
+
+    pointer(iconButton, "pointerdown");
+    assert.ok(iconButton.hasAttribute("data-touch-pressed"));
+    pointer(document.body, "pointerup");
+    assert.equal(iconButton.hasAttribute("data-touch-pressed"), false);
+  } finally {
+    await React.act(async () => root.unmount());
+    host.remove();
+  }
+});
 
 function ssr(node: React.ReactElement): HTMLElement {
   const root = document.createElement("div");
