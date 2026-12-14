@@ -2,7 +2,7 @@
 title: Skills
 lede: "Teach your coding agent how to extend Ghost UI and document the result clearly."
 crumb: Skills
-description: "Install Component design and technical writing with the Skills CLI, then apply them to your own component library."
+description: "Install Ghost UI, Component design, and Technical writing with the Skills CLI."
 ---
 
 Skills are reusable instructions for a coding agent. Ghost’s skills help you create your own component set with coherent APIs, styling, examples and writing. They work in your repository and follow its conventions. Install React components separately through [Installation](/docs/installation).
@@ -10,6 +10,8 @@ Skills are reusable instructions for a coding agent. Ghost’s skills help you c
 Want a practical first task? [Use AI to build with Ghost UI](/docs/ai-assisted-development) shows how to give an assistant source, constraints and a direct check.
 
 ## Choose a skill [#choose]
+
+[Ghost UI](/docs/skill/ghost-ui) helps your agent build and customize interfaces with the Ghost UI components already installed in your app.
 
 [Component design](/docs/skill/component-design) helps you design and build a component, compose existing owners, define state and verify the result.
 
@@ -23,9 +25,9 @@ On skills.sh, browse [`component-design`](https://skills.sh/collectivecreation/g
 
 ## Install with the Skills CLI [#install]
 
-Run this command in the project where you want the agent to use both skills. To install one, pass only its `--skill` option.
+Run this command in the project where you want the agent to use the skills. To install one, pass only its `--skill` option.
 
-<Snippet label="terminal" value="npx skills@latest add collectivecreation/ghost-ui --skill component-design --skill technical-writing" />
+<Snippet label="terminal" value="npx skills@latest add collectivecreation/ghost-ui --skill ghost-ui --skill component-design --skill technical-writing" />
 
 The CLI installs to the current project by default. Add `-a codex` to select Codex, or select another supported agent interactively. Add `-g` only when you want a skill available across projects. The [CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) explains agent selection, direct downloads and scope.
 
@@ -33,7 +35,7 @@ Confirm the installed skills:
 
 <Snippet label="terminal" value="npx skills@latest list" />
 
-Look for `component-design` and `technical-writing`. Installing the skill supplies instructions; your agent must support loading skills. It does not change component code or certify generated work.
+Look for the skills you selected. Your coding assistant needs to support loading skills.
 
 ## Use the skills [#use]
 
@@ -45,9 +47,9 @@ Give the agent the task, your existing component locations and any constraints. 
 
 ## Manual installation [#manual]
 
-Download [Component design](/skill.md) or [Technical writing](/writing-skill.md). Each file is a complete `SKILL.md` with metadata and instructions, with no sibling files required. Place it in the named skill directory your agent supports. Codex and other agents using the shared project convention can read:
+Download [Ghost UI](/ghost-ui-skill.md), [Component design](/skill.md), or [Technical writing](/writing-skill.md). Each file is a complete `SKILL.md` with metadata and instructions, with no sibling files required. Place it in the named skill directory your agent supports. Codex and other agents using the shared project convention can read:
 
-<CodeBlock language="text" code={'.agents/skills/\n  component-design/\n    SKILL.md\n  technical-writing/\n    SKILL.md'} />
+<CodeBlock language="text" code={'.agents/skills/\n  ghost-ui/\n    SKILL.md\n  component-design/\n    SKILL.md\n  technical-writing/\n    SKILL.md'} />
 
 Use the CLI or your agent’s documented location when its convention differs. Read a skill before installing it and keep your project’s own instructions authoritative.
 

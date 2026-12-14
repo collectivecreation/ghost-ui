@@ -28,6 +28,8 @@ test('public Markdown includes install commands without invoking the browser com
   function BundledRegistryInstall(): never { throw Error('browser component must not execute'); }
   BundledRegistryInstall.displayName = 'RegistryInstall';
   const value = await getPublicMarkdown({data:{title:'Typeset', getText:async()=>'', _exports:{default:()=>el(BundledRegistryInstall,{item:'ghost-typeset'})}}});
+  assert.ok(value.indexOf('**AI Prompt**') < value.indexOf('**npm**'));
+  assert.match(value, /https:\/\/ghost-ui\.com\/docs\/typeset/);
   assert.match(value, /npx shadcn@latest add https:\/\/ghost-ui\.com\/r\/ghost-typeset\.json/);
 });
 
@@ -51,4 +53,12 @@ test('alias callout preserves its custom title and prose in public Markdown', as
   assert.match(value,/Hover card, Hovercard/);
   assert.match(value,/Optional detail/);
   assert.ok(!value.includes('More detail'));
+});
+
+
+test('the changelog index links affected pages to their last section', async () => {
+  function Changelog(): never { throw Error('browser component must not execute'); }
+  const value = await getPublicMarkdown({data:{title:'Changelog',getText:async()=>'',_exports:{default:()=>el(Changelog)}}});
+  assert.match(value, /## 2026-12-14/);
+  assert.match(value, /\[Calendar\]\(\/components\/calendar#changelog\)/);
 });

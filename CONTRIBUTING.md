@@ -16,4 +16,7 @@
 
 Follow the [Code of Conduct](CODE_OF_CONDUCT.md). See the [maintainer guide](MAINTAINING.md) for how a PR is reviewed, merged, and released.
 
-For skill packaging changes, run `npx skills@latest add "$PWD" --list` from the repository root on a case-insensitive filesystem. Expect `component-design` and `technical-writing` with no skipped-file warnings. Reserve filenames that match `SKILL.md` regardless of case for installable skills and their downloadable copies.
+For skill packaging changes, run `npx skills@latest add "$PWD" --list` from the repository root on a case-insensitive filesystem. Expect `ghost-ui`, `component-design`, and `technical-writing` with no skipped-file warnings. Reserve filenames that match `SKILL.md` regardless of case for installable skills and their downloadable copies.
+
+
+For a user-visible change, add an entry to [the changelog data](apps/web/src/docs/changelog-data.ts). Add it to the newest date group or create one, describe what changed for the user, and list the pages that should show it in their Changelog section. Each listed page gets the same entry in its HTML and copied Markdown. Website-wide entries can leave the page list empty.

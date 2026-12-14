@@ -43,7 +43,7 @@ async function mount(node: React.ReactNode) {
   return {host,async render(node:React.ReactNode){await act(async()=>root.render(node));},close};
 }
 async function openFullDetails(){const button=[...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')].find(button=>button.textContent==="View details");assert.ok(button,"Quick preview exposes Details");await act(async()=>button.click());}
-function pointer(target: EventTarget,type:string,x:number,y:number,pointerId=1){const event=new dom.window.Event(type,{bubbles:true,cancelable:true});for(const [key,value] of Object.entries({pointerId,button:0,isPrimary:true,clientX:x,clientY:y}))Object.defineProperty(event,key,{value});target.dispatchEvent(event);}
+function pointer(target: EventTarget,type:string,x:number,y:number,pointerId=1,pointerType="mouse"){const event=new dom.window.Event(type,{bubbles:true,cancelable:true});for(const [key,value] of Object.entries({pointerId,pointerType,button:0,isPrimary:true,clientX:x,clientY:y}))Object.defineProperty(event,key,{value});target.dispatchEvent(event);}
 
 const event: CalendarEvent = { id: "focus", title: "Focus block", subtitle: "Studio 2", summary: "A useful retained detail.", location: "Room 4", href: "/focus", participants: [{ id: "ada", label: "Ada Lovelace" }], start: "2026-09-16T08:30+07:00", end: "2026-09-16T10:00+07:00" };
 
@@ -794,10 +794,36 @@ test("quick preview survives replacement of its event node and closes on navigat
 test("touch scrolling on an event body never begins or commits a move",async()=>{
  const changes:CalendarEvent[]=[];const view=await mount(<Calendar events={[event]} date="2026-09-16" timeZone="Asia/Jakarta" view="day" editable onEventChange={next=>changes.push(next)}/>);
  const button=view.host.querySelector('[data-calendar-event="focus"]') as HTMLElement;
- const down=new dom.window.Event('pointerdown',{bubbles:true,cancelable:true});
- for(const [key,value] of Object.entries({pointerType:'touch',pointerId:7,button:0,isPrimary:true,clientX:80,clientY:100}))Object.defineProperty(down,key,{value});
- await act(async()=>{button.dispatchEvent(down);pointer(document,'pointermove',80,240,7);pointer(document,'pointerup',80,240,7);});
+ await act(async()=>{
+   pointer(button,"pointerdown",80,100,7,"touch");
+   pointer(document,"pointermove",80,240,7,"touch");
+   await new Promise(resolve=>setTimeout(resolve,520));
+   pointer(document,"pointerup",80,240,7,"touch");
+ });
+ assert.equal(view.host.querySelector('[data-touch-edit="true"]'),null);
  assert.equal(changes.length,0);assert.equal(document.querySelector('.ui-calendar__gesture-preview'),null);assert.equal(view.host.querySelector('[data-gesture-original="true"]'),null);
+});
+
+test("holding a touch reveals one event’s handles without opening it",async()=>{
+ const selections:CalendarEvent[]=[];
+ const view=await mount(<Calendar events={[event]} date="2026-09-16" timeZone="Asia/Jakarta" view="day" editable onEventChange={()=>{}} onEventSelect={event=>selections.push(event)}/>);
+ const button=view.host.querySelector<HTMLButtonElement>('[data-calendar-event="focus"]')!;
+ await act(async()=>{
+   pointer(button,"pointerdown",80,100,7,"touch");
+   await new Promise(resolve=>setTimeout(resolve,520));
+   pointer(button,"pointerup",80,100,7,"touch");
+   button.click();
+ });
+ assert.ok(button.closest('[data-touch-edit="true"]'));
+ assert.equal(selections.length,0);
+ await act(async()=>pointer(document.body,"pointerdown",0,0,8,"touch"));
+ assert.equal(view.host.querySelector('[data-touch-edit="true"]'),null);
+ await act(async()=>{
+   pointer(button,"pointerdown",80,100,9,"touch");
+   pointer(button,"pointerup",80,100,9,"touch");
+   button.click();
+ });
+ assert.equal(selections.length,1);
 });
 
 test("nearby short and point markers disclose their identities without resize targets",async()=>{

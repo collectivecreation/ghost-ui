@@ -10,6 +10,7 @@ import { source } from "../lib/source";
 import { githubSourceHref } from "../docs/source";
 import { mdxComponents } from "../components/mdx";
 import {guidePath} from "../lib/catalog-paths";
+import {changelogFor} from "../docs/changelog-data";
 import {headingFragment} from "../docs/doc-navigation";
 
 // F2.1: every docs slug serves MDX from the Fumadocs loader first.
@@ -90,5 +91,8 @@ export function DocPageRoute({slug}: {slug: string}) {
   const title = page?.data.title ?? content?.title ?? entry.label;
   const MdxBody = mdx?.body;
   const FallbackBody = content?.Body;
-  return <GuidePage key={slug} slug={slug} title={title} description={page?.data.lede ?? content?.lede} toc={page ? toTableOfContentsItems(mdx!.toc) : content?.toc ?? []} actions={{ markdown, pageUrl: guidePath(slug), markdownUrl: `/api/markdown?kind=docs&slug=${encodeURIComponent(slug)}`, title, source: { path: sourcePath, githubUrl: githubSourceHref(sourcePath) }, previous: adjacent.previous, next: adjacent.next }}>{MdxBody ? <MdxBody components={mdxComponents} /> : FallbackBody ? <FallbackBody /> : null}</GuidePage>;
+  const toc = slug === "changelog"
+    ? changelogFor().map(({date}) => ({id:date,label:date,depth:2}))
+    : page ? toTableOfContentsItems(mdx!.toc) : content?.toc ?? [];
+  return <GuidePage key={slug} slug={slug} title={title} description={page?.data.lede ?? content?.lede} toc={toc} actions={{ markdown, pageUrl: guidePath(slug), markdownUrl: `/api/markdown?kind=docs&slug=${encodeURIComponent(slug)}`, title, source: { path: sourcePath, githubUrl: githubSourceHref(sourcePath) }, previous: adjacent.previous, next: adjacent.next }}>{MdxBody ? <MdxBody components={mdxComponents} /> : FallbackBody ? <FallbackBody /> : null}</GuidePage>;
 }

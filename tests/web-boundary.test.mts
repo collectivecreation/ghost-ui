@@ -313,7 +313,7 @@ describe("checkAppBoundary fixtures", () => {
     await makeRepo();
     const fontLicense = "fonts/typeset/dm-sans-LICENSE.txt";
     const audioCredits = "audio/README.txt";
-    for (const name of ["skill.md", "writing-skill.md", "examples/item/README.txt", "licenses/lobe-icons.txt", "brand/downloads/LICENSE.txt", "brand/downloads/FONT-LICENSE.txt", "brand/downloads/brand-guide.md", "brand/pages/assets.md", "brand/pages/characters.md", "brand/pages/guidelines.md", audioCredits, fontLicense, "fonts/typeset/inter-LICENSE.txt", "fonts/typeset/plus-jakarta-sans-LICENSE.txt"]) {
+    for (const name of ["skill.md", "writing-skill.md", "ghost-ui-skill.md", "examples/item/README.txt", "licenses/lobe-icons.txt", "brand/downloads/LICENSE.txt", "brand/downloads/FONT-LICENSE.txt", "brand/downloads/brand-guide.md", "brand/pages/assets.md", "brand/pages/characters.md", "brand/pages/guidelines.md", audioCredits, fontLicense, "fonts/typeset/inter-LICENSE.txt", "fonts/typeset/plus-jakarta-sans-LICENSE.txt"]) {
       await write("apps/web/public/" + name, "Authored public content\n");
       await write("apps/web/dist/client/" + name, "Authored public content\n");
     }

@@ -94,3 +94,14 @@ test("background roles and shadcn hover derive from the caller's semantic colors
     }
   }
 });
+
+
+test("the shared spring reaches rest without overshoot", async () => {
+  const source = await read("design-system/tokens.css");
+  const curve = source.match(/--ease-spring-settle: linear\(([^)]+)\);/)?.[1];
+  assert.ok(curve);
+  const stops = curve.split(",").map(stop => Number.parseFloat(stop.trim()));
+  assert.equal(stops[0], 0);
+  assert.equal(stops.at(-1), 1);
+  assert.ok(stops.every((stop, index) => index === 0 || stop >= stops[index - 1]));
+});

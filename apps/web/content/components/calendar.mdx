@@ -141,7 +141,7 @@ A maximum can reduce visible rows; it cannot force clipping. Zero keeps the even
 
 ### Move, resize and create [#editing]
 
-Move an event with its grip, resize either endpoint, or choose a slot. On touch screens, the visible grip and edge handles edit one event while the card body keeps page scrolling. Edit provides date/start/end fields for pointer and keyboard use, including touch. All-day conversion is an explicit editor choice.
+Move an event with its grip, resize either endpoint, or choose a slot. On touch screens, touch and hold an event to show its move grip or resize handles, then drag a handle. Tap elsewhere to hide them. Tap the event and choose Edit to change the date, start, or end without dragging. All-day conversion is an explicit editor choice.
 
 The original remains a ghost during the gesture; a solid outline marks the candidate. Escape, pointer cancellation, an invalid drop or changed inputs discard the preview. `onEventChange` emits once; the caller decides whether to save it.
 

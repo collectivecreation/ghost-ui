@@ -2,6 +2,7 @@
   "title": "Skills",
   "pages": [
     "overview",
+    "ghost-ui",
     "component-design",
     "technical-writing"
   ]

@@ -39,6 +39,7 @@ const WebsiteContext = createContext({
   sidebarReturn: null as ReactNode,
   sidebarSearchVisible: true,
   mobile: false,
+  stars: 4,
 });
 export function useWebsite() { return useContext(WebsiteContext); }
 
@@ -69,8 +70,9 @@ function SearchTrigger({inSidebar = false, compact = false, grouped = false, onC
     ? compact ? <TooltipHint content="Search documentation">{iconButton}</TooltipHint> : iconButton
     : <Button {...triggerProps} className={`website-search ${inSidebar ? "website-sidebar-search" : "website-header-search"}`} variant={inSidebar ? "ghost" : "subtle"} size={inSidebar ? "base" : "sm"} leadingIcon={icon} trailingIcon={<Kbd variant="plain" size="sm" aria-label={apple ? "Command K" : "Control K"}>{apple ? "⌘ K" : "Ctrl K"}</Kbd>}><span className="website-search-label">{inSidebar ? "Search components" : "Search"}</span></Button>;
 }
-function GithubLink({compact = false}: {compact?:boolean}) {
-  return <TooltipHint content="Star on GitHub"><GhostLink variant="plain" underline="none" className={`${buttonVariants({variant:"ghost",size:compact ? "icon-sm" : "sm"})} website-github`} href={GITHUB_REPOSITORY} target="_blank" rel="noreferrer" icon={false} aria-label="Star Ghost UI on GitHub"><Github size={16} aria-hidden="true"/>{!compact && <span>Star</span>}</GhostLink></TooltipHint>;
+function GithubLink() {
+  const {stars} = useWebsite();
+  return <TooltipHint content="Star on GitHub"><GhostLink variant="plain" underline="none" className={`${buttonVariants({variant:"ghost",size:"sm"})} website-github`} href={GITHUB_REPOSITORY} target="_blank" rel="noreferrer" icon={false} aria-label={`Star Ghost UI on GitHub, ${stars} ${stars === 1 ? "star" : "stars"}`}><Github size={16} aria-hidden="true"/><span className="website-github-label">Star</span><span className="website-github-count">{Intl.NumberFormat("en", {notation:"compact"}).format(stars)}</span></GhostLink></TooltipHint>;
 }
 export function WebsiteHeader({children, compact = false, title, mobileTitle = title, alignArticle = false, obscureStart = false, docked = false, scrolled, navigationActions, paginationActions, previewActions, mobileSearchMenu, ref}: {
   children?:ReactNode; compact?:boolean; title?:string; mobileTitle?:string; alignArticle?:boolean; obscureStart?:boolean; docked?:boolean; scrolled?:boolean; navigationActions?:ReactNode; paginationActions?:ReactNode; previewActions?:ReactNode; mobileSearchMenu?:(trigger:ReactNode)=>ReactNode; ref?:Ref<HTMLElement>;
@@ -86,8 +88,8 @@ export function WebsiteHeader({children, compact = false, title, mobileTitle = t
     return () => window.removeEventListener("scroll", update);
   }, [tracksWindow]);
   const mobilePageTrigger = mobile && compact && Boolean(title);
-  const documentBrandMark = title
-    ? <>{documentMarkSlot}{!mobile && <Mascot className="website-desktop-document-mark" size={24} variant="filled" float/>}</>
+  const documentBrandMark = title && !mobile
+    ? <>{documentMarkSlot}<Mascot className="website-desktop-document-mark" size={24} variant="filled" float/></>
     : undefined;
   const actionsRef = useRef<HTMLDivElement>(null);
   const readerActionsRef = useRef<HTMLDivElement>(null);
@@ -111,7 +113,7 @@ export function WebsiteHeader({children, compact = false, title, mobileTitle = t
   return <header ref={ref} data-document={Boolean(title) || undefined} data-docked={docked || undefined} data-scrolled={(scrolled ?? windowScrolled) || undefined} style={{"--website-header-actions-width":`${actionsWidth}px`, "--website-reader-actions-width":`${readerActionsWidth}px`} as CSSProperties} className={`website-header${compact ? " website-header--reader" : ""}${alignArticle ? " website-header--article" : ""}`}>
     <div className="website-header-lane" inert={obscureStart && !sidebarOpen} aria-hidden={obscureStart && !sidebarOpen || undefined}>
       <div className="website-navigation-lane" data-scrolled={!sidebarSearchVisible || undefined}>
-      {title && <Mascot className="website-document-mark" size={20} variant="filled" float={false}/>}
+      {mobilePageTrigger && <Mascot className="website-document-mark" size={20} variant="filled" float={false}/>}
       {!mobilePageTrigger && <div className="website-brand-slot"><BrandHomeLink className="website-brand" size={mobile ? 20 : 24} markOnly={sidebarOpen ? !sidebarSearchVisible : compact} mark={documentBrandMark}/></div>}
       <div className="website-navigation-control">
         {!mobile && sidebarOpen && sidebarReturn}
@@ -126,7 +128,7 @@ export function WebsiteHeader({children, compact = false, title, mobileTitle = t
     {navigationActions && <div ref={readerActionsRef} className="website-reader-actions">{navigationActions}</div>}
     {previewActions}
     <div ref={actionsRef} className="website-header-actions">
-      {!title && <div className="website-mobile-home-actions" hidden><GithubLink/><Separator orientation="vertical"/><ThemeButton/></div>}
+      {!mobilePageTrigger && <div className="website-mobile-home-actions" hidden><GithubLink/><Separator orientation="vertical"/><ThemeButton/></div>}
       <span className="website-header-search-slot">{mobile && mobileSearchMenu ? mobileSearchMenu(<SearchTrigger grouped/>) : <SearchTrigger/>}</span>
       {paginationActions && <Separator orientation="vertical" className="website-header-actions-divider"/>}
       {paginationActions && <span className="website-pagination-actions">{paginationActions}</span>}
@@ -179,6 +181,19 @@ export function WebsiteShell({children}: {children: ReactNode}) {
   // Location changes before loaders finish; chrome must follow the rendered matches.
   const pathname = useRouterState({select:state => state.matches.at(-1)?.pathname ?? state.location.pathname});
   const mobile = useMobile();
+  const [stars, setStars] = useState(4);
+  useEffect(() => {
+    const request = new AbortController();
+    void fetch("/api/repository-stars", {signal:request.signal})
+      .then(async response => {
+        if (!response.ok) return;
+        const {count} = await response.json() as {count?:number};
+        if (!request.signal.aborted && typeof count === "number" && Number.isSafeInteger(count) && count >= 0) setStars(count);
+      })
+      .catch(() => {});
+    return () => request.abort();
+  }, []);
+
   const [searchOpen, setSearchOpen] = useState(false);
   const [navigationOpen, setNavigationOpen] = useState(false);
   const [sidebarSearchVisible, setSidebarSearchVisible] = useState(true);
@@ -261,7 +276,7 @@ export function WebsiteShell({children}: {children: ReactNode}) {
   const sidebarReturn = (sidebarOpen || mobile && navigationOpen) && sidebarDirection
     ? <CurrentPageButton scroller={currentPageScroller} direction={sidebarDirection}/>
     : null;
-  return <WebsiteContext.Provider value={{openSearch, navigationOpen, openNavigation: () => setNavigationOpen(true), sidebarOpen, sidebarState, sidebarReturn, sidebarSearchVisible, mobile}}>
+  return <WebsiteContext.Provider value={{openSearch, navigationOpen, openNavigation: () => setNavigationOpen(true), sidebarOpen, sidebarState, sidebarReturn, sidebarSearchVisible, mobile, stars}}>
     <Sidebar.Root className="site-v2" state={sidebarState} collapseTo="hidden" mobileBreakpoint={959} onStateChange={state => {
       if (mobile) setNavigationOpen(state === "expanded");
       else {
@@ -274,7 +289,7 @@ export function WebsiteShell({children}: {children: ReactNode}) {
           {mobile && <Sidebar.Header className="website-sidebar-controls" data-scrolled={!sidebarSearchVisible || undefined}>
             <BrandHomeLink className="website-mobile-brand" size={24} markOnly={!sidebarSearchVisible}/>
             <div className="website-navigation-actions">
-              {sidebarReturn}<ThemeButton inMenu/><GithubLink compact/>
+              {sidebarReturn}<ThemeButton inMenu/><GithubLink/>
               {!sidebarSearchVisible && <SearchTrigger compact onClick={event => {setNavigationOpen(false);openSearch(document.querySelector<HTMLButtonElement>('[data-website-navigation-trigger]') ?? event.currentTarget);}}/>}
               <Sidebar.Trigger targetState="hidden" className="website-navigation-toggle" shape="square" aria-label="Close navigation"><X size={16}/></Sidebar.Trigger>
             </div>

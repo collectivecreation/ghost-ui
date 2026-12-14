@@ -276,7 +276,14 @@
 .ui-calendar[data-collapsed="true"] .ui-calendar__all-day-more--narrow { display:inline-flex; }
 .ui-calendar[data-collapsed="true"] .ui-calendar__resource-select { display:flex;min-height:var(--space-8);width:100%;margin-block:var(--space-1) var(--space-3); }
 .ui-calendar { --calendar-resize-target:44px;--calendar-resize-end-inset:44px; }
-@media (pointer:coarse) { .ui-calendar__move-handle,.ui-calendar__resize-handle { opacity:1; } }
+@media (pointer:coarse) {
+  .ui-calendar__track,.ui-calendar__event-wrap { -webkit-tap-highlight-color:transparent; }
+  .ui-calendar__event-wrap:not([data-touch-edit]) > :is(.ui-calendar__move-handle,.ui-calendar__resize-handle):not(:focus-visible) {
+    opacity:0;
+    pointer-events:none;
+  }
+  .ui-calendar__event-wrap[data-touch-edit] > :is(.ui-calendar__move-handle,.ui-calendar__resize-handle) { opacity:1; }
+}
 @media (prefers-reduced-motion:reduce) { .ui-calendar__event { transition:none; } }
 
 .ui-calendar__event--compact .ui-calendar__event-content { flex-direction:row;align-items:center;gap:var(--space-1); }
