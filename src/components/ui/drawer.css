@@ -30,6 +30,10 @@
 .ui-drawer-viewport--gap-flush.ui-drawer-viewport--top > .ui-drawer:not([data-full-snap]) { padding-bottom: 0; }
 .ui-drawer-viewport > .ui-backdrop { z-index: 0; }
 .ui-drawer-backdrop:not([data-dimmed]) { background: transparent; }
+.ui-drawer-backdrop:not([data-starting-style], [data-ending-style], [data-closed]) {
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+}
+.ui-drawer-backdrop[data-swiping] { transition: none; }
 .ui-drawer {
   display: flex;
   flex-direction: column;
@@ -43,7 +47,7 @@
   color: var(--card-foreground);
   outline: 0;
   box-shadow: var(--shadow);
-  transition: transform var(--motion-standard) var(--motion-ease);
+  transition: transform var(--drawer-transition-duration, var(--motion-standard)) var(--drawer-transition-ease, var(--motion-ease));
 }
 .ui-drawer::after {
   content: "";
@@ -236,7 +240,9 @@
   height: min(600px, 100%);
   max-height: 100%;
   clip-path: inset(0 0 var(--drawer-visible-offset) 0 round var(--radius-lg));
-  transition: transform var(--motion-standard) var(--motion-ease), clip-path var(--motion-standard) var(--motion-ease);
+  transition:
+    transform var(--drawer-transition-duration, var(--motion-standard)) var(--drawer-transition-ease, var(--motion-ease)),
+    clip-path var(--drawer-transition-duration, var(--motion-standard)) var(--drawer-transition-ease, var(--motion-ease));
 }
 .ui-drawer-viewport--top > .ui-drawer--snap {
   --drawer-visible-offset: max(0px, calc(-1 * (var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px))));
@@ -268,7 +274,9 @@
   box-sizing: border-box;
   flex: none;
   height: max(0px, calc(100% - var(--drawer-visible-offset) - var(--drawer-grip-size, 0px)));
-  transition: height var(--motion-standard) var(--motion-ease), opacity var(--motion-standard) var(--motion-ease);
+  transition:
+    height var(--drawer-transition-duration, var(--motion-standard)) var(--drawer-transition-ease, var(--motion-ease)),
+    opacity var(--motion-standard) var(--motion-ease);
 }
 .ui-drawer--snap[data-swiping] .ui-drawer-content { transition: none; }
 .ui-drawer-viewport .ui-drawer--snap .ui-drawer-core { flex-grow: 1; }
@@ -303,6 +311,18 @@
 .ui-drawer-indent-background { position: absolute; inset: 0; background: var(--secondary); }
 .ui-drawer-indent { position: relative; width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; background: var(--card); transition: transform var(--motion-standard) var(--motion-ease); }
 .ui-drawer-indent[data-active] { transform: translateY(calc(-1 * var(--space-2))) scale(0.96); border-radius: var(--radius-lg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-drawer[data-open]:not([data-starting-style], [data-ending-style]) {
+    --drawer-transition-ease: var(--ease-spring-settle, var(--ease-standard));
+  }
+  .ui-drawer[data-ending-style][data-swipe-dismiss] {
+    --drawer-transition-duration: calc(48ms + 152ms * var(--drawer-swipe-strength, 1));
+  }
+  .ui-drawer-backdrop[data-ending-style]:not([data-swiping]) {
+    transition-duration: calc(48ms + 152ms * var(--drawer-swipe-strength, 1));
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .ui-drawer, .ui-drawer-content, .ui-drawer--snap .ui-drawer-content, .ui-drawer-indent { transition: none; }

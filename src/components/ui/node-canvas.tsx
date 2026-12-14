@@ -89,6 +89,16 @@ export interface NodeCanvasControlsProps extends React.HTMLAttributes<HTMLDivEle
 export function NodeCanvasControls({ className, onAddCard, onAddNode, ...props }: NodeCanvasControlsProps) {
   const { zoom } = useViewport();
   const { zoomIn, zoomOut, fitView } = useReactFlow();
+  const fitCanvas = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const animate = event.detail > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    void fitView({
+      padding: 0.15,
+      duration: animate ? 230 : 0,
+      interpolate: "linear",
+      // Critical damping, normalized at the end of the interaction.
+      ease: progress => (1 - (1 + 8 * progress) * Math.exp(-8 * progress)) / (1 - 9 * Math.exp(-8)),
+    });
+  };
   return (
     <div {...props} className={["ui-graph-controls", className].filter(Boolean).join(" ")} role={props.role ?? "group"} aria-label={props["aria-label"] ?? "Canvas view"}>
       {(onAddCard || onAddNode) && <Button data-add-card leadingIcon={<Icon iconNode={stickyNotePlusIcon} className="lucide-sticky-note-plus" />} variant="ghost" onClick={onAddCard ?? onAddNode}>Add card</Button>}
@@ -96,7 +106,7 @@ export function NodeCanvasControls({ className, onAddCard, onAddNode, ...props }
         <TooltipHint content="Zoom in"><IconButton icon={<Plus />} size="icon" variant="ghost" aria-label="Zoom in" onClick={() => void zoomIn()} /></TooltipHint>
         <TooltipHint content="Zoom out"><IconButton icon={<Minus />} size="icon" variant="ghost" aria-label="Zoom out" onClick={() => void zoomOut()} /></TooltipHint>
       </ButtonGroup>
-      <TooltipHint content="Fit view"><IconButton icon={<Maximize />} size="icon" variant="ghost" aria-label="Fit view" onClick={() => void fitView({ padding: 0.15 })} /></TooltipHint>
+      <TooltipHint content="Fit view"><IconButton icon={<Maximize />} size="icon" variant="ghost" aria-label="Fit view" onClick={fitCanvas} /></TooltipHint>
       <span className="ui-graph-zoom">{Math.round(zoom * 100)}%</span>
     </div>
   );

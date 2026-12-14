@@ -45,8 +45,14 @@
   box-shadow: var(--shadow);
   transform-origin: bottom center;
   transform: translateX(var(--toast-swipe-movement-x, 0px)) translateY(calc(var(--toast-swipe-movement-y, 0px) - (var(--toast-index, 0) * var(--toast-peek)) - (var(--toast-shrink) * var(--toast-collapsed-height)))) scale(var(--toast-scale));
-  transition: transform var(--motion-standard) var(--motion-ease), opacity var(--motion-standard) var(--motion-ease), height var(--motion-short) var(--motion-ease);
+  transition:
+    transform var(--motion-standard) var(--toast-transform-ease, var(--motion-ease)),
+    opacity var(--motion-standard) var(--motion-ease),
+    height var(--motion-short) var(--motion-ease);
   pointer-events: auto;
+}
+.ui-toast:not([data-starting-style], [data-ending-style]) {
+  --toast-transform-ease: var(--ease-spring-settle, var(--ease-standard));
 }
 .ui-toast:focus-visible { border-color: var(--ring); outline: none; }
 .ui-toast[data-expanded] {

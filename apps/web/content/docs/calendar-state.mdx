@@ -19,6 +19,8 @@ Use `onEventChange(next, { previous, action })` for view edits. Replace the item
 
 During a pointer edit, the original stays visible and a candidate shows the proposed position and duration. Escape, pointer cancellation, leaving the Calendar, or changing its inputs cancels the proposal. A valid release emits one change. Scroll from the event body, or touch and hold an editable event to reveal its available handles. Tap the event and use its Edit action with a caller-owned date and time form to make the same edits without dragging. Points and very short events use this explicit editor rather than overlapping resize handles.
 
+When you enable drag edits, make the same changes available from a tap or click. Supply `renderEventEditor` or `onEventEdit` with controls for each editable value, including resource when resource moves are enabled. Keyboard editing is a separate path. [WCAG 2.2 guidance on dragging movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements)
+
 ## Respond to selection and navigation [#callbacks]
 
 Selection callbacks identify an event or slot. `onDateChange`, `onViewChange`, and `onTimeZoneChange` report navigation requests; update the corresponding controlled prop in response. `onEventResponse`, `onEventAction`, and `onSchedulingResponse` report decisions about event metadata. They do not execute a server action, authorize it, or update a backend. Keep pending, failed, and conflict status in the caller's event data and present truthful feedback.

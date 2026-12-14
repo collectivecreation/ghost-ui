@@ -17,6 +17,22 @@ const changes: readonly { date: string; entries: readonly Change[] }[] = [
         ],
       },
       {
+        summary: "Drawers settle with a damped spring after a swipe. A faster dismissal finishes sooner, and the backdrop follows the drag.",
+        pages: [{ label: "Drawer", href: componentPath("drawer") }],
+      },
+      {
+        summary: "Toasts settle with a damped spring after an incomplete swipe or a change in the notification stack.",
+        pages: [{ label: "Toast", href: componentPath("toast") }],
+      },
+      {
+        summary: "Kanban cards settle into the reorder preview as you drag a card between positions.",
+        pages: [{ label: "Kanban", href: componentPath("kanban") }],
+      },
+      {
+        summary: "Clicking or tapping Fit view eases NodeCanvas into position. Keyboard activation and reduced motion fit the canvas immediately.",
+        pages: [{ label: "NodeCanvas", href: componentPath("node-canvas") }],
+      },
+      {
         summary: "Installation snippets start with an AI Prompt you can copy into a coding assistant. Package manager commands remain available in their own tabs.",
         pages: [
           { label: "Installation", href: guidePath("installation") },
