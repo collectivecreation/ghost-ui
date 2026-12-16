@@ -8,7 +8,7 @@ const parts: FillInTheBlankPart[] = [
 ];
 export function RequiredBlanksDemo() {
   const [saved, setSaved] = useState("");
-  return <form onSubmit={event => { event.preventDefault(); setSaved(String(new FormData(event.currentTarget).get("tracking") ?? "")); }}>
+  return <form style={{ width: "100%" }} onSubmit={event => { event.preventDefault(); setSaved(String(new FormData(event.currentTarget).get("tracking") ?? "")); }}>
     <FillInTheBlank parts={parts} onValuesChange={() => setSaved("")} aria-label="Shipment tracking reference">
       <Button type="submit" variant="solid">Save tracking reference</Button>
     </FillInTheBlank>
