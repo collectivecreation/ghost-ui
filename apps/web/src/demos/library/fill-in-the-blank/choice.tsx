@@ -21,7 +21,7 @@ const parts: FillInTheBlankPart[] = [
 
 export default function ChoiceBlanksDemo() {
   return (
-    <form onSubmit={(event) => event.preventDefault()}>
+    <form style={{ width: "100%" }} onSubmit={(event) => event.preventDefault()}>
       <FillInTheBlank parts={parts} aria-label="Choose a research method" />
     </form>
   );
